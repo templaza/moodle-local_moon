@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+    @package   local_moon
+    @copyright 2026 Moon Framework
+}}
+{{!
+    @template local_moon/elements/contact_form/default
+
+    Contact form: first/last name, email, optional phone, message.
+
+    Example context (json):
+    {
+        "formid": "moon-contact-form-1",
+        "card": true,
+        "showphone": true,
+        "phonerequired": true,
+        "placeholder": "Enter a question, feedback or suggestions...",
+        "buttontext": "Submit",
+        "firstname": "", "lastname": "", "email": "", "phonevalue": "",
+        "successmessage": ""
+    }
+}}
+<div class="moon-contact-form{{#card}} moon-contact-form--card{{/card}}">
+    <form id="{{formid}}" class="moon-contact-form__form" method="post" novalidate
+          data-success="{{successmessage}}">
+        <div class="row g-3">
+            <div class="col-12 col-sm-6">
+                <label class="form-label" for="{{formid}}-firstname">{{#str}}firstname{{/str}} <span class="moon-contact-form__req" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="{{formid}}-firstname" name="firstname" value="{{firstname}}"
+                       placeholder="Jenny" autocomplete="given-name" maxlength="100" required>
+                <div class="invalid-feedback">{{#str}}contactform_err_required, local_moon{{/str}}</div>
+            </div>
+            <div class="col-12 col-sm-6">
+                <label class="form-label" for="{{formid}}-lastname">{{#str}}lastname{{/str}} <span class="moon-contact-form__req" aria-hidden="true">*</span></label>
+                <input type="text" class="form-control" id="{{formid}}-lastname" name="lastname" value="{{lastname}}"
+                       placeholder="Vu" autocomplete="family-name" maxlength="100" required>
+                <div class="invalid-feedback">{{#str}}contactform_err_required, local_moon{{/str}}</div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="{{formid}}-email">{{#str}}email{{/str}} <span class="moon-contact-form__req" aria-hidden="true">*</span></label>
+                <input type="email" class="form-control" id="{{formid}}-email" name="email" value="{{email}}"
+                       placeholder="{{#str}}contactform_email_placeholder, local_moon{{/str}}" autocomplete="email" maxlength="254" required>
+                <div class="invalid-feedback">{{#str}}contactform_err_email, local_moon{{/str}}</div>
+            </div>
+            {{#showphone}}
+            <div class="col-12">
+                <label class="form-label" for="{{formid}}-phone">{{#str}}contactform_phone, local_moon{{/str}}{{#phonerequired}} <span class="moon-contact-form__req" aria-hidden="true">*</span>{{/phonerequired}}</label>
+                <input type="tel" class="form-control" id="{{formid}}-phone" name="phone" value="{{phonevalue}}"
+                       placeholder="{{#str}}contactform_phone_placeholder, local_moon{{/str}}" autocomplete="tel" maxlength="40" {{#phonerequired}}required{{/phonerequired}}>
+                <div class="invalid-feedback">{{#str}}contactform_err_phone, local_moon{{/str}}</div>
+            </div>
+            {{/showphone}}
+            <div class="col-12">
+                <label class="form-label" for="{{formid}}-message">{{#str}}contactform_message, local_moon{{/str}} <span class="moon-contact-form__req" aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="{{formid}}-message" name="message" rows="5" minlength="10" maxlength="5000"
+                          placeholder="{{placeholder}}" required></textarea>
+                <div class="invalid-feedback">{{#str}}contactform_err_message, local_moon{{/str}}</div>
+            </div>
+            <div class="moon-contact-form__hp" aria-hidden="true">
+                <label for="{{formid}}-website">Website</label>
+                <input type="text" id="{{formid}}-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary moon-contact-form__submit">{{buttontext}}</button>
+            </div>
+        </div>
+        <div class="moon-contact-form__status mt-3" role="status" aria-live="polite"></div>
+    </form>
+</div>

@@ -146,7 +146,7 @@ foreach ($courses as $course) {
         $cp_badge = '<span class="cp badge-price">'.get_string('course-free', 'local_moon').'</span>';
     }
     if ($cp->hascourseprice || $moonCourse->teachers) {
-        $text .= '<div class="course-info-bottom">';
+        $text .= '<div class="course-info-bottom d-flex justify-content-between align-items-center border-top">';
         $text .= '<div class="teachers">';
         $current_role = '';
         $i = 0;
@@ -160,25 +160,25 @@ foreach ($courses as $course) {
             $avatar='';
             if ($i == 0) {
                 $current_role = $teacher->role;
-                $text .= '<span class="role_type">'.$current_role.': </span>';
-                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                $text .= '<span class="role_type d-none">'.$current_role.': </span>';
+                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name, ['class' => 'ms-3']);
                 if($avatar_url){
                     $avatar = html_writer::tag('img', '', array(
                         'src' => $avatar_url,
                         'alt' => $teacher->name,
-                        'class' => 'teacher-avatar rounded-full'
+                        'class' => 'teacher-avatar rounded-pill'
                     ));
                 }
                 $text .= $avatar.$name;
             }
             if (($i > 0) AND ($teacher->role == $current_role)) {
                 $text .= ', ';
-                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name, ['class' => 'ms-3']);
                 if($avatar_url){
                     $avatar = html_writer::tag('img', '', array(
                         'src' => $avatar_url,
                         'alt' => $teacher->name,
-                        'class' => 'teacher-avatar rounded-full'
+                        'class' => 'teacher-avatar rounded-pill'
                     ));
                 }
                 $text .= $avatar.$name;
@@ -187,13 +187,13 @@ foreach ($courses as $course) {
                 $text .= '</div>';
                 $text .= '<div class="teachers">';
                 $current_role = $teacher->role;
-                $text .= '<span class="role_type">'.$current_role.': </span>';
-                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                $text .= '<span class="role_type d-none">'.$current_role.': </span>';
+                $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name, ['class' => 'ms-3']);
                 if($avatar_url){
                     $avatar = html_writer::tag('img', '', array(
                         'src' => $avatar_url,
                         'alt' => $teacher->name,
-                        'class' => 'teacher-avatar rounded-full'
+                        'class' => 'teacher-avatar rounded-pill'
                     ));
                 }
                 $text .= $avatar.$name;
