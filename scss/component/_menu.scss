@@ -24,3 +24,32 @@
     }
   }
 }
+// Dropdown menus of the primary navigation: use the "Dropdown" colours from the Moon colour
+// options (--mf-dropdown-*). Without these rules the options had no effect and the items
+// inherited the header link colour.
+.primary-navigation .navigation .dropdown-menu {
+  background-color: var(--mf-dropdown-bg-color);
+  .dropdown-item {
+    color: var(--mf-dropdown-link-color);
+    &:hover,
+    &:focus {
+      color: var(--mf-dropdown-menu-link-hover-color);
+      background-color: var(--mf-dropdown-menu-hover-bg-color);
+    }
+  }
+}
+
+// Primary navigation drawer on small screens: use the "Mobile menu" colours (--mf-mobilemenu-*).
+// The active item keeps Boost's highlighted style.
+.drawer-primary {
+  background-color: var(--mf-mobilemenu-backgroundcolor);
+  .list-group-item:not(.active) {
+    color: var(--mf-mobilemenu-menu-link-color);
+    background-color: transparent;
+    &:hover,
+    &:focus {
+      color: var(--mf-mobilemenu-menu-active-link-color);
+      background-color: var(--mf-mobilemenu-hover-background-color);
+    }
+  }
+}
