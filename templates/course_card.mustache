@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/course_card
+
+    Moon Kit course card: Courses page list and course grid elements.
+    Data comes from \local_moon\output\course_card::export().
+
+    Example context (json):
+    {
+        "url": "https://moodle.org/course/view.php?id=2",
+        "name": "AI Strategy for Business Leaders",
+        "imageurl": "https://raw.githubusercontent.com/moodle/moodle/main/pix/u/f2.png",
+        "category": "UX/UI Design",
+        "teacher": "Jenny Vu",
+        "teacheravatar": "https://raw.githubusercontent.com/moodle/moodle/main/pix/u/f2.png",
+        "by": "by",
+        "lessons": "7 Lessons",
+        "learners": "1.2k+ Learners",
+        "price": "Free",
+        "free": true,
+        "cta": "Enroll now"
+    }
+}}
+<article class="moon-course-card{{#dimmed}} moon-course-card--dimmed{{/dimmed}}">
+    <a class="moon-course-card__image" href="{{url}}" tabindex="-1" aria-hidden="true">
+        <img src="{{imageurl}}" alt="" loading="lazy">
+    </a>
+    <div class="moon-course-card__body">
+        {{#category}}<p class="moon-course-card__cat">{{{category}}}</p>{{/category}}
+        <h3 class="moon-course-card__title"><a href="{{url}}">{{{name}}}</a></h3>
+        {{#teacher}}
+            <p class="moon-course-card__by">
+                {{#teacheravatar}}<img class="moon-course-card__avatar" src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}
+                <span class="moon-course-card__by-text">{{by}} <span>{{teacher}}</span></span>
+            </p>
+        {{/teacher}}
+        <ul class="moon-course-card__pills">
+            <li><i class="fa-regular fa-file-lines" aria-hidden="true"></i>{{lessons}}</li>
+            <li><i class="fa-solid fa-users" aria-hidden="true"></i>{{learners}}</li>
+        </ul>
+    </div>
+    <div class="moon-course-card__foot">
+        <span class="moon-course-card__price{{#free}} moon-course-card__price--free{{/free}}">{{price}}</span>
+        <a class="moon-course-card__btn" href="{{url}}">{{cta}}<span class="visually-hidden">: {{{name}}}</span></a>
+    </div>
+</article>

@@ -1,0 +1,133 @@
+// Moon Kit – user menu (avatar menu in the header).
+// Identity card at the top (template local_moon/usermenu_items), calm hover (soft brand row with brand
+// text), rounded rows inside a padded menu.
+
+$moon-usermenu-active-bg: mix($moon-brand, #fff, 14%) !default;
+
+#user-action-menu {
+    min-width: 260px;
+    padding: 8px;
+    border: 1px solid $moon-border;
+    border-radius: 12px;
+    box-shadow: $moon-shadow;
+
+    .dropdown-item {
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: $moon-ink;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color .15s ease, color .15s ease;
+
+        &:hover,
+        &:focus {
+            background-color: $moon-brand-soft;
+            color: $moon-brand;
+            text-decoration: none;
+        }
+
+        &:active {
+            background-color: $moon-usermenu-active-bg;
+            color: $moon-brand;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $moon-brand;
+            outline-offset: -2px;
+        }
+    }
+
+    .dropdown-divider {
+        margin: 6px 4px;
+        border-color: $moon-border;
+    }
+}
+
+.moon-usermenu-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px 10px;
+
+    &__avatar {
+        flex: 0 0 auto;
+
+        .avatar:not(.current) {
+            display: none;
+        }
+
+        img {
+            width: 44px;
+            height: 44px;
+            margin: 0;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.35;
+    }
+
+    &__name {
+        color: $moon-brand-strong;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    &__email {
+        overflow: hidden;
+        max-width: 180px;
+        color: $moon-muted;
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+html[data-bs-theme="dark"] {
+    #user-action-menu {
+        border-color: rgba(255, 255, 255, .08);
+        background-color: var(--moon-dark-card);
+        box-shadow: $moon-dark-shadow;
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, .85);
+
+            &:hover,
+            &:focus {
+                background-color: rgba($moon-dark-accent, .12);
+                color: $moon-dark-accent;
+            }
+
+            &:active {
+                background-color: rgba($moon-dark-accent, .2);
+                color: $moon-dark-accent;
+            }
+
+            &:focus-visible {
+                outline-color: $moon-dark-accent;
+            }
+        }
+
+        .dropdown-divider {
+            border-color: rgba(255, 255, 255, .1);
+        }
+    }
+
+    .moon-usermenu-head__name {
+        color: #fff;
+    }
+
+    .moon-usermenu-head__email {
+        color: rgba(255, 255, 255, .6);
+    }
+}
