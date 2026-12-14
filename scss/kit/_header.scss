@@ -1,0 +1,31 @@
+// Moon Kit – header helpers used by the page features (\local_moon\library\features).
+
+$moon-drawer-divider: $moon-border !default;
+$moon-drawer-dark-color: $moon-dark-ink !default;
+
+// colormode_in_drawer: light/dark switch in the mobile menu (JS moves the header switch here below 992px).
+.moon-drawer-colormode {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: 1px solid $moon-drawer-divider;
+    color: $moon-ink;
+    font-weight: 600;
+    cursor: pointer;
+
+    .moon-color-mode {
+        display: flex !important;
+    }
+}
+html[data-bs-theme="dark"] .moon-drawer-colormode {
+    border-top-color: rgba(255, 255, 255, .06);
+    color: $moon-drawer-dark-color;
+}
+
+@media (max-width: 991.98px) {
+    .moon-drawer-colormode {
+        display: flex;
+    }
+}

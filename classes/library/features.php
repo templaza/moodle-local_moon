@@ -1,0 +1,456 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace local_moon\library;
+
+use moodle_page;
+use moodle_url;
+
+/**
+ * Moon Kit page features: behaviour shared by Moon themes, switched on per theme from its page_init:
+ *
+ *     function theme_xxx_page_init(moodle_page $page) {
+ *         \local_moon\library\features::page_init($page, \local_moon\library\features::ALL);
+ *     }
+ *
+ * Each feature is opt-in, so existing Moon themes are not affected until they list it.
+ *
+ * @package   local_moon
+ * @copyright 2026 TemPlaza
+ * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ */
+class features {
+    /** Load theme_boost/loader (combobox menus, help popovers, tooltips) that Moon layouts do not load. */
+    const BOOST_LOADER = 'boost_loader';
+    /** Management pages (course tabs, site home settings, site reports, question/content banks) use "admin". */
+    const ADMIN_LAYOUT = 'admin_layout';
+    /** The single section page also gets the course secondary menu. */
+    const SECTION_SECONDARY_NAV = 'section_secondary_nav';
+    /** Edit mode switch moves into the header on wide screens. */
+    const EDITMODE_IN_HEADER = 'editmode_in_header';
+    /** Fill the email in the user menu identity card (local_moon/usermenu_items). */
+    const USERMENU_EMAIL = 'usermenu_email';
+    /** Fix the highlighted item of the primary menu when items overflow into "More". */
+    const MOREMENU_ACTIVE_FIX = 'moremenu_active_fix';
+    /** Recalculate the primary menu overflow when fonts load or the header width changes. */
+    const MOREMENU_RELAYOUT = 'moremenu_relayout';
+    /** Guests see "Sign in" instead of "Log in" in the header. */
+    const SIGNIN_LABEL = 'signin_label';
+    /** Below 992px the light/dark switch moves to the end of the mobile menu. */
+    const COLORMODE_IN_DRAWER = 'colormode_in_drawer';
+
+    /** All features. */
+    const ALL = [
+        self::BOOST_LOADER, self::ADMIN_LAYOUT, self::SECTION_SECONDARY_NAV, self::EDITMODE_IN_HEADER,
+        self::USERMENU_EMAIL, self::MOREMENU_ACTIVE_FIX, self::MOREMENU_RELAYOUT, self::SIGNIN_LABEL,
+        self::COLORMODE_IN_DRAWER,
+    ];
+
+    /**
+     * Run the listed features for a page (call from the theme's page_init).
+     *
+     * @param moodle_page $page
+     * @param string[] $features Feature names (class constants).
+     */
+    public static function page_init(moodle_page $page, array $features): void {
+        $map = [
+            self::BOOST_LOADER => 'boost_loader',
+            self::ADMIN_LAYOUT => 'admin_layout',
+            self::SECTION_SECONDARY_NAV => 'section_secondary_nav',
+            self::EDITMODE_IN_HEADER => 'editmode_in_header',
+            self::USERMENU_EMAIL => 'usermenu_email',
+            self::MOREMENU_ACTIVE_FIX => 'moremenu_active_fix',
+            self::MOREMENU_RELAYOUT => 'moremenu_relayout',
+            self::SIGNIN_LABEL => 'signin_label',
+            self::COLORMODE_IN_DRAWER => 'colormode_in_drawer',
+        ];
+        foreach ($map as $feature => $method) {
+            if (in_array($feature, $features, true)) {
+                self::$method($page);
+            }
+        }
+    }
+
+    /**
+     * Moon layouts do not load theme_boost/loader like Boost layouts do, so Boost's JS features do not run:
+     * choosing an item in combobox-style menus, the "?" help icon popover, tooltips, remembering the open tab.
+     *
+     * @param moodle_page $page
+     */
+    public static function boost_loader(moodle_page $page): void {
+        $page->requires->js_amd_inline("require(['theme_boost/loader']);");
+    }
+
+    /**
+     * Switch management pages to the "admin" layout (no banner/breadcrumb, secondary menu at the top).
+     *
+     * - Courses: every page of the course secondary menu (Settings, Participants, Grades, Activities, More...);
+     *   the "Course" tab (course/view.php) is unchanged.
+     * - The site home course ("Site home settings": Settings, Participants, Reports, Question banks, Course
+     *   reuse, Switch role to...): only tabs of its secondary menu, its overview pages and reports, so public
+     *   site pages (calendar, blogs, files...) keep their banner.
+     * - Site administration pages in the "report" layout (Cohorts, site reports...).
+     * - Question banks and the content bank, which have no secondary menu of their own.
+     * - Activities: the non-first tabs of their secondary menu.
+     *
+     * page_init runs inside $OUTPUT->header() just before Moodle fixes the body classes and picks the layout
+     * file, so changing the layout here is safe.
+     *
+     * @param moodle_page $page
+     */
+    public static function admin_layout(moodle_page $page): void {
+        // Only change "in course" layouts; leave course, mypublic, popup, embedded... unchanged.
+        $sourcelayouts = ['incourse', 'report', 'standard', 'base'];
+        // Pages in a course context still keep the banner + breadcrumb.
+        $excludedpaths = [
+            '/course/view.php',     // Tab "Course".
+            '/course/section.php',  // Single section page of a course (part of the Course tab).
+            '/enrol/index.php',     // Enrolment page for users not yet enrolled.
+        ];
+        // Management pages without a secondary menu.
+        $managementpaths = [
+            '/question/banks.php',
+            '/contentbank/index.php',
+            '/contentbank/view.php',
+            '/contentbank/edit.php',
+        ];
+
+        if (during_initial_install() || !in_array($page->pagelayout, $sourcelayouts, true) || !$page->has_set_url()) {
+            return;
+        }
+        $context = $page->context;
+
+        foreach ($managementpaths as $path) {
+            if ($page->url->compare(new moodle_url($path), URL_MATCH_BASE)) {
+                $page->set_pagelayout('admin');
+                return;
+            }
+        }
+        if (!$page->has_secondary_navigation()) {
+            return;
+        }
+
+        // Activity pages: only the first tab (the activity page itself, e.g. "Forum") keeps the banner.
+        // The other tabs of the secondary menu (Reports, Subscriptions, Advanced grading, Logs, Backup...)
+        // use the "admin" layout like the Settings tab. Learner-facing pages (discussions, attempts...) are not
+        // in the secondary menu, so no tab is selected -> unchanged.
+        if ($context->contextlevel == CONTEXT_MODULE) {
+            $secondarynav = $page->secondarynav;
+            $secondarynav->initialise();
+            $active = $secondarynav->find_active_node();
+            if ($active && $active->key !== 'modulepage') {
+                $page->set_pagelayout('admin');
+            }
+            return;
+        }
+
+        // Site administration pages in the "report" layout.
+        if ($context->contextlevel == CONTEXT_SYSTEM) {
+            if ($page->pagelayout === 'report') {
+                $page->set_pagelayout('admin');
+            }
+            return;
+        }
+
+        if ($context->contextlevel != CONTEXT_COURSE) {
+            return;
+        }
+        foreach ($excludedpaths as $path) {
+            if ($page->url->compare(new moodle_url($path), URL_MATCH_BASE)) {
+                return;
+            }
+        }
+
+        // Site home course - only its management pages (a selected tab of the secondary menu, or a report).
+        if ($context->instanceid == SITEID) {
+            // Switch role and the "Site home settings" overview (/course/admin.php, routed as /course/1/manage)
+            // have no selected tab of their own.
+            $path = $page->url->get_path();
+            $isoverview = preg_match('~/course/(switchrole|admin)\.php$|/course/\d+/manage$~', $path);
+            if ($page->pagelayout !== 'report' && !$isoverview) {
+                $secondarynav = $page->secondarynav;
+                $secondarynav->initialise();
+                if (!$secondarynav->find_active_node()) {
+                    return;
+                }
+            }
+        }
+        $page->set_pagelayout('admin');
+    }
+
+    /**
+     * The single section page (course/section.php) also gets the course secondary menu, like the Course page.
+     *
+     * @param moodle_page $page
+     */
+    public static function section_secondary_nav(moodle_page $page): void {
+        if (during_initial_install() || $page->pagelayout !== 'course') {
+            return;
+        }
+        if (strpos((string) $page->pagetype, 'course-view-section-') === 0) {
+            $page->set_secondary_navigation(true);
+        }
+    }
+
+    /**
+     * Move the Edit mode switch (floating) into the header, next to the light/dark switch, on wide screens
+     * (>= 992px). Narrow screens keep the floating switch. The element itself is moved, so its events are kept.
+     *
+     * @param moodle_page $page
+     */
+    public static function editmode_in_header(moodle_page $page): void {
+        $js = <<<'JS'
+(function() {
+    var form = document.querySelector('.editmode-switch-form');
+    var nav = document.getElementById('usernavigation');
+    if (!form || !nav || !window.matchMedia) {
+        return;
+    }
+    var home = form.parentNode;
+    var mq = window.matchMedia('(min-width: 992px)');
+    // In the header the switch always sits right before the light/dark switch, or before the user menu when
+    // the light/dark switch is elsewhere (mobile menu). Other scripts can move those elements later, so the
+    // order is enforced again whenever the children of the user area change.
+    var order = function() {
+        if (form.parentNode !== nav) {
+            return;
+        }
+        var mode = nav.querySelector(':scope > .moon-color-mode');
+        var anchor = mode || nav.querySelector(':scope > .usermenu-container');
+        if (anchor && form.nextElementSibling !== anchor) {
+            nav.insertBefore(form, anchor);
+        }
+    };
+    var place = function() {
+        if (mq.matches) {
+            if (form.parentNode !== nav) {
+                nav.appendChild(form);
+            }
+            form.classList.add('moon-in-header');
+            order();
+        } else if (form.parentNode !== home) {
+            home.appendChild(form);
+            form.classList.remove('moon-in-header');
+        }
+    };
+    place();
+    if (mq.addEventListener) {
+        mq.addEventListener('change', place);
+    }
+    new MutationObserver(order).observe(nav, {childList: true});
+})();
+JS;
+        $page->requires->js_init_code($js, true);
+    }
+
+    /**
+     * Show the email of the logged in user in the user menu identity card (local_moon/usermenu_items). The
+     * user menu context has no email, so it is filled in here for the user's own menu only.
+     *
+     * @param moodle_page $page
+     */
+    public static function usermenu_email(moodle_page $page): void {
+        global $USER;
+
+        if (during_initial_install() || !isloggedin() || isguestuser() || empty($USER->email)) {
+            return;
+        }
+        $email = json_encode((string) $USER->email, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        $js = "(function() {
+        var el = document.querySelector('[data-region=\"moon-usermenu-email\"]');
+        if (el) {
+            el.textContent = {$email};
+            el.title = {$email};
+        }
+    })();";
+        $page->requires->js_init_code($js, true);
+    }
+
+    /**
+     * Fix the highlighted item in the primary menu (a core/moremenu bug): when the current item moves into
+     * "More", core highlights the FIRST dropdown toggle of the menu instead of "More". A dropdown toggle is
+     * now highlighted only if it contains the current item, recalculated after every menu change.
+     *
+     * @param moodle_page $page
+     */
+    public static function moremenu_active_fix(moodle_page $page): void {
+        $page->requires->js_amd_inline(<<<'JS'
+    (function() {
+        var sel = '[data-bs-toggle="dropdown"]';
+        var isCurrent = function(root) {
+            return !!root.querySelector('.dropdown-item.active, .dropdown-item[aria-current="true"],' +
+                ' .nav-link.active, [data-region="moredropdown"] [aria-current="true"]');
+        };
+        var fix = function(menu) {
+            var nav = menu.querySelector(':scope > ul');
+            if (!nav) {
+                return;
+            }
+            Array.prototype.forEach.call(nav.children, function(li) {
+                if (!li.classList.contains('dropdown')) {
+                    return;
+                }
+                var toggle = li.querySelector(':scope > ' + sel);
+                var menuel = li.querySelector(':scope > .dropdown-menu');
+                if (!toggle || !menuel) {
+                    return;
+                }
+                var on = isCurrent(menuel);
+                toggle.classList.toggle('active', on);
+                if (on) {
+                    toggle.setAttribute('aria-current', 'true');
+                } else {
+                    toggle.removeAttribute('aria-current');
+                }
+            });
+        };
+        var init = function() {
+            document.querySelectorAll('nav.moremenu').forEach(function(menu) {
+                fix(menu);
+                new MutationObserver(function() {
+                    fix(menu);
+                }).observe(menu, {childList: true, subtree: true});
+            });
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+        window.addEventListener('load', function() {
+            document.querySelectorAll('nav.moremenu').forEach(fix);
+        });
+    })();
+    JS
+        );
+    }
+
+    /**
+     * core/moremenu only measures the primary menu on page load / window resize, so the last item wraps to a
+     * second line when web fonts load late or the header becomes sticky. Re-dispatch a resize event when
+     * fonts are ready, when the menu container changes width or the menu wraps.
+     *
+     * @param moodle_page $page
+     */
+    public static function moremenu_relayout(moodle_page $page): void {
+        $page->requires->js_init_code(<<<'JS'
+(function() {
+    var timer = null;
+    var relayout = function() {
+        clearTimeout(timer);
+        timer = setTimeout(function() {
+            window.dispatchEvent(new Event('resize'));
+        }, 80);
+    };
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(relayout);
+    }
+    window.addEventListener('load', relayout);
+    // HQ5: on scroll the header becomes sticky and the menu container changes width without a window
+    // resize, so core does not recalculate. Watch the menu container width to recalculate.
+    if ('ResizeObserver' in window) {
+        document.querySelectorAll('nav.moremenu').forEach(function(menu) {
+            var box = menu.closest('.primary-navigation') || menu.parentElement;
+            var last = 0;
+            new ResizeObserver(function(entries) {
+                var w = Math.round(entries[0].contentRect.width);
+                if (Math.abs(w - last) > 1) {
+                    last = w;
+                    relayout();
+                }
+            }).observe(box.parentElement || box);
+        });
+        // A wrapped menu (taller than one row) is also a signal to recalculate.
+        document.querySelectorAll('nav.moremenu > ul').forEach(function(ul) {
+            new ResizeObserver(function() {
+                var first = ul.firstElementChild;
+                if (first && ul.offsetHeight > first.offsetHeight * 1.5) {
+                    relayout();
+                }
+            }).observe(ul);
+        });
+    }
+})();
+JS
+        , true);
+    }
+
+    /**
+     * Guests see "Sign in" instead of "Log in" in the header.
+     *
+     * @param moodle_page $page
+     */
+    public static function signin_label(moodle_page $page): void {
+        $signin = json_encode(get_string('signin', 'local_moon'));
+        $page->requires->js_init_code(<<<JS
+(function() {
+    document.querySelectorAll('.usermenu .login a').forEach(function(a) {
+        a.textContent = {$signin};
+    });
+})();
+JS
+        , true);
+    }
+
+    /**
+     * Below 992px the right part of the header is hidden, so the light/dark switch moves to the end of the
+     * mobile menu (the element itself is moved, not cloned, to keep its handlers); >= 992px puts it back.
+     *
+     * @param moodle_page $page
+     */
+    public static function colormode_in_drawer(moodle_page $page): void {
+        $colormode = json_encode(get_string('darkmode', 'local_moon'));
+        $page->requires->js_init_code(<<<JS
+(function() {
+    // Below 992px the right part of the header is hidden, so move Moon's light/dark switch to the end
+    // of the mobile menu (the element itself is moved, not cloned, to keep Moon's handlers); >= 992px puts it back.
+    var mode = document.querySelector('#usernavigation .moon-color-mode');
+    var drawer = document.querySelector('.drawer-primary .drawercontent');
+    if (mode && drawer && window.matchMedia) {
+        var home = mode.parentNode;
+        var next = mode.nextSibling;
+        var row = document.createElement('div');
+        row.className = 'moon-drawer-colormode';
+        var label = document.createElement('span');
+        label.textContent = {$colormode};
+        row.appendChild(label);
+        row.addEventListener('click', function(e) {
+            var input = mode.querySelector('input');
+            if (input && !mode.contains(e.target)) {
+                input.click();
+            }
+        });
+        drawer.appendChild(row);
+        var mq = window.matchMedia('(max-width: 991.98px)');
+        var place = function() {
+            if (mq.matches) {
+                row.appendChild(mode);
+            } else if (mode.parentNode !== home) {
+                home.insertBefore(mode, next);
+            }
+        };
+        if (mq.addEventListener) {
+            mq.addEventListener('change', place);
+        } else {
+            mq.addListener(place);
+        }
+        place();
+    }
+})();
+JS
+        , true);
+    }
+}

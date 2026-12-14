@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121403; // 2026-12-14: Moon Kit course card, course renderer and user menu.
+$plugin->version   = 2026121404; // 2026-12-14: Moon Kit page features.
 $plugin->requires  = 2023100900;
 $plugin->release   = '1.0.15';
 $plugin->maturity  = MATURITY_STABLE;
