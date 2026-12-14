@@ -197,7 +197,9 @@ foreach ($slides->get_data() as $key => $slide) {
     echo '<div class="">';
     echo '<div class="uk-card">';
         echo '<div class="uk-card-media-top">';
-        echo '<img src="'. $slide->params->get('image') .'" class="w-100 h-100" alt="'.$slide->params->get('title').'">';
+        // Alt text: the slide's own alt text, otherwise its title (logos without a title need an alt text).
+        $image_alt = $slide->params->get('image_alt', '') ?: $slide->params->get('title', '');
+        echo '<img src="'. $slide->params->get('image') .'" class="w-100 h-100" alt="'.s($image_alt).'">';
         echo '</div>';
         if (!empty($slide->params->get('title')) || !empty($slide->params->get('meta')) || !empty($slide->params->get('description'))) {
         echo '<div class="uk-card-body">';
