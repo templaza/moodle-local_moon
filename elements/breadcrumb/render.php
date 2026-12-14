@@ -32,6 +32,14 @@ $heading = '';
 $breadcrumbs = $PAGE->navbar->get_items();
 $show_heading = (int) $this->params->get('show_heading', 1);
 $show_page_button = (int) $this->params->get('show_page_button', 1);
+// Error pages (core_renderer::fatal_error()) point the page at the site home, so the navbar only
+// holds "Home" and the banner would read "Home". Detect them (the URL is the site home but another
+// script is running) and show "Error" instead, with "Home / Error" as breadcrumb.
+global $SCRIPT;
+if (count($breadcrumbs) <= 1 && $PAGE->has_set_url() && $PAGE->url->compare(new moodle_url('/'), URL_MATCH_BASE)
+        && !empty($SCRIPT) && $SCRIPT !== '/index.php') {
+    $breadcrumbs[] = (object) ['text' => get_string('error'), 'action' => null];
+}
 $lastitem = end($breadcrumbs);
 if($lastitem){
     $heading = $lastitem->text;
