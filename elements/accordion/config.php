@@ -243,6 +243,20 @@ class moon_element_accordion extends moon_element {
                 'value' => font::$get_default_font_value,
             ],
         ]);
+        $this->add_field('title_html_element', [
+            'group'   => 'title_options',
+            'type'    => 'list',
+            'label'   => 'title_html_element',
+            'default' => 'h2',
+            'options' => [
+                'h2'  => 'h2',
+                'h3'  => 'h3',
+                'h4'  => 'h4',
+                'h5'  => 'h5',
+                'h6'  => 'h6',
+                'div' => 'div',
+            ],
+        ]);
         $this->add_field('title_padding', [
             "group"      => "title_options",
             "type"       => "spacing",

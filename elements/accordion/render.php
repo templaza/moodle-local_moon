@@ -56,6 +56,12 @@ if($icon_type){
     }
 }
 
+// Heading level of the item titles (h2 by default), so the accordion fits the page outline.
+$title_tag = $params->get('title_html_element', 'h2');
+if (!in_array($title_tag, ['h2', 'h3', 'h4', 'h5', 'h6', 'div'], true)) {
+    $title_tag = 'h2';
+}
+
 echo '<div class="accordion'.$style.' '.$icon_cl.'" id="accordion-'.$element->id.'">';
 foreach ($accordions->data as $key => $accordion) {
     $title_color  =   style::get_color($accordion->params->get('title_color', ''));
@@ -71,9 +77,9 @@ foreach ($accordions->data as $key => $accordion) {
 
     echo '<div id="accordion-'. $accordion -> id .'" class="accordion-item '.$box_shadow . $box_shadow_hover.'">';
 
-    echo '<h2 class="accordion-header ">';
+    echo '<' . $title_tag . ' class="accordion-header ">';
     echo '<button class="uk-flex uk-flex-between accordion-button'.($key != 0 || $collapse === 'close-all' ? ' collapsed' : '').'" type="button" data-bs-toggle="collapse" data-bs-target="#collapse'.$element->id.$key.'" aria-expanded="true" aria-controls="collapse'.$element->id.$key.'">'.$accordion->params->get('title', '').' '.$icon.'</button>';
-    echo '</h2>';
+    echo '</' . $title_tag . '>';
 
     echo '<div id="collapse'.$element->id.$key.'" class="accordion-collapse collapse'.($key == 0 && $collapse === '' ? ' show' : '').'"'.(!$always_open ? ' data-bs-parent="#accordion-'.$element->id.'"' : '').'>';
     echo '<div class="accordion-body">'. $accordion->params->get('content', '') . '</div>';
