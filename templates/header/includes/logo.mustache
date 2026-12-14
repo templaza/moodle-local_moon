@@ -27,8 +27,8 @@
             {{# logo.has_tagline }}<div class="site-tagline">{{ logo.tag_line }}</div>{{/ logo.has_tagline }}
         {{/ logo.is_text }}
         {{^ logo.is_text }}
-            <img src="{{logo.default}}" class="logo moon-logo-default" alt="{{logo.text}}">
-            <img src="{{logo.default_dark}}" class="logo moon-logo-default dark" alt="{{logo.text}}">
+            <img src="{{logo.default}}" class="logo moon-logo-default" alt="{{logo.alt}}">
+            <img src="{{logo.default_dark}}" class="logo moon-logo-default dark" alt="{{logo.alt}}">
         {{/ logo.is_text }}
     {{# logo.is_link }}</a>{{/ logo.is_link }}
 </div>

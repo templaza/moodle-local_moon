@@ -59,6 +59,10 @@ if ($logo_type == 'text') {
 } else {
     // Logo file
     $logo->is_text = false;
+    // Alternative text of the logo image: the site name. The "Logo text" option belongs to the
+    // text logo and is hidden in the settings when an image logo is used, so it must not be read
+    // out by screen readers for the image.
+    $logo->alt = \format_string($SITE->fullname, true, ['context' => \context_course::instance(SITEID), "escape" => false]);
     $logo->class .= ' d-flex align-items-center';
     $system_logo = $OUTPUT->should_display_navbar_logo() ? $OUTPUT->get_compact_logo_url() : '';
     $logo->default = $params->get('default_logo', $system_logo);
