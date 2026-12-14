@@ -23,6 +23,11 @@
  *     $THEME->parents = ['boost'];
  *     $THEME->scss = fn($theme) => \local_moon\library\helper\scss::get_main_scss($theme);
  *
+ * The Moon Kit (local/moon/scss/kit) is appended after the Moon styles. A theme sets its design
+ * tokens (colours, radii, shadows: see kit/_tokens.scss) with the second argument:
+ *
+ *     \local_moon\library\helper\scss::get_main_scss($theme, '$moon-brand: #5b2bd6;')
+ *
  * Moodle's SCSS compiler (core_scss::is_valid_file) only lets @import read files inside
  * theme folders, so the files of local/moon/scss are inlined here in PHP before compiling.
  * Imports that are not found in local/moon/scss (Boost, design-system, ...) are left as they
@@ -65,12 +70,18 @@ class scss {
      *
      * The theme's own styles can be appended to the returned string.
      *
+     * Moon colour settings are compiled with their light values (the CSS cache is shared by every
+     * visitor; dark mode is applied at runtime with CSS variables).
+     *
      * @param \theme_config|null $theme The theme being compiled (kept for future use).
+     * @param string $tokens SCSS of the theme's design tokens ($moon-brand: ...;), read before
+     *                       Bootstrap, Moon and the Moon Kit so that they can use them.
      * @return string
      */
-    public static function get_main_scss($theme = null): string {
+    public static function get_main_scss($theme = null, string $tokens = ''): string {
         global $CFG;
-        $content = utilities::get_moon_scss_variables();
+        $content = utilities::get_moon_scss_variables('light');
+        $content .= $tokens . "\n";
         $modern = !isset($CFG->branch) || (int) $CFG->branch >= 500;
         if ($modern) {
             $content .= self::get_file('style');
@@ -83,6 +94,7 @@ class scss {
             $content .= self::get_file('style4x');
         }
         $content .= self::get_file($modern ? 'utility' : 'utility4x');
+        $content .= self::get_file('kit/kit');
 
         return $content;
     }
