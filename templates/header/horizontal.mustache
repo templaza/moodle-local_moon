@@ -20,30 +20,30 @@
     @template local_moon/header/horizontal
     This template renders the horizontal header.
 }}
-<header id="moon-header" class="{{header.class}}"{{header.headAttrs}}>
+<header id="moon-header" class="{{headeroptions.class}}"{{headeroptions.headAttrs}}>
     <div class="header-wrap navbar navbar-expand shadow-none">
         {{> local_moon/header/includes/boots_burger }}
-        <div class="header-left-section as-gutter-x-xl@lg d-flex justify-content-start{{#header.is_left}} flex-{{header.header_breakpoint}}-grow-1{{/header.is_left}}">
+        <div class="header-left-section as-gutter-x-xl@lg d-flex justify-content-start{{#headeroptions.is_left}} flex-{{headeroptions.header_breakpoint}}-grow-1{{/headeroptions.is_left}}">
             {{> local_moon/header/includes/logo }}
-            {{{ header.block_2 }}}
-            {{#header.is_left}}
+            {{{ headeroptions.block_2 }}}
+            {{#headeroptions.is_left}}
                 {{> local_moon/header/includes/primary_menu }}
-            {{/header.is_left}}
+            {{/headeroptions.is_left}}
         </div>
-        {{#header.is_center}}
-            <div class="header-center-section d-none d-{{header.header_breakpoint}}-flex justify-content-center flex-{{header.header_breakpoint}}-grow-1">
+        {{#headeroptions.is_center}}
+            <div class="header-center-section d-none d-{{headeroptions.header_breakpoint}}-flex justify-content-center flex-{{headeroptions.header_breakpoint}}-grow-1">
                 {{> local_moon/header/includes/primary_menu }}
             </div>
-        {{/header.is_center}}
-        <div class="header-right-section as-gutter-x-xl@lg d-none d-{{header.header_breakpoint}}-flex justify-content-end {{#header.is_right}}flex-{{header.header_breakpoint}}-grow-1{{/header.is_right}}">
-            {{#header.is_right}}
+        {{/headeroptions.is_center}}
+        <div class="header-right-section as-gutter-x-xl@lg d-none d-{{headeroptions.header_breakpoint}}-flex justify-content-end {{#headeroptions.is_right}}flex-{{headeroptions.header_breakpoint}}-grow-1{{/headeroptions.is_right}}">
+            {{#headeroptions.is_right}}
                 {{> local_moon/header/includes/primary_menu }}
-            {{/header.is_right}}
+            {{/headeroptions.is_right}}
             <ul class="navbar-nav d-none d-md-flex my-1 px-1">
                 <!-- page_heading_menu -->
                 {{{ output.page_heading_menu }}}
             </ul>
-            {{{ header.block_1 }}}
+            {{{ headeroptions.block_1 }}}
             <div id="usernavigation" class="navbar-nav h-100 as-gutter-x-md d-flex align-items-center">
                 {{# output.search_box }}
                     {{{ output.search_box }}}
