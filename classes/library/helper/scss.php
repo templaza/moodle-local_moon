@@ -38,8 +38,14 @@ namespace local_moon\library\helper;
 
 defined('MOODLE_INTERNAL') || die;
 
-class scss
-{
+/**
+ * Loads the shared Moon SCSS for themes.
+ *
+ * @package   local_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ */
+class scss {
     /** Guard against import cycles. */
     private const MAX_DEPTH = 20;
 
@@ -48,8 +54,7 @@ class scss
      *
      * @return string
      */
-    public static function get_path(): string
-    {
+    public static function get_path(): string {
         global $CFG;
         return $CFG->dirroot . '/local/moon/scss';
     }
@@ -63,15 +68,21 @@ class scss
      * @param \theme_config|null $theme The theme being compiled (kept for future use).
      * @return string
      */
-    public static function get_main_scss($theme = null): string
-    {
+    public static function get_main_scss($theme = null): string {
         global $CFG;
         $content = utilities::get_moon_scss_variables();
-        $content .= self::get_file('style');
-
-        if (isset($CFG->branch)) {
-            $content .= self::get_file(((int) $CFG->branch >= 500) ? 'utility' : 'utility4x');
+        $modern = !isset($CFG->branch) || (int) $CFG->branch >= 500;
+        if ($modern) {
+            $content .= self::get_file('style');
+        } else {
+            // Moodle 4.x Boost has no design-system tokens: start from the Boost preset, then add Moon.
+            $boost = $CFG->dirroot . '/theme/boost/scss/preset/default.scss';
+            if (is_readable($boost)) {
+                $content .= file_get_contents($boost) . "\n";
+            }
+            $content .= self::get_file('style4x');
         }
+        $content .= self::get_file($modern ? 'utility' : 'utility4x');
 
         return $content;
     }
@@ -82,8 +93,7 @@ class scss
      * @param string $name Name as written in an @import, e.g. "style" or "elements/heading".
      * @return string
      */
-    public static function get_file(string $name): string
-    {
+    public static function get_file(string $name): string {
         $file = self::resolve(self::get_path(), $name);
         if ($file === null) {
             debugging('local_moon: SCSS file not found: ' . $name, DEBUG_DEVELOPER);
@@ -99,8 +109,7 @@ class scss
      * @param int $depth
      * @return string
      */
-    private static function inline(string $file, int $depth): string
-    {
+    private static function inline(string $file, int $depth): string {
         $content = file_get_contents($file);
         if ($depth >= self::MAX_DEPTH) {
             return $content;
@@ -135,8 +144,7 @@ class scss
      * @param string $list
      * @return string[]
      */
-    private static function split_import_list(string $list): array
-    {
+    private static function split_import_list(string $list): array {
         if (!preg_match_all('/["\']([^"\']+)["\']/', $list, $m)) {
             return [trim($list)];
         }
@@ -151,8 +159,7 @@ class scss
      * @param string $name
      * @return string|null
      */
-    private static function resolve(string $dir, string $name): ?string
-    {
+    private static function resolve(string $dir, string $name): ?string {
         if (preg_match('~^(https?:)?//|\.css$|^url\(~i', $name)) {
             return null;
         }

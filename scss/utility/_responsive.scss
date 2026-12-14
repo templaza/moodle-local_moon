@@ -28,9 +28,11 @@
 	}
 }
 
-.hideonxxl {
-	@include media-breakpoint-only(xxl) {
-		display: none !important;
+@if map-has-key($grid-breakpoints, xxl) {
+	.hideonxxl {
+		@include media-breakpoint-only(xxl) {
+			display: none !important;
+		}
 	}
 }
 .w-auto\@sm {
@@ -53,8 +55,10 @@
 		width: auto !important;
 	}
 }
-.w-auto\@xxl {
-	@include media-breakpoint-up(xxl) {
-		width: auto !important;
+@if map-has-key($grid-breakpoints, xxl) {
+	.w-auto\@xxl {
+		@include media-breakpoint-up(xxl) {
+			width: auto !important;
+		}
 	}
 }

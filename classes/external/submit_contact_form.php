@@ -33,11 +33,33 @@ use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
 
+/**
+ * Web service that emails a contact form message to the site support contact.
+ *
+ * @package   local_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ */
 class submit_contact_form extends external_api {
 
     /** Seconds a visitor (by IP) must wait between two messages. */
     const RATE_LIMIT_SECONDS = 60;
 
+    /**
+     * Signed token describing the phone field mode of a rendered form, so it cannot be tampered with.
+     *
+     * @param string $mode One of 'off', 'optional', 'required'.
+     * @return string
+     */
+    public static function phone_token(string $mode): string {
+        return hash_hmac('sha256', 'local_moon_contactform:' . $mode, get_site_identifier());
+    }
+
+    /**
+     * Describes the parameters of execute().
+     *
+     * @return external_function_parameters
+     */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'firstname' => new external_value(PARAM_TEXT, 'First name'),
@@ -47,16 +69,32 @@ class submit_contact_form extends external_api {
             'message'   => new external_value(PARAM_TEXT, 'Message'),
             'website'   => new external_value(PARAM_RAW, 'Honeypot, must stay empty', VALUE_DEFAULT, ''),
             'pageurl'   => new external_value(PARAM_LOCALURL, 'Page the form was sent from', VALUE_DEFAULT, ''),
+            'phonemode' => new external_value(PARAM_ALPHA, 'Phone field mode: off, optional or required', VALUE_DEFAULT, 'required'),
+            'phonetoken' => new external_value(PARAM_ALPHANUM, 'Signature of the phone mode', VALUE_DEFAULT, ''),
         ]);
     }
 
-    public static function execute($firstname, $lastname, $email, $phone, $message, $website = '', $pageurl = ''): array {
-        global $CFG, $SITE;
+    /**
+     * Validate and send a contact form message.
+     *
+     * @param string $firstname
+     * @param string $lastname
+     * @param string $email
+     * @param string $phone
+     * @param string $message
+     * @param string $website Honeypot.
+     * @param string $pageurl
+     * @param string $phonemode off, optional or required.
+     * @param string $phonetoken Signature of $phonemode.
+     * @return array
+     */
+    public static function execute($firstname, $lastname, $email, $phone, $message, $website = '', $pageurl = '',
+            $phonemode = 'required', $phonetoken = ''): array {
+        global $CFG, $SITE, $PAGE;
 
         $params = self::validate_parameters(self::execute_parameters(), compact(
-            'firstname', 'lastname', 'email', 'phone', 'message', 'website', 'pageurl'));
+            'firstname', 'lastname', 'email', 'phone', 'message', 'website', 'pageurl', 'phonemode', 'phonetoken'));
 
-        global $PAGE;
         $context = \context_system::instance();
         if (isloggedin()) {
             self::validate_context($context);
@@ -86,6 +124,17 @@ class submit_contact_form extends external_api {
         if ($email === '' || !validate_email($email)) {
             $errors[] = 'email';
         }
+        // An unsigned or forged phone mode falls back to the strictest one.
+        $mode = $params['phonemode'];
+        if (!in_array($mode, ['off', 'optional', 'required'], true)
+                || !hash_equals(self::phone_token($mode), (string) $params['phonetoken'])) {
+            $mode = 'required';
+        }
+        if ($mode === 'off') {
+            $phone = '';
+        } else if ($mode === 'required' && $phone === '') {
+            $errors[] = 'phone';
+        }
         if ($phone !== '' && !preg_match('/^[0-9+().\-\s]{6,40}$/', $phone)) {
             $errors[] = 'phone';
         }
@@ -98,6 +147,38 @@ class submit_contact_form extends external_api {
 
         $cache = \cache::make_from_params(\cache_store::MODE_APPLICATION, 'local_moon', 'contactform');
         $key = 'ip_' . md5(getremoteaddr());
+
+        // The lock makes check, send and update atomic for one IP.
+        $lockfactory = \core\lock\lock_config::get_lock_factory('local_moon_contactform');
+        $lock = $lockfactory->get_lock($key, 5);
+        if (!$lock) {
+            return ['status' => false, 'message' => get_string('contactform_toosoon', 'local_moon')];
+        }
+        try {
+            return self::send_message($cache, $key, $context, $firstname, $lastname, $email, $phone, $text, $params['pageurl']);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /**
+     * Rate limit check, email sending and timestamp update. Must be called while holding the IP lock.
+     *
+     * @param \cache $cache
+     * @param string $key
+     * @param \context $context
+     * @param string $firstname
+     * @param string $lastname
+     * @param string $email
+     * @param string $phone
+     * @param string $text
+     * @param string $pageurl
+     * @return array
+     */
+    private static function send_message($cache, string $key, $context, string $firstname, string $lastname,
+            string $email, string $phone, string $text, string $pageurl): array {
+        global $CFG, $SITE;
+
         $last = (int) $cache->get($key);
         if ($last && (time() - $last) < self::RATE_LIMIT_SECONDS) {
             return ['status' => false, 'message' => get_string('contactform_toosoon', 'local_moon')];
@@ -113,7 +194,7 @@ class submit_contact_form extends external_api {
             'email'   => $email,
             'phone'   => $phone !== '' ? $phone : '-',
             'message' => $text,
-            'page'    => $params['pageurl'] ? (new \moodle_url($params['pageurl']))->out(false) : $CFG->wwwroot,
+            'page'    => $pageurl ? (new \moodle_url($pageurl))->out(false) : $CFG->wwwroot,
             'ip'      => getremoteaddr(),
         ];
         $subject = get_string('contactform_emailsubject', 'local_moon', $a);
@@ -128,6 +209,11 @@ class submit_contact_form extends external_api {
         return ['status' => true, 'message' => get_string('contactform_success', 'local_moon')];
     }
 
+    /**
+     * Describes the return value of execute().
+     *
+     * @return external_single_structure
+     */
     public static function execute_returns(): external_single_structure {
         return new external_single_structure([
             'status'  => new external_value(PARAM_BOOL, 'True when the message was accepted'),

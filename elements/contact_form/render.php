@@ -31,18 +31,22 @@ $loggedin = isloggedin() && !isguestuser();
 $showphone = (int) $params->get('show_phone', 1) === 1;
 $successmessage = trim((string) $params->get('success_message', ''));
 
+$phonemode = !$showphone ? 'off' : ((int) $params->get('phone_required', 1) === 1 ? 'required' : 'optional');
+
 $context = [
     'formid'         => $formid,
     'card'           => (int) $params->get('card_style', 1) === 1,
     'showphone'      => $showphone,
     'phonerequired'  => $showphone && (int) $params->get('phone_required', 1) === 1,
-    'placeholder'    => format_string($params->get('message_placeholder', '') ?: get_string('contactform_message_placeholder_default', 'local_moon')),
-    'buttontext'     => format_string($params->get('button_text', '') ?: get_string('submit')),
+    'phonemode'      => $phonemode,
+    'phonetoken'     => \local_moon\external\submit_contact_form::phone_token($phonemode),
+    'placeholder'    => format_string($params->get('message_placeholder', '') ?: get_string('contactform_message_placeholder_default', 'local_moon'), true, ['escape' => false]),
+    'buttontext'     => format_string($params->get('button_text', '') ?: get_string('submit'), true, ['escape' => false]),
     'firstname'      => $loggedin ? $USER->firstname : '',
     'lastname'       => $loggedin ? $USER->lastname : '',
     'email'          => $loggedin ? $USER->email : '',
     'phonevalue'     => $loggedin ? ($USER->phone1 ?: $USER->phone2) : '',
-    'successmessage' => $successmessage !== '' ? format_text($successmessage, FORMAT_PLAIN) : '',
+    'successmessage' => $successmessage !== '' ? $successmessage : '',
 ];
 
 echo $OUTPUT->render_from_template('local_moon/elements/contact_form/default', $context);

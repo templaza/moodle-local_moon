@@ -105,7 +105,9 @@ define('local_moon/contact_form', ['core/ajax', 'core/str'], function(Ajax, Str)
                     phone: form.elements.phone ? form.elements.phone.value.trim() : '',
                     message: form.elements.message.value.trim(),
                     website: form.elements.website.value,
-                    pageurl: window.location.pathname + window.location.search
+                    pageurl: window.location.href,
+                    phonemode: form.dataset.phonemode || 'required',
+                    phonetoken: form.dataset.phonetoken || ''
                 };
                 button.disabled = true;
                 button.setAttribute('aria-busy', 'true');

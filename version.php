@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026120901; // 2026-12-09: Contact Form element + page breadcrumb.
+$plugin->version   = 2026121401; // 2026-12-14: Contact Form hardening, Moodle 4.x SCSS preset.
 $plugin->requires  = 2023100900;
 $plugin->release   = '1.0.15';
 $plugin->maturity  = MATURITY_STABLE;

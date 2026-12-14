@@ -20,7 +20,7 @@
 	}
 }
 
-.header-sidebar-right #astroid-backtotop {
+body:has(.sidebar-dir-right) #moon-backtotop {
 	right: auto;
 	left: $backtotop-right;
 }

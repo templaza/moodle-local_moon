@@ -1,10 +1,15 @@
-.text-end, .text-md-end{
-  .icons-group{
-    justify-content:flex-end;
-  }
+// Base alignments first, then responsive overrides in breakpoint order.
+.text-end .icons-group {
+  justify-content: flex-end;
 }
-.text-center, .text-md-center{
-  .icons-group{
-    justify-content:center;
+.text-center .icons-group {
+  justify-content: center;
+}
+@include media-breakpoint-up(md) {
+  .text-md-end .icons-group {
+    justify-content: flex-end;
+  }
+  .text-md-center .icons-group {
+    justify-content: center;
   }
 }
