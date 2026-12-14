@@ -86,6 +86,11 @@ class moon_element_uk_image_carousel extends moon_element {
                         'label'   => 'TPL_ASTROID_SELECT_IMAGE',
                         'dynamic' => true,
                     ],
+                    'image_alt' => [
+                        'type'    => 'text',
+                        'label'   => 'image_alt',
+                        'dynamic' => true,
+                    ],
                     'title' => [
                         'type'    => 'text',
                         'label'   => 'title',

@@ -84,6 +84,7 @@ $string['gradient_color'] = 'Gradient Color';
 $string['type'] = 'Type';
 $string['animation']='Animation';
 $string['image'] = 'Image';
+$string['image_alt'] = 'Image Alt Text';
 $string['fontawesome'] = 'Font Awesome';
 $string['SELECT_IMAGE'] = 'Select Image';
 $string['icon'] = 'Icon';
