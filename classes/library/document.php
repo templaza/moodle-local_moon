@@ -395,7 +395,9 @@ class document {
             'enable' => $enable_backtotop,
         ]);
 
-        return '<button type="button" title="Back to Top" id="moon-backtotop" class="btn ' . implode(' ', $class) . '" ><i class="' . $backtotop_icon . '"></i></button>';
+        $label = get_string('backtotop', 'local_moon');
+        return '<button type="button" title="' . s($label) . '" aria-label="' . s($label) . '" id="moon-backtotop" class="btn '
+            . s(implode(' ', $class)) . '"><i class="' . s($backtotop_icon) . '" aria-hidden="true"></i></button>';
     }
 
     public function load_preloader(): string

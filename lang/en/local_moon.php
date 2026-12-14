@@ -597,6 +597,7 @@ $string['favicon_site_webmanifest'] = 'Site Web Manifest';
 $string['favicon_site_webmanifest_desc'] = "Enter the URL of your favicons web manifest. Can be a relative path e.g. (manifest.json) e.g. (site.webmanifest) with no leading slash (/), or an absolute path (https://example.com/manifest.json). The URL must be in the same domain as the home page. Refer to <a href=\"https://web.dev/add-manifest/\" target=\"_blank\">add a web app manifest</a>? — Easily create all your favicons & Manifest <a href=\"https://realfavicongenerator.net/\" target=\"_blank\">here</a>.";
 
 // Back to Top
+$string['backtotop'] = 'Back to top';
 $string['enable_backtotop'] = 'Enable Back to Top';
 $string['enable_backtotop_desc'] = 'Enable or disable the back to top button.';
 $string['backtotop_icon'] = 'Back to Top Icon';
