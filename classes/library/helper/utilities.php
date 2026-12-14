@@ -325,29 +325,39 @@ class utilities
         $version = $CFG->branch;
         if(isset($version)){
             if ($version >= 500) {
-                $content = static::get_moon_scss_variables() . '@import "style";';
+                $content = static::get_moon_scss_variables(null) . '@import "style";';
             }else{
-                $content = static::get_moon_scss_variables() . '@import "style4x";';
+                $content = static::get_moon_scss_variables(null) . '@import "style4x";';
             }
         }
 
         return $scss->compileString($content)->getCss();
     }
 
-    public static function get_moon_scss_variables(): string
-    {
+    /**
+     * Moon colour settings as SCSS variables.
+     *
+     * Colour settings hold a light and a dark value. A theme's compiled CSS is cached and shared by
+     * every visitor, so it must be built from one fixed mode: by default the light values are used and
+     * dark mode is applied at runtime with CSS variables ([data-bs-theme="dark"]). Before, the mode of
+     * whoever happened to trigger the cache rebuild was used, so purging caches while browsing in dark
+     * mode froze dark colours (e.g. a different primary colour) for the whole site.
+     *
+     * @param string|null $colormode 'light' (default) or 'dark'; null uses the current visitor's mode,
+     *                               for CSS that is compiled per request.
+     * @return string
+     */
+    public static function get_moon_scss_variables(?string $colormode = 'light'): string {
         $template = framework::get_theme();
         $variables = $template->get_theme_variables();
         $content = '';
         if (!empty($variables)) {
-            $color_mode =   $template->get_actual_color_mode();
+            $colormode = $colormode ?? $template->get_actual_color_mode();
             foreach ($variables as $key => $variable) {
-                $result = json_decode($variable);
+                $result = json_decode((string) $variable);
                 if (json_last_error() === JSON_ERROR_NONE) {
-                    if (!empty($result->{$color_mode})) {
-                        $content .= '$' . $key . ': ' . $result->{$color_mode} . ' !default;';
-                    } else {
-                        unset($variables[$key]);
+                    if (is_object($result) && !empty($result->{$colormode})) {
+                        $content .= '$' . $key . ': ' . $result->{$colormode} . ' !default;';
                     }
                 } else {
                     $content .= '$' . $key . ': ' . $variable . ' !default;';

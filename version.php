@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121401; // 2026-12-14: Contact Form hardening, Moodle 4.x SCSS preset.
+$plugin->version   = 2026121402; // 2026-12-14: Moon Kit design tokens, SCSS variables compiled in light mode.
 $plugin->requires  = 2023100900;
 $plugin->release   = '1.0.15';
 $plugin->maturity  = MATURITY_STABLE;

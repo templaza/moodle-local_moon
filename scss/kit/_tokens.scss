@@ -1,0 +1,71 @@
+// Moon Kit – design tokens.
+//
+// Every shared Moon Kit style reads its colours, radii and shadows from these CSS custom properties,
+// so a theme only declares its brand values. A theme overrides a token by setting the SCSS variable
+// before the kit is compiled (second argument of \local_moon\library\helper\scss::get_main_scss()),
+// e.g. `$moon-brand: #5b2bd6;`. Values below are neutral defaults.
+
+// Light mode.
+$moon-brand: $primary !default;                 // Main action colour (buttons, links, active items).
+$moon-brand-hover: darken($moon-brand, 6%) !default;
+$moon-brand-strong: darken($moon-brand, 25%) !default; // Strong brand surfaces (dark buttons, footer).
+$moon-brand-soft: rgba($moon-brand, .08) !default;   // Soft brand background (hover rows, badges).
+$moon-accent: lighten($moon-brand, 30%) !default;    // Accent on dark surfaces.
+$moon-heading: #18171c !default;
+$moon-ink: #3c3a44 !default;                    // Body text.
+$moon-muted: #74717f !default;                  // Secondary text.
+$moon-surface: #fff !default;                   // Cards, menus.
+$moon-surface-alt: #f8f7fb !default;            // Alternate section background.
+$moon-border: #e9e7ef !default;
+$moon-success: #15803d !default;
+$moon-radius: 12px !default;
+$moon-radius-sm: 8px !default;
+$moon-shadow: 0 16px 40px rgba(0, 0, 0, .08) !default;
+
+// Dark mode.
+$moon-dark-bg: #16151c !default;
+$moon-dark-alt: #1d1c25 !default;
+$moon-dark-card: #25232f !default;
+$moon-dark-footer: #111016 !default;
+$moon-dark-border: rgba(255, 255, 255, .08) !default;
+$moon-dark-ink: rgba(255, 255, 255, .85) !default;
+$moon-dark-muted: rgba(255, 255, 255, .6) !default;
+$moon-dark-accent: $moon-accent !default;
+$moon-dark-success: #4ade80 !default;
+$moon-dark-shadow: 0 16px 40px rgba(0, 0, 0, .45) !default;
+
+:root {
+    --moon-brand: #{$moon-brand};
+    --moon-brand-hover: #{$moon-brand-hover};
+    --moon-brand-strong: #{$moon-brand-strong};
+    --moon-brand-soft: #{$moon-brand-soft};
+    --moon-accent: #{$moon-accent};
+    --moon-heading: #{$moon-heading};
+    --moon-ink: #{$moon-ink};
+    --moon-muted: #{$moon-muted};
+    --moon-surface: #{$moon-surface};
+    --moon-surface-alt: #{$moon-surface-alt};
+    --moon-border: #{$moon-border};
+    --moon-success: #{$moon-success};
+    --moon-radius: #{$moon-radius};
+    --moon-radius-sm: #{$moon-radius-sm};
+    --moon-shadow: #{$moon-shadow};
+    --moon-dark-bg: #{$moon-dark-bg};
+    --moon-dark-alt: #{$moon-dark-alt};
+    --moon-dark-card: #{$moon-dark-card};
+    --moon-dark-footer: #{$moon-dark-footer};
+}
+
+// In dark mode the generic tokens switch to their dark values, so kit components only use the
+// generic names (--moon-surface, --moon-ink...) and work in both modes.
+[data-bs-theme="dark"] {
+    --moon-accent: #{$moon-dark-accent};
+    --moon-heading: #fff;
+    --moon-ink: #{$moon-dark-ink};
+    --moon-muted: #{$moon-dark-muted};
+    --moon-surface: #{$moon-dark-card};
+    --moon-surface-alt: #{$moon-dark-alt};
+    --moon-border: #{$moon-dark-border};
+    --moon-success: #{$moon-dark-success};
+    --moon-shadow: #{$moon-dark-shadow};
+}
