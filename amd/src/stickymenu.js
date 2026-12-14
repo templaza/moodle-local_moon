@@ -41,6 +41,22 @@ define([], function() {
 
 
     let lastScrollTop = 0;
+    let stickyActive = false;
+
+    /**
+     * Ask Moodle's primary navigation (core/moremenu) to recalculate which items fit.
+     *
+     * Turning the sticky header on or off (and the container class it may add to the header wrap)
+     * changes the width available to the menu without resizing the window, so core/moremenu keeps
+     * its old layout and the last items can wrap onto a second line. core/moremenu recalculates on
+     * window resize, so fire one on the next frame.
+     * @return {void}
+     */
+    function relayoutMenus() {
+        window.requestAnimationFrame(function() {
+            window.dispatchEvent(new Event('resize'));
+        });
+    }
 
     let initLastScrollTop = function() {
         lastScrollTop = window.scrollY;
@@ -67,7 +83,9 @@ define([], function() {
      * @return {void}
      */
     let toggleStickyHeader = function(status, stickyHeaderType) {
+        const wasActive = stickyActive;
         if (status === 'active') {
+            stickyActive = true;
             header.classList.add('sticky-header-active');
             if (stickyHeaderType === 'stickyonscroll' && header.classList.contains('inactive')) {
                 header.classList.remove('inactive');
@@ -80,12 +98,16 @@ define([], function() {
         } else if (status === 'inactive') {
             header.classList.add('inactive');
         } else {
+            stickyActive = false;
             header.classList.remove('sticky-header-active');
             header.style.paddingTop = '';
             header.style.removeProperty('--mf-sticky-header-mark-height');
             if (container) {
                 wrap.classList.remove(container);
             }
+        }
+        if (wasActive !== stickyActive) {
+            relayoutMenus();
         }
     };
 
@@ -179,6 +201,15 @@ define([], function() {
             document.addEventListener('DOMContentLoaded', function() {
                 initHeader();
             });
+            // Web fonts can load after core/moremenu has measured the menu; measure again then.
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function() {
+                    relayoutMenus();
+                    return null;
+                }).catch(function() {
+                    return null;
+                });
+            }
             window.addEventListener('resize', function() {
                 initHeader();
             });
