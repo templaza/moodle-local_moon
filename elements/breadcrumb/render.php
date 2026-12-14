@@ -30,6 +30,18 @@ if (is_siteadmin() && $show_admin==0) {
 }
 $heading = '';
 $breadcrumbs = $PAGE->navbar->get_items();
+// Skip an item that repeats the text of the item before it (e.g. "Home / Home / Profile" when the
+// site node has the same name as the home node), like Boost's navbar does.
+$uniquebreadcrumbs = [];
+$previoustext = null;
+foreach ($breadcrumbs as $item) {
+    $text = trim(strip_tags((string) $item->text));
+    if ($text !== $previoustext) {
+        $uniquebreadcrumbs[] = $item;
+    }
+    $previoustext = $text;
+}
+$breadcrumbs = $uniquebreadcrumbs;
 $show_heading = (int) $this->params->get('show_heading', 1);
 $show_page_button = (int) $this->params->get('show_page_button', 1);
 $lastitem = end($breadcrumbs);
