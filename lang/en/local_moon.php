@@ -1198,3 +1198,36 @@ $string['border_width'] = 'Border Width';
 
 // Privacy
 $string['privacy:metadata'] = 'The Moon Framework only displays existing Moodle data.';
+// Contact Form element.
+$string['contactform_options'] = 'Contact form';
+$string['contactform_show_phone'] = 'Show phone field';
+$string['contactform_phone_required'] = 'Phone is required';
+$string['contactform_message_placeholder'] = 'Message placeholder';
+$string['contactform_message_placeholder_default'] = 'Enter a question, feedback or suggestions...';
+$string['contactform_button_text'] = 'Button text';
+$string['contactform_success_message'] = 'Success message';
+$string['contactform_success_message_desc'] = 'Shown after a message is sent. Leave empty for the default text. Messages are emailed to the support contact (Site administration > Server > Support contact).';
+$string['contactform_card_style'] = 'Show as card';
+$string['contactform_phone'] = 'Phone';
+$string['contactform_message'] = 'Message';
+$string['contactform_email_placeholder'] = 'Enter email';
+$string['contactform_phone_placeholder'] = 'Enter phone';
+$string['contactform_err_required'] = 'This field is required.';
+$string['contactform_err_email'] = 'Enter a valid email address.';
+$string['contactform_err_phone'] = 'Enter a valid phone number.';
+$string['contactform_err_message'] = 'Please write at least 10 characters.';
+$string['contactform_success'] = 'Thank you! Your message has been sent. We will get back to you soon.';
+$string['contactform_invalid'] = 'Please check the highlighted fields and try again.';
+$string['contactform_toosoon'] = 'You have just sent a message. Please wait a minute before sending another one.';
+$string['contactform_failed'] = 'Sorry, your message could not be sent. Please try again later or email us directly.';
+$string['contactform_emailsubject'] = '[{$a->site}] Contact form: {$a->name}';
+$string['contactform_emailbody'] = 'New message from the contact form on {$a->site}.
+
+Name: {$a->name}
+Email: {$a->email}
+Phone: {$a->phone}
+Page: {$a->page}
+IP: {$a->ip}
+
+Message:
+{$a->message}';

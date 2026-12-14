@@ -162,6 +162,7 @@ if ( $height == 'full' ) {
     $height_cls .= ' data-uk-height-viewport="offset-top: true; ' . $min_height . 'offset-bottom: !.elementor-section +"';
 }
 $responsive_key     =   ['xxl', 'xl', 'lg', 'md', 'sm', 'xs'];
+$row_column_cls     =   ''; // Was undefined: PHP warning on every page using this element.
 foreach ($responsive_key as $key) {
     $default        =   match ($key) {
         'xxl', 'xl' =>  '',

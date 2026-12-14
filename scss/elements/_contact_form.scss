@@ -1,0 +1,74 @@
+// Contact Form element (local_moon/elements/contact_form).
+.moon-contact-form {
+  --moon-cf-radius: 8px;
+  --moon-cf-border: var(--bs-border-color, #dee2e6);
+
+  &--card {
+    background: var(--bs-body-bg, #fff);
+    border-radius: 16px;
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: 0 10px 40px rgba(26, 11, 75, .06);
+  }
+
+  .form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bs-emphasis-color, #1a1a2e);
+    margin-bottom: 8px;
+  }
+
+  .form-control {
+    min-height: 48px;
+    border-radius: var(--moon-cf-radius);
+    border-color: var(--moon-cf-border);
+    font-size: 14px;
+    padding: 12px 16px;
+
+    &::placeholder {
+      color: var(--bs-secondary-color, #8a8a9a);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--bs-primary);
+      box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .15);
+    }
+  }
+
+  textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  &__req {
+    color: inherit;
+  }
+
+  &__submit {
+    min-width: 128px;
+    min-height: 40px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+
+    &[aria-busy="true"] {
+      opacity: .7;
+      cursor: progress;
+    }
+  }
+
+  // Honeypot: off-screen, not display:none (some bots skip hidden fields).
+  &__hp {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &__status:empty {
+    display: none;
+  }
+}

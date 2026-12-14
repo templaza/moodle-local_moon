@@ -1,0 +1,8 @@
+// Moon styles for Moodle 4.x. The Boost preset is prepended by
+// \local_moon\library\helper\scss::get_main_scss(), so only the Moon partials are needed here.
+@import "variables";
+@import "mixins";
+@import "reset";
+@import "base";
+@import "components";
+@import "elements";

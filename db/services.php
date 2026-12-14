@@ -104,6 +104,15 @@ $functions = [
         'ajax'        => true,
         'capabilities'=> 'local/moon:manage',
     ],
+    'local_moon_submit_contact_form' => [
+        'classname'   => 'local_moon\external\submit_contact_form',
+        'methodname'  => 'execute',
+        'description' => 'Send a message from the Contact Form element to the site support address',
+        'type'        => 'write',
+        'ajax'        => true,
+        'loginrequired' => false,
+        'capabilities'=> 'local/moon:view',
+    ],
 ];
 
 $services = [
