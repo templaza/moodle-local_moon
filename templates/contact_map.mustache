@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/contact_map
+
+    Full-width map (Moon element contact_map).
+    HC1: when the frame width changes by more than 15% (rotation, window resize) or the pixel ratio changes,
+    reload the Google map so it fills the frame (Google does not redraw itself in these cases).
+
+    Example context (json):
+    {
+        "embed": "https://maps.google.com/maps?q=Brooklyn&output=embed", "link": "#",
+        "location": "Brooklyn, New York", "maptitle": "Map"
+    }
+}}
+<div class="moon-map-embed" id="moon-map-embed-{{uniqid}}">
+    <iframe src="{{embed}}" title="{{maptitle}}: {{location}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <span class="moon-map-embed-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+</div>
+{{#js}}
+(function() {
+    var map = document.getElementById('moon-map-embed-{{uniqid}}');
+    var frame = map ? map.querySelector('iframe') : null;
+    if (!frame) {
+        return;
+    }
+    var width = map.clientWidth;
+    var timer = null;
+    var reload = function() {
+        width = map.clientWidth;
+        frame.src = frame.src;
+    };
+    if (window.ResizeObserver) {
+        new ResizeObserver(function() {
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                var now = map.clientWidth;
+                if (width > 0 && Math.abs(now - width) / width > 0.15) {
+                    reload();
+                }
+            }, 500);
+        }).observe(map);
+    }
+    var watchRatio = function() {
+        if (!window.matchMedia) {
+            return;
+        }
+        var query = window.matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)');
+        var onChange = function() {
+            if (query.removeEventListener) {
+                query.removeEventListener('change', onChange);
+            }
+            reload();
+            watchRatio();
+        };
+        if (query.addEventListener) {
+            query.addEventListener('change', onChange);
+        }
+    };
+    watchRatio();
+})();
+{{/js}}
