@@ -100,7 +100,7 @@ a.moon-contact-value:focus-visible {
         padding: 40px;
         border-radius: 10px;
         background-color: #fff;
-        box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+        box-shadow: 0 4px 12px rgba($moon-shadow-ink, .06);
     }
 
     .row {
@@ -123,7 +123,7 @@ a.moon-contact-value:focus-visible {
         font-size: 15px;
 
         &::placeholder {
-            color: #9A97A3;
+            color: $moon-placeholder;
             opacity: 1;
         }
         &:focus {
@@ -155,7 +155,7 @@ a.moon-contact-value:focus-visible {
 
         &:hover,
         &:focus-visible {
-            background-color: #1f0a5c;
+            background-color: $moon-navy;
         }
         &[aria-busy="true"] {
             opacity: .7;
@@ -201,7 +201,7 @@ a.moon-contact-value:focus-visible {
     padding: 20px;
     border-radius: 10px;
     background-color: #fff;
-    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    box-shadow: 0 4px 12px rgba($moon-shadow-ink, .06);
     transition: box-shadow .25s ease, transform .25s ease;
 
     a {
@@ -219,7 +219,7 @@ a.moon-contact-value:focus-visible {
         transition: opacity .25s ease;
     }
     &:hover {
-        box-shadow: 0 10px 24px rgba(31, 30, 45, .1);
+        box-shadow: 0 10px 24px rgba($moon-shadow-ink, .1);
         transform: translateY(-3px);
 
         img { opacity: 1; }
@@ -231,7 +231,7 @@ a.moon-contact-value:focus-visible {
     position: relative;
     height: 700px;
     overflow: hidden;
-    background-color: #e9e7ee;
+    background-color: $moon-map-bg;
 
     iframe {
         display: block;
@@ -248,7 +248,7 @@ a.moon-contact-value:focus-visible {
     font-size: 48px;
     line-height: 1;
     transform: translate(-50%, -92%);
-    filter: drop-shadow(0 3px 4px rgba(31, 30, 45, .3));
+    filter: drop-shadow(0 3px 4px rgba($moon-shadow-ink, .3));
     pointer-events: none;
 }
 

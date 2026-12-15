@@ -122,7 +122,7 @@ body.pagelayout-blogentry .moon-breadcrumb .breadcrumb {
     }
     &--delete:hover,
     &--delete:focus-visible {
-        background-color: #c0392b;
+        background-color: $moon-danger-strong;
     }
 }
 
@@ -139,7 +139,7 @@ body.pagelayout-blogentry .moon-breadcrumb .breadcrumb {
         align-items: center;
         gap: 7px;
         padding: 4px 14px;
-        border: 1px solid #dcdae0;
+        border: 1px solid $moon-chip-border;
         border-radius: 999px;
         background-color: $moon-surface-alt;
         color: $moon-event-ink;
@@ -511,7 +511,7 @@ html[data-bs-theme="dark"] {
         }
     }
     .moon-blog-entry__audience {
-        background-color: rgba(201, 184, 255, .12);
+        background-color: rgba($moon-dark-accent, .12);
         color: $moon-accent;
     }
     .moon-blog-entry__content a,
@@ -530,7 +530,7 @@ html[data-bs-theme="dark"] {
         }
     }
     .moon-blog-entry__action {
-        background-color: rgba(30, 30, 34, .88);
+        background-color: rgba($moon-overlay, .88);
         color: rgba(255, 255, 255, .9);
     }
     .moon-blog-comments textarea {

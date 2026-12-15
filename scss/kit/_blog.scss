@@ -43,7 +43,7 @@
             height: 40px;
             margin: 0 !important;
             padding: 0 12px;
-            border: 1px solid #e6e3ee;
+            border: 1px solid $moon-line-soft;
             border-radius: 8px !important;
             background-color: #fff;
             color: $moon-ink;
@@ -123,7 +123,7 @@
 
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 14px 30px rgba(60, 51, 80, .12) !important;
+        box-shadow: 0 14px 30px rgba($moon-ink, .12) !important;
     }
 
     .moon-post-card-media {
@@ -191,7 +191,7 @@
 
         &.moon-post-card-action-delete:hover,
         &.moon-post-card-action-delete:focus-visible {
-            background-color: #d63939;
+            background-color: $moon-danger;
         }
     }
 
@@ -210,7 +210,7 @@
         gap: 6px;
         margin-bottom: 14px;
         padding: 3px 12px;
-        border: 1px solid #dcdae0;
+        border: 1px solid $moon-chip-border;
         border-radius: 999px;
         background-color: $moon-surface-alt;
         color: $moon-ink;
@@ -237,7 +237,7 @@
         -webkit-box-orient: vertical;
 
         a {
-            color: #241f33;
+            color: $moon-heading-alt;
             text-decoration: none;
             transition: color .15s ease;
 
@@ -252,7 +252,7 @@
         display: -webkit-box;
         margin: 0;
         overflow: hidden;
-        color: #6b6880;
+        color: $moon-text-soft;
         font-size: 15px;
         line-height: 1.6;
         -webkit-line-clamp: 3;
@@ -287,7 +287,7 @@ html[data-bs-theme="dark"] {
         }
 
         .moon-post-card-action {
-            background-color: rgba(30, 30, 34, .88);
+            background-color: rgba($moon-overlay, .88);
             color: rgba(255, 255, 255, .9);
 
             &:hover,
@@ -298,7 +298,7 @@ html[data-bs-theme="dark"] {
 
             &.moon-post-card-action-delete:hover,
             &.moon-post-card-action-delete:focus-visible {
-                background-color: #d63939;
+                background-color: $moon-danger;
             }
         }
     }
@@ -338,12 +338,12 @@ html[data-bs-theme="dark"] {
 
 .moon-post-card {
     padding: 20px !important;
-    box-shadow: 0 4px 12px rgba(31, 30, 45, .08) !important;
+    box-shadow: 0 4px 12px rgba($moon-shadow-ink, .08) !important;
     transition: transform .25s ease, box-shadow .25s ease;
 
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(31, 30, 45, .12) !important;
+        box-shadow: 0 10px 24px rgba($moon-shadow-ink, .12) !important;
     }
 
     .moon-post-card-media {

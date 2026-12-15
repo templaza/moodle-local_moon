@@ -42,6 +42,26 @@ $moon-dark-card-hover: lighten($moon-dark-card, 5%) !default;
 $moon-dark-success: #4ade80 !default;
 $moon-dark-shadow: 0 16px 40px rgba(0, 0, 0, .45) !default;
 
+$moon-shadow-ink: $moon-heading !default;           // Colour of soft card shadows.
+$moon-overlay: #1e1e22 !default;                    // Dark overlay behind icon buttons on pictures.
+$moon-danger: #d63939 !default;
+$moon-danger-strong: darken($moon-danger, 6%) !default;
+$moon-navy: $moon-brand-strong !default;            // Hover / focus of dark buttons.
+$moon-brand-deep: darken($moon-brand, 6%) !default; // Dark buttons and active pagination.
+$moon-brand-deep-hover: $moon-brand-hover !default;
+$moon-heading-alt: $moon-heading !default;          // Card titles.
+$moon-text-soft: $moon-muted !default;              // Excerpts.
+$moon-line-soft: $moon-border !default;             // Pagination borders.
+$moon-chip-border: $moon-border-strong !default;    // Date chips.
+$moon-media-bg: $moon-surface-alt !default;         // Placeholder behind pictures.
+$moon-map-bg: $moon-surface-alt !default;           // Placeholder behind maps.
+$moon-placeholder: $moon-muted !default;            // Form placeholders.
+$moon-rating: #f7a541 !default;                     // Rating stars.
+$moon-notice-border: #f0c36d !default;              // "Not published" notes.
+$moon-notice-bg: #fff8e5 !default;
+$moon-notice-ink: #6b4e00 !default;
+$moon-dark-notice-ink: #f3d79c !default;
+
 :root {
     --moon-brand: #{$moon-brand};
     --moon-brand-hover: #{$moon-brand-hover};
