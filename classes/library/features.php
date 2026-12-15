@@ -384,12 +384,14 @@ JS;
                 }
             }).observe(box.parentElement || box);
         });
-        // A wrapped menu (taller than one row) is also a signal to recalculate.
+        // A wrapped menu (taller than one row) is also a signal to recalculate. Recalculate at once: resize
+        // observers run before the browser paints, so the wrapped row is never shown (it flashed for a
+        // moment when the sticky header narrowed the menu or the screen was widened).
         document.querySelectorAll('nav.moremenu > ul').forEach(function(ul) {
             new ResizeObserver(function() {
                 var first = ul.firstElementChild;
                 if (first && ul.offsetHeight > first.offsetHeight * 1.5) {
-                    relayout();
+                    window.dispatchEvent(new Event('resize'));
                 }
             }).observe(ul);
         });

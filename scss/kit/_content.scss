@@ -320,13 +320,18 @@ a.moon-contact-value:focus-visible {
     gap: 40px;
 }
 @media (max-width: 1199.98px) {
-    .moon-course-grid { gap: 30px; }
+    .moon-course-grid { gap: 24px; }
 }
 @media (max-width: 991.98px) {
     .moon-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+// Below 768px one card per row, at most 520px wide and centred (2 columns left too little room inside the
+// cards); full width on phones.
+@media (max-width: 767.98px) {
+    .moon-course-grid { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 24px; }
+}
 @media (max-width: 575.98px) {
-    .moon-course-grid { grid-template-columns: 1fr; gap: 24px; }
+    .moon-course-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 // =====================================================================

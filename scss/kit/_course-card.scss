@@ -129,7 +129,7 @@ $moon-catcount-bg: $moon-brand-soft !default;
 }
 .moon-course-card__price {
     color: $moon-ink;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
 }
 .moon-course-card__btn {
@@ -152,9 +152,24 @@ $moon-catcount-bg: $moon-brand-soft !default;
         background-color: var(--bs-primary);
     }
 }
+// Below 1200px the cards are narrower: less inner padding so the content keeps its width, and a 40px
+// button with 13px text that stays in scale with the text around it.
 @media (max-width: 1199.98px) {
-    .moon-course-card__foot { padding: 16px 20px; }
-    .moon-course-card__btn { height: 44px; padding: 0 22px; font-size: 14px; }
+    .moon-course-card { padding: 16px 16px 0; }
+    .moon-course-card__body { padding: 20px 0; }
+    // Lessons and Learners stay on one row down to 992px (3 columns) and in narrower layouts.
+    .moon-course-card__pills {
+        gap: 8px;
+
+        li {
+            gap: 6px;
+            height: 34px;
+            padding: 0 11px;
+            font-size: 13px;
+        }
+    }
+    .moon-course-card__foot { margin: 0 -16px; padding: 14px 16px; }
+    .moon-course-card__btn { height: 40px; padding: 0 20px; font-size: 13px; }
 }
 html[data-bs-theme="dark"] {
     .moon-course-card {
@@ -313,14 +328,5 @@ html[data-bs-theme="dark"] {
 @media (max-width: 575.98px) {
     .moon-course-card__title {
         font-size: 20px;
-    }
-    // Lessons and Learners stay on one row on phones.
-    .moon-course-card__pills {
-        gap: 8px;
-
-        li {
-            height: 34px;
-            padding: 0 12px;
-        }
     }
 }
