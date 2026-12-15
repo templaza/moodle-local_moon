@@ -1,0 +1,105 @@
+// Moon Kit – motion (classes set by \local_moon\library\motion). Off when the visitor prefers reduced
+// motion: the engine does not add .moon-motion then, and the rules below are neutralised too.
+
+@keyframes moon-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes moon-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes moon-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+}
+@keyframes moon-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes moon-twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(.88) rotate(12deg); opacity: .8; }
+}
+
+// Fade up on scroll (700ms, like Moon's own animations).
+.moon-motion .moon-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+
+    &.is-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Items appearing one after another on page load.
+.moon-motion .moon-seq {
+    opacity: 0;
+    animation: moon-fade-up .7s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+// Moon's own animation switched off on wrappers whose items the engine animates.
+.moon-anim-off {
+    visibility: visible !important;
+    animation: none !important;
+}
+
+// Decorations.
+.moon-motion .moon-float {
+    animation: moon-float 7s ease-in-out infinite;
+    will-change: transform;
+}
+.moon-motion .moon-float--slow { animation-duration: 9s; }
+.moon-motion .moon-float--alt { animation-direction: reverse; }
+.moon-motion .moon-spin {
+    animation: moon-spin 60s linear infinite;
+}
+.moon-motion .moon-twinkle {
+    animation: moon-twinkle 4s ease-in-out infinite;
+}
+
+// Accent words with a curved stroke (Path 94×13, 4px stroke). The top of the stroke sits 10px below the
+// baseline; the baseline is .2375em above the bottom of the word box.
+.moon-accent {
+    color: var(--bs-primary);
+}
+.moon-swoosh {
+    position: relative;
+    display: inline-block;
+    color: var(--bs-primary);
+
+    svg {
+        position: absolute;
+        top: calc(100% - .2375em + 10px);
+        left: -.1em;
+        width: 1.96em;
+        height: auto;
+        overflow: visible;
+        pointer-events: none;
+    }
+}
+.moon-motion .moon-swoosh svg {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path .8s cubic-bezier(.65, 0, .35, 1) .2s;
+}
+.moon-motion .moon-swoosh.is-in svg {
+    clip-path: inset(0 0 0 0);
+}
+html[data-bs-theme="dark"] {
+    .moon-accent,
+    .moon-swoosh {
+        color: $moon-dark-accent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon-motion .moon-reveal { opacity: 1; transform: none; transition: none; }
+    .moon-motion :is(.moon-float, .moon-spin, .moon-twinkle) { animation: none; }
+}
