@@ -246,7 +246,7 @@ PHP,
 MUSTACHE,
             'scss/_tokens.scss' => <<<SCSS
 // {$this->fullname} design tokens for the Moon Kit (see local/moon/scss/kit/_tokens.scss for the full list
-// and local/moon/docs/moon-kit.md). Plain values only: Bootstrap variables are not defined yet here.
+// and https://docs.moonframe.work/moon-kit/design-tokens). Plain values only: Bootstrap variables are not defined yet here.
 // Every token is optional; unset tokens use the kit defaults derived from \$moon-brand.
 
 \$moon-brand: #4f46e5;
