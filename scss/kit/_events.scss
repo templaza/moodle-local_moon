@@ -41,12 +41,12 @@ $moon-event-line: $moon-border !default;
     padding: 20px;
     border-radius: 10px;
     background-color: #fff;
-    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    box-shadow: 0 4px 12px rgba($moon-shadow-ink, .06);
     transition: transform .25s ease, box-shadow .25s ease;
 
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 10px 24px rgba(31, 30, 45, .12);
+        box-shadow: 0 10px 24px rgba($moon-shadow-ink, .12);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -65,7 +65,7 @@ $moon-event-line: $moon-border !default;
     aspect-ratio: 5 / 3;
     margin-bottom: 26px;
     border-radius: 10px;
-    background-color: #f1eef7;
+    background-color: $moon-media-bg;
 
     img {
         width: 100%;
@@ -196,7 +196,7 @@ $moon-event-line: $moon-border !default;
             height: 40px;
             margin: 0 !important;
             padding: 0 12px;
-            border: 1px solid #e6e3ee;
+            border: 1px solid $moon-line-soft;
             border-radius: 8px !important;
             background-color: #fff;
             color: $moon-ink;
@@ -275,11 +275,11 @@ $moon-event-line: $moon-border !default;
         color: $moon-accent;
     }
     .moon-event-btn {
-        background-color: #4a1bb8;
+        background-color: $moon-brand-deep;
 
         &:hover,
         &:focus-visible {
-            background-color: #6a3fe0;
+            background-color: $moon-brand-deep-hover;
         }
     }
     .moon-events-list > nav.pagination .page-link {
@@ -288,8 +288,8 @@ $moon-event-line: $moon-border !default;
         color: rgba(255, 255, 255, .86);
     }
     .moon-events-list > nav.pagination .page-item.active .page-link {
-        border-color: #4a1bb8;
-        background-color: #4a1bb8;
+        border-color: $moon-brand-deep;
+        background-color: $moon-brand-deep;
         color: #fff;
     }
 }
@@ -305,14 +305,14 @@ $moon-event-line: $moon-border !default;
     padding: 16px;
     border-radius: 10px;
     background-color: #fff;
-    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    box-shadow: 0 4px 12px rgba($moon-shadow-ink, .06);
 }
 .moon-event-detail-media {
     overflow: hidden;
     aspect-ratio: 16 / 9;
     margin: 0 0 30px;
     border-radius: 10px;
-    background-color: #f1eef7;
+    background-color: $moon-media-bg;
 
     img {
         width: 100%;
@@ -467,7 +467,7 @@ $moon-event-line: $moon-border !default;
     overflow: hidden;
     aspect-ratio: 5 / 3;
     border-radius: 10px;
-    background-color: #e9e7ee;
+    background-color: $moon-map-bg;
 
     iframe {
         width: 100%;
@@ -484,7 +484,7 @@ $moon-event-line: $moon-border !default;
     font-size: 36px;
     line-height: 1;
     transform: translate(-50%, -92%);
-    filter: drop-shadow(0 3px 4px rgba(31, 30, 45, .3));
+    filter: drop-shadow(0 3px 4px rgba($moon-shadow-ink, .3));
     pointer-events: none;
 }
 .moon-event-map-link {
@@ -531,7 +531,7 @@ $moon-event-line: $moon-border !default;
 
     &:hover,
     &:focus-visible {
-        background-color: #1f0a5c;
+        background-color: $moon-navy;
     }
 }
 

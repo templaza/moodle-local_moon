@@ -313,13 +313,13 @@ header{
    HOMEPAGE - OUR FEATURED COURSES
 ========================================= */
 .coursebox.grid {
-  box-shadow: 0 4px 12px rgba(31, 30, 45, 0.08);
+  box-shadow: 0 4px 12px rgba($moon-shadow-ink, 0.08);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   border-radius: 10px;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(31, 30, 45, 0.12);
+    box-shadow: 0 10px 24px rgba($moon-shadow-ink, 0.12);
     border-radius: 10px;
   }
 
@@ -1012,7 +1012,7 @@ body.pagelayout-report {
         margin-top: .25rem !important;
         border: 1px solid var(--bs-border-color);
         border-radius: 10px;
-        box-shadow: 0 12px 32px rgba(29, 0, 97, .12);
+        box-shadow: 0 12px 32px rgba($moon-brand-strong, .12);
 
         ul[role="group"] { padding: 0; margin: 0; list-style: none; }
         li[role="none"] + li[role="none"] { border-top: 1px solid var(--bs-border-color); margin-top: .25rem; padding-top: .25rem; }
@@ -1218,7 +1218,7 @@ table#participants.generaltable {
         margin-top: .25rem;
         border: 1px solid var(--bs-border-color);
         border-radius: 10px;
-        box-shadow: 0 12px 32px rgba(29, 0, 97, .12);
+        box-shadow: 0 12px 32px rgba($moon-brand-strong, .12);
 
         .dropdown-item {
             position: relative;
@@ -1389,7 +1389,7 @@ body:not(.pagelayout-frontpage):not(.pagelayout-login) #region-main {
 //      Same container as the page content; buttons start in line with the form inputs (col-md-3 | col-md-9);
 //      12px padding; soft shadow above to separate it from the scrolling content.
 .stickyfooter {
-    box-shadow: 0 -6px 20px rgba(29, 0, 97, .06);
+    box-shadow: 0 -6px 20px rgba($moon-brand-strong, .06);
 
     // Boost shifts the bar 285px to the right when the course index drawer is open (show-drawer-left class), but
     // the Moon theme uses an offcanvas, so the drawer takes no space -> remove that shift.
@@ -1599,7 +1599,7 @@ body.pagelayout-admin .moon-component-section:has(#region-main) {
     z-index: 1060;
     border: 1px solid var(--bs-border-color);
     border-radius: 12px;
-    box-shadow: 0 16px 40px rgba(29, 0, 97, .16);
+    box-shadow: 0 16px 40px rgba($moon-brand-strong, .16);
     overflow: hidden;
 
     .popover-region-header-container {
@@ -2164,8 +2164,8 @@ body.editing {
 html[data-bs-theme="dark"] {
     --mf-stick-header-bg-color: rgba(38, 38, 44, 1);
     --mf-stick-header-menu-link-color: rgba(255, 255, 255, .86);
-    --mf-stick-header-menu-link-hover-color: rgba(201, 184, 255, 1);
-    --mf-stick-header-menu-link-active-color: rgba(201, 184, 255, 1);
+    --mf-stick-header-menu-link-hover-color: #{$moon-dark-accent};
+    --mf-stick-header-menu-link-active-color: #{$moon-dark-accent};
     --mf-stick-header-mobile-menu-icon-color: rgba(255, 255, 255, .86);
 
     // D2. Secondary menu band in dark mode like the admin layout band: 5% white background, 10% white rule.
@@ -2231,7 +2231,7 @@ html[data-bs-theme="dark"],
     .courseindex-item.pageitem,
     .courseindex-item.pageitem .courseindex-link {
         color: #fff;
-        background-color: rgba(201, 184, 255, .16);
+        background-color: rgba($moon-dark-accent, .16);
     }
 
     .courseindex-item.dimmed .courseindex-link {
@@ -2567,7 +2567,7 @@ body.pagelayout-blogentry {
 
     &:hover {
         background-color: $moon-surface-hover;
-        box-shadow: 0 6px 18px rgba(74, 27, 184, .10);
+        box-shadow: 0 6px 18px rgba($moon-brand-deep, .10);
 
         &::before {
             color: var(--bs-primary);

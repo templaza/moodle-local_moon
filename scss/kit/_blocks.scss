@@ -9,6 +9,16 @@ $moon-block-navy: $moon-brand-strong !default;
 $moon-block-muted: $moon-muted !default;
 $moon-block-line: $moon-border !default;
 $moon-block-soft: $moon-surface-alt !default;
+$moon-member-shadow-ink: $moon-shadow-ink !default;
+$moon-plan-popular-border: $moon-brand-hover !default;
+$moon-team-gradient-mid: darken($moon-brand, 15%) !default;
+$moon-team-gradient-end: darken($moon-brand, 30%) !default;
+$moon-dark-team-gradient-start: darken($moon-brand, 20%) !default;
+$moon-dark-team-gradient-mid: darken($moon-brand, 30%) !default;
+$moon-dark-team-gradient-end: darken($moon-brand, 40%) !default;
+$moon-deco-lilac: lighten($moon-brand, 30%) !default;
+$moon-deco-yellow: #ffc83d !default;
+$moon-deco-mint: #8fe3c5 !default;
 
 // =====================================================================
 // 22. AU1–AU7: block layout, heading, decorations, statistics, team, pricing
@@ -69,10 +79,10 @@ $moon-block-soft: $moon-surface-alt !default;
     max-width: 860px;
     margin: 0 auto 30px;
     padding: 10px 16px;
-    border: 1px dashed #f0c36d;
+    border: 1px dashed $moon-notice-border;
     border-radius: 8px;
-    background-color: #fff8e5;
-    color: #6b4e00;
+    background-color: $moon-notice-bg;
+    color: $moon-notice-ink;
     font-size: 14px;
     text-align: center;
 }
@@ -83,9 +93,9 @@ $moon-block-soft: $moon-surface-alt !default;
     z-index: 0;
     pointer-events: none;
 }
-.moon-shape--triangle-left { top: 0; left: -40px; width: 56px; fill: #c9a6ec; }
-.moon-shape--star { top: 0; left: -10px; width: 40px; fill: #ffc83d; }
-.moon-shape--triangle-mint { top: 45%; right: -30px; width: 34px; fill: #8fe3c5; }
+.moon-shape--triangle-left { top: 0; left: -40px; width: 56px; fill: $moon-deco-lilac; }
+.moon-shape--star { top: 0; left: -10px; width: 40px; fill: $moon-deco-yellow; }
+.moon-shape--triangle-mint { top: 45%; right: -30px; width: 34px; fill: $moon-deco-mint; }
 
 .moon-statsband__grid {
     display: grid;
@@ -129,7 +139,7 @@ $moon-block-soft: $moon-surface-alt !default;
 
 // --- AU5: Instructors ----------------------------------------------------
 .moon-team {
-    background: linear-gradient(120deg, var(--bs-primary) 0%, #2a1683 55%, #14205e 100%);
+    background: linear-gradient(120deg, var(--bs-primary) 0%, $moon-team-gradient-mid 55%, $moon-team-gradient-end 100%);
 
     .moon-block-label {
         border-color: rgba(255, 255, 255, .5);
@@ -157,7 +167,7 @@ $moon-block-soft: $moon-surface-alt !default;
     border-radius: 10px;
     background-color: #fff;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(10, 6, 40, .25);
+    box-shadow: 0 10px 30px rgba($moon-member-shadow-ink, .25);
     transition: transform .25s ease;
 
     &:hover {
@@ -245,7 +255,7 @@ $moon-block-soft: $moon-surface-alt !default;
 
     i {
         margin-right: 4px;
-        color: #f7a541;
+        color: $moon-rating;
     }
 }
 
@@ -274,12 +284,12 @@ $moon-block-soft: $moon-surface-alt !default;
     border: 1px solid $moon-block-line;
     border-radius: 10px;
     background-color: #fff;
-    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    box-shadow: 0 4px 12px rgba($moon-shadow-ink, .06);
 }
 
 .moon-plan--popular {
     border-color: var(--bs-primary);
-    box-shadow: 0 14px 34px rgba(74, 27, 184, .14);
+    box-shadow: 0 14px 34px rgba($moon-brand-deep, .14);
 }
 
 .moon-plan__top {
@@ -435,7 +445,7 @@ html[data-bs-theme="dark"] {
     .moon-statsband__grid,
     .moon-plan__features-title { border-color: rgba(255, 255, 255, .1); }
 
-    .moon-team { background: linear-gradient(120deg, #2f1380 0%, #1d1260 55%, #101845 100%); }
+    .moon-team { background: linear-gradient(120deg, $moon-dark-team-gradient-start 0%, $moon-dark-team-gradient-mid 55%, $moon-dark-team-gradient-end 100%); }
 
     
     .moon-member,
@@ -445,7 +455,7 @@ html[data-bs-theme="dark"] {
         box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
     }
 
-    .moon-plan--popular { border-color: #8f6cf0; }
+    .moon-plan--popular { border-color: $moon-plan-popular-border; }
 
     .moon-member__media { background-color: rgba(255, 255, 255, .06); }
     .moon-member__initials { color: $moon-accent; }
@@ -453,9 +463,9 @@ html[data-bs-theme="dark"] {
     .moon-plan__features i { color: $moon-accent; }
 
     .moon-block-preview {
-        border-color: rgba(240, 195, 109, .6);
-        background-color: rgba(240, 195, 109, .12);
-        color: #f3d79c;
+        border-color: rgba($moon-notice-border, .6);
+        background-color: rgba($moon-notice-border, .12);
+        color: $moon-dark-notice-ink;
     }
 }
 
@@ -608,7 +618,7 @@ html[data-bs-theme="dark"] .moon-statsband {
 .moon-member__stars {
     display: inline-flex;
     gap: 2px;
-    color: #f7a541;
+    color: $moon-rating;
     font-size: 12px;
 }
 
@@ -619,7 +629,7 @@ html[data-bs-theme="dark"] .moon-statsband {
 .moon-motion .moon-plan--popular.is-in,
 html:not(.moon-motion) .moon-plan--popular {
     border-color: var(--bs-primary);
-    box-shadow: 0 18px 40px rgba(74, 27, 184, .2);
+    box-shadow: 0 18px 40px rgba($moon-brand-deep, .2);
     transform: scale(1.02);
 
     &:hover {
@@ -636,7 +646,7 @@ html[data-bs-theme="dark"] {
 
     .moon-motion .moon-plan--popular.is-in,
     html:not(.moon-motion) .moon-plan--popular {
-        border-color: #8f6cf0;
+        border-color: $moon-plan-popular-border;
     }
 }
 
