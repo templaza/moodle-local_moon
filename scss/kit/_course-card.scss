@@ -15,7 +15,8 @@ $moon-course-card-foot-border: $moon-border !default;
 $moon-catbar-bg: $moon-surface !default;
 $moon-catbar-border: $moon-line-soft !default;
 $moon-catbar-color: $moon-heading-alt !default;
-$moon-catbar-hover-bg: $moon-brand-soft !default;
+$moon-catbar-hover-border: $moon-accent !default;
+$moon-catbar-hover-color: $moon-brand !default;
 $moon-catcount-bg: $moon-brand-soft !default;
 
 .moon-course-card {
@@ -236,6 +237,7 @@ html[data-bs-theme="dark"] .course_category_tree .content .coursebox.moon-course
         color: $moon-catbar-color;
         font-weight: 600;
         text-decoration: none;
+        transition: color .15s ease;
     }
 }
 .course_category_tree .category.with_children > .info > .categoryname {
@@ -246,8 +248,18 @@ html[data-bs-theme="dark"] .course_category_tree .content .coursebox.moon-course
         opacity: 1;
         transform: translateY(calc(-50% - 3px)) rotate(45deg);
     }
+    // Hover: the bar stays flat and white (no tint, no shadow); the border and the title take the
+    // brand colours, like card titles on hover.
+    transition: border-color .15s ease;
+
     &:hover {
-        background-color: $moon-catbar-hover-bg;
+        border-color: $moon-catbar-hover-border;
+        background-color: $moon-catbar-bg;
+        box-shadow: none;
+
+        a {
+            color: $moon-catbar-hover-color;
+        }
     }
 }
 .course_category_tree .category.with_children.collapsed > .info > .categoryname::before {
@@ -282,6 +294,15 @@ html[data-bs-theme="dark"] {
     }
     .course_category_tree .category.with_children > .info > .categoryname::before {
         color: $moon-dark-accent;
+    }
+    .course_category_tree .category.with_children > .info > .categoryname:hover {
+        border-color: rgba($moon-dark-accent, .5);
+        background-color: var(--moon-dark-card) !important;
+        box-shadow: none;
+
+        a {
+            color: $moon-dark-accent;
+        }
     }
     .moon-catcount {
         background-color: rgba($moon-dark-accent, .14);
