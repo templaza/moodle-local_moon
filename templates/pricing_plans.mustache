@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/pricing_plans
+
+    Pricing plans (Moon element pricing_plans): heading, then one card per plan; the popular plan is highlighted.
+
+    Example context (json):
+    {"label": "Pricing", "title": "Plans", "titlelines": ["Plans"], "text": "", "shapetriangle": "", "preview": false,
+        "previewnote": "", "plans": [{"name": "Basic", "price": "$19", "period": "/ month", "popular": false,
+        "popularlabel": "Popular", "button": "Get started", "featurestitle": "Features", "featuresintro": "",
+        "features": [{"text": "Standard course"}]}]}
+}}
+<section class="moon-block moon-pricing">
+    {{#shapetriangle}}<img class="moon-shape moon-shape--triangle-left" src="{{shapetriangle}}" alt="" aria-hidden="true" width="138" height="138">{{/shapetriangle}}
+    <div class="moon-block__inner">
+        {{#preview}}<p class="moon-block-preview" role="note"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{previewnote}}</p>{{/preview}}
+        <div class="moon-block-head">
+            <span class="moon-block-label">{{label}}</span>
+            <h2 class="moon-block-title moon-pricing__title">{{#titlelines}}<span class="moon-line">{{.}}</span> {{/titlelines}}</h2>
+            <p class="moon-block-head__text">{{text}}</p>
+        </div>
+        <div class="moon-pricing__grid">
+            {{#plans}}
+            <article class="moon-plan{{#popular}} moon-plan--popular{{/popular}}">
+                <div class="moon-plan__top">
+                    <h3 class="moon-plan__name">{{name}}</h3>
+                    {{#popular}}<span class="moon-plan__badge">{{popularlabel}}</span>{{/popular}}
+                </div>
+                <p class="moon-plan__price"><strong>{{price}}</strong> <span>{{period}}</span></p>
+                <span class="moon-plan__button" role="button" aria-disabled="true">{{button}}</span>
+                <h4 class="moon-plan__features-title">{{featurestitle}}</h4>
+                <p class="moon-plan__intro">{{featuresintro}}</p>
+                <ul class="moon-plan__features">
+                    {{#features}}<li><i class="fa-regular fa-circle-check" aria-hidden="true"></i>{{text}}</li>{{/features}}
+                </ul>
+            </article>
+            {{/plans}}
+        </div>
+    </div>
+</section>

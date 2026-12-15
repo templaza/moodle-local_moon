@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/team_members
+
+    Team members (Moon element team_members): picture, social links, name, role, rating, or the site's
+    teachers with their number of courses and a profile link.
+
+    Example context (json):
+    {"label": "Our team", "title": "Meet our instructors", "shapestar": "", "shapetriangle": "", "viewprofile": "View profile",
+        "items": [{"name": "Hera Clauren", "subtitle": "Product Designer", "haspicture": false, "initials": "HC",
+        "rating": "4.9", "stars": [1, 2, 3, 4, 5], "socials": [], "courses": "", "profileurl": ""}]}
+}}
+<section class="moon-block moon-team">
+    {{#shapestar}}<img class="moon-shape moon-shape--star" src="{{shapestar}}" alt="" aria-hidden="true" width="100" height="100">{{/shapestar}}
+    {{#shapetriangle}}<img class="moon-shape moon-shape--triangle-mint" src="{{shapetriangle}}" alt="" aria-hidden="true" width="110" height="117">{{/shapetriangle}}
+    <div class="moon-block__inner">
+        <div class="moon-block-head">
+            <span class="moon-block-label">{{label}}</span>
+            <h2 class="moon-block-title">{{title}}</h2>
+        </div>
+        <div class="moon-team__grid">
+            {{#items}}
+            <article class="moon-member">
+                <div class="moon-member__media">
+                    {{#haspicture}}<img src="{{picture}}" alt="" loading="lazy" width="480" height="480">{{/haspicture}}
+                    {{^haspicture}}<span class="moon-member__initials" aria-hidden="true">{{initials}}</span>{{/haspicture}}
+                    {{#socials.0}}
+                    <ul class="moon-member__socials">
+                        {{#socials}}<li><a href="{{url}}" aria-label="{{label}}: {{name}}"><i class="{{icon}}" aria-hidden="true"></i></a></li>{{/socials}}
+                    </ul>
+                    {{/socials.0}}
+                    {{#profileurl}}<a class="moon-member__profile" href="{{profileurl}}">{{viewprofile}}<span class="visually-hidden">: {{name}}</span></a>{{/profileurl}}
+                </div>
+                <h3 class="moon-member__name">{{name}}</h3>
+                {{#subtitle}}<p class="moon-member__role">{{subtitle}}</p>{{/subtitle}}
+                {{#rating}}
+                <p class="moon-member__rating">
+                    <span class="moon-member__stars" aria-hidden="true">{{#stars}}<i class="fa-solid fa-star"></i>{{/stars}}</span>
+                    <span aria-hidden="true">({{rating}})</span>
+                    <span class="visually-hidden">{{rating}} / 5</span>
+                </p>
+                {{/rating}}
+                {{#courses}}<p class="moon-member__meta"><i class="fa-solid fa-book-open" aria-hidden="true"></i> {{courses}}</p>{{/courses}}
+            </article>
+            {{/items}}
+        </div>
+    </div>
+</section>

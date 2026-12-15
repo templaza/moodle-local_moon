@@ -1,0 +1,721 @@
+// Moon Kit – content blocks: statistics band, team members, pricing plans.
+//
+// Moon elements stats_band, team_members and pricing_plans (templates local_moon/stats_band,
+// team_members, pricing_plans). Shared block heading (.moon-block-head) and decorative shapes (.moon-shape).
+// Component variables default to the kit tokens; a theme can override them in its tokens.
+
+$moon-block-ink: $moon-ink !default;
+$moon-block-navy: $moon-brand-strong !default;
+$moon-block-muted: $moon-muted !default;
+$moon-block-line: $moon-border !default;
+$moon-block-soft: $moon-surface-alt !default;
+
+// =====================================================================
+// 22. AU1–AU7: block layout, heading, decorations, statistics, team, pricing
+//     Moon elements stats_band, team_members and pricing_plans (shared block layout).
+// =====================================================================
+.moon-block {
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+    color: $moon-block-muted;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.moon-block__inner {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.moon-block-head {
+    max-width: 760px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.moon-block-head__text {
+    margin: 14px 0 0;
+}
+
+.moon-block-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 3px 12px;
+    border: 1px solid $moon-border-strong;
+    border-radius: 999px;
+    background-color: $moon-block-soft;
+    color: $moon-block-ink;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.moon-block-title {
+    margin: 0;
+    color: $moon-block-ink;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.moon-block-preview {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto 30px;
+    padding: 10px 16px;
+    border: 1px dashed #f0c36d;
+    border-radius: 8px;
+    background-color: #fff8e5;
+    color: #6b4e00;
+    font-size: 14px;
+    text-align: center;
+}
+
+// Decorations.
+.moon-shape {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+}
+.moon-shape--triangle-left { top: 0; left: -40px; width: 56px; fill: #c9a6ec; }
+.moon-shape--star { top: 0; left: -10px; width: 40px; fill: #ffc83d; }
+.moon-shape--triangle-mint { top: 45%; right: -30px; width: 34px; fill: #8fe3c5; }
+
+.moon-statsband__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 70px;
+    padding-top: 50px;
+    border-top: 1px solid $moon-block-line;
+}
+
+.moon-stat {
+    display: flex;
+    gap: 20px;
+}
+
+.moon-stat__icon {
+    flex: 0 0 auto;
+    margin-top: 6px;
+    color: var(--bs-primary);
+    font-size: 28px;
+}
+
+.moon-stat__value {
+    color: $moon-block-ink;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.moon-stat__label {
+    margin: 6px 0 8px;
+    color: $moon-block-ink;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.moon-stat__text {
+    margin: 0;
+    font-size: 15px;
+}
+
+// --- AU5: Instructors ----------------------------------------------------
+.moon-team {
+    background: linear-gradient(120deg, var(--bs-primary) 0%, #2a1683 55%, #14205e 100%);
+
+    .moon-block-label {
+        border-color: rgba(255, 255, 255, .5);
+        background-color: #fff;
+    }
+
+    .moon-block-title {
+        color: #fff;
+    }
+}
+
+.moon-team__grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.moon-member {
+    flex: 0 1 calc((100% - 90px) / 4);
+    min-width: 0;
+    padding: 16px 16px 24px;
+    border-radius: 10px;
+    background-color: #fff;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(10, 6, 40, .25);
+    transition: transform .25s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.moon-member__media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: $moon-block-soft;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s ease;
+    }
+}
+
+.moon-member:hover .moon-member__media img {
+    transform: scale(1.04);
+}
+
+.moon-member__initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--bs-primary);
+    font-size: 56px;
+    font-weight: 700;
+}
+
+.moon-member__profile {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: #fff;
+    color: $moon-block-ink !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity .2s ease, transform .2s ease;
+
+    .moon-member:hover &,
+    &:focus-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+        transform: translate(-50%, 0);
+}
+}
+
+.moon-member__name {
+    margin: 0 0 4px;
+    color: $moon-block-ink;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.moon-member__role {
+    margin: 0 0 6px;
+    color: var(--bs-primary);
+    font-size: 14px;
+}
+
+.moon-member__meta {
+    margin: 0;
+    font-size: 14px;
+
+    i {
+        margin-right: 4px;
+        color: #f7a541;
+    }
+}
+
+// --- AU6: Pricing --------------------------------------------------------
+.moon-pricing {
+    background-color: #fff;
+}
+
+.moon-pricing__title {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.moon-pricing__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.moon-plan {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid $moon-block-line;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+}
+
+.moon-plan--popular {
+    border-color: var(--bs-primary);
+    box-shadow: 0 14px 34px rgba(74, 27, 184, .14);
+}
+
+.moon-plan__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.moon-plan__name {
+    margin: 0;
+    color: $moon-block-ink;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.moon-plan__badge {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: var(--bs-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.moon-plan__price {
+    margin: 0 0 24px;
+
+    strong {
+        color: $moon-block-ink;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    span {
+        font-size: 14px;
+    }
+}
+
+.moon-plan__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin-bottom: 30px;
+    border-radius: 999px;
+    background-color: $moon-block-navy;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    cursor: default;
+}
+
+.moon-plan__features-title {
+    margin: 0 0 4px;
+    padding-top: 24px;
+    border-top: 1px solid $moon-block-line;
+    color: $moon-block-ink;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.moon-plan__intro {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.moon-plan__features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    i {
+        color: var(--bs-primary);
+    }
+}
+
+// --- AU7: Small screens -------------------------------------------------
+@media (max-width: 1199.98px) {
+    .moon-block-title { font-size: 34px; }
+    .moon-member { flex-basis: calc((100% - 60px) / 3); }
+}
+
+@media (max-width: 991.98px) {
+    .moon-block { padding: 70px 0; }
+    .moon-member { flex-basis: calc((100% - 30px) / 2); }
+    .moon-pricing__grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+    
+    .moon-shape--triangle-left,
+    .moon-shape--triangle-mint { display: none; }
+}
+
+@media (max-width: 767.98px) {
+    .moon-block { padding: 60px 0; }
+    .moon-block-title { font-size: 28px; }
+    .moon-block-head { margin-bottom: 36px; }
+    .moon-statsband__grid { grid-template-columns: 1fr; margin-top: 50px; padding-top: 36px; }
+}
+
+@media (max-width: 575.98px) {
+    .moon-member { flex-basis: 100%; max-width: 340px; }
+    .moon-plan { padding: 24px; }
+}
+
+// --- AU7: Dark mode ----------------------------------------------------
+html[data-bs-theme="dark"] {
+    .moon-block { color: rgba(255, 255, 255, .7); }
+
+    
+    .moon-pricing { background-color: transparent; }
+
+    .moon-block-title,
+    .moon-stat__value,
+    .moon-stat__label,
+    .moon-member__name,
+    .moon-plan__name,
+    .moon-plan__price strong,
+    .moon-plan__features-title { color: rgba(255, 255, 255, .92); }
+
+    .moon-accent,
+    .moon-member__role { color: $moon-accent; }
+
+    .moon-block-label {
+        border-color: rgba(255, 255, 255, .14);
+        background-color: rgba(255, 255, 255, .08);
+        color: rgba(255, 255, 255, .86);
+    }
+
+    
+    .moon-team .moon-block-label {
+        border-color: rgba(255, 255, 255, .3);
+        background-color: rgba(255, 255, 255, .14);
+        color: #fff;
+    }
+
+    
+    .moon-plan__button { background-color: var(--bs-primary); }
+
+    .moon-stat__icon { color: $moon-accent; fill: $moon-accent; }
+
+    .moon-statsband__grid,
+    .moon-plan__features-title { border-color: rgba(255, 255, 255, .1); }
+
+    .moon-team { background: linear-gradient(120deg, #2f1380 0%, #1d1260 55%, #101845 100%); }
+
+    
+    .moon-member,
+    .moon-plan {
+        border-color: rgba(255, 255, 255, .08);
+        background-color: $moon-dark-card;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+    }
+
+    .moon-plan--popular { border-color: #8f6cf0; }
+
+    .moon-member__media { background-color: rgba(255, 255, 255, .06); }
+    .moon-member__initials { color: $moon-accent; }
+    .moon-member__profile { background-color: $moon-dark-card; color: #fff !important; }
+    .moon-plan__features i { color: $moon-accent; }
+
+    .moon-block-preview {
+        border-color: rgba(240, 195, 109, .6);
+        background-color: rgba(240, 195, 109, .12);
+        color: #f3d79c;
+    }
+}
+
+// =====================================================================
+// 23. Block spacing and statistics band
+//     (titles 48/40/36/30px, 14px labels, section padding, original decorations)
+// =====================================================================
+.moon-block {
+    padding: 100px 0;
+}
+
+.moon-block-head {
+    margin-bottom: 40px;
+}
+
+.moon-block-label {
+    margin-bottom: 19px;
+    padding: 6px 15px 5px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    line-height: 1.2;
+}
+
+.moon-block-title {
+    font-size: 48px;
+    line-height: 1.2;
+    text-transform: capitalize;
+}
+
+// Decorations: original homepage images.
+img.moon-shape {
+    height: auto;
+    fill: none;
+}
+img.moon-shape--star { top: 0; left: -20px; width: 72px; }
+img.moon-shape--triangle-mint { top: 45%; right: -30px; width: 60px; }
+img.moon-shape--triangle-left { top: 0; left: -40px; width: 110px; }
+
+// Statistics row right below the homepage About section (same white background, divider rule).
+.moon-statsband {
+    margin-top: -48px;
+    padding: 0 0 100px;
+    overflow: visible;
+    background-color: #fff;
+
+    .moon-statsband__grid {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .moon-block { padding: 80px 0 70px; }
+    .moon-block-title { font-size: 40px; }
+    .moon-statsband { padding-bottom: 70px; }
+}
+
+@media (max-width: 991.98px) {
+    .moon-block-title { font-size: 36px; }
+    img.moon-shape--triangle-left,
+    img.moon-shape--triangle-mint { display: none; }
+}
+
+@media (max-width: 767.98px) {
+    .moon-block { padding: 60px 0 48px; }
+    .moon-statsband { margin-top: -24px; padding-bottom: 48px; }
+}
+
+@media (max-width: 575.98px) {
+    .moon-block-title { font-size: 30px; }
+    img.moon-shape--star { width: 48px; }
+}
+
+html[data-bs-theme="dark"] .moon-statsband {
+    background-color: transparent;
+}
+
+// =====================================================================
+// 25. EF1–EF6: hover effects (scroll motion: local_moon\library\motion)
+//     Respects prefers-reduced-motion: no effects run.
+// =====================================================================
+// EF5: hover – pricing cards lift slightly like course / blog cards.
+.moon-plan {
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+// EF5: social buttons slide up when hovering an instructor photo.
+.moon-member__socials {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background-color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    list-style: none;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity .25s ease, transform .25s ease;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: $moon-block-ink !important;
+        font-size: 12px;
+        text-decoration: none !important;
+        transition: background-color .15s ease, color .15s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--bs-primary);
+            color: #fff !important;
+        }
+    }
+
+    .moon-member:hover &,
+    &:focus-within {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    @media (hover: none) {
+        opacity: 1;
+        transform: translate(-50%, 0);
+}
+}
+
+.moon-member__rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 14px;
+}
+
+.moon-member__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #f7a541;
+    font-size: 12px;
+}
+
+// EF6: "Popular" pricing card gently highlighted when it appears.
+.moon-plan--popular {
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1) .25s, box-shadow .6s ease .25s, border-color .6s ease .25s, opacity .7s ease;
+}
+.moon-motion .moon-plan--popular.is-in,
+html:not(.moon-motion) .moon-plan--popular {
+    border-color: var(--bs-primary);
+    box-shadow: 0 18px 40px rgba(74, 27, 184, .2);
+    transform: scale(1.02);
+
+    &:hover {
+        transform: scale(1.02) translateY(-4px);
+    }
+}
+
+html[data-bs-theme="dark"] {
+    .moon-member__socials {
+        background-color: $moon-dark-card;
+
+        a { color: rgba(255, 255, 255, .86) !important; }
+    }
+
+    .moon-motion .moon-plan--popular.is-in,
+    html:not(.moon-motion) .moon-plan--popular {
+        border-color: #8f6cf0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon-plan--popular { transition: none; }
+}
+
+// =====================================================================
+// 26. AO1–AO2, AP1–AP5: team and pricing refinements
+// =====================================================================
+// AO1: Our Team decorations positioned relative to the whole section (per the design @1440px).
+.moon-team > img.moon-shape--star {
+    top: 110px;
+    left: 120px;
+    width: 70px;
+}
+.moon-team > img.moon-shape--triangle-mint {
+    top: 66%;
+    right: 12px; // sits in the gap between the last card and the screen edge (card grid is 1320px wide)
+    width: 45px;
+}
+
+// AO2: instructor card font sizes.
+.moon-member__name { font-size: 20px; font-weight: 700; }
+.moon-member__role { font-size: 16px; }
+.moon-member__stars { font-size: 16px; gap: 3px; }
+.moon-member__rating { font-size: 18px; }
+
+// AP1: Pricing triangle level with the title.
+.moon-pricing > img.moon-shape--triangle-left {
+    top: 130px;
+    left: 87px;
+    width: 76px;
+}
+
+// AP2: 2-line title ("... And" on line 1).
+.moon-pricing__title {
+    max-width: none;
+
+    .moon-line {
+        display: block;
+    }
+}
+.moon-pricing .moon-block-head {
+    max-width: none;
+}
+
+// AP3: pricing table font sizes.
+.moon-plan__name { font-size: 24px; }
+.moon-plan__price {
+    strong { font-size: 48px; }
+    span { font-size: 18px; }
+}
+.moon-plan__features-title { font-size: 20px; }
+.moon-plan__intro,
+.moon-plan__features li { font-size: 16px; }
+.moon-plan__button { font-size: 16px; }
+
+// AP4: 60px from the description line to the 3 pricing tables.
+.moon-pricing .moon-block-head {
+    margin-bottom: 60px;
+}
+
+// AP5: light purple-grey pricing section background as in the design.
+.moon-pricing {
+    background-color: $moon-block-soft;
+}
+
+@media (max-width: 1199.98px) {
+    .moon-team > img.moon-shape--star { top: 60px; left: 40px; width: 56px; }
+    .moon-pricing > img.moon-shape--triangle-left { top: 80px; left: 24px; width: 60px; }
+}
+
+@media (max-width: 991.98px) {
+    .moon-team > img.moon-shape--star { top: 30px; left: 20px; width: 44px; }
+    .moon-pricing .moon-block-head { margin-bottom: 40px; }
+}
+
+@media (max-width: 767.98px) {
+    .moon-plan__price strong { font-size: 40px; }
+    .moon-pricing__title .moon-line { display: inline; }
+}
