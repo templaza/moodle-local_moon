@@ -1,0 +1,2621 @@
+// Moon Kit – Moodle UI.
+//
+// Styles for Moodle's own pages that every Moon theme needs: forms, autocomplete tags, the Edit mode
+// switch, secondary buttons, course and management pages, restore tables, banners, site-level pages
+// (Courses, Profile, Calendar, Blog list...) and their dark mode. Colours come from the Moon Kit
+// tokens (see _tokens.scss), so each theme keeps its own brand.
+//
+// First extracted from theme_unilearn (sections 1-18 of its _moodle-ui.scss, _blog.scss, _course.scss).
+
+// ---- Blog list (from theme _blog.scss) ----
+#page-blog-index div[role="main"] {
+    --bs-gutter-x: 2rem;
+    --bs-gutter-y: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    &:has(.addbloglink){
+        padding-top:100px;
+        padding-bottom:0;
+    }
+    .addbloglink{
+        position:absolute;
+        top:22px;
+
+        a {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease-out;
+            border: none;
+            background-color: $secondary;
+            padding: 18px 25px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2em;
+        }
+
+        a:hover {
+            color: #fff;
+            background-color: $primary;
+        }
+    }
+    >h2{
+        display:none;
+    }
+
+    margin-top: calc(-1 * var(--bs-gutter-y));
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+    > * {
+        max-width: 100%;
+        padding-right: calc(var(--bs-gutter-x) * .5);
+        padding-left: calc(var(--bs-gutter-x) * .5);
+        margin-top: var(--bs-gutter-y);
+    }
+    > #maincontent, > h2, > .addbloglink {
+        width: 100%;
+    }
+
+    .subject {
+        padding: 0 30px;
+        margin-top: 10px;
+
+        h3 {
+            margin-bottom: 12px;
+            > a {
+                color: inherit;
+            }
+        }
+    }
+
+    .author {
+        font-size: 14px;
+        line-height: 1.6em;
+        padding: 0 30px;
+        margin-top: 4px;
+    }
+
+    .attachedimages {
+        padding: 20px;
+
+        img {
+            border-radius: 10px;
+        }
+    }
+
+    .forumpost {
+        background-color: #fff;
+        padding: 0;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .left.picture.header {
+        display: none;
+    }
+
+    .mdl-left {
+        display: none;
+    }
+
+    .maincontent.clearfix {
+        padding: 0 30px;
+
+        p {
+            margin-bottom: 11px;
+            margin-top: 0;
+        }
+    }
+
+    .commands {
+        margin-top: 11px;
+        margin-bottom: 2px;
+    }
+
+    .share-social {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        margin: 24px 0;
+        padding: 18px 0;
+
+        border-top: 1px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
+
+        &__title {
+            margin-right: 8px;
+            color: $moon-ink;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        &__button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 38px;
+            padding: 8px 16px;
+
+            border-radius: 6px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+
+            transition: background-color 0.25s ease,
+            transform 0.25s ease;
+
+            &:hover,
+            &:focus {
+                color: #fff;
+                text-decoration: none;
+                transform: translateY(-2px);
+            }
+
+            &:focus-visible {
+                outline: 3px solid rgba(0, 123, 255, 0.3);
+                outline-offset: 3px;
+            }
+
+            &--facebook {
+                background-color: #1877f2;
+
+                &:hover {
+                    background-color: #0d65d9;
+                }
+            }
+
+            &--linkedin {
+                background-color: #0a66c2;
+
+                &:hover {
+                    background-color: #084d96;
+                }
+            }
+
+            &--x {
+                background-color: #222;
+
+                &:hover {
+                    background-color: #000;
+                }
+            }
+
+        }
+    }
+
+    .audience{
+        display:none;
+    }
+}
+
+#region-main .tab-content {
+    width: 100%;
+}
+
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+.text-center{
+    .moon-breadcrumb {
+        .pagetitle {
+            justify-content: center !important;
+        }
+    }
+}
+.moon-breadcrumb {
+    .singlebutton {
+        position: absolute;
+        right: 20px;
+
+        + .singlebutton {
+            margin-top: 60px;
+        }
+    }
+
+    .pagetitle {
+        width: 100%;
+
+        .breadcrumb-heading {
+            width: 100%;
+        }
+    }
+
+    h2 {
+        color: #fff;
+        padding-top: 10px;
+        margin-bottom: 14px;
+    }
+
+    &.text-center {
+        nav {
+            .breadcrumb {
+                justify-content: center;
+            }
+        }
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+        color: #fff;
+    }
+
+    .breadcrumb-item {
+        color: #fff;
+
+        &.active {
+            span {
+
+            }
+        }
+
+        a {
+            color: #fff;
+        }
+
+        &:hover {
+            a {
+                color: $secondary;
+            }
+        }
+    }
+
+    div .btn-secondary {
+        padding: 13px 30px;
+    }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+header{
+    .primary-navigation{
+        .nav{
+            &.navigation {
+                height:80px;
+            }
+            .nav-item{
+                position:relative;
+                a{
+                    padding:10px 25px;
+                    border:none;
+                    &:focus{
+                        box-shadow: none;
+                    }
+                }
+                &:hover, &:has(a.active){
+
+                }
+                .dropdown-menu{
+                    a.dropdown-item{
+                        &:hover,
+                        &:focus,
+                        &:active{
+                            background:$primary;
+                            color:#fff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---- Course list (from theme _course.scss) ----
+/* =========================================
+   HOMEPAGE - OUR FEATURED COURSES
+========================================= */
+.coursebox.grid {
+  box-shadow: 0 4px 12px rgba(31, 30, 45, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 10px;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(31, 30, 45, 0.12);
+    border-radius: 10px;
+  }
+
+  .content .summary {
+    margin: 0;
+
+      .coursecat {
+        margin: 16px 0 7px;
+      }
+
+      h3 {
+        margin-top: 0;
+        margin-bottom: 18px;
+
+        a {
+          color: $moon-ink;
+          text-decoration: none;
+          &:hover {
+            color: $moon-brand-text;
+          }
+        }
+      }
+
+      .course-middle {
+        i {
+          margin-right: 10px;
+        }
+      }
+
+      .course-middle {
+        display: inline-block;
+
+        i {
+          color: $moon-ink;
+        }
+
+        .course-learners {
+          background-color: $moon-surface-alt;
+          border: 1px solid $moon-border-strong;
+          border-radius: 30px;
+          display: inline-block;
+          text-align: center;
+          padding: 7px 20px 6px;
+          margin-right: 10px;
+          margin-bottom: 10px;
+        }
+
+        .course-lectures {
+          background-color: $moon-surface-alt;
+          border: 1px solid $moon-border-strong;
+          border-radius: 30px;
+          display: inline-block;
+          text-align: center;
+          padding: 7px 20px 6px;
+        }
+      }
+
+      .teacher-avatar {
+        max-width: 50px;
+      }
+
+      .course-info-bottom {
+        padding-top: 20px;
+        margin-top: 20px;
+        border-color: #EBEAED;
+
+        .teachers {
+          margin: 0;
+
+          a {
+            margin-top: 2px;
+          }
+        }
+
+        .badge-price {
+          font-weight: 700;
+          color: $moon-ink;
+        }
+      }
+
+  }
+}
+
+/* =========================================
+   HOMEPAGE - Online Course Categories
+========================================= */
+.moon-grid {
+  .card {
+    border: none;
+  }
+}
+
+/* =========================================
+   COURSES PAGE
+========================================= */
+.tertiary-navigation .navitem, .tertiary-navigation .navitem-divider {
+  margin-bottom: 0;
+}
+
+.tertiary-navigation {
+  padding-top: 10px;
+}
+
+.form-select {
+  background-color: #fff;
+  padding: 12px 40px 12px 15px;
+  border-color: $moon-border-strong;
+}
+
+.form-control {
+  background-color: #fff;
+  padding: 12px 20px 12px 20px;
+  border-color: $moon-border-strong;
+}
+
+.simplesearchform .btn .icon {
+  margin: 5px;
+}
+
+.course-index-trigger {
+  z-index: 9999;
+}
+
+@media (min-width: 960px) {
+  .container, .container-fluid, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl {
+    --bs-gutter-x: 2rem;
+  }
+}
+
+/* =========================================
+   COURSES PAGE - CATEGORY
+========================================= */
+.tertiary-navigation {
+    padding-left: 0;
+    padding-right: 0;
+}
+.course_category_tree {
+  .category {
+    .info {
+      .categoryname {
+        background-color: #fff;
+        border-radius: 10px;
+        margin: 10px 0;
+        padding: 21px 20px 20px 45px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+    }
+  }
+
+  .content {
+    .courses, .card-deck {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 30px;
+      width: 100%;
+      margin: 30px 0;
+      padding: 0;
+    }
+
+    /* Course item */
+    .coursebox {
+      flex: 0 0 calc((100% - 60px) / 3);
+      width: calc((100% - 60px) / 3);
+      max-width: calc((100% - 60px) / 3);
+      height: auto;
+      align-self: flex-start;
+      margin: 0 !important;
+      box-sizing: border-box;
+      padding: 20px;
+      background-color: #fff;
+
+      .info {
+        display: none;
+      }
+
+      .image .courseimage_img {
+        border-radius: 10px;
+      }
+
+      .summary {
+        padding: 10px;
+      }
+
+      .course-info-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 10px 0;
+        margin-top: 10px;
+        border-top: 1px solid #EBEAED;
+
+        .role_type {
+          display: none;
+        }
+
+        .teachers {
+          margin: 0;
+
+          a {
+            padding-top: 8px;
+          }
+        }
+
+        .teacher-avatar {
+          max-width: 50px;
+          border-radius: 30px;
+          margin-right: 15px;
+        }
+
+        .badge-price {
+          font-weight: 700;
+          color: $moon-ink;
+        }
+      }
+    }
+  }
+  .category.with_children>.info>.categoryname {
+    background-position: 20px center;
+  }
+  .category>.content {
+    padding-left: 0;
+  }
+}
+
+
+/* ==========================================
+   COURSE CATEGORY - RESPONSIVE
+========================================== */
+
+/* Tablet / iPad */
+@media (min-width: 768px) and (max-width: 1199px) {
+
+  .course_category_tree {
+
+    .content {
+
+      .courses,
+      .card-deck {
+
+        gap: 24px;
+
+        > .coursebox {
+          flex: 0 0 calc((100% - 24px) / 2);
+          width: calc((100% - 24px) / 2);
+          max-width: calc((100% - 24px) / 2);
+        }
+      }
+    }
+  }
+}
+
+
+/* Mobile / iPhone */
+@media (max-width: 767px) {
+
+  .course_category_tree {
+
+    .content {
+
+      .courses,
+      .card-deck {
+
+        gap: 16px;
+
+        > .coursebox {
+          flex: 0 0 100%;
+          width: 100%;
+          max-width: 100%;
+          padding: 15px;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================
+   COURSE DETAILS
+========================================== */
+.single-section-page #page.drawers #topofscroll {
+  padding: 0;
+}
+.course-section .section-item .course-content-item-content>[data-for="sectioninfo"] {
+  padding-bottom: 0;
+}
+
+.secondary-navigation .navigation .nav-tabs .nav-link {
+  color: $moon-ink;
+  font-weight: 600;
+  &:hover {
+    color: $moon-brand-text;
+  }
+}
+/* General */
+.section-navigation {
+  margin-top: 20px;
+
+  .jumpmenu {
+    margin-right: 20px;
+    margin-left: 20px;
+  }
+}
+
+/* Setting */
+.position-relative {
+  h3 {
+    margin-top: 0;
+  }
+}
+
+// =============================================================================
+// Moon Kit — styling for Moodle's functional pages (forms, autocomplete, Edit mode switch, course and
+// management pages, dark mode). Loaded after the Moon styles, so it only overrides what is needed,
+// without changing Moodle core.
+//
+// Uses CSS variables (--bs-*) rather than SCSS colour variables, because Moon compiles SCSS variables for
+// light/dark mode when the cache is built, whereas CSS variables follow data-bs-theme correctly.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. Font for MDS components (Moodle Design System, Moodle 5.x)
+//    MDS declares the "Noto Sans" font but the theme does not load it -> the browser
+//    falls back to a serif font (Times). Make MDS use the theme font.
+// -----------------------------------------------------------------------------
+:root {
+    --mds-font-family-base: var(--bs-body-font-family);
+}
+
+// -----------------------------------------------------------------------------
+// 2. Selected tags in autocomplete fields (Course category, Tags, enrolment...)
+//    Core uses "badge bg-secondary text-dark": with the theme's dark purple secondary colour
+//    that is near-black text on dark purple (contrast ~1.1:1) -> unreadable.
+// -----------------------------------------------------------------------------
+.form-autocomplete-selection {
+    gap: .25rem;
+
+    // Specific selector (.badge.bg-secondary.text-dark) to beat the generic rule below.
+    .badge.bg-secondary.text-dark,
+    .badge,
+    [role="option"] {
+        display: inline-flex;
+        align-items: center;
+        gap: .35em;
+        background-color: rgba(var(--bs-primary-rgb), .08) !important;
+        color: var(--bs-primary) !important;
+        border: 1px solid rgba(var(--bs-primary-rgb), .25);
+        border-radius: 999px;
+        padding: .45em .9em;
+        font-size: .875rem !important;
+        font-weight: 500;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease;
+
+        &:hover {
+            background-color: rgba(var(--bs-primary-rgb), .14) !important;
+            border-color: rgba(var(--bs-primary-rgb), .45);
+        }
+
+        > [aria-hidden="true"] {
+            opacity: .7;
+            font-weight: 600;
+        }
+    }
+
+    // Core always draws a focus ring on the "active" tag (so keyboard users know which tag will be removed).
+    // Only show it while the selection area has focus (standard aria-activedescendant pattern).
+    [data-active-selection="true"] {
+        box-shadow: none;
+    }
+
+    &:focus [data-active-selection="true"],
+    &:focus-visible [data-active-selection="true"] {
+        box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .35);
+    }
+}
+
+// Other core badges use the same colour combination (e.g. user lists, groups).
+.badge.bg-secondary.text-dark {
+    color: #fff !important;
+}
+
+// -----------------------------------------------------------------------------
+// 3. Floating Edit mode switch at the bottom left (Moon's design)
+//    - Moodle 5.3 uses the MDS switch: adjust the text to match Moon's design.
+//    - On pages with a sticky Save/Cancel footer (forms), align the switch neatly within that bar.
+// -----------------------------------------------------------------------------
+.editmode-switch-form {
+    .mds-switch-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #63667d;
+        white-space: nowrap;
+    }
+}
+
+// G5/C2. Edit mode switch: on wide screens (>= 992px) JS moves it into the header, next to the light/dark switch
+// (see the theme's page_init). Narrow screens keep it floating, at the bottom RIGHT so it does not cover
+// the start of the content; the course index button goes to the bottom LEFT (see section 12, C9).
+.editmode-switch-form.moon-in-header {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    margin: 0 4px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    &:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .mds-switch-label {
+        font-size: 14px;
+        color: inherit;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .editmode-switch-form:not(.moon-in-header) {
+        left: auto !important;
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+
+    #page.hasstickyfooter .editmode-switch-form:not(.moon-in-header) {
+        bottom: 76px !important;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Secondary buttons in forms (Cancel, File manager toolbar, dialogs)
+//    The theme's secondary colour is a dark purple, which makes Cancel as prominent as
+//    Save. In forms, secondary buttons should be neutral to keep the visual hierarchy.
+//    (Does not apply to Moon design blocks on the homepage.)
+// -----------------------------------------------------------------------------
+.mform,
+.stickyfooter,
+.filemanager,
+.file-picker,
+.moodle-dialogue,
+.modal {
+    .btn-secondary {
+        --bs-btn-color: #{$moon-ink};
+        --bs-btn-bg: #fff;
+        --bs-btn-border-color: var(--bs-border-color);
+        --bs-btn-hover-color: var(--bs-primary);
+        --bs-btn-hover-bg: rgba(var(--bs-primary-rgb), .06);
+        --bs-btn-hover-border-color: rgba(var(--bs-primary-rgb), .35);
+        --bs-btn-active-color: var(--bs-primary);
+        --bs-btn-active-bg: rgba(var(--bs-primary-rgb), .12);
+        --bs-btn-active-border-color: rgba(var(--bs-primary-rgb), .45);
+        color: var(--bs-btn-color);
+        background-color: var(--bs-btn-bg);
+        border-color: var(--bs-btn-border-color);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-btn-hover-color);
+            background-color: var(--bs-btn-hover-bg);
+            border-color: var(--bs-btn-hover-border-color);
+        }
+
+        &:active,
+        &.active,
+        &.checked {
+            color: var(--bs-btn-active-color);
+            background-color: var(--bs-btn-active-bg);
+            border-color: var(--bs-btn-active-border-color);
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 5. Dark mode
+// -----------------------------------------------------------------------------
+[data-bs-theme="dark"] {
+    // Inputs: Moon hard-codes a white background at compile time -> light text on white.
+    .form-control,
+    .form-select,
+    .custom-select {
+        background-color: rgba(255, 255, 255, .06);
+        color: var(--bs-body-color);
+        border-color: rgba(255, 255, 255, .16);
+
+        &:focus {
+            background-color: rgba(255, 255, 255, .09);
+            border-color: rgba(var(--bs-primary-rgb), .8);
+        }
+
+        &:disabled,
+        &[readonly] {
+            background-color: rgba(255, 255, 255, .03);
+        }
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, .45);
+    }
+
+    .form-select option {
+        background-color: var(--moon-dark-card);
+        color: #eee;
+    }
+
+    // Autocomplete tags
+    .form-autocomplete-selection {
+        .badge.bg-secondary.text-dark,
+        .badge,
+        [role="option"] {
+            background-color: rgba(255, 255, 255, .08) !important;
+            color: $moon-dark-accent-strong !important;
+            border-color: rgba(255, 255, 255, .2);
+        }
+    }
+
+    // Secondary menu (Course / Settings / Participants...)
+    // The colour $moon-ink is set in the Moon builder with an ID selector (#m-...), one colour
+    // for both modes -> !important is needed to fix dark mode only.
+    .secondary-navigation .nav-link,
+    .secondary-navigation .dropdown-toggle {
+        color: rgba(255, 255, 255, .8) !important;
+
+        &:hover,
+        &.active,
+        &[aria-current="true"] {
+            color: #fff !important;
+        }
+    }
+
+    // Floating Edit mode switch
+    .editmode-switch-form {
+        background: var(--moon-dark-card);
+        border-color: rgba(255, 255, 255, .12);
+
+        .mds-switch-label {
+            color: #d6d6de;
+        }
+    }
+
+    // Secondary buttons in forms
+    .mform,
+    .stickyfooter,
+    .filemanager,
+    .file-picker,
+    .moodle-dialogue,
+    .modal {
+        .btn-secondary {
+            --bs-btn-color: var(--bs-body-color);
+            --bs-btn-bg: transparent;
+            --bs-btn-border-color: rgba(255, 255, 255, .22);
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-bg: rgba(255, 255, 255, .08);
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-bg: rgba(255, 255, 255, .14);
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 6. Collapse/expand buttons in forms (arrow next to General, Description...)
+//    Before: light purple background + grey arrow + grey border (light); near-black box (dark).
+//    After: matches the autocomplete tags — 8% purple background, primary-colour arrow, 8px radius.
+// -----------------------------------------------------------------------------
+.mform fieldset.collapsible .icons-collapse-expand {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background-color: rgba(var(--bs-primary-rgb), .08);
+    color: var(--bs-primary);
+    transition: background-color .15s ease, color .15s ease;
+
+    &:hover {
+        background-color: rgba(var(--bs-primary-rgb), .15);
+        color: var(--bs-primary);
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .35);
+    }
+
+    .icon {
+        color: inherit;
+        font-size: 14px;
+        margin: 0;
+    }
+}
+
+[data-bs-theme="dark"] .mform fieldset.collapsible .icons-collapse-expand {
+    background-color: rgba(255, 255, 255, .08);
+    color: $moon-dark-accent-alt;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, .15);
+        color: #fff;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 7. Section header row vertically centred between the two rules
+//    Before: margin-top 20px + mb-2 (8px) + margin-bottom 8px -> 21px above / 8px below.
+//    After: even 14px padding top/bottom, row height unchanged (~60px).
+// -----------------------------------------------------------------------------
+.mform fieldset.collapsible {
+    margin-top: 0;
+    margin-bottom: 0;
+
+    // P11. 15px top / 13px bottom: the text box reserves room for descenders (g, y, p) at the bottom, so
+    // capitals sit ~2px above the box centre; shift down so the text is centred between the rules.
+    > .d-flex.align-items-center {
+        margin-bottom: 0 !important;
+        padding: 15px 0 13px;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 8. Gap secondary menu -> page title: 102px -> ~60px
+//    Remove the title's 40px margin-top; the rest is section padding set by Moon.
+// -----------------------------------------------------------------------------
+#region-main [role="main"] > h2:first-of-type {
+    margin-top: 0;
+}
+
+// ===== Participants page and course management pages =====
+// C. Compact banner for management pages (incourse / report layouts)
+body.pagelayout-incourse,
+body.pagelayout-report {
+    .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+        padding-top: 44px !important;
+        padding-bottom: 44px !important;
+    }
+    .moon-component-section:has(#region-main) {
+        padding-top: 32px !important;
+    }
+}
+
+// E. Toolbar (tertiary navigation)
+.tertiary-navigation {
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 1rem;
+
+    > .d-flex {
+        gap: .75rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .navitem { display: flex; align-items: center; }
+
+    .select-menu .dropdown-toggle {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: .45rem 2.5rem .45rem .9rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--bs-body-color);
+        background-color: #fff;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 8px;
+
+        &::after {
+            position: absolute;
+            right: .9rem;
+            top: 50%;
+            margin-top: -.15em;
+        }
+
+        &:hover { border-color: rgba(var(--bs-primary-rgb), .45); }
+
+        &[aria-expanded="true"],
+        &:focus-visible {
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .15);
+        }
+    }
+
+    .select-menu .dropdown-menu {
+        min-width: 260px;
+        padding: .375rem;
+        margin-top: .25rem !important;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(29, 0, 97, .12);
+
+        ul[role="group"] { padding: 0; margin: 0; list-style: none; }
+        li[role="none"] + li[role="none"] { border-top: 1px solid var(--bs-border-color); margin-top: .25rem; padding-top: .25rem; }
+
+        li[role="presentation"] {
+            padding: .5rem .75rem .25rem 1.75rem;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: #8a8698;
+        }
+
+        .dropdown-item {
+            position: relative;
+            border-radius: 6px;
+            padding: .45rem .75rem .45rem 1.75rem;
+            cursor: pointer;
+
+            &:hover,
+            &.active,
+            &[aria-selected="true"] {
+                background-color: rgba(var(--bs-primary-rgb), .08);
+                color: var(--bs-primary);
+            }
+
+            &[aria-selected="true"] { font-weight: 600; }
+        }
+    }
+
+    .btn { min-height: 40px; }
+}
+
+// F. Filter panel: one compact block, no nested boxes
+.filter-group {
+    background-color: #fff !important;
+    border: 1px solid var(--bs-border-color) !important;
+    border-radius: 12px !important;
+    padding: 1rem !important;
+
+    [data-filterregion="filter"] fieldset > div {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin: 0 0 .5rem !important;
+    }
+
+    [data-filteraction="reset"] {
+        color: $moon-ink !important;
+        background-color: #fff !important;
+        border-color: var(--bs-border-color) !important;
+
+        &:hover {
+            color: var(--bs-primary) !important;
+            background-color: rgba(var(--bs-primary-rgb), .06) !important;
+        }
+    }
+}
+
+// G. A-Z letter bar: compact, no bordered cells
+.initialbar {
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .375rem !important;
+
+    .initialbarlabel {
+        min-width: 88px;
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .pagination { margin: 0; gap: 2px; flex-wrap: wrap; }
+
+    .page-link {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 .4rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .8125rem;
+        color: var(--bs-body-color);
+        background: transparent;
+        border: 0 !important;
+        border-radius: 6px !important;
+
+        &:hover { background: rgba(var(--bs-primary-rgb), .08); color: var(--bs-primary); }
+    }
+
+    .page-item.active .page-link { background: var(--bs-primary); color: #fff; }
+}
+
+// H. Participants table
+table#participants.generaltable {
+    --bs-table-hover-bg: rgba(var(--bs-primary-rgb), .04);
+    --bs-table-striped-bg: transparent;
+
+    thead th {
+        padding: .75rem;
+        font-size: .875rem;
+        font-weight: 600;
+        vertical-align: middle;
+        white-space: nowrap;
+        color: var(--bs-heading-color, $moon-ink);
+        border-bottom: 1px solid var(--bs-border-color);
+
+        a { color: inherit; text-decoration: none; }
+        a:hover { color: var(--bs-primary); }
+
+        .commands {
+            display: inline-flex;
+            margin-left: .25rem;
+            opacity: 0;
+            transition: opacity .15s ease;
+        }
+
+        &:hover .commands,
+        .commands:focus-within { opacity: .6; }
+    }
+
+    tbody td,
+    tbody th {
+        padding: .75rem;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .userpicture { border-radius: 50%; margin-right: .5rem; }
+
+    .badge.bg-success {
+        background-color: rgba(25, 135, 84, .12) !important;
+        color: #146c43 !important;
+        font-weight: 600;
+    }
+}
+
+// Dark mode for the parts above
+[data-bs-theme="dark"] {
+    .tertiary-navigation .select-menu .dropdown-toggle { background-color: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .16); }
+    .tertiary-navigation .select-menu .dropdown-menu {
+        background-color: var(--moon-dark-card);
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+        li[role="none"] + li[role="none"] { border-top-color: rgba(255, 255, 255, .1); }
+        li[role="presentation"] { color: #9d99ab; }
+        .dropdown-item:hover, .dropdown-item[aria-selected="true"] { background-color: rgba(255, 255, 255, .08); color: $moon-dark-accent-strong; }
+    }
+    .filter-group { background-color: rgba(255, 255, 255, .04) !important; border-color: rgba(255, 255, 255, .12) !important; }
+    .filter-group [data-filteraction="reset"] { color: var(--bs-body-color) !important; background-color: transparent !important; border-color: rgba(255, 255, 255, .22) !important; }
+    .initialbar .page-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+    table#participants.generaltable {
+        --bs-table-hover-bg: rgba(255, 255, 255, .04);
+        a { text-decoration: none !important; }
+        tbody a:hover { text-decoration: underline !important; }
+        .badge.bg-success { background-color: rgba(117, 214, 163, .14) !important; color: #7ddba9 !important; }
+    }
+}
+
+
+// =============================================================================
+// 9. Course secondary menu (Course / Settings / Participants / Grades / Activities / More)
+//    Text colour $moon-ink is set by the Moon builder with an ID selector -> !important is needed.
+// =============================================================================
+.secondary-navigation .moremenu {
+    // B3. Open tab: primary-colour text + 3px underline. Moon removes the border of .active, so
+    //     previously no tab was highlighted. "More" is also highlighted when one of its sub-pages
+    //     is open (core/moremenu adds .active to the More button in that case).
+    .nav-tabs > .nav-item > .nav-link.active,
+    .nav-tabs > .nav-item > .nav-link[aria-current="true"],
+    .nav-tabs > .nav-item > .nav-link[aria-selected="true"],
+    .dropdownmoremenu > .dropdown-toggle.active,
+    .dropdownmoremenu:has(.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
+        color: var(--bs-primary) !important;
+        box-shadow: inset 0 -3px 0 var(--bs-primary);
+    }
+
+    // B2. Remove the thick square focus outline on mouse click; only show a thin rounded ring for keyboard use.
+    .nav-link,
+    .dropdown-toggle {
+        outline: 0;
+
+        &:focus {
+            outline: 0;
+            border-color: transparent;
+        }
+
+        &:focus:not(.active):not([aria-current="true"]) {
+            box-shadow: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgba(var(--bs-primary-rgb), .45) !important;
+            outline-offset: -2px;
+            border-radius: 8px;
+        }
+    }
+
+    // B1. Items in "More": hovered/selected item gets a light purple background + purple text,
+    //     instead of dark purple background + purple text (unreadable). Same style as toolbar dropdowns.
+    .dropdown-menu {
+        min-width: 240px;
+        padding: .375rem;
+        margin-top: .25rem;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 10px;
+        box-shadow: 0 12px 32px rgba(29, 0, 97, .12);
+
+        .dropdown-item {
+            position: relative;
+            border-radius: 6px;
+            padding: .45rem .75rem .45rem 1.75rem;
+            color: var(--bs-body-color) !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+
+            &:hover,
+            &:focus,
+            &:focus-visible,
+            &:active,
+            &.active,
+            &[aria-current="true"] {
+                color: var(--bs-primary) !important;
+                background-color: rgba(var(--bs-primary-rgb), .08) !important;
+                outline: 0;
+            }
+
+            &.active,
+            &[aria-current="true"] {
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+[data-bs-theme="dark"] .secondary-navigation .moremenu {
+    .nav-tabs > .nav-item > .nav-link.active,
+    .nav-tabs > .nav-item > .nav-link[aria-current="true"],
+    .nav-tabs > .nav-item > .nav-link[aria-selected="true"],
+    .dropdownmoremenu > .dropdown-toggle.active,
+    .dropdownmoremenu:has(.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
+        color: #fff !important;
+        box-shadow: inset 0 -3px 0 $moon-dark-indicator;
+    }
+
+    .dropdown-menu {
+        background-color: var(--moon-dark-card);
+        border-color: rgba(255, 255, 255, .12);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, .85) !important;
+
+            &:hover,
+            &:focus,
+            &:focus-visible,
+            &:active,
+            &.active,
+            &[aria-current="true"] {
+                color: $moon-dark-accent-strong !important;
+                background-color: rgba(255, 255, 255, .08) !important;
+            }
+        }
+    }
+}
+
+// =============================================================================
+// 10. C2. The "?" help icon uses the primary colour instead of core's teal (text-info)
+// =============================================================================
+.help-icon .icon,
+a[data-bs-toggle="popover"] .icon.text-info {
+    color: var(--bs-primary) !important;
+}
+
+[data-bs-theme="dark"] {
+    .help-icon .icon,
+    a[data-bs-toggle="popover"] .icon.text-info {
+        color: $moon-dark-indicator !important;
+    }
+}
+
+// =============================================================================
+// 11. Course management pages ("admin" layout, see the theme's page_init)
+// =============================================================================
+body.pagelayout-admin {
+    // C4. Same gap secondary menu -> start of content on every page: the first element of the
+    //     main region (title, toolbar, form) adds no top margin of its own.
+    #region-main [role="main"] > :first-child,
+    #region-main [role="main"] > .tertiary-navigation:first-child + h2,
+    #region-main [role="main"] > h2:first-of-type {
+        margin-top: 0;
+    }
+
+    #region-main [role="main"] > h2:first-of-type {
+        margin-bottom: 1.5rem;
+    }
+
+    // A3. Grades on the admin layout: keep the same container width as other pages
+    //     (aligned with the secondary menu). Core's toolbar has the full-width-bottom-border class
+    //     (negative -1.5rem margin), which pushes the "Grader report" box to the left edge -> realign it.
+}
+
+// =============================================================================
+// 12. Spacing / position review (round 2: G1-G5, P1-P6, C1-C10)
+// =============================================================================
+:root {
+    // Secondary menu band: same as the admin layout band (5% black background + 10% black rule on the page background),
+    // written as solid colours so it can be used in a full-width box-shadow.
+    --moon-band-bg: color-mix(in srgb, #000 5%, var(--bs-body-bg));
+    --moon-band-line: color-mix(in srgb, #000 10%, var(--bs-body-bg));
+}
+
+// ---- G1. Two adjacent buttons 12px apart (forms, sticky footer, dialogs) --------------------------
+.mform [data-groupname="buttonar"] .d-flex.flex-wrap,
+.stickyfooter [data-groupname="buttonar"] .d-flex.flex-wrap {
+    column-gap: 12px;
+    row-gap: 8px;
+
+    > .fitem {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+.modal-footer,
+.moodle-dialogue-ft {
+    gap: 12px;
+
+    > * {
+        margin: 0 !important;
+    }
+}
+
+// ---- P1. Save/Cancel buttons 24px below the last section rule (forms without a sticky footer) ----
+.mform #fgroup_id_buttonar {
+    margin-top: 24px;
+}
+
+// ---- G2. Toolbar (tertiary navigation) -------------------------------------------------------
+//      Items 12px apart (no dividers + 20px margin), items 16px from the rule, rule 24px from the content.
+.tertiary-navigation {
+    .navitem {
+        margin-right: 0 !important;
+    }
+
+    .navitem-divider {
+        display: none !important;
+    }
+
+    &.border-bottom,
+    &.full-width-bottom-border {
+        padding-bottom: 16px !important;
+        margin-bottom: 24px !important;
+    }
+}
+
+// ---- G3. Inputs / selects 40px high in the content area of functional pages ---------------------
+body:not(.pagelayout-frontpage):not(.pagelayout-login) #region-main {
+    input.form-control:not([type="file"]):not([type="range"]):not([type="color"]),
+    select.form-select,
+    select.custom-select {
+        height: 40px;
+        min-height: 40px;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    input.form-control:not([type="file"]):not([type="range"]):not([type="color"]) {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+// ---- G4 / P6. Sticky footer ---------------------------------------------------------------------
+//      Same container as the page content; buttons start in line with the form inputs (col-md-3 | col-md-9);
+//      12px padding; soft shadow above to separate it from the scrolling content.
+.stickyfooter {
+    box-shadow: 0 -6px 20px rgba(29, 0, 97, .06);
+
+    // Boost shifts the bar 285px to the right when the course index drawer is open (show-drawer-left class), but
+    // the Moon theme uses an offcanvas, so the drawer takes no space -> remove that shift.
+    .sticky-footer-content-wrapper {
+        width: 100%;
+        max-width: 1320px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding: 0 16px !important;
+    }
+
+    .sticky-footer-content {
+        max-width: none !important;
+        padding: 12px 0 !important;
+        column-gap: 12px;
+
+        .fitem,
+        [data-groupname="buttonar"] {
+            margin-bottom: 0 !important;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .stickyfooter .sticky-footer-content:has([data-groupname="buttonar"]) {
+        justify-content: flex-start !important;
+        // Form label column width = 25% of (container + 24px gutter).
+        padding-left: calc((100% + 24px) * .25) !important;
+    }
+}
+
+[data-bs-theme="dark"] .stickyfooter {
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, .35);
+}
+
+// ---- P4b. Grades "Show [20]" bar (learners per page): one row, right-aligned ------------------
+.stickyfooter .sticky-footer-content:has(select[name="perpage"]) {
+    justify-content: flex-end !important;
+
+    > .col:empty {
+        display: none;
+    }
+
+    label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    select[name="perpage"] {
+        width: auto;
+        height: 36px;
+        min-height: 36px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+}
+
+// ---- P2a. Secondary menu always left-aligned, full container width (Boost caps it at 830px + centres it in /admin) --
+.secondary-navigation .navigation .nav-tabs {
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+// ---- P2b, P2c. Course competencies ------------------------------------------------------------
+.path-admin-tool-lp #region-main .float-sm-start > .btn-secondary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: color-mix(in srgb, #000 12%, var(--bs-primary));
+    --bs-btn-hover-border-color: color-mix(in srgb, #000 12%, var(--bs-primary));
+    color: var(--bs-btn-color);
+    background-color: var(--bs-btn-bg);
+    border-color: var(--bs-btn-border-color);
+}
+
+#region-main {
+    // Notes using the plain "alert" class (no colour): remove inner padding to align with the title.
+    p.alert:not([class*="alert-"]) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .alert-info {
+        --bs-alert-color: var(--bs-body-color);
+        --bs-alert-bg: rgba(var(--bs-primary-rgb), .06);
+        --bs-alert-border-color: rgba(var(--bs-primary-rgb), .2);
+        --bs-alert-link-color: var(--bs-primary);
+        color: var(--bs-alert-color);
+        background-color: var(--bs-alert-bg);
+        border-color: var(--bs-alert-border-color);
+    }
+}
+
+// ---- P3. Content bank: Add = primary button, Upload = outline button, Grid/List = outline button group ----------
+.content-bank-container {
+    .cb-toolbar-container {
+        align-items: center;
+        gap: 16px;
+
+        > * {
+            margin: 0 !important;
+        }
+
+        > .text-nowrap:first-child {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 0 !important;
+
+            .form-check-input {
+                margin: 0;
+            }
+
+            label {
+                margin: 0;
+            }
+        }
+
+        .btn {
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px;
+            border-radius: 8px;
+        }
+
+        // Upload and the Grid/List group
+        .btn-secondary {
+            color: var(--bs-primary);
+            background-color: transparent;
+            border: 1px solid rgba(var(--bs-primary-rgb), .45);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--bs-primary);
+                background-color: rgba(var(--bs-primary-rgb), .06);
+                border-color: var(--bs-primary);
+            }
+
+            &.active {
+                color: var(--bs-primary);
+                background-color: rgba(var(--bs-primary-rgb), .12);
+                border-color: var(--bs-primary);
+            }
+        }
+
+        .btn-group > .btn-secondary {
+            padding: 0 12px;
+        }
+
+        .btn-group > .btn-secondary:not(:first-child) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .btn-group > .btn-secondary:not(:last-child) {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    .cb-search-container .form-control {
+        height: 40px;
+    }
+}
+
+[data-bs-theme="dark"] .content-bank-container .cb-toolbar-container .btn-secondary {
+    color: $moon-dark-accent-soft;
+    border-color: rgba(255, 255, 255, .25);
+
+    &:hover,
+    &.active {
+        color: #fff;
+        background-color: rgba(255, 255, 255, .1);
+        border-color: rgba(255, 255, 255, .4);
+    }
+}
+
+// ---- P5. Participants ------------------------------------------------------------------------
+// P5b. The second "Enrol users" button sits on the same row as "With selected users…", on the right.
+//      The "With selected" row is 40px high + 16px bottom margin -> pull the button up 56px. pointer-events so
+//      the empty area of the button row does not block the select on the left.
+#region-main [role="main"]:has(.userlist #formactionid) > .d-flex.justify-content-end[data-table-uniqueid] {
+    margin-top: -56px;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+}
+
+// P5c. Space at the end of management pages: 100px -> 80px (better balanced with 60px above)
+body.pagelayout-admin .moon-component-section:has(#region-main) {
+    padding-bottom: 80px !important;
+}
+
+// ---- C1. Popover -------------------------------------------------------------------------------
+//      Above every layer (the banner used to overlap it because both had z-index 1); rounded corners, shadow, more padding.
+.popover-region .popover-region-container {
+    z-index: 1060;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(29, 0, 97, .16);
+    overflow: hidden;
+
+    .popover-region-header-container {
+        height: 48px;
+        line-height: 48px;
+        padding: 0 8px 0 16px;
+
+        display: flex;
+        align-items: center;
+
+        .popover-region-header-text {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 48px;
+        }
+
+        .popover-region-header-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .popover-region-content-container {
+        height: calc(100% - 92px);
+    }
+
+    .popover-region-footer-container {
+        height: 44px;
+        line-height: 44px;
+        font-weight: 600;
+    }
+
+    .content-item-container {
+        padding: 12px 16px;
+
+        .content-item-body,
+        .notification-message {
+            font-size: .875rem;
+            line-height: 1.4;
+        }
+
+        .timestamp {
+            font-size: .75rem;
+            margin-top: 4px;
+        }
+    }
+
+    .popover-region-header-actions .btn:focus {
+        box-shadow: none;
+        outline: 0;
+    }
+}
+
+[data-bs-theme="dark"] .popover-region .popover-region-container {
+    background-color: var(--moon-dark-card);
+    border-color: rgba(255, 255, 255, .12);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+
+    .content-item-container {
+        color: var(--bs-body-color);
+        border-color: rgba(255, 255, 255, .08);
+    }
+}
+
+// ---- C2. Keep only one Edit mode switch (in the header): hide "Turn editing on/off" in the banner and
+//          at the top of the content. Only targets forms with an "edit" parameter (keeps the admin "Blocks editing on").
+.moon-breadcrumb .singlebutton:has(input[name="edit"]),
+#page-header .singlebutton:has(input[name="edit"]) {
+    display: none !important;
+}
+
+// ---- C3. Course / section / activity names shown exactly as entered (no title-casing);
+//          hide the title + breadcrumb repeated in the Course / Section content (already in the banner).
+.moon-breadcrumb .breadcrumb-heading {
+    text-transform: none !important;
+}
+
+// While editing, keep this block because it holds the "Bulk actions" button; only hide the repeated title + breadcrumb.
+body.pagelayout-course:has(.moon-breadcrumb):not(.editing) .moon-full-header {
+    display: none !important;
+}
+
+body.pagelayout-course.editing:has(.moon-breadcrumb) .moon-full-header {
+    #page-navbar,
+    .page-context-header {
+        display: none !important;
+    }
+
+    #page-header {
+        margin-bottom: 8px;
+    }
+}
+
+// ---- C4. Lower Course / Section banner: 403px -> ~285px ------------------------------
+body.pagelayout-course .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
+}
+
+// ---- C5 / F1 / F2. Secondary menu on Course, Section, activity pages and the "report" layout:
+//      full-width grey band, right below the banner, like the management pages (admin layout).
+//      The band is drawn by a ::before background layer behind the menu (NOT clip-path, because clip-path
+//      clips the "More" dropdown). overflow-x: clip on the section so the wide background layer
+//      does not create a horizontal scrollbar; vertical overflow stays visible.
+body.pagelayout-course,
+body.pagelayout-incourse,
+body.pagelayout-report {
+    .moon-component-section:has(#region-main):has(.moon-menu > .secondary-navigation) {
+        overflow-x: clip;
+    }
+
+    .moon-component-section:has(#region-main) .moon-menu:has(> .secondary-navigation) {
+        position: relative;
+        margin-bottom: 60px !important;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: -1px;
+            left: -100vmax;
+            right: -100vmax;
+            z-index: -1;
+            background-color: var(--moon-band-bg);
+            border-bottom: 1px solid var(--moon-band-line);
+            pointer-events: none;
+        }
+    }
+}
+
+body.pagelayout-course .moon-component-section:has(#region-main) .moon-menu:has(> .secondary-navigation) {
+    margin-top: -60px !important;
+}
+
+body.pagelayout-incourse,
+body.pagelayout-report {
+    .moon-component-section:has(#region-main) .moon-menu:has(> .secondary-navigation) {
+        margin-top: -32px !important;
+    }
+}
+
+// F2. "report" layout: content 80px from the bottom like management pages.
+body.pagelayout-report .moon-component-section:has(#region-main) {
+    padding-bottom: 80px !important;
+}
+
+// ---- C6. Previous / next section buttons on the Section page ---------------------------------------
+.section-navigation.navigationtitle,
+.section-navigation.mdl-bottom {
+    gap: 16px;
+    align-items: center;
+    margin: 0 0 24px;
+
+    &.mdl-bottom {
+        margin: 24px 0 0;
+    }
+
+    .jumpmenu {
+        margin: 0;
+    }
+
+    > div {
+        min-width: 0;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 8px 14px;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 8px;
+        background-color: var(--bs-body-bg);
+        color: var(--bs-primary);
+        font-size: .9375rem;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            border-color: rgba(var(--bs-primary-rgb), .45);
+            background-color: rgba(var(--bs-primary-rgb), .06);
+        }
+    }
+
+    .larrow,
+    .rarrow {
+        font-size: 0;
+
+        &::before {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+    }
+
+    .larrow::before {
+        content: "\2039";
+    }
+
+    .rarrow::before {
+        content: "\203A";
+    }
+}
+
+// ---- C7. Edit mode: hide EMPTY block columns (only an "Add a block" button) so the content keeps its full
+//          width; add blocks via the right block drawer (Moodle's standard "Add a block" button).
+body.editing {
+    .moon-row > .moon-column:has(> .moon-blocks):not(:has([data-block])) {
+        display: none !important;
+    }
+
+    .moon-row:has(> .moon-column > .moon-blocks):not(:has(> .moon-column > .moon-blocks [data-block])) > .moon-column:has(#region-main) {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+// ---- C8. Activity pages -----------------------------------------------------------------------
+// Long breadcrumb (> 4 levels): keep "Home", "…" and the last 2 levels.
+.moon-breadcrumb .breadcrumb:has(> .breadcrumb-item:nth-child(5)) {
+    > .breadcrumb-item:not(:first-child):not(:nth-last-child(-n+2)) {
+        display: none;
+    }
+
+    > .breadcrumb-item:first-child::after {
+        content: "/ \2026";
+        white-space: pre;
+        padding-left: var(--bs-breadcrumb-item-padding-x, .5rem);
+        color: inherit;
+    }
+}
+
+// Main content aligned with the toolbar (remove the 16px padding of .container-fluid in the content area).
+#region-main [role="main"] > .container-fluid {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+// ---- C9. Phones / tablets ------------------------------------------------------------
+@media (max-width: 767.98px) {
+    .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+        padding-top: 40px !important;
+        padding-bottom: 40px !important;
+    }
+
+    // Breadcrumb keeps only ONE level: the page's parent (the last level repeats the title just above),
+    // e.g. activity pages show the section name, course pages the category. No truncation.
+    .moon-breadcrumb .breadcrumb {
+        > .breadcrumb-item:not(:nth-last-child(2)) {
+            display: none !important;
+        }
+
+        > .breadcrumb-item:nth-last-child(2)::before,
+        > .breadcrumb-item:nth-last-child(2)::after {
+            display: none !important;
+        }
+
+        > .breadcrumb-item:nth-last-child(2) {
+            padding-left: 0;
+            max-width: 100% !important;
+            white-space: normal !important;
+            overflow: visible !important;
+
+            a,
+            span {
+                max-width: none !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+            }
+        }
+    }
+
+    body.pagelayout-course,
+    body.pagelayout-incourse,
+    body.pagelayout-report {
+        .moon-component-section:has(#region-main) .moon-menu:has(> .secondary-navigation) {
+            margin-bottom: 32px !important;
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    // Course index button: moved to the bottom left so it does not cover the title.
+    .course-index-trigger {
+        top: auto !important;
+        bottom: 16px !important;
+        left: 16px !important;
+        transform: none !important;
+    }
+
+    #page.hasstickyfooter .course-index-trigger {
+        bottom: 76px !important;
+    }
+}
+
+// ---- C10. Dark mode: section and activity names not underlined (same as light mode).
+//      Core underlines every link in #region-main in dark mode with an ID selector + several :not(),
+//      so !important is needed; still underlined on hover so it reads as a link.
+[data-bs-theme="dark"] #region-main .course-content {
+    .sectionname a,
+    .course-section-header a,
+    .activityname a,
+    .activity-item a.aalink {
+        text-decoration: none !important;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline !important;
+        }
+    }
+}
+
+[data-bs-theme="dark"] .popover-region .popover-region-container .popover-region-header-text {
+    color: var(--bs-body-color);
+}
+
+// =============================================================================
+// 13. Review round 3: activity sub-pages (P7-P12)
+// =============================================================================
+
+// ---- P10 (shared). Rule below the toolbar flush with the container (core lets it overflow 1.5rem each side),
+//      selects 16px from the rule (remove extra top/bottom margins of items in the bar).
+.tertiary-navigation.border-bottom {
+    padding-top: 0 !important;
+}
+
+.tertiary-navigation.full-width-bottom-border {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-top: 0 !important;
+}
+
+.tertiary-navigation {
+    > .d-flex > *,
+    .navitem {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    // Some pages (Backup, Restore...) wrap selects in a .row + column with 8px + 12px padding
+    // and a 16px bottom margin -> selects indented 20px and 33px from the rule. Remove the extra spacing.
+    > .row {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 !important;
+
+        > * {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+}
+
+// ---- P12. "?" icon vertically centred next to 40px inputs / buttons
+#region-main .help-icon {
+    display: inline-flex;
+    align-items: center;
+}
+
+// ---- P7. Forum summary report: forum select -> 24px -> title -> 16px -> Dates -> 16px -> table
+.path-mod-forum-report-summary #region-main [role="main"] {
+    > .singleselect {
+        margin-bottom: 8px;
+    }
+
+    > h2.pb-5 {
+        margin-top: 16px !important;
+        margin-bottom: 16px !important;
+        padding-bottom: 0 !important;
+    }
+
+    > .pb-4.pt-4 {
+        padding-top: 0 !important;
+        padding-bottom: 16px !important;
+    }
+}
+
+// ---- P8. Permissions: filter row 16px from the table, items 12px apart, Clear is a secondary button
+#region-main .capabilitysearchui {
+    gap: 12px;
+    margin-bottom: 16px;
+
+    > * {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    label {
+        margin-bottom: 0;
+    }
+
+    .form-control {
+        width: auto;
+    }
+
+    .btn-primary {
+        color: var(--bs-primary);
+        background-color: transparent;
+        border: 1px solid rgba(var(--bs-primary-rgb), .45);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+            background-color: rgba(var(--bs-primary-rgb), .06);
+            border-color: var(--bs-primary);
+        }
+    }
+}
+
+// ---- P9. Logs: filters and the "Get these logs" button on one row, 12px apart, 24px from the table
+.path-report-log #region-main form.logselecform {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    > .d-flex {
+        gap: 12px !important;
+    }
+
+    > .mt-2 {
+        margin-top: 0 !important;
+    }
+}
+
+.path-report-log #region-main table.reportlog thead th {
+    white-space: nowrap;
+}
+
+// "Download table data as" row (shared by tables with a download button): vertically centred,
+// flush left, outline Download button.
+#region-main form.dataformatselector {
+    margin: 16px 0 0 !important;
+
+    > .d-flex {
+        align-items: center !important;
+        gap: 8px;
+    }
+
+    label,
+    .form-select,
+    .btn {
+        margin: 0 !important;
+    }
+
+    .form-select {
+        width: auto;
+    }
+
+    .btn-secondary {
+        height: 40px;
+        color: var(--bs-primary);
+        background-color: transparent;
+        border: 1px solid rgba(var(--bs-primary-rgb), .45);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+            background-color: rgba(var(--bs-primary-rgb), .06);
+            border-color: var(--bs-primary);
+        }
+    }
+}
+
+// ---- P10. Backup: checkboxes aligned with titles; only "Next" is a primary button
+.path-backup #region-main form.mform {
+    .col-md-9.checkbox {
+        padding-left: 0;
+    }
+
+    input[name="oneclickbackup"] {
+        color: var(--bs-primary);
+        background-color: transparent;
+        border: 1px solid rgba(var(--bs-primary-rgb), .45);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+            background-color: rgba(var(--bs-primary-rgb), .06);
+            border-color: var(--bs-primary);
+        }
+    }
+}
+
+[data-bs-theme="dark"] {
+    #region-main .capabilitysearchui .btn-primary,
+    #region-main form.dataformatselector .btn-secondary,
+    .path-backup #region-main form.mform input[name="oneclickbackup"] {
+        color: $moon-dark-accent-soft;
+        border-color: rgba(255, 255, 255, .25);
+    }
+}
+
+// =============================================================================
+// 14. Restore page and backup file tables (R1-R6)
+// =============================================================================
+
+// R1. Buttons right below the table, 16px from its last rule (previously 0px).
+#region-main {
+    table + .singlebutton,
+    .table-responsive + .singlebutton,
+    table + .buttons,
+    .table-responsive + .buttons {
+        margin-top: 16px;
+    }
+}
+
+// R2. Empty table: hide the blank row (Moodle prints an empty colspan cell) -> only the header row remains.
+#region-main table tbody.empty > tr:only-child:has(> td:only-child:empty) {
+    display: none;
+}
+
+// R3. Secondary buttons outside forms ("Manage ... backups"...): outline style, only the primary button is solid.
+#region-main .singlebutton .btn-secondary {
+    color: var(--bs-primary);
+    background-color: transparent;
+    border: 1px solid rgba(var(--bs-primary-rgb), .45);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-primary);
+        background-color: rgba(var(--bs-primary-rgb), .06);
+        border-color: var(--bs-primary);
+    }
+}
+
+[data-bs-theme="dark"] #region-main .singlebutton .btn-secondary {
+    color: $moon-dark-accent-soft;
+    border-color: rgba(255, 255, 255, .25);
+}
+
+// R4. Button rows without a label in forms: core adds a 32px right margin that narrows the button column and
+//     shifts it 8px left of the input column -> remove it so buttons line up with inputs.
+.mform .fitem.femptylabel.row {
+    padding-right: 0 !important;
+}
+
+// R5. Backup/restore page: the areas (Activity/Course/User private backup area, Restores in
+//     progress) share a 24px size; "?" icon 8px from the text, vertically centred on the line.
+.path-backup #region-main [role="main"] > h2.mt-6 {
+    font-size: 1.5rem;
+}
+
+#region-main :is(h2, h3) > .help-icon {
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+// =============================================================================
+// 15. Dark mode - review (D1-D8)
+// =============================================================================
+
+// D1. Sticky header on scroll: Moon only sets light-mode colours (white background), so in dark mode the background
+//     stays white and the menu text is nearly invisible. Set a dark palette (same as scripts/moon_sticky_colors.php).
+//     html[...] has higher specificity than Moon's ":root, [data-bs-theme=light]".
+html[data-bs-theme="dark"] {
+    --mf-stick-header-bg-color: rgba(38, 38, 44, 1);
+    --mf-stick-header-menu-link-color: rgba(255, 255, 255, .86);
+    --mf-stick-header-menu-link-hover-color: rgba(201, 184, 255, 1);
+    --mf-stick-header-menu-link-active-color: rgba(201, 184, 255, 1);
+    --mf-stick-header-mobile-menu-icon-color: rgba(255, 255, 255, .86);
+
+    // D2. Secondary menu band in dark mode like the admin layout band: 5% white background, 10% white rule.
+    --moon-band-bg: color-mix(in srgb, #fff 5%, var(--bs-body-bg));
+    --moon-band-line: color-mix(in srgb, #fff 10%, var(--bs-body-bg));
+}
+
+[data-bs-theme="dark"] .sticky-header-active > .header-wrap {
+    .primary-navigation .nav-link {
+        color: var(--mf-stick-header-menu-link-color);
+
+        &:hover,
+        &.active {
+            color: var(--mf-stick-header-menu-link-hover-color);
+        }
+    }
+}
+
+// D3. Previous / next section buttons on the Section page.
+[data-bs-theme="dark"] .section-navigation a {
+    color: $moon-dark-accent;
+    background-color: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .18);
+
+    &:hover {
+        color: $moon-dark-accent-strong;
+        background-color: rgba(255, 255, 255, .08);
+        border-color: rgba(255, 255, 255, .3);
+    }
+}
+
+// D4. Edit mode switch in the header: text matches the neighbouring icons; the off toggle uses a translucent background.
+[data-bs-theme="dark"] .editmode-switch-form {
+    &.moon-in-header .mds-switch-label {
+        color: rgba(255, 255, 255, .65);
+    }
+
+    .mds-switch-input:not(:checked) + .mds-switch-control .mds-switch-track {
+        background-color: rgba(255, 255, 255, .2);
+        border-color: rgba(255, 255, 255, .25);
+    }
+}
+
+// D5. Course index drawer. Moon colours links via the --mf-course-index-link-color variable
+//     (ID selector, high specificity) -> set that same variable for dark mode.
+html[data-bs-theme="dark"],
+[data-bs-theme="dark"] #moon-offcanvas-courseindex {
+    --mf-course-index-link-color: rgba(255, 255, 255, .86);
+}
+
+[data-bs-theme="dark"] #moon-offcanvas-courseindex,
+[data-bs-theme="dark"] .courseindex {
+    .courseindex-link,
+    .courseindex-chevron,
+    .courseindex-item {
+        color: rgba(255, 255, 255, .86);
+    }
+
+    .courseindex-link:hover {
+        color: $moon-dark-accent-strong;
+    }
+
+    .courseindex-item.pageitem,
+    .courseindex-item.pageitem .courseindex-link {
+        color: #fff;
+        background-color: rgba(201, 184, 255, .16);
+    }
+
+    .courseindex-item.dimmed .courseindex-link {
+        color: rgba(255, 255, 255, .5);
+    }
+}
+
+// D6. Sticky footer: same neutral grey as dropdown menus (core uses bg-white = blue-grey).
+[data-bs-theme="dark"] .stickyfooter {
+    background-color: var(--moon-dark-card) !important;
+    border-top-color: rgba(255, 255, 255, .08) !important;
+}
+
+// D7. Empty popover.
+[data-bs-theme="dark"] .popover-region-container .empty-message {
+    color: rgba(255, 255, 255, .72);
+}
+
+// D8. Core text hard-coded as "text-dark" in forms (e.g. the file type list of the image upload field).
+[data-bs-theme="dark"] .mform .text-dark {
+    color: var(--bs-secondary-color) !important;
+}
+
+// =============================================================================
+// 16. Banner title balanced to the banner height (B1-B3) + info box in dark mode (B4)
+// =============================================================================
+
+// B3. Long titles: capped at ~900px, at most 2 lines, balanced line breaks, line-height 1.2.
+.moon-breadcrumb .breadcrumb-heading {
+    max-width: 900px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    line-height: 1.2 !important;
+    text-wrap: balance;
+}
+
+// B1 + B2. Course / Section banner (283px): 40px title, 12px from the breadcrumb.
+body.pagelayout-course .moon-breadcrumb .breadcrumb-heading {
+    font-size: 40px !important;
+    margin-bottom: 12px !important;
+}
+
+// B1 + B2. Activity page banner (205px): 32px title, 8px from the breadcrumb.
+body.pagelayout-incourse,
+body.pagelayout-report {
+    .moon-breadcrumb .breadcrumb-heading {
+        font-size: 32px !important;
+        margin-bottom: 8px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-course .moon-breadcrumb .breadcrumb-heading {
+        font-size: 32px !important;
+    }
+
+    body.pagelayout-incourse,
+    body.pagelayout-report {
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 28px !important;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    // Banner on phones: 40px padding (the per-layout rule above uses a stronger selector).
+    body.pagelayout-course,
+    body.pagelayout-incourse,
+    body.pagelayout-report {
+        .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+        }
+    }
+
+    body.pagelayout-course .moon-breadcrumb .breadcrumb-heading {
+        font-size: 26px !important;
+    }
+
+    body.pagelayout-incourse,
+    body.pagelayout-report {
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 24px !important;
+        }
+    }
+}
+
+// B4. Info box (alert-info) in dark mode: 6% white background, 12% white border, 3px light purple bar
+//     on the left (the previous 6% purple background was almost identical to the dark page background).
+[data-bs-theme="dark"] #region-main .alert-info {
+    --bs-alert-bg: rgba(255, 255, 255, .06);
+    --bs-alert-border-color: rgba(255, 255, 255, .12);
+    --bs-alert-link-color: #{$moon-dark-accent};
+    background-color: var(--bs-alert-bg);
+    border-color: var(--bs-alert-border-color);
+    border-left: 3px solid $moon-dark-indicator;
+}
+
+// =============================================================================
+// 17. Site-level pages (Search, Courses, Profile, Calendar, Blog, Grades overview, Badges...)
+//     S1-S5
+// =============================================================================
+
+// S1 + S2. standard / mypublic / coursecategory layouts: banner and spacing like the Course page.
+body.pagelayout-standard,
+body.pagelayout-mypublic,
+body.pagelayout-coursecategory,
+body.pagelayout-about,
+body.pagelayout-blogentry {
+    .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+        padding-top: 80px !important;
+        padding-bottom: 80px !important;
+    }
+
+    .moon-breadcrumb .breadcrumb-heading {
+        font-size: 40px !important;
+        margin-bottom: 12px !important;
+    }
+
+    // Content 60px from the banner, 80px from the footer.
+    .moon-component-section:has(#region-main) {
+        padding-top: 60px !important;
+        padding-bottom: 80px !important;
+    }
+
+    #region-main [role="main"] > :not(.visually-hidden, .accesshide, .sr-only):first-child,
+    #region-main [role="main"] > #maincontent + * {
+        margin-top: 0 !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-standard,
+    body.pagelayout-mypublic,
+    body.pagelayout-coursecategory,
+    body.pagelayout-about,
+    body.pagelayout-blogentry {
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 32px !important;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.pagelayout-standard,
+    body.pagelayout-mypublic,
+    body.pagelayout-coursecategory,
+    body.pagelayout-about,
+    body.pagelayout-blogentry {
+        .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+        }
+
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 26px !important;
+        }
+    }
+}
+
+// S3. Course cards + category bar in dark mode (_course.scss hard-codes a white background).
+[data-bs-theme="dark"] {
+    .course_category_tree .category .info .categoryname {
+        background-color: var(--moon-dark-card);
+        border: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, .3);
+
+        a {
+            color: $moon-dark-accent-strong;
+        }
+    }
+
+    .coursebox.grid,
+    .course_category_tree .content .coursebox {
+        background-color: var(--moon-dark-card);
+        border: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+
+        &:hover {
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+        }
+
+        .content .summary {
+            .coursecat,
+            .categoryname {
+                color: rgba(255, 255, 255, .6) !important;
+            }
+
+            h3 a {
+                color: rgba(255, 255, 255, .92);
+
+                &:hover {
+                    color: $moon-dark-accent;
+                }
+            }
+
+            .course-middle i {
+                color: rgba(255, 255, 255, .8);
+            }
+
+            .course-learners,
+            .course-lectures {
+                color: rgba(255, 255, 255, .86);
+                background-color: rgba(255, 255, 255, .08);
+                border-color: rgba(255, 255, 255, .14);
+            }
+        }
+
+        .course-info-bottom {
+            border-color: rgba(255, 255, 255, .1);
+
+            .teachers a {
+                color: $moon-dark-accent;
+            }
+
+            .badge-price {
+                color: #fff;
+            }
+        }
+    }
+}
+
+// S4. Blog entry cards in dark mode.
+[data-bs-theme="dark"] .forumpost.blog_entry {
+    background-color: var(--moon-dark-card) !important;
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+    color: rgba(255, 255, 255, .86);
+
+    .author,
+    .audience,
+    .commands,
+    .mdl-left,
+    .mdl-right {
+        color: rgba(255, 255, 255, .65);
+    }
+
+    .subject h3 a {
+        color: rgba(255, 255, 255, .92);
+
+        &:hover {
+            color: $moon-dark-accent;
+        }
+    }
+
+    .author a {
+        color: $moon-dark-accent;
+    }
+}
+
+// S5. Dark mode: core underlines every link in the content area. Remove the underline from UI links
+//     (card titles, course names, navigation links...), underline only on hover; keep the underline
+//     for links inside paragraphs / entry content so they read as links.
+[data-bs-theme="dark"] #region-main {
+    a {
+        text-decoration: none !important;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline !important;
+        }
+    }
+
+    :is(p, blockquote, .no-overflow, .text_to_html, .post-content-container, .generalbox .content) a:not(.btn) {
+        text-decoration: underline !important;
+    }
+
+    // Action links (Edit / Delete / Permalink...) are not links within text.
+    :is(.commands, .options, .action-menu, .actions) a:not(:hover):not(:focus-visible) {
+        text-decoration: none !important;
+    }
+}
+
+// S2 (continued). Extra margins at the end/start of the content of some site-level pages:
+// - Courses: each course card block has a 30px bottom margin (_course.scss) -> cancel it on the last block.
+// K4: only compensate when the page shows a course card grid (the category list view has no such 30px margin).
+.path-course-index #region-main .course_category_tree:has(> .content > .card-deck:last-child) {
+    margin-bottom: -30px;
+}
+// List view: when the last category is expanded, the card grid inside adds no bottom margin.
+.path-course-index #region-main .course_category_tree .subcategories > .category:last-child > .content :is(.courses, .card-deck):last-child {
+    margin-bottom: 0 !important;
+}
+
+// - Blog: the list page layout is rewritten in section 19 (BL1–BL8).
+
+.path-blog #region-main [role="main"] {
+    > h2:first-of-type {
+        display: none;
+    }
+
+    > br {
+        display: none;
+    }
+}
+
+// - Calendar: the last calendar element has a bottom margin.
+.path-calendar #region-main .maincalendar {
+    > :last-child,
+    > :last-child > :last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+}
+
+
+// =====================================================================
+// 18. K1–K5: Category list (Courses), image icons in dark mode
+// =====================================================================
+
+// K1 + K5: replace Moodle's black arrow images (t/collapsed, t/expanded) with CSS-drawn arrows that
+// take the text colour, so they are clear in both light and dark mode, and change to the accent colour on hover.
+.course_category_tree .category.with_children > .info > .categoryname {
+    position: relative;
+    background-image: none !important;
+    cursor: pointer;
+    transition: background-color .15s ease, box-shadow .15s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        opacity: .7;
+        transform: translateY(-50%) rotate(45deg);   // expanded: arrow down
+        transition: transform .15s ease, color .15s ease, opacity .15s ease;
+    }
+
+    &:hover {
+        background-color: $moon-surface-hover;
+        box-shadow: 0 6px 18px rgba(74, 27, 184, .10);
+
+        &::before {
+            color: var(--bs-primary);
+            opacity: 1;
+        }
+    }
+}
+.course_category_tree .category.with_children.collapsed > .info > .categoryname::before {
+    transform: translateY(-50%) rotate(-45deg);      // collapsed: arrow right
+}
+
+// K4: spacing between category rows.
+.course_category_tree .category > .info > .categoryname {
+    margin: 0 !important;
+}
+.course_category_tree .subcategories > .category {
+    & + .category {
+        margin-top: 12px;
+    }
+    &:first-child {
+        margin-top: 16px;
+    }
+}
+
+html[data-bs-theme="dark"] {
+    // K1 + K5 (dark)
+    .course_category_tree .category.with_children > .info > .categoryname:hover {
+        background-color: var(--moon-dark-card-hover) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+
+        &::before {
+            color: $moon-dark-accent;
+        }
+    }
+
+    // K2: Moodle image icons (black) that are not recoloured yet -> make them light.
+    // Leave activity icons that already have their own colour (.activityiconcontainer).
+    #page :is(img.icon.itemicon, img.icon[src*="/t/"], img.icon[src*="/i/"]):not(.activityicon):not(.activityiconcontainer img) {
+        filter: invert(1) brightness(.92) !important;
+    }
+
+    // K3: collapse/expand arrows of grade categories (Gradebook setup) and similar icon buttons.
+    #region-main .btn-icon > :is(span, .icon) > .icon,
+    #region-main .btn-icon > .icon,
+    #region-main .toggle-category .icon {
+        color: rgba(255, 255, 255, .78) !important;
+    }
+    #region-main .btn-icon:hover .icon {
+        color: $moon-dark-accent !important;
+    }
+}

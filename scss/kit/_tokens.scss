@@ -17,6 +17,9 @@ $moon-muted: #74717f !default;                  // Secondary text.
 $moon-surface: #fff !default;                   // Cards, menus.
 $moon-surface-alt: #f8f7fb !default;            // Alternate section background.
 $moon-border: #e9e7ef !default;
+$moon-border-strong: #dddbe3 !default;         // Stronger borders (tables, inputs on tinted backgrounds).
+$moon-brand-text: darken($moon-brand, 8%) !default; // Brand colour for text on light backgrounds.
+$moon-surface-hover: mix(#fff, $moon-brand, 96%) !default; // Hovered rows and bars.
 $moon-success: #15803d !default;
 $moon-radius: 12px !default;
 $moon-radius-sm: 8px !default;
@@ -31,6 +34,11 @@ $moon-dark-border: rgba(255, 255, 255, .08) !default;
 $moon-dark-ink: rgba(255, 255, 255, .85) !default;
 $moon-dark-muted: rgba(255, 255, 255, .6) !default;
 $moon-dark-accent: $moon-accent !default;
+$moon-dark-accent-strong: mix(#fff, $moon-dark-accent, 50%) !default; // Links and active text in dark mode.
+$moon-dark-accent-soft: mix(#fff, $moon-dark-accent, 30%) !default;
+$moon-dark-accent-alt: mix(#fff, $moon-dark-accent, 15%) !default;
+$moon-dark-indicator: mix($moon-brand, $moon-dark-accent, 25%) !default; // Active tab underline, borders.
+$moon-dark-card-hover: lighten($moon-dark-card, 5%) !default;
 $moon-dark-success: #4ade80 !default;
 $moon-dark-shadow: 0 16px 40px rgba(0, 0, 0, .45) !default;
 
@@ -53,6 +61,7 @@ $moon-dark-shadow: 0 16px 40px rgba(0, 0, 0, .45) !default;
     --moon-dark-bg: #{$moon-dark-bg};
     --moon-dark-alt: #{$moon-dark-alt};
     --moon-dark-card: #{$moon-dark-card};
+    --moon-dark-card-hover: #{$moon-dark-card-hover};
     --moon-dark-footer: #{$moon-dark-footer};
 }
 

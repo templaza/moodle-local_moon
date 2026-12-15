@@ -1,0 +1,266 @@
+// Moon Kit – course card and course list.
+//
+// Card of template local_moon/course_card (data: \local_moon\output\course_card), used by the course
+// list of the Courses page (\local_moon\output\course_renderer) and by course grid elements.
+// Component variables below default to the kit tokens; a theme can override them in its tokens.
+
+$moon-course-card-radius: 10px !default;
+$moon-course-card-shadow: 0 6px 30px rgba(0, 0, 0, .06) !default;
+$moon-course-card-shadow-hover: 0 14px 40px rgba(0, 0, 0, .12) !default;
+$moon-course-card-by-color: $moon-muted !default;
+$moon-course-card-pill-border: $moon-border !default;
+$moon-course-card-pill-bg: $moon-surface-alt !default;
+$moon-course-card-foot-border: $moon-border !default;
+$moon-catbar-bg: $moon-surface-hover !default;
+$moon-catcount-bg: $moon-brand-soft !default;
+
+.moon-course-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px 20px 0;
+    border-radius: $moon-course-card-radius;
+    background-color: $moon-surface;
+    box-shadow: $moon-course-card-shadow;
+    transition: box-shadow .3s ease, transform .3s ease;
+
+    &:hover {
+        box-shadow: $moon-course-card-shadow-hover;
+        transform: translateY(-4px);
+    }
+}
+.moon-course-card__image {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 400 / 260;
+    border-radius: $moon-course-card-radius;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+}
+.moon-course-card:hover .moon-course-card__image img {
+    transform: scale(1.05);
+}
+.moon-course-card__body {
+    flex: 1 1 auto;
+    padding: 25px 10px 26px;
+}
+.moon-course-card__title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    a {
+        color: $moon-heading;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+        }
+    }
+}
+.moon-course-card__by {
+    margin: 0 0 19px;
+    color: $moon-course-card-by-color;
+    font-size: 15px;
+
+    span {
+        color: var(--bs-primary);
+        font-weight: 600;
+    }
+}
+.moon-course-card__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 18px;
+        border: 1px solid $moon-course-card-pill-border;
+        border-radius: 999px;
+        background-color: $moon-course-card-pill-bg;
+        color: $moon-ink;
+        font-size: 14px;
+    }
+    i {
+        font-size: 13px;
+    }
+}
+.moon-course-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 20px 30px;
+    border-top: 1px solid $moon-course-card-foot-border;
+}
+.moon-course-card__price {
+    color: $moon-ink;
+    font-size: 24px;
+    font-weight: 700;
+}
+.moon-course-card__btn {
+    display: inline-flex;
+    align-items: center;
+    height: 50px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background-color: $moon-brand-strong;
+    color: #fff !important;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    transition: background-color .25s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--bs-primary);
+    }
+}
+@media (max-width: 1199.98px) {
+    .moon-course-card__title { font-size: 20px; }
+    .moon-course-card__foot { padding: 16px 20px; }
+    .moon-course-card__btn { height: 44px; padding: 0 22px; font-size: 14px; }
+}
+html[data-bs-theme="dark"] {
+    .moon-course-card {
+        border: 1px solid rgba(255, 255, 255, .06);
+        background-color: var(--moon-dark-card);
+        box-shadow: none;
+    }
+    .moon-course-card__title a { color: #fff; }
+    .moon-course-card__by { color: rgba(255, 255, 255, .65); }
+    .moon-course-card__by span { color: $moon-dark-accent; }
+    .moon-course-card__pills li {
+        border-color: rgba(255, 255, 255, .1);
+        background-color: rgba(255, 255, 255, .05);
+        color: rgba(255, 255, 255, .85);
+    }
+    .moon-course-card__foot { border-top-color: rgba(255, 255, 255, .08); }
+    .moon-course-card__price { color: #fff; }
+    .moon-course-card__btn { background-color: var(--bs-primary); }
+    .moon-course-card__btn:hover,
+    .moon-course-card__btn:focus-visible { background-color: $moon-brand; }
+}
+
+// Category label, 2-line title, instructor avatar.
+.moon-course-card__cat {
+    margin: 0 0 6px;
+    color: var(--bs-primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.moon-course-card__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 20px;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.moon-course-card__by {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+.moon-course-card__avatar {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.moon-course-card--dimmed .moon-course-card__title a {
+    opacity: .6;
+}
+
+// Free courses: price in green.
+.moon-course-card__price--free {
+    color: $moon-success;
+}
+
+// Courses page: the card draws the box; the Moodle wrapper only sizes the column (3 / 2 / 1 columns,
+// see _moodle-ui.scss) and lets the card fill the row height.
+.course_category_tree .content .coursebox.moon-coursebox {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+
+    > .moon-course-card {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+html[data-bs-theme="dark"] .course_category_tree .content .coursebox.moon-coursebox {
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+// Category bars with the number of courses.
+.course_category_tree .category > .info > .categoryname {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px 15px 45px;
+    border: 1px solid $moon-border;
+    background-color: $moon-catbar-bg;
+    box-shadow: none;
+    font-size: 16px;
+}
+.moon-catcount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: $moon-catcount-bg;
+    color: $moon-brand;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+html[data-bs-theme="dark"] {
+    .moon-course-card__cat {
+        color: $moon-dark-accent;
+    }
+    .moon-course-card__price--free {
+        color: $moon-dark-success;
+    }
+    .course_category_tree .category > .info > .categoryname {
+        border-color: rgba(255, 255, 255, .08);
+        background-color: var(--moon-dark-card);
+        box-shadow: none;
+    }
+    .moon-catcount {
+        background-color: rgba($moon-dark-accent, .14);
+        color: $moon-dark-accent;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .moon-course-card__title {
+        font-size: 19px;
+    }
+}

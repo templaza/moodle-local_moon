@@ -3,3 +3,7 @@
 // Loaded after the Moon base styles by \local_moon\library\helper\scss::get_main_scss().
 // Components are added here step by step (Moodle UI, course card, blog, events...).
 @import "tokens";
+@import "moodle-ui";
+@import "course-card";
+@import "usermenu";
+@import "header";
