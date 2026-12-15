@@ -516,7 +516,7 @@ JS
         // BE9: "Other posts" heading and cards fade up one after another (Moon Kit motion engine).
         motion::init($page, [
             'groups' => [
-                ['.moon-blog-related .moon-related-head', 0, 0],
+                ['.moon-blog-others .moon-related-head', 0, 0],
                 ['.moon-blog-related-grid > *', 100, 3],
             ],
         ]);

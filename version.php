@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121501; // 2026-12-15: Moon Kit blog and events.
+$plugin->version   = 2026121502; // 2026-12-15: Moon Kit content elements.
 $plugin->requires  = 2023100900;
 $plugin->release   = '1.0.15';
 $plugin->maturity  = MATURITY_STABLE;

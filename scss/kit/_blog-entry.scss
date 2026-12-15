@@ -375,11 +375,11 @@ body.pagelayout-blogentry .moon-breadcrumb .breadcrumb {
 }
 
 // BE11: "Other Posts" – same header as "Other Events", list cards in a 3 / 2 / 1 column grid.
-.moon-blog-related .moon-related-head {
+.moon-blog-others .moon-related-head {
     margin-bottom: 30px;
 }
 // BF7: edit / delete stay on the entry itself and the blog list, not on the "Other Posts" cards.
-.moon-blog-related .moon-post-card-actions {
+.moon-blog-others .moon-post-card-actions {
     display: none;
 }
 .moon-blog-related-grid {

@@ -1,0 +1,366 @@
+// Moon Kit – content elements: contact info, contact map, logo strip, featured courses.
+//
+// Moon elements contact_info, contact_map, logo_strip and featured_courses (cards: _course-card.scss).
+// Also the grey map overlay shared with the event detail map (.moon-event-map).
+
+$moon-contact-ink: $moon-ink !default;
+$moon-contact-muted: $moon-muted !default;
+$moon-contact-line: $moon-border-strong !default;
+
+// =====================================================================
+// 31. CT2–CT6: Contact page (/local/moon/page.php?id=contact) following design 6.0
+//     Moon elements contact_info (+ Moon's contact_form), logo_strip and contact_map.
+// =====================================================================
+// Small pill label like the homepage heading-meta (white background because the section background is $moon-surface-alt).
+.moon-section-label {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 15px 5px;
+    border: 1px solid $moon-contact-line;
+    border-radius: 20px;
+    background-color: #fff;
+    color: $moon-contact-ink;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.moon-contact-block {
+    max-width: 480px;
+}
+.moon-contact-title {
+    margin: 0 0 20px;
+    color: $moon-contact-ink;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.moon-contact-desc {
+    margin-bottom: 36px;
+    color: $moon-contact-muted;
+    font-size: 16px;
+    line-height: 1.7;
+
+    p { margin: 0; }
+}
+.moon-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+.moon-contact-icon {
+    display: inline-flex;
+    flex: 0 0 60px;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 1px solid $moon-contact-line;
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--bs-primary);
+    font-size: 18px;
+}
+.moon-contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 6px;
+}
+.moon-contact-label {
+    color: $moon-contact-muted;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.moon-contact-value {
+    color: $moon-contact-ink;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: none;
+}
+a.moon-contact-value:hover,
+a.moon-contact-value:focus-visible {
+    color: var(--bs-primary);
+    text-decoration: underline;
+}
+.moon-contact-form {
+    &--card {
+        padding: 40px;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    }
+
+    .row {
+        --bs-gutter-x: 20px;
+        --bs-gutter-y: 20px;
+    }
+    .form-label {
+        margin-bottom: 8px;
+        color: $moon-contact-ink;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .form-control {
+        min-height: 50px;
+        padding: 12px 18px;
+        border: 1px solid $moon-contact-line;
+        border-radius: 6px;
+        background-color: #fff;
+        color: $moon-contact-ink;
+        font-size: 15px;
+
+        &::placeholder {
+            color: #9A97A3;
+            opacity: 1;
+        }
+        &:focus {
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), .12);
+        }
+        &.is-invalid {
+            border-color: var(--bs-danger);
+        }
+    }
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+    }
+    &__req {
+        color: inherit;
+    }
+    &__submit {
+        min-width: 160px;
+        min-height: 50px;
+        padding: 0 32px;
+        border: 0;
+        border-radius: 999px;
+        background-color: var(--bs-primary);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+
+        &:hover,
+        &:focus-visible {
+            background-color: #1f0a5c;
+        }
+        &[aria-busy="true"] {
+            opacity: .7;
+            cursor: progress;
+        }
+    }
+    // Bot trap field: moved off screen (not display:none because some bots skip hidden fields).
+    &__hp {
+        position: absolute !important;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    &__status:empty {
+        display: none;
+    }
+}
+
+// Partners: 24px uppercase title, 5 white cards 150px high.
+.moon-logos-title {
+    margin: 0 0 40px;
+    color: $moon-contact-ink;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-align: center;
+    text-transform: uppercase;
+}
+.moon-logos-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--moon-logos-count, 5), minmax(0, 1fr));
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.moon-logos__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(31, 30, 45, .06);
+    transition: box-shadow .25s ease, transform .25s ease;
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+    img {
+        max-width: 80%;
+        max-height: 70px;
+        object-fit: contain;
+        opacity: .85;
+        transition: opacity .25s ease;
+    }
+    &:hover {
+        box-shadow: 0 10px 24px rgba(31, 30, 45, .1);
+        transform: translateY(-3px);
+
+        img { opacity: 1; }
+    }
+}
+
+// Full-width map (no-container section, 700/500/360px high): grey tones, purple pin in the centre.
+.moon-map-embed {
+    position: relative;
+    height: 700px;
+    overflow: hidden;
+    background-color: #e9e7ee;
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+.moon-map-embed-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: var(--bs-primary);
+    font-size: 48px;
+    line-height: 1;
+    transform: translate(-50%, -92%);
+    filter: drop-shadow(0 3px 4px rgba(31, 30, 45, .3));
+    pointer-events: none;
+}
+
+// CT6: small screens.
+@media (max-width: 1199.98px) {
+    .moon-contact-title { font-size: 40px; }
+    .moon-logos-grid { gap: 24px; }
+}
+@media (max-width: 991.98px) {
+    .moon-contact-title { font-size: 36px; }
+    .moon-contact-block { max-width: none; }
+    .moon-logos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .moon-map-embed { height: 500px; }
+}
+@media (max-width: 767.98px) {
+    .moon-contact-title { font-size: 30px; }
+    .moon-contact-form--card { padding: 24px; }
+    .moon-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .moon-logos__item { height: 110px; }
+    .moon-map-embed { height: 360px; }
+}
+
+// CT6: dark mode.
+[data-bs-theme="dark"] {
+    .moon-section-label {
+        border-color: rgba(255, 255, 255, .15);
+        background-color: rgba(255, 255, 255, .1);
+        color: #fff;
+    }
+    .moon-contact-title,
+    .moon-contact-value,
+    .moon-logos-title,
+    .moon-contact-form .form-label {
+        color: #fff;
+    }
+    .moon-contact-desc,
+    .moon-contact-label {
+        color: rgba(255, 255, 255, .72);
+    }
+    a.moon-contact-value:hover { color: $moon-accent; }
+    .moon-contact-icon {
+        border-color: rgba(255, 255, 255, .12);
+        background-color: $moon-dark-card;
+        color: $moon-accent;
+    }
+    .moon-contact-form--card,
+    .moon-logos__item {
+        background-color: $moon-dark-card;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+    }
+    // Black logos: inverted to white on dark cards.
+    .moon-logos__item img {
+        filter: invert(1);
+    }
+    .moon-map-embed-pin { color: $moon-accent; }
+}
+
+// =====================================================================
+// 35. HP4 + HP13: featured courses grid.
+// =====================================================================
+// HP4 + HP13: featured course grid (featured_courses element). Card styles: Moon Kit
+// (local/moon/scss/kit/_course-card.scss).
+.moon-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+}
+@media (max-width: 1199.98px) {
+    .moon-course-grid { gap: 30px; }
+}
+@media (max-width: 991.98px) {
+    .moon-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .moon-course-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+// =====================================================================
+// 38. HC1b: grey map (contact map and event map).
+// =====================================================================
+// HC1b: grey map without a filter on the iframe. The Google map is a cross-origin iframe; in Edge/Chrome
+// (clearly visible in DevTools Responsive mode) a filter on this kind of iframe makes the map render at the wrong scale,
+// covering only 1/4 of the frame at the top left. The grey (and the inversion on dark) comes from a blend overlay above the map.
+.moon-map-embed,
+.moon-event-map {
+    isolation: isolate;
+
+    // White "saturation" layer: takes the overlay's zero saturation and keeps the map's lightness → grey map.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-color: #fff;
+        mix-blend-mode: saturation;
+        pointer-events: none;
+    }
+}
+.moon-map-embed-pin,
+.moon-event-map-pin {
+    z-index: 2;
+}
+html[data-bs-theme="dark"] {
+    // Dark background: invert the map colours with a "difference" layer (instead of filter invert()).
+    .moon-map-embed::after,
+    .moon-event-map::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-color: #e6e6e6;
+        mix-blend-mode: difference;
+        pointer-events: none;
+    }
+}

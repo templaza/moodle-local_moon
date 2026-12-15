@@ -177,7 +177,7 @@ $moon-event-line: $moon-border !default;
 }
 
 // EV7: pagination (like the Blog page), empty state, management link for administrators.
-.moon-events {
+.moon-events-list {
     > nav.pagination {
         justify-content: center;
         width: 100%;
@@ -282,12 +282,12 @@ $moon-event-line: $moon-border !default;
             background-color: #6a3fe0;
         }
     }
-    .moon-events > nav.pagination .page-link {
+    .moon-events-list > nav.pagination .page-link {
         border-color: rgba(255, 255, 255, .14);
         background-color: $moon-dark-card;
         color: rgba(255, 255, 255, .86);
     }
-    .moon-events > nav.pagination .page-item.active .page-link {
+    .moon-events-list > nav.pagination .page-item.active .page-link {
         border-color: #4a1bb8;
         background-color: #4a1bb8;
         color: #fff;
@@ -570,7 +570,7 @@ $moon-event-line: $moon-border !default;
 }
 
 // ED9 + ED12A: "Other Events" – left-aligned header (label + title), "View all events" link on the right.
-.moon-event-related {
+.moon-event-others {
     margin-top: 60px;
 }
 .moon-related-head {
@@ -636,7 +636,7 @@ $moon-event-line: $moon-border !default;
     .moon-event-detail-title { font-size: 24px; }
     .moon-event-detail-text ul { columns: 1; }
     .moon-event-detail-meta { gap: 6px 18px; }
-    .moon-event-related { margin-top: 50px; }
+    .moon-event-others { margin-top: 50px; }
     .moon-related-head { flex-direction: column; align-items: flex-start; }
     .moon-related-title { font-size: 30px; }
 }
