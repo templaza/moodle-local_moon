@@ -47,6 +47,9 @@ Moon Framework is a Moodle LMS-focused version of the [Astroid Framework](https:
 ## Links
 * [Official Website](https://moonframe.work)
 * [Documentation](https://docs.moonframe.work)
+* [Moon Kit for theme developers](https://docs.moonframe.work/category/moon-kit-theme-developers) (design tokens, shared styles, renderers, page features, motion, widgets)
+
+The documentation lives in [templaza/moon-document](https://github.com/templaza/moon-document).
 
 ## Browser Support
 | ![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png)|![Firefox](https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png)|![Edge](https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png)|![Safari](https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png)|
