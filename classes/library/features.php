@@ -16,6 +16,8 @@
 
 namespace local_moon\library;
 
+use context_system;
+use html_writer;
 use moodle_page;
 use moodle_url;
 
@@ -51,12 +53,18 @@ class features {
     const SIGNIN_LABEL = 'signin_label';
     /** Below 992px the light/dark switch moves to the end of the mobile menu. */
     const COLORMODE_IN_DRAWER = 'colormode_in_drawer';
+    /** Blog list: 9 entries per page (3 x 3 grid) unless the user chose a page size. */
+    const BLOG_PAGE_SIZE = 'blog_page_size';
+    /** Blog entry page: "blogentry" layout, site blog breadcrumb, share tags and card motion. */
+    const BLOG_ENTRY = 'blog_entry';
+    /** Event detail page (/local/moon/event.php): highlight the menu item of the Events page. */
+    const EVENT_DETAIL_MENU = 'event_detail_menu';
 
     /** All features. */
     const ALL = [
         self::BOOST_LOADER, self::ADMIN_LAYOUT, self::SECTION_SECONDARY_NAV, self::EDITMODE_IN_HEADER,
         self::USERMENU_EMAIL, self::MOREMENU_ACTIVE_FIX, self::MOREMENU_RELAYOUT, self::SIGNIN_LABEL,
-        self::COLORMODE_IN_DRAWER,
+        self::COLORMODE_IN_DRAWER, self::BLOG_PAGE_SIZE, self::BLOG_ENTRY, self::EVENT_DETAIL_MENU,
     ];
 
     /**
@@ -76,6 +84,9 @@ class features {
             self::MOREMENU_RELAYOUT => 'moremenu_relayout',
             self::SIGNIN_LABEL => 'signin_label',
             self::COLORMODE_IN_DRAWER => 'colormode_in_drawer',
+            self::BLOG_PAGE_SIZE => 'blog_page_size',
+            self::BLOG_ENTRY => 'blog_entry',
+            self::EVENT_DETAIL_MENU => 'event_detail_menu',
         ];
         foreach ($map as $feature => $method) {
             if (in_array($feature, $features, true)) {
@@ -452,5 +463,184 @@ JS
 })();
 JS
         , true);
+    }
+
+    /**
+     * BL6. Blog list page: 9 entries per page by default (3 x 3 grid) instead of core's 10.
+     * Only set for the session when the user has not chosen a page size; never written to the database.
+     *
+     * @param moodle_page $page
+     */
+    public static function blog_page_size(moodle_page $page) {
+        global $USER;
+        if (strpos((string) $page->pagetype, 'blog-index') !== 0 || empty($USER)) {
+            return;
+        }
+        get_user_preferences(); // Preload preferences so the temporary value is not overwritten.
+        if (!isset($USER->preference['blogpagesize'])) {
+            $USER->preference['blogpagesize'] = 9;
+        }
+    }
+
+    /**
+     * BE1 + BE2. Blog entry page (/blog/index.php?entryid=…): Moon "blogentry" layout and the site blog breadcrumb.
+     *
+     * Core shows one entry with the "standard" layout and the author's navigation path (Users › author › Blog entries).
+     * The design uses its own layout and the site blog path: Home / Site pages / Site blogs / Blog entries. page_init runs
+     * inside $OUTPUT->header() before the layout file is chosen and before the breadcrumb is built, so both can be set here.
+     *
+     * @param moodle_page $page
+     */
+    public static function blog_entry(moodle_page $page): void {
+        $entryid = optional_param('entryid', 0, PARAM_INT);
+        if ($page->pagetype !== 'blog-index' || !$entryid) {
+            return;
+        }
+        if (optional_param('action', '', PARAM_ALPHA) !== '') {
+            return;
+        }
+        if (array_key_exists('blogentry', $page->theme->layouts)) {
+            $page->set_pagelayout('blogentry');
+        }
+        self::blog_entry_share_tags($entryid);
+
+        $siteblog = $page->navigation->find('siteblog', null);
+        if ($siteblog) {
+            $active = $page->navigation->find_active_node();
+            if ($active) {
+                $active->make_inactive();
+            }
+            $siteblog->make_active();
+        }
+
+        // BE9: "Other posts" heading and cards fade up one after another (Moon Kit motion engine).
+        motion::init($page, [
+            'groups' => [
+                ['.moon-blog-related .moon-related-head', 0, 0],
+                ['.moon-blog-related-grid > *', 100, 3],
+            ],
+        ]);
+    }
+
+    /**
+     * BF8. Open Graph / X card tags for the blog entry page, so a shared link shows the title, an excerpt and the picture.
+     *
+     * page_init runs before the page head is printed, so the tags are added to $CFG->additionalhtmlhead for this request
+     * only (nothing is saved). The page itself is only shown to users who may read the entry.
+     *
+     * @param int $entryid
+     */
+    protected static function blog_entry_share_tags(int $entryid): void {
+        global $CFG, $DB;
+        $entry = $DB->get_record('post', ['id' => $entryid, 'module' => 'blog'], 'id, subject, summary');
+        if (!$entry) {
+            return;
+        }
+        $context = context_system::instance();
+        $title = format_string($entry->subject, true, ['context' => $context]);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string) $entry->summary), ENT_QUOTES, 'UTF-8')));
+        $tags = [
+            'og:type' => 'article',
+            'og:title' => $title,
+            'og:description' => shorten_text($text, 200),
+            'og:url' => (new moodle_url('/blog/index.php', ['entryid' => $entry->id]))->out(false),
+            'og:site_name' => format_string(get_site()->fullname, true, ['context' => $context]),
+        ];
+        $image = self::blog_image_url((int) $entry->id);
+        if ($image) {
+            $tags['og:image'] = $image;
+        }
+        $html = '';
+        foreach ($tags as $property => $content) {
+            $html .= html_writer::empty_tag('meta', ['property' => $property, 'content' => $content]) . "\n";
+        }
+        $card = $image ? 'summary_large_image' : 'summary';
+        $html .= html_writer::empty_tag('meta', ['name' => 'twitter:card', 'content' => $card]) . "\n";
+        $html .= html_writer::empty_tag('meta', ['name' => 'description', 'content' => shorten_text($text, 160)]) . "\n";
+        $CFG->additionalhtmlhead = ($CFG->additionalhtmlhead ?? '') . $html;
+    }
+
+    /**
+     * URL of the first image attached to a blog entry, if any.
+     *
+     * @param int $blogid
+     * @return string|null
+     */
+    protected static function blog_image_url(int $blogid): ?string {
+        $context = context_system::instance();
+        $fs = get_file_storage();
+
+        $files = $fs->get_area_files(
+            $context->id,
+            'blog',
+            'attachment',
+            $blogid,
+            'filename',
+            false
+        );
+
+        if (empty($files)) {
+            return null;
+        }
+
+        foreach ($files as $file) {
+            if ($file->is_valid_image()) {
+                return moodle_url::make_pluginfile_url(
+                    $file->get_contextid(),
+                    $file->get_component(),
+                    $file->get_filearea(),
+                    $file->get_itemid(),
+                    $file->get_filepath(),
+                    $file->get_filename()
+                )->out(false);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * ED19. Event detail page (/local/moon/event.php): highlight the "Event" item of the primary menu.
+     *
+     * The "Events" item sits in the "Event" dropdown and core only highlights an exact URL match
+     * (/local/moon/page.php?id=events), so on the detail page nothing matches and core highlights "Home".
+     * Mark "Events" as the current page (desktop menu + mobile menu) and remove the "Home" highlight;
+     * moremenu_active_fix() then highlights the "Event" toggle that contains it.
+     *
+     * @param moodle_page $page
+     */
+    public static function event_detail_menu(moodle_page $page): void {
+        if ($page->pagetype !== 'local-moon-event') {
+            return;
+        }
+        $page->requires->js_amd_inline(<<<'JS'
+    (function() {
+        var mark = function() {
+            var items = document.querySelectorAll('a[href*="/local/moon/page.php?id=events"]');
+            if (!items.length) {
+                return;
+            }
+            document.querySelectorAll('nav.moremenu .nav-link.active, .drawer-primary .list-group-item.active, ' +
+                '#theme_boost-drawers-primary .list-group-item.active').forEach(function(a) {
+                if (a.getAttribute('href') && a.getAttribute('href').indexOf('page.php?id=events') === -1) {
+                    a.classList.remove('active');
+                    a.removeAttribute('aria-current');
+                }
+            });
+            items.forEach(function(a) {
+                if (a.closest('nav.moremenu, .drawer-primary, #theme_boost-drawers-primary')) {
+                    a.classList.add('active');
+                    a.setAttribute('aria-current', 'true');
+                }
+            });
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', mark);
+        } else {
+            mark();
+        }
+    })();
+    JS
+        );
     }
 }

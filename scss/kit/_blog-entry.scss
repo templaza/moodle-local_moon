@@ -1,0 +1,541 @@
+// Moon Kit – blog entry page (/blog/index.php?entryid=…).
+//
+// Template local_moon/blog_entry (entry card, tags, share links, comments) and the "Other posts" section
+// (Moon element blog_related). Uses the .moon-share / .moon-related-head styles of _events.scss.
+
+// =====================================================================
+// 40. BE1–BE11: Blog entry page (/blog/index.php?entryid=…) following design 5.2 Single Blog.
+//     Moon "blogentry" layout: banner | entry card + comments (Moodle main content) | other posts
+//     (Moon element blog_related). Markup: local_moon/blog_entry and local_moon/blog_related.
+//     BG2: the content uses the standard container, aligned with the header and footer.
+// =====================================================================
+// BE2: the banner shows the entry title, so the breadcrumb stops at "Blog entries" (Home / Site pages /
+// Site blogs / Blog entries) and is shown in full on wide screens (no "…" shortening, see C8).
+body.pagelayout-blogentry .moon-breadcrumb .breadcrumb {
+    > .breadcrumb-item:last-child {
+        display: none !important;
+    }
+}
+@media (min-width: 768px) {
+    body.pagelayout-blogentry .moon-breadcrumb .breadcrumb:has(> .breadcrumb-item:nth-child(5)) {
+        > .breadcrumb-item:not(:first-child):not(:last-child) {
+            display: flex;
+        }
+        > .breadcrumb-item:first-child::after {
+            content: none;
+        }
+    }
+}
+
+// The list page turns the main region into a card grid (BL4); the entry page has one full-width card.
+#page-blog-index.pagelayout-blogentry div[role="main"] {
+    display: block;
+    margin: 0;
+
+    > .moon-blog-entry,
+    > .moon-blog-comments {
+        width: auto;
+        max-width: none;
+        margin-top: 0;
+        padding: 20px 20px 30px;
+    }
+    > .moon-blog-comments {
+        margin-top: 30px;
+        padding: 30px 40px;
+    }
+    // BF1 + BH1: "Add a new entry" (users who may blog) right-aligned with the entry card, 20px above it.
+    > .addbloglink {
+        margin: 0 0 20px;
+        padding-right: 0;
+        padding-left: 0;
+    }
+    // _blog.scss hides the comment area of the old entry markup; the comments card shows it again.
+    .moon-blog-comments .mdl-left {
+        display: block;
+    }
+}
+
+// BE3: entry card – picture 20px from the card edge, text 40px from the card edge.
+.moon-blog-entry {
+    padding: 20px 20px 30px;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+    color: $moon-event-muted;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+}
+.moon-blog-entry__media {
+    position: relative;
+    margin-bottom: 40px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.moon-blog-entry__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1360 / 700;
+    object-fit: cover;
+}
+.moon-blog-entry__body {
+    padding: 0 20px;
+}
+
+// BE7: icon edit / delete buttons (same style as the list cards, BL5).
+.moon-blog-entry__actions {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+
+    &--inline {
+        position: static;
+        margin-left: auto;
+    }
+}
+.moon-blog-entry__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, .94);
+    color: $moon-event-ink;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    text-decoration: none !important;
+    transition: background-color .15s ease, color .15s ease;
+
+    .icon {
+        width: auto;
+        height: auto;
+        margin: 0;
+        font-size: 15px;
+    }
+    &:hover,
+    &:focus-visible {
+        background-color: var(--bs-primary);
+        color: #fff;
+    }
+    &--delete:hover,
+    &--delete:focus-visible {
+        background-color: #c0392b;
+    }
+}
+
+// BE4: date label, title and the rule below it.
+.moon-blog-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    .moon-post-card-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 14px;
+        border: 1px solid #dcdae0;
+        border-radius: 999px;
+        background-color: $moon-surface-alt;
+        color: $moon-event-ink;
+        font-size: 14px;
+        line-height: 1.5;
+
+        .icon,
+        .fa-clock {
+            width: auto;
+            height: auto;
+            margin: 0;
+            font-size: 12px;
+        }
+    }
+}
+// BF4: author (28px picture + "by Name") after the date and reading time.
+.moon-blog-entry__author {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $moon-event-muted;
+    font-size: 14px;
+    line-height: 1.5;
+
+    .moon-blog-entry__avatar {
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    a {
+        color: $moon-event-ink;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+            text-decoration: underline;
+        }
+    }
+}
+.moon-blog-entry__audience {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: rgba(var(--bs-primary-rgb), .08);
+    color: var(--bs-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.moon-blog-entry__title {
+    margin: 0 0 33px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid $moon-event-line;
+    color: $moon-event-ink;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+// BE5: entry text – 22px subheadings, 16px paragraphs, 1.7 line height, rounded pictures.
+.moon-blog-entry__content {
+    overflow-wrap: anywhere;
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        margin: 25px 0 16px;
+        color: $moon-event-ink;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+    :is(h1, h2) {
+        font-size: 26px;
+    }
+    // The editor's large / medium / small headings (h3 / h4 / h5) all look like the design's subheadings.
+    :is(h3, h4, h5) {
+        font-size: 22px;
+    }
+    h6 {
+        font-size: 18px;
+    }
+    p,
+    ul,
+    ol,
+    blockquote,
+    figure,
+    table {
+        margin: 0 0 20px;
+        line-height: 1.7;
+    }
+    :is(ul, ol) {
+        padding-left: 22px;
+    }
+    li {
+        margin-bottom: 8px;
+    }
+    a {
+        color: var(--bs-primary);
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+    }
+    blockquote {
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid var(--bs-primary);
+        color: $moon-event-ink;
+        font-size: 18px;
+        font-style: italic;
+    }
+    // The first heading starts right below the rule; nothing adds space at the end.
+    .no-overflow > :first-child,
+    .no-overflow > .text_to_html > :first-child,
+    > :first-child {
+        margin-top: 0;
+    }
+    .no-overflow > :last-child,
+    .no-overflow > .text_to_html > :last-child,
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+.moon-blog-entry__external,
+.moon-blog-entry__files,
+.moon-blog-entry__associations {
+    margin: 24px 0 0;
+}
+.moon-blog-entry__files {
+    padding: 0;
+    list-style: none;
+
+    a {
+        color: var(--bs-primary);
+    }
+}
+
+// BE6: rule, then "Tag: …" on the left and "Share:" with 4 round buttons on the right.
+.moon-blog-entry__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 30px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid $moon-event-line;
+}
+.moon-blog-entry__label {
+    color: $moon-event-ink;
+    font-size: 16px;
+    font-weight: 600;
+}
+.moon-blog-entry__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    li:not(:last-child)::after {
+        content: ",";
+        margin-right: .3em;
+    }
+    a {
+        color: $moon-event-muted;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary);
+            text-decoration: underline;
+        }
+    }
+}
+.moon-blog-entry__share.moon-share {
+    margin: 0 0 0 auto;
+
+    a {
+        width: 48px;
+        height: 48px;
+        font-size: 15px;
+    }
+}
+
+// BE8: comments in their own card below the entry.
+.moon-blog-comments {
+    margin-top: 30px;
+    padding: 30px 40px;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+    text-align: left;
+
+    .comment-ctrl {
+        margin: 0;
+    }
+    .comment-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: $moon-event-ink;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:focus:not(:focus-visible) {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    .comment-area {
+        margin-top: 16px;
+    }
+    textarea {
+        width: 100%;
+        min-height: 110px;
+        padding: 12px 16px;
+        border: 1px solid $moon-border-strong;
+        border-radius: 10px;
+    }
+    .comment-list li {
+        padding: 16px 0;
+        border-bottom: 1px solid $moon-event-line;
+    }
+}
+
+// BE11: "Other Posts" – same header as "Other Events", list cards in a 3 / 2 / 1 column grid.
+.moon-blog-related .moon-related-head {
+    margin-bottom: 30px;
+}
+// BF7: edit / delete stay on the entry itself and the blog list, not on the "Other Posts" cards.
+.moon-blog-related .moon-post-card-actions {
+    display: none;
+}
+.moon-blog-related-grid {
+    --bs-gutter-x: 30px;
+    --bs-gutter-y: 30px;
+
+    // LX1: on phones the column padding is only 12px, so a 30px gutter (-15px margins)
+    // pushed the grid 3px past the screen edge. Match the 24px Moon gutter below 576px.
+    @media (max-width: 575.98px) {
+        --bs-gutter-x: 24px;
+    }
+
+    > [class*="col-"] {
+        display: flex;
+    }
+}
+
+// BE9: entry card and other posts fade up (section 39 keyframes); off with reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+    .moon-blog-entry {
+        animation: moon-fade-up .7s cubic-bezier(.2, .7, .2, 1) both;
+    }
+}
+
+// BE9: tablets and phones.
+@media (max-width: 991.98px) {
+    .moon-blog-entry__title {
+        font-size: 30px;
+    }
+}
+@media (max-width: 767.98px) {
+    .moon-blog-entry {
+        padding: 12px 12px 24px;
+        font-size: 15px;
+    }
+    .moon-blog-entry__media {
+        margin-bottom: 24px;
+    }
+    .moon-blog-entry__image {
+        aspect-ratio: 16 / 10;
+    }
+    .moon-blog-entry__body {
+        padding: 0 8px;
+    }
+    .moon-blog-entry__title {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        font-size: 24px;
+    }
+    .moon-blog-entry__content :is(h3, h4, h5) {
+        font-size: 20px;
+    }
+    .moon-blog-entry__foot {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 30px;
+        padding-top: 24px;
+    }
+    .moon-blog-entry__share.moon-share {
+        margin-left: 0;
+
+        a {
+            width: 42px;
+            height: 42px;
+        }
+    }
+    .moon-blog-comments {
+        padding: 20px;
+    }
+    #page-blog-index.pagelayout-blogentry div[role="main"] {
+        > .moon-blog-entry {
+            padding: 12px 12px 24px;
+        }
+        > .moon-blog-comments {
+            padding: 20px;
+        }
+    }
+}
+
+// BG1: "Add a new entry" (blog list and entry pages) in dark mode: main purple instead of the dark purple
+// $moon-brand-strong that almost disappears into the page background.
+html[data-bs-theme="dark"] #page-blog-index div[role="main"] .addbloglink a {
+    background-color: $moon-brand !important;
+    color: #fff !important;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $moon-brand-hover !important;
+        color: #fff !important;
+    }
+}
+
+// BE9: dark mode ("Midnight purple" palette, section 36).
+html[data-bs-theme="dark"] {
+    .moon-blog-entry,
+    .moon-blog-comments {
+        border: 1px solid rgba(255, 255, 255, .08);
+        background-color: $moon-dark-card;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+        color: rgba(255, 255, 255, .72);
+    }
+    .moon-blog-entry__title,
+    .moon-blog-entry__label,
+    .moon-blog-entry__content :is(h1, h2, h3, h4, h5, h6),
+    .moon-blog-entry__content blockquote,
+    .moon-blog-comments .comment-link {
+        color: rgba(255, 255, 255, .92);
+    }
+    .moon-blog-entry__title,
+    .moon-blog-entry__foot,
+    .moon-blog-comments .comment-list li {
+        border-color: rgba(255, 255, 255, .1);
+    }
+    .moon-blog-entry__meta .moon-post-card-date {
+        border-color: rgba(255, 255, 255, .14);
+        background-color: rgba(255, 255, 255, .06);
+        color: rgba(255, 255, 255, .78);
+    }
+    .moon-blog-entry__author {
+        color: rgba(255, 255, 255, .65);
+
+        a {
+            color: rgba(255, 255, 255, .92);
+
+            &:hover,
+            &:focus-visible {
+                color: $moon-accent;
+            }
+        }
+    }
+    .moon-blog-entry__audience {
+        background-color: rgba(201, 184, 255, .12);
+        color: $moon-accent;
+    }
+    .moon-blog-entry__content a,
+    .moon-blog-entry__files a {
+        color: $moon-accent;
+    }
+    .moon-blog-entry__content blockquote {
+        border-left-color: $moon-accent;
+    }
+    .moon-blog-entry__tags a {
+        color: rgba(255, 255, 255, .72);
+
+        &:hover,
+        &:focus-visible {
+            color: $moon-accent;
+        }
+    }
+    .moon-blog-entry__action {
+        background-color: rgba(30, 30, 34, .88);
+        color: rgba(255, 255, 255, .9);
+    }
+    .moon-blog-comments textarea {
+        border-color: rgba(255, 255, 255, .14);
+        background-color: rgba(255, 255, 255, .04);
+        color: rgba(255, 255, 255, .9);
+    }
+}

@@ -1,0 +1,76 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/event_sidebar
+
+    Event detail page – right column (Moon element event_sidebar): map, countdown, Join button,
+    venue, time, seats, phone.
+
+    Example context (json):
+    {
+        "id": 1, "hasmap": true, "mapembed": "https://maps.google.com/maps?q=Berlin&output=embed", "maplink": "#",
+        "location": "93047 Regensburg, Germany", "timestart": 1830000000, "timeend": 1830010000,
+        "joinurl": "#", "daterange": "Tuesday, 18 July 2028 16:58 - Thursday, 21 December 2028 16:58",
+        "seatstext": "We arrange 850 seats", "phone": "1-700-345-6789", "phonehref": "17003456789",
+        "strings": {"countdown": "This Event Will Be Started In", "countdown_value": "{d} Days", "ongoing": "Now",
+            "ended": "Ended", "join": "Join event", "map": "Open map", "days": "Days", "hours": "Hours",
+            "minutes": "Minutes", "seconds": "Seconds"}
+    }
+}}
+<aside class="moon-event-side" id="moon-event-side-{{id}}">
+    {{#hasmap}}
+    <div class="moon-event-map">
+        <iframe src="{{mapembed}}" title="{{strings.map}}: {{location}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+        <span class="moon-event-map-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+        <a class="moon-event-map-link" href="{{maplink}}" target="_blank" rel="noopener noreferrer"><span class="visually-hidden">{{strings.map}}: {{location}}</span></a>
+    </div>
+    {{/hasmap}}
+    <div class="moon-event-side-body">
+        <h3 class="moon-event-countdown-title" data-region="countdown-title">{{strings.countdown}}</h3>
+        <p class="moon-event-countdown" data-region="countdown" data-start="{{timestart}}" data-end="{{timeend}}" aria-live="off">&nbsp;</p>
+        <a class="moon-event-join" href="{{joinurl}}">{{strings.join}}</a>
+        <ul class="moon-event-facts">
+            {{#location}}<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{location}}</span></li>{{/location}}
+            <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>{{daterange}}</span></li>
+            {{#seatstext}}<li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>{{seatstext}}</span></li>{{/seatstext}}
+            {{#phone}}<li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:{{phonehref}}">{{phone}}</a></li>{{/phone}}
+        </ul>
+    </div>
+</aside>
+{{#js}}
+(function() {
+    var root = document.getElementById('moon-event-side-{{id}}');
+    if (!root) { return; }
+    var out = root.querySelector('[data-region="countdown"]');
+    var title = root.querySelector('[data-region="countdown-title"]');
+    var start = parseInt(out.getAttribute('data-start'), 10) * 1000;
+    var end = parseInt(out.getAttribute('data-end'), 10) * 1000;
+    var tpl = {{#quote}}{{strings.countdown_value}}{{/quote}};
+    var tick = function() {
+        var now = Date.now();
+        if (now >= end) { title.textContent = {{#quote}}{{strings.ended}}{{/quote}}; out.textContent = ''; return false; }
+        if (now >= start) { title.textContent = {{#quote}}{{strings.ongoing}}{{/quote}}; out.textContent = ''; return true; }
+        var s = Math.floor((start - now) / 1000);
+        var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+        out.textContent = tpl.replace('{d}', d).replace('{h}', h).replace('{m}', m).replace('{s}', s % 60);
+        return true;
+    };
+    if (tick()) {
+        var timer = setInterval(function() { if (!tick()) { clearInterval(timer); } }, 1000);
+    }
+})();
+{{/js}}

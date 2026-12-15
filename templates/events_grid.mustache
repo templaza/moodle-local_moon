@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/events_grid
+
+    Events grid of the Events page (Moon element events).
+
+    Example context (json):
+    {
+        "hasitems": true,
+        "items": [{
+            "id": 1, "name": "Networking Skills: Connect and Collaborate", "url": "#",
+            "hasimage": true, "image": "https://example.com/a.jpg",
+            "location": "93047 Regensburg, Germany",
+            "date": "Tuesday, 18 July 2028 16:58 - Thursday, 21 December 2028 16:58",
+            "datetime": "2028-07-18T16:58:00+00:00",
+            "seats": "We arrange 850 seats", "phone": "1-700-345-6789", "phonehref": "17003456789",
+            "buttontext": "Read more", "buttonlabel": "Read more: Networking Skills"
+        }],
+        "pagingbar": "",
+        "empty": "There are no upcoming events.",
+        "canmanage": true, "manageurl": "#", "managetext": "Manage events"
+    }
+}}
+<div class="moon-events">
+    {{#hasitems}}
+    <div class="moon-events-grid">
+        {{#items}}
+        {{> local_moon/events_card }}
+        {{/items}}
+    </div>
+    {{{pagingbar}}}
+    {{/hasitems}}
+    {{^hasitems}}
+    <p class="moon-events-empty">{{empty}}</p>
+    {{/hasitems}}
+    {{#canmanage}}
+    <p class="moon-events-manage"><a href="{{manageurl}}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> {{managetext}}</a></p>
+    {{/canmanage}}
+</div>

@@ -1,0 +1,109 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/blog_entry
+
+    Blog entry page (BE3–BE8, BF4): picture, date + reading time + author, title, content, tags + share, then the comments in their own card.
+
+    Example context (json):
+    {
+        "id": 1, "state": "public", "title": "The Future of Online Learning", "imageurl": "",
+        "date": "October 7, 2026", "datetime": "2026-10-07T09:00:00+07:00", "calendaricon": "", "audience": "",
+        "readtime": "3 min read", "authorname": "Jenny Vu", "authorurl": "#", "authorpicture": "",
+        "externalblogtext": "", "content": "<p>Text</p>", "externallink": "", "files": [], "hasfiles": false,
+        "associations": "", "unassociated": "", "tags": [{"name": "School", "url": "#"}], "hastags": true,
+        "share": [{"icon": "fa-brands fa-facebook-f", "label": "Facebook", "url": "#", "external": false}],
+        "actions": [], "hasactions": false, "comments": "",
+        "strings": {"tags": "Tag:", "share": "Share:", "linktooriginal": "Original blog entry",
+            "attachments": "Files", "comments": "Comments", "by": "by"}
+    }
+}}
+<article class="moon-blog-entry moon-blog-entry--{{state}}" id="b{{id}}">
+    {{#imageurl}}
+    <div class="moon-blog-entry__media">
+        <img class="moon-blog-entry__image" src="{{imageurl}}" alt="">
+        {{#hasactions}}
+        <div class="moon-blog-entry__actions">
+            {{#actions}}
+            <a class="moon-blog-entry__action{{#delete}} moon-blog-entry__action--delete{{/delete}}" href="{{url}}" title="{{label}}" aria-label="{{label}}">{{{icon}}}</a>
+            {{/actions}}
+        </div>
+        {{/hasactions}}
+    </div>
+    {{/imageurl}}
+    <div class="moon-blog-entry__body">
+        <div class="moon-blog-entry__meta">
+            <span class="moon-post-card-date">{{{calendaricon}}}<time datetime="{{datetime}}">{{date}}</time></span>
+            <span class="moon-post-card-date moon-blog-entry__readtime"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{readtime}}</span>
+            <span class="moon-blog-entry__author">
+                {{{authorpicture}}}
+                <span>{{strings.by}} {{#authorurl}}<a href="{{authorurl}}">{{authorname}}</a>{{/authorurl}}{{^authorurl}}{{authorname}}{{/authorurl}}</span>
+            </span>
+            {{#audience}}<span class="moon-blog-entry__audience">{{audience}}</span>{{/audience}}
+            {{^imageurl}}
+            {{#hasactions}}
+            <span class="moon-blog-entry__actions moon-blog-entry__actions--inline">
+                {{#actions}}
+                <a class="moon-blog-entry__action{{#delete}} moon-blog-entry__action--delete{{/delete}}" href="{{url}}" title="{{label}}" aria-label="{{label}}">{{{icon}}}</a>
+                {{/actions}}
+            </span>
+            {{/hasactions}}
+            {{/imageurl}}
+        </div>
+        <h1 class="moon-blog-entry__title">{{{title}}}</h1>
+        {{#externalblogtext}}<div class="externalblog">{{{externalblogtext}}}</div>{{/externalblogtext}}
+
+        <div class="moon-blog-entry__content">{{{content}}}</div>
+
+        {{#externallink}}
+        <p class="moon-blog-entry__external"><a href="{{externallink}}">{{strings.linktooriginal}}</a></p>
+        {{/externallink}}
+        {{#hasfiles}}
+        <ul class="moon-blog-entry__files" aria-label="{{strings.attachments}}">
+            {{#files}}
+            <li><a href="{{url}}"><i class="fa-regular fa-file" aria-hidden="true"></i> {{name}}</a></li>
+            {{/files}}
+        </ul>
+        {{/hasfiles}}
+        {{#associations}}<div class="moon-blog-entry__associations">{{{associations}}}</div>{{/associations}}
+        {{#unassociated}}<div class="noticebox">{{unassociated}}</div>{{/unassociated}}
+
+        <div class="moon-blog-entry__foot">
+            {{#hastags}}
+            <div class="moon-blog-entry__tags">
+                <span class="moon-blog-entry__label">{{strings.tags}}</span>
+                <ul>
+                    {{#tags}}<li><a href="{{url}}">{{name}}</a></li>{{/tags}}
+                </ul>
+            </div>
+            {{/hastags}}
+            <div class="moon-blog-entry__share moon-share">
+                <span class="moon-blog-entry__label">{{strings.share}}</span>
+                <ul>
+                    {{#share}}
+                    <li><a href="{{url}}" {{#external}}target="_blank" rel="noopener noreferrer"{{/external}} aria-label="{{label}}"><i class="{{icon}}" aria-hidden="true"></i></a></li>
+                    {{/share}}
+                </ul>
+            </div>
+        </div>
+    </div>
+</article>
+{{#comments}}
+<section class="moon-blog-comments" aria-label="{{strings.comments}}">
+    {{{comments}}}
+</section>
+{{/comments}}
