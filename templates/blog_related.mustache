@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/blog_related
+
+    Blog entry page – "Other posts" (Moon element blog_related, BE11). The cards are the blog list cards.
+
+    Example context (json):
+    {
+        "cards": "", "listurl": "#", "strings": {"label": "Blog", "title": "Other Posts", "viewall": "View All Posts"}
+    }
+}}
+<section class="moon-blog-related" aria-labelledby="moon-blog-related-title">
+    <div class="moon-related-head">
+        <div class="moon-related-heading">
+            <span class="moon-related-label">{{strings.label}}</span>
+            <h2 class="moon-related-title" id="moon-blog-related-title">{{strings.title}}</h2>
+        </div>
+        <a class="moon-related-all" href="{{listurl}}">{{strings.viewall}} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="row moon-blog-related-grid">
+        {{{cards}}}
+    </div>
+</section>

@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/events_card
+
+    One event card (used in the Events page grid and the "Other events" section of the detail page).
+
+    Example context (json):
+    {
+        "id": 1, "name": "Networking Skills: Connect and Collaborate", "url": "#",
+        "hasimage": true, "image": "https://example.com/a.jpg",
+        "location": "93047 Regensburg, Germany",
+        "date": "Tuesday, 18 July 2028 16:58 - Thursday, 21 December 2028 16:58",
+        "datetime": "2028-07-18T16:58:00+00:00",
+        "seats": "We arrange 850 seats", "phone": "1-700-345-6789", "phonehref": "17003456789",
+        "buttontext": "Read more", "buttonlabel": "Read more: Networking Skills"
+    }
+}}
+<article class="moon-event-card" aria-labelledby="moon-event-{{id}}-title">
+    {{#hasimage}}
+    <a class="moon-event-media" href="{{url}}" tabindex="-1" aria-hidden="true">
+        <img src="{{image}}" alt="" loading="lazy">
+    </a>
+    {{/hasimage}}
+    <div class="moon-event-body">
+        <h3 class="moon-event-title" id="moon-event-{{id}}-title"><a href="{{url}}">{{name}}</a></h3>
+        <ul class="moon-event-meta">
+            {{#location}}
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{location}}</span></li>
+            {{/location}}
+            <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><time datetime="{{datetime}}">{{date}}</time></li>
+            {{#seats}}
+            <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>{{seats}}</span></li>
+            {{/seats}}
+            {{#phone}}
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:{{phonehref}}">{{phone}}</a></li>
+            {{/phone}}
+        </ul>
+        <a class="moon-event-btn" href="{{url}}" aria-label="{{buttonlabel}}">{{buttontext}}</a>
+    </div>
+</article>
