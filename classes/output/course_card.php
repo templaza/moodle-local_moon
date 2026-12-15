@@ -128,7 +128,7 @@ class course_card {
         if (get_config('theme_' . $PAGE->theme->name, 'demolearners')) {
             $number = 150 + (($courseid * 7919) % 2850);
             $value = $number >= 1000
-                ? format_float(floor($number / 100) / 10, 1) . 'k+'
+                ? format_float(floor($number / 100) / 10, 1, true, true) . 'k+'
                 : (floor($number / 10) * 10) . '+';
             return get_string('coursecard_learners', 'local_moon', $value);
         }

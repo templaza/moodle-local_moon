@@ -311,9 +311,12 @@ a.moon-contact-value:focus-visible {
 // =====================================================================
 // HP4 + HP13: featured course grid (featured_courses element). Card styles: Moon Kit
 // (local/moon/scss/kit/_course-card.scss).
+// Each card is as tall as its content (CR8, same as the Courses page): spacing inside the card stays the
+// same whether the title has 1 or 2 lines, instead of a larger gap above the footer line.
 .moon-course-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 40px;
 }
 @media (max-width: 1199.98px) {
