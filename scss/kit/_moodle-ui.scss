@@ -1818,6 +1818,41 @@ body.editing {
         width: 100%;
         max-width: 100%;
     }
+
+    // Only one block column has blocks: the hidden empty one leaves its width to the content column.
+    @include media-breakpoint-up(lg) {
+        .moon-row:has(> .moon-column > .moon-blocks) > .moon-column:has(#region-main) {
+            flex: 1 1 0;
+            width: auto;
+            max-width: 100%;
+        }
+    }
+}
+
+// ---- C7b. Secure layout (quiz in a secure window): the blocks (quiz navigation) are shown on the page, next to the
+//           content from 992px, because there is no Moon header with the block drawer button.
+.moon-secure-has-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    > .moon-layout-content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    > .moon-secure-blocks {
+        padding: 0 1rem 1.5rem;
+    }
+
+    @include media-breakpoint-up(lg) {
+        flex-direction: row;
+
+        > .moon-secure-blocks {
+            flex: 0 0 320px;
+            padding: 1.5rem 1.5rem 1.5rem 0;
+        }
+    }
 }
 
 // ---- C8. Activity pages -----------------------------------------------------------------------

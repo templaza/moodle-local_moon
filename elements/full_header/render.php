@@ -24,6 +24,7 @@
 defined('MOODLE_INTERNAL') || die;
 global $OUTPUT;
 $show_admin = (int) $this->params->get('only_admin', 1);
-if (is_siteadmin() && $show_admin==1) {
+// "Show admin only" off: everyone sees the header (teachers need its Bulk actions button on course pages).
+if (!$show_admin || is_siteadmin()) {
     echo $OUTPUT->full_header();
 }
