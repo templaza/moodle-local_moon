@@ -29,10 +29,11 @@ define([], function() {
         return el.getBoundingClientRect().top + window.scrollY;
     }
 
+    // Pages without a Moon header (login, popups...) still load this module: keep every value safe there.
     const header = document.getElementById('moon-header');
-    const headerHeight = header.offsetHeight;
-    const wrap = header.querySelector('.header-wrap');
-    const headerTop = getOffsetTop(header);
+    const headerHeight = header ? header.offsetHeight : 0;
+    const wrap = header ? header.querySelector('.header-wrap') : null;
+    const headerTop = header ? getOffsetTop(header) : 0;
     const headerBottom = headerTop + headerHeight + 30;
     let container = '';
     let stickyheader = '';
@@ -193,6 +194,9 @@ define([], function() {
          * @returns {void}
          */
         init: function(containerParam, stickyheaderParam, stickyheadertabletParam, stickyheadermobileParam) {
+            if (!header) {
+                return;
+            }
             container = containerParam;
             stickyheader = stickyheaderParam;
             stickyheadertablet = stickyheadertabletParam;
