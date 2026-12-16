@@ -27,6 +27,7 @@ use local_moon\library\framework;
 use local_moon\library\helper\media;
 use local_moon\library\helper\text;
 use local_moon\library\helper\path;
+use local_moon\library\helper\utilities;
 
 defined('MOODLE_INTERNAL') || die;
 
@@ -185,7 +186,8 @@ class layout
                 return [];
             }
         }
-        return \json_decode($json, true);
+        // Site-relative addresses need the subfolder of the site, if any.
+        return \json_decode(utilities::site_urls((string) $json), true);
     }
 
     public static function delete_datalayouts($layouts = [], $type = '')

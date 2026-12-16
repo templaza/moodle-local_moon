@@ -53,11 +53,21 @@ class theme {
             $this->name  = $this->theme->name;
         }
         $this->config = $this->get_theme_configs();
-        $this->params = new registry($this->theme->settings);
+        // Site-relative addresses in the settings and the default preset need the subfolder of the site, if any.
+        $settings = $this->theme->settings;
+        if (is_object($settings)) {
+            $settings = clone $settings;
+            foreach (get_object_vars($settings) as $key => $value) {
+                if (is_string($value)) {
+                    $settings->$key = utilities::site_urls($value);
+                }
+            }
+        }
+        $this->params = new registry($settings);
         if (empty($this->params->get('layout')) && empty($this->params->get('header'))) {
             $preset_path = $CFG -> dirroot . "/theme/{$this->name}/moon/presets/default.json";
             if (file_exists($preset_path)) {
-                $preset = \json_decode(\file_get_contents($preset_path), true);
+                $preset = \json_decode(utilities::site_urls(\file_get_contents($preset_path)), true);
                 if (!empty($preset['preset'])) {
                     $this->params->load_array($preset['preset']);
                 }
