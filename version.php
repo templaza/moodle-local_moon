@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121601; // 2026-12-16: release 1.0.16, site-relative URLs.
+$plugin->version   = 2026121602; // 2026-12-16: release 1.0.17.
 $plugin->requires  = 2023100900;
-$plugin->release   = '1.0.16';
+$plugin->release   = '1.0.17';
 $plugin->maturity  = MATURITY_STABLE;
