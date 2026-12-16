@@ -95,8 +95,8 @@ class moon_element_blog_recent extends moon_element {
                 1209600 => get_string('numdays', '', 14),
                 2592000 => get_string('numdays', '', 30),
                 5184000 => get_string('numdays', '', 60),
-                31104000 => '1_year',
-                155520000 => '5_years'
+                31104000 => get_string('numyear', '', 1),
+                155520000 => get_string('numyears', '', 5)
             ],
         ]);
 

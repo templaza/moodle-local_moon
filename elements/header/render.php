@@ -76,10 +76,10 @@ if ($logo_type == 'text') {
     $style = new style('.moon-logo', '', true);
 
     if ($default_logo_width !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $default_logo_width)) {
-        $style->child('.moon-logo-image > .moon-logo-default')->add_css('max-width', $default_logo_width);
+        $style->child('.moon-logo-image > .moon-logo-desktop')->add_css('max-width', $default_logo_width);
     }
     if ($default_logo_height !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $default_logo_height)) {
-        $style->child('.moon-logo-image > .moon-logo-default')->add_css('max-height', $default_logo_height);
+        $style->child('.moon-logo-image > .moon-logo-desktop')->add_css('max-height', $default_logo_height);
     }
     // Mobile logo: shown instead of the default logo below the header breakpoint.
     $mobile_logo = trim((string) $params->get('mobile_logo', ''));
