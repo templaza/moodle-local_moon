@@ -77,6 +77,12 @@ if (!$hasblocks) {
     $blockdraweropen = false;
 }
 $courseindex = core_course_drawer();
+// Secure layout (e.g. quiz in a secure window): no way out of the page, so no course index, and the blocks (quiz
+// navigation) are shown on the page because the Moon header with the drawer buttons is not there.
+$issecure = $PAGE->pagelayout === 'secure';
+if ($issecure) {
+    $courseindex = '';
+}
 if (!$courseindex) {
     $courseindexopen = false;
 }
@@ -103,6 +109,7 @@ $templatecontext = [
     'offcanvas_heading_text' => $offcanvas_heading_text,
     'sidepreblocks' => $blockshtml,
     'hasblocks' => $hasblocks,
+    'issecure' => $issecure,
     'bodyattributes' => $bodyattributes,
     'courseindexopen' => $courseindexopen,
     'blockdraweropen' => $blockdraweropen,

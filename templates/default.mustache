@@ -25,6 +25,7 @@
     * bodyattributes - attributes for the body tag as a string of html attributes
     * sidepreblocks - HTML for the blocks
     * hasblocks - true if there are blocks on this page
+    * issecure - true for the secure layout: blocks on the page, no course index, no drawers or edit switch
     * courseindexopen - true if the nav drawer should be open on page load
     * regionmainsettingsmenu - HTML for the region main settings menu
     * hasregionmainsettingsmenu - There is a region main settings menu on this page.
@@ -70,19 +71,31 @@
                             <div> {{{ regionmainsettingsmenu }}} </div>
                         </div>
                     {{/hasregionmainsettingsmenu}}
-                    <div class="{{layout_container_class}}">
+                    <div class="{{layout_container_class}}{{#issecure}}{{#hasblocks}} moon-secure-has-blocks{{/hasblocks}}{{/issecure}}">
                         {{{sidebar_content}}}
                         <div class="{{layout_content_class}}">
                             {{{ layoutbuilder }}}
                         </div>
+                        {{#issecure}}
+                            {{#hasblocks}}
+                                <aside class="moon-secure-blocks d-print-none" data-region="blocks-column">
+                                    {{{ sidepreblocks }}}
+                                </aside>
+                            {{/hasblocks}}
+                        {{/issecure}}
                     </div>
                 </div>
-                {{{ output.standard_after_main_region_html }}}
+                {{^issecure}}
+                    {{{ output.standard_after_main_region_html }}}
+                {{/issecure}}
             </div>
         </div>
         {{{ output.standard_footer_html }}}
-        {{{ output.edit_switch }}}
+        {{^issecure}}
+            {{{ output.edit_switch }}}
+        {{/issecure}}
         {{{ document.render_footer }}}
+        {{^issecure}}
         {{#hasblocks}}
             <div class="moon-offcanvas offcanvas offcanvas-end" tabindex="-1" id="moon-offcanvas-sidepre" aria-labelledby="moon-offcanvas-sidepre-label" data-lenis-prevent>
                 <div class="offcanvas-header burger-menu-button">
@@ -103,6 +116,7 @@
                 </div>
             </div>
         {{/hasblocks}}
+        {{/issecure}}
         {{#courseindex}}
             <div class="moon-offcanvas offcanvas offcanvas-start" tabindex="-1" id="moon-offcanvas-courseindex" aria-labelledby="moon-offcanvas-courseindex-label" data-lenis-prevent>
                 <div class="offcanvas-header burger-menu-button">
