@@ -9,6 +9,10 @@
 .moon-layout {
   #page.drawers {
     margin: 0;
+    // Moon shows the course index and the blocks in off-canvas panels, so no room is kept for Boost's open
+    // drawers. Moodle 5.3 sets these margins with a stronger selector (body.limitedwidth).
+    margin-left: 0 !important;
+    margin-right: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
     div[role="main"] {

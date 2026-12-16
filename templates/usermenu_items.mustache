@@ -20,8 +20,8 @@
     Moon Kit version of core/user_action_menu_items: the main user menu starts with a short identity
     card (avatar, full name, email) followed by the usual items. Links and dividers are written here instead of
     using core/user_action_menu_item_link and core/user_action_menu_item_divider, which Moodle 4.5–5.2 do not have.
-    A theme uses it with a one-line override, templates/core/user_action_menu_items.mustache:
-        {{> local_moon/usermenu_items }}
+    A theme uses it with a one-line override, templates/core/user_action_menu_items.mustache, that only includes
+    the partial local_moon/usermenu_items (a tag written in this comment would end the comment early).
     The email is filled in at runtime (element data-region="moon-usermenu-email").
 
     Context variables required for this template:

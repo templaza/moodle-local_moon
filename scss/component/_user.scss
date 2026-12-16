@@ -21,6 +21,35 @@
   #loginbtn {
     margin-top: 10px;
   }
+  // Login form of Moodle 5.3: Boost only styles these parts inside .login-container, which belongs to its own
+  // login layout and is not in the Moon layout.
+  .login-input-wrapper {
+    position: relative;
+    .form-control {
+      padding-inline-start: 3rem;
+    }
+  }
+  .login-input-icon {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--bs-secondary-color);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .login-separator {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--bs-secondary-color);
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--bs-border-color);
+    }
+  }
 }
 .usermenu {
   > .login {
