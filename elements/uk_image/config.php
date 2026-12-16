@@ -263,6 +263,13 @@ class moon_element_uk_image extends moon_element {
                 "custom"   => "custom",
             ],
         ]);
+        $this->add_field('mask_image', [
+            "group"      => "mask_styles",
+            "type"       => "media",
+            "label"      => "mask_image",
+            "description" => "mask_image_desc",
+            "conditions" => "[img_mask]=='custom'",
+        ]);
         $this->add_field('mask_scale', [
             'group'   => 'mask_styles',
             'type'    => 'range',

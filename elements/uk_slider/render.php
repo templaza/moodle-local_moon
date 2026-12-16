@@ -42,8 +42,8 @@ $media_position     =   $params->get('media_position', 'top');
 $min_height         =   $params->get('min_height', '');
 $slider_height      =   $params->get('slider_height', '');
 $autoplay           =   $params->get('autoplay', 0);
-$interval           =   $params->get('interval', 5);
-$interval           =   $interval * 1000;
+$interval           =   (float) $params->get('autoplay_interval', '');
+$interval           =   $interval > 0 ? (int) round($interval * 1000) : 0;
 $overlay_type       =   $params->get('overlay_type', '');
 $effect_type        =   $params->get('effect_type', 'theater');
 
@@ -137,6 +137,7 @@ $attrs_slideshow[] = ( isset( $slideshow_transition ) ) ? 'animation: ' . $slide
 $attrs_slideshow[] = ( isset( $min_height ) ) ? 'min-height: ' . $min_height : 'min-height: 300';
 $attrs_slideshow[] = ( isset( $max_height ) ) ? 'max-height: ' . $max_height : '';
 $attrs_slideshow[] = (  $autoplay  ) ? 'autoplay: 1' : '';
+$attrs_slideshow[] = ( $autoplay && $interval ) ? 'autoplay-interval: ' . $interval : '';
 $attrs_slideshow   = ' data-uk-slideshow="' . implode( '; ', array_filter( $attrs_slideshow ) ) . '"';
 
 $kenburns = $params->get('kenburns_transition','');

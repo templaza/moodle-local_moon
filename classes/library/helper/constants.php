@@ -790,7 +790,6 @@ class constants
                 'fields' => [
                     'animation_settings'            => ['type' => 'group', 'label' => 'animation_basic'],
                     'transform_settings'            => ['type' => 'group', 'label' => 'transform_settings'],
-                    'animation_background_settings' => ['type' => 'group', 'label' => 'animation_background_settings'],
                     // Animation Settings
                     'animation' => [
                         'group' => 'animation_settings',

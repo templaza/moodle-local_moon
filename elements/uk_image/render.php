@@ -141,8 +141,14 @@ if (!empty($image)) {
 $mask_scale         = $params->get('mask_scale', '');
 $mask_repeat         = $params->get('mask_repeat', '');
 $mask_position         = $params->get('mask_position', '');
-if($shape=='style1'){
-    $shape_style = '/local/moon/assets/images/shapes/style1.svg';
+global $CFG;
+$shape_style = '';
+if ($shape == 'style1') {
+    $shape_style = $CFG->wwwroot . '/local/moon/assets/images/shapes/style1.svg';
+} else if ($shape == 'custom') {
+    $shape_style = trim((string) $params->get('mask_image', ''));
+}
+if ($shape_style !== '') {
     $style->child('.as-image-wrapper img')->add_css('-webkit-mask-image', 'url('.$shape_style.')');
     $style->child('.as-image-wrapper img')->add_css('-webkit-mask-repeat', $mask_repeat);
     $style->child('.as-image-wrapper img')->add_css('-webkit-mask-position', $mask_position);

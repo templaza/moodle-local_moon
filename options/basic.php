@@ -353,7 +353,7 @@ framework::get_theme()->add_fields(
                     "step" => 1,
                     "postfix" => "px"
                 ],
-                "conditions" => "[preloader]=='1' AND ([preloader_setting] =='animations' OR [preloader_setting] =='fontawesome')"
+                "conditions" => "[preloader]=='1' AND ([preloader_setting] =='animation' OR [preloader_setting] =='fontawesome')"
             ],
 
             // Webmanifest
@@ -532,9 +532,9 @@ framework::get_theme()->add_fields(
                     "min" => 1,
                     "max" => 100,
                     "step" => 1,
-                    "postfix" => "px"
+                    "postfix" => "%"
                 ],
-                "conditions" => "[backtotop]=='1'"
+                "conditions" => "[astroid_color_mode_enable]=='1' AND [enable_color_mode_transform]==1"
             ],
         ]
     ]
