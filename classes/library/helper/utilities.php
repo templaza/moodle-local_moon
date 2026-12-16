@@ -1001,4 +1001,29 @@ class utilities
         }
         return true;
     }
+
+    /**
+     * Make site-relative Moodle URLs absolute when Moodle runs in a subfolder.
+     *
+     * Moon layouts, presets and settings can store addresses such as "/pluginfile.php/1/theme_x/images/0/a.jpg"
+     * or "/course/index.php" so that they work on any host. On a site whose wwwroot has a path
+     * (https://example.com/moodle) such an address must start with that path. JSON-escaped slashes
+     * ("\/pluginfile.php\/...", at any escaping level) are kept as they are.
+     *
+     * @param string $text JSON or plain text.
+     * @return string
+     */
+    public static function site_urls(string $text): string {
+        global $CFG;
+        $path = trim((string) parse_url($CFG->wwwroot, PHP_URL_PATH), '/');
+        if ($path === '' || $text === '') {
+            return $text;
+        }
+        $roots = 'pluginfile\.php|course|blog|local|admin|calendar|user|login|my|mod|theme|tag|message|grade|blocks';
+        $pattern = '~(?<=["\'(=\s])((?:\\\\)*\\\\?/)(?!' . preg_quote($path, '~') . '(?:\\\\)*\\\\?/)(?=(?:' . $roots . ')\b)~';
+        return preg_replace_callback($pattern, function (array $m) use ($path): string {
+            // Write the folder with the same slash escaping as the address itself.
+            return $m[1] . str_replace('/', $m[1], $path) . $m[1];
+        }, $text);
+    }
 }
