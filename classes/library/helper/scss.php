@@ -83,10 +83,12 @@ class scss {
         $content = utilities::get_moon_scss_variables('light');
         $content .= $tokens . "\n";
         $modern = !isset($CFG->branch) || (int) $CFG->branch >= 500;
-        if ($modern) {
+        // Boost only has the design-system tokens from Moodle 5.2 on (style.scss imports them), so look for the
+        // file instead of the branch: on Moodle 5.0 and 5.1 the import failed and Moodle fell back to Boost's CSS.
+        if (is_readable($CFG->dirroot . '/theme/boost/scss/design-system.scss')) {
             $content .= self::get_file('style');
         } else {
-            // Moodle 4.x Boost has no design-system tokens: start from the Boost preset, then add Moon.
+            // Boost has no design-system tokens before Moodle 5.2: start from the Boost preset, then add Moon.
             $boost = $CFG->dirroot . '/theme/boost/scss/preset/default.scss';
             if (is_readable($boost)) {
                 $content .= file_get_contents($boost) . "\n";
