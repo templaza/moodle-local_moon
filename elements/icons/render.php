@@ -66,6 +66,15 @@ foreach ($icons->data as $key => $icon) {
     $element->style->child('#icon-'.$icon->id)->hover()->add_css('background-color', $bgcolor_hover['light']);
     $element->style_dark->child('#icon-'.$icon->id)->hover()->add_css('background-color', $bgcolor_hover['dark']);
 
+    // An icon without a visible title still needs a name for screen readers: use the brand or icon name
+    // from its Font Awesome class ("fab fa-x-twitter" -> "X", "fab fa-facebook-f" -> "Facebook").
+    $icon_data->label = '';
+    if ($icon_data->title === '' && preg_match('/\\bfa-(?!brands\\b|solid\\b|regular\\b)([a-z0-9-]+)/', $icon_data->icon, $matches)) {
+        $names = ['x-twitter' => 'X', 'facebook-f' => 'Facebook', 'linkedin-in' => 'LinkedIn', 'youtube' => 'YouTube',
+            'tiktok' => 'TikTok', 'github' => 'GitHub', 'whatsapp' => 'WhatsApp'];
+        $slug = preg_replace('/-(square|f|in)$/', '', $matches[1]);
+        $icon_data->label = $names[$matches[1]] ?? ($names[$slug] ?? ucfirst(str_replace('-', ' ', $slug)));
+    }
     $icon_data->has_link = $icon->params->get('link', '') !== '';
     $icon_data->link = $icon->params->get('link', '');
     $icon_data->link_target = !empty($icon->params->get('link_target', '')) ? ' target="'.$icon->params->get('link_target', '').'"' : '';

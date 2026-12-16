@@ -44,62 +44,64 @@ $template_context['has_video'] = !empty($url);
 $template_context['video_url'] = $url;
 $template_context['title'] = $title;
 $template_context['data_fancybox'] = 'moon-'.$this->id;
+// The lightbox is only needed with a video. Without a URL the play button is still shown (not a link), so
+// the layout reads as a video until one is added.
 if (!empty($url)) {
     $document = framework::get_document();
     $document->load_fancy_box();
     $document->add_script_declaration("Fancybox.bind('[data-fancybox=\"moon-{$this->id}\"]');");
-    $style = $this->style;
-    $style_dark = $this->style_dark;
+}
+$style = $this->style;
+$style_dark = $this->style_dark;
 
-    $style->child('.video-button')->add_css('font-size', $button_size . 'px');
-    $style->child('.video-button i')->add_css('width', $button_size . 'px');
-    $style->child('.video-button i')->add_css('height', $button_size . 'px');
+$style->child('.video-button')->add_css('font-size', $button_size . 'px');
+$style->child('.video-button i')->add_css('width', $button_size . 'px');
+$style->child('.video-button i')->add_css('height', $button_size . 'px');
 
-    if ($ripple_color) {
-        $style->child('.button-ripple:before')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['light']);
-        $style->child('.button-ripple:after')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['light']);
-        $style_dark->child('.button-ripple:before')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['dark']);
-        $style_dark->child('.button-ripple:after')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['dark']);
+if ($ripple_color) {
+    $style->child('.button-ripple:before')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['light']);
+    $style->child('.button-ripple:after')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['light']);
+    $style_dark->child('.button-ripple:before')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['dark']);
+    $style_dark->child('.button-ripple:after')->add_css('box-shadow', '0 0 0 0 '.$ripple_color['dark']);
+}
+
+$style->child('.video-button')->add_css('color', $color['light']);
+$style_dark->child('.video-button')->add_css('color', $color['dark']);
+$style->child('.video-button')->add_css('background-color', $background_color['light']);
+$style_dark->child('.video-button')->add_css('background-color', $background_color['dark']);
+
+$style->child('.video-button')->hover()->add_css('color', $color_hover['light']);
+$style_dark->child('.video-button')->hover()->add_css('color', $color_hover['dark']);
+$style->child('.video-button')->hover()->add_css('background-color', $background_color_hover['light']);
+$style_dark->child('.video-button')->hover()->add_css('background-color', $background_color_hover['dark']);
+
+
+$width = json_decode($width, true);
+$height = json_decode($height, true);
+if (is_int($width)) {
+    $style->child('.video-button')->add_css('width', $width. 'px');
+    $style->child('.video-button:before')->add_css('width', $width. 'px');
+    $style->child('.video-button:after')->add_css('width', $width. 'px');
+} else {
+    if (json_last_error() === JSON_ERROR_NONE && is_array($width)) {
+        $this->style->child('.video-button, .video-button:before, .video-button:after')->add_responsive_css('width', $width, $width['postfix']);
     }
+}
+if (is_int($height)) {
+    $style->child('.video-button')->add_css('height', $height. 'px');
+    $style->child('.video-button:before')->add_css('height', $height. 'px');
+    $style->child('.video-button:after')->add_css('height', $height. 'px');
 
-    $style->child('.video-button')->add_css('color', $color['light']);
-    $style_dark->child('.video-button')->add_css('color', $color['dark']);
-    $style->child('.video-button')->add_css('background-color', $background_color['light']);
-    $style_dark->child('.video-button')->add_css('background-color', $background_color['dark']);
-
-    $style->child('.video-button')->hover()->add_css('color', $color_hover['light']);
-    $style_dark->child('.video-button')->hover()->add_css('color', $color_hover['dark']);
-    $style->child('.video-button')->hover()->add_css('background-color', $background_color_hover['light']);
-    $style_dark->child('.video-button')->hover()->add_css('background-color', $background_color_hover['dark']);
-
-
-    $width = json_decode($width, true);
-    $height = json_decode($height, true);
-    if (is_int($width)) {
-        $style->child('.video-button')->add_css('width', $width. 'px');
-        $style->child('.video-button:before')->add_css('width', $width. 'px');
-        $style->child('.video-button:after')->add_css('width', $width. 'px');
-    } else {
-        if (json_last_error() === JSON_ERROR_NONE && is_array($width)) {
-            $this->style->child('.video-button, .video-button:before, .video-button:after')->add_responsive_css('width', $width, $width['postfix']);
-        }
+} else {
+    if (json_last_error() === JSON_ERROR_NONE && is_array($height)) {
+        $this->style->child('.video-button, .video-button:before, .video-button:after')->add_responsive_css('height', $height, $height['postfix']);
     }
-    if (is_int($height)) {
-        $style->child('.video-button')->add_css('height', $height. 'px');
-        $style->child('.video-button:before')->add_css('height', $height. 'px');
-        $style->child('.video-button:after')->add_css('height', $height. 'px');
+}
 
-    } else {
-        if (json_last_error() === JSON_ERROR_NONE && is_array($height)) {
-            $this->style->child('.video-button, .video-button:before, .video-button:after')->add_responsive_css('height', $height, $height['postfix']);
-        }
-    }
-
-    if ($use_border) {
-        $style->child('.video-button')->add_css('border-style', 'solid');
-        $style->child('.video-button')->add_css('border-color', $border_color['light']);
-        $style_dark->child('.video-button')->add_css('border-color', $border_color['dark']);
-        $style->child('.video-button')->add_css('border-width', $border_width . 'px');
-    }
+if ($use_border) {
+    $style->child('.video-button')->add_css('border-style', 'solid');
+    $style->child('.video-button')->add_css('border-color', $border_color['light']);
+    $style_dark->child('.video-button')->add_css('border-color', $border_color['dark']);
+    $style->child('.video-button')->add_css('border-width', $border_width . 'px');
 }
 echo $OUTPUT->render_from_template('local_moon/elements/video_button/default', $template_context);

@@ -20,4 +20,5 @@
     @template local_moon/elements/video_button/default
     This template renders the video button widget.
 }}
-{{#has_video}}<a class="video-button button-ripple d-inline-flex align-items-center justify-content-center rounded-pill" href="{{video_url}}" title="{{title}}" data-fancybox="{{data_fancybox}}"><span class="d-inline-flex justify-content-center align-items-center"><i class="fas fa-play"></i></span></a>{{/has_video}}
+{{#has_video}}<a class="video-button button-ripple d-inline-flex align-items-center justify-content-center rounded-pill" href="{{video_url}}" title="{{title}}" data-fancybox="{{data_fancybox}}"><span class="d-inline-flex justify-content-center align-items-center"><i class="fas fa-play" aria-hidden="true"></i></span></a>{{/has_video}}
+{{^has_video}}<span class="video-button button-ripple d-inline-flex align-items-center justify-content-center rounded-pill" aria-hidden="true"><span class="d-inline-flex justify-content-center align-items-center"><i class="fas fa-play"></i></span></span>{{/has_video}}
