@@ -76,13 +76,11 @@ $hasblocks = (strpos($blockshtml, 'data-block=') !== false || !empty($addblockbu
 if (!$hasblocks) {
     $blockdraweropen = false;
 }
-$courseindex = core_course_drawer();
-// Secure layout (e.g. quiz in a secure window): no way out of the page, so no course index, and the blocks (quiz
-// navigation) are shown on the page because the Moon header with the drawer buttons is not there.
+// Secure layout (e.g. quiz in a secure window): no way out of the page, so no course index (not even built, or its
+// JavaScript still runs), and the blocks (quiz navigation) are shown on the page because the Moon header with the
+// drawer buttons is not there.
 $issecure = $PAGE->pagelayout === 'secure';
-if ($issecure) {
-    $courseindex = '';
-}
+$courseindex = $issecure ? '' : core_course_drawer();
 if (!$courseindex) {
     $courseindexopen = false;
 }
