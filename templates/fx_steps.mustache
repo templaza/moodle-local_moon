@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/fx_steps
+
+    Process steps (Moon element process_steps): numbered steps on a line that fills while the visitor scrolls.
+
+    Example context (json):
+    {"count": 1, "steps": [{"number": "01", "icon": "fa-solid fa-user-plus", "title": "Sign up", "text": "Create an account.", "delay": 0}]}
+}}
+<div class="moon-fx-steps" style="--fx-steps: {{count}}" data-fx-progress>
+    <div class="moon-fx-steps__line" aria-hidden="true"><span></span></div>
+    <ol class="moon-fx-steps__list">
+    {{#steps}}
+    <li class="moon-fx-step" data-fx-reveal style="--fx-delay: {{delay}}ms">
+        <div class="moon-fx-step__badge">
+            {{#icon}}<i class="{{icon}}" aria-hidden="true"></i>{{/icon}}
+            <span class="moon-fx-step__number">{{number}}</span>
+        </div>
+        <h3 class="moon-fx-step__title">{{title}}</h3>
+        {{#text}}<p class="moon-fx-step__text">{{text}}</p>{{/text}}
+    </li>
+    {{/steps}}
+    </ol>
+</div>

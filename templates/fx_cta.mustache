@@ -1,0 +1,57 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/fx_cta
+
+    Call to action banner (Moon element cta_glow): a dark card with a moving gradient border, glowing orbs,
+    heading, text, check points and buttons.
+
+    Example context (json):
+    {
+        "eyebrow": "Start today", "before": "Ready to ", "highlight": "start learning", "after": "?",
+        "hashighlight": true, "text": "Join for free.", "points": [{"text": "No credit card"}],
+        "buttons": [{"text": "Create account", "url": "https://example.com/login/signup.php", "primary": true, "icon": ""}]
+    }
+}}
+<div class="moon-fx-cta" data-fx-reveal>
+    <div class="moon-fx-cta__bg" aria-hidden="true">
+        <span class="moon-fx-cta__orb moon-fx-cta__orb--1"></span>
+        <span class="moon-fx-cta__orb moon-fx-cta__orb--2"></span>
+        <span class="moon-fx-cta__dots"></span>
+    </div>
+    <div class="moon-fx-cta__inner">
+        <div class="moon-fx-cta__copy">
+            {{#eyebrow}}<div class="moon-fx-pill"><span class="moon-fx-pill__dot" aria-hidden="true"></span>{{eyebrow}}</div>{{/eyebrow}}
+            <h2 class="moon-fx-cta__title">{{> local_moon/fx_title}}</h2>
+            {{#text}}<p class="moon-fx-cta__text">{{text}}</p>{{/text}}
+            {{#points.0}}
+            <ul class="moon-fx-cta__points">
+                {{#points}}<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{text}}</li>{{/points}}
+            </ul>
+            {{/points.0}}
+        </div>
+        {{#buttons.0}}
+        <div class="moon-fx-actions moon-fx-cta__actions">
+            {{#buttons}}
+            <a class="moon-fx-btn {{#primary}}moon-fx-btn--light{{/primary}}{{^primary}}moon-fx-btn--ghost{{/primary}}" href="{{url}}">
+                {{#icon}}<i class="{{icon}}" aria-hidden="true"></i>{{/icon}}<span>{{text}}</span>{{#primary}}<i class="fa-solid fa-arrow-right moon-fx-btn__arrow" aria-hidden="true"></i>{{/primary}}
+            </a>
+            {{/buttons}}
+        </div>
+        {{/buttons.0}}
+    </div>
+</div>

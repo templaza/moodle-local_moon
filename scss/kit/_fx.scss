@@ -1,0 +1,1511 @@
+// Moon Kit – Moon FX widgets (hero_aurora, section_heading, feature_cards, process_steps, testimonial_wall, faq,
+// cta_glow) and section helper classes. Behaviour comes from \local_moon\library\effects, which adds .moon-fx
+// to <html>; without it (no JavaScript, reduced motion) everything is shown without motion.
+//
+// A theme changes the effect colours with these tokens (second argument of scss::get_main_scss()).
+
+$moon-fx-1: $moon-brand !default;          // First gradient colour.
+$moon-fx-2: #a855f7 !default;              // Second gradient colour.
+$moon-fx-3: #ec4899 !default;              // Third gradient colour.
+$moon-fx-night: #0b0a1f !default;          // Dark hero and call to action background.
+$moon-fx-night-2: #14123a !default;
+$moon-fx-radius: 24px !default;
+$moon-fx-ease: cubic-bezier(.2, .7, .2, 1) !default;
+
+:root {
+    --moon-fx-1: #{$moon-fx-1};
+    --moon-fx-2: #{$moon-fx-2};
+    --moon-fx-3: #{$moon-fx-3};
+    --moon-fx-night: #{$moon-fx-night};
+    --moon-fx-gradient: linear-gradient(120deg, var(--moon-fx-1) 0%, var(--moon-fx-2) 55%, var(--moon-fx-3) 100%);
+}
+
+// Accent colours of items.
+.moon-fx-accent--brand { --fx-accent: #{$moon-fx-1}; --fx-accent-2: #{mix(#fff, $moon-fx-1, 25%)}; }
+.moon-fx-accent--violet { --fx-accent: #8b5cf6; --fx-accent-2: #c084fc; }
+.moon-fx-accent--pink { --fx-accent: #ec4899; --fx-accent-2: #fb7185; }
+.moon-fx-accent--amber { --fx-accent: #f59e0b; --fx-accent-2: #fbbf24; }
+.moon-fx-accent--teal { --fx-accent: #0d9488; --fx-accent-2: #2dd4bf; }
+.moon-fx-accent--green { --fx-accent: #16a34a; --fx-accent-2: #4ade80; }
+
+@property --fx-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes moon-fx-drift-1 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(8%, 12%, 0) scale(1.15); }
+    100% { transform: translate3d(-6%, 4%, 0) scale(.95); }
+}
+@keyframes moon-fx-drift-2 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-10%, -6%, 0) scale(1.2); }
+    100% { transform: translate3d(6%, -12%, 0) scale(1); }
+}
+@keyframes moon-fx-shift {
+    to { background-position: 200% center; }
+}
+@keyframes moon-fx-blink {
+    50% { opacity: 0; }
+}
+@keyframes moon-fx-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+@keyframes moon-fx-pulse {
+    0% { transform: scale(1); opacity: .6; }
+    100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes moon-fx-spin {
+    to { --fx-angle: 360deg; }
+}
+@keyframes moon-fx-marquee {
+    to { transform: translateX(-50%); }
+}
+@keyframes moon-fx-open {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+// Reveal on scroll.
+.moon-fx [data-fx-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition: opacity .8s ease, transform .9s $moon-fx-ease;
+    transition-delay: var(--fx-delay, 0ms);
+
+    &.is-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// Section helpers (Layout Builder: section > Custom class).
+.moon-fx-section {
+    padding-top: clamp(72px, 9vw, 120px) !important;
+    padding-bottom: clamp(72px, 9vw, 120px) !important;
+    position: relative;
+}
+.moon-fx-section--tight {
+    padding-top: clamp(40px, 5vw, 64px) !important;
+    padding-bottom: clamp(40px, 5vw, 64px) !important;
+}
+.moon-fx-section--flush {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.moon-fx-section--alt {
+    background: var(--moon-surface-alt);
+}
+.moon-fx-section--glow {
+    background:
+        radial-gradient(60% 50% at 0% 0%, rgba($moon-fx-1, .10), transparent 70%),
+        radial-gradient(50% 50% at 100% 100%, rgba($moon-fx-3, .08), transparent 70%),
+        var(--moon-surface-alt);
+}
+html[data-bs-theme="dark"] .moon-fx-section {
+    background-color: $moon-dark-bg;
+}
+html[data-bs-theme="dark"] .moon-fx-section--alt,
+html[data-bs-theme="dark"] .moon-fx-section--glow {
+    background-color: $moon-dark-alt;
+}
+.moon-fx-section--fade-top {
+    padding-top: 0 !important;
+    margin-top: calc(-1 * clamp(56px, 7vw, 96px));
+    z-index: 2;
+}
+
+// Shared parts.
+.moon-fx-gradient-text,
+.moon-fx-words {
+    background: linear-gradient(100deg, var(--moon-fx-1), var(--moon-fx-2), var(--moon-fx-3), var(--moon-fx-2), var(--moon-fx-1));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+.moon-fx .moon-fx-gradient-text,
+.moon-fx .moon-fx-words {
+    animation: moon-fx-shift 8s linear infinite;
+}
+
+.moon-fx-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .45rem 1rem .45rem .75rem;
+    margin-bottom: 1.5rem;
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--moon-heading);
+    background: rgba($moon-fx-1, .1);
+    border: 1px solid rgba($moon-fx-1, .25);
+}
+.moon-fx-pill__dot {
+    position: relative;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: #22c55e;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+    }
+}
+.moon-fx .moon-fx-pill__dot::after {
+    animation: moon-fx-pulse 1.8s ease-out infinite;
+}
+
+.moon-fx-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #{darken($moon-fx-2, 6%)};
+
+    span {
+        display: inline-block;
+        width: 28px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--moon-fx-gradient);
+    }
+}
+
+.moon-fx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .875rem;
+}
+.moon-fx-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    text-decoration: none !important;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform .3s $moon-fx-ease, box-shadow .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-2px);
+    }
+    &:focus-visible {
+        outline: 3px solid rgba($moon-fx-1, .5);
+        outline-offset: 3px;
+    }
+    .moon-fx-btn__arrow {
+        font-size: .875em;
+        transition: transform .3s $moon-fx-ease;
+    }
+    &:hover .moon-fx-btn__arrow {
+        transform: translateX(4px);
+    }
+}
+.moon-fx-btn--primary {
+    color: #fff !important;
+    background: var(--moon-fx-gradient);
+    background-size: 160% auto;
+    box-shadow: 0 10px 30px -8px rgba($moon-fx-2, .6);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+        transform: translateX(-120%);
+        transition: transform .8s ease;
+    }
+    &:hover {
+        box-shadow: 0 16px 40px -10px rgba($moon-fx-2, .75);
+    }
+    &:hover::after {
+        transform: translateX(120%);
+    }
+}
+.moon-fx-btn--ghost {
+    color: #fff !important;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(8px);
+
+    &:hover {
+        background: rgba(255, 255, 255, .16);
+        border-color: rgba(255, 255, 255, .4);
+    }
+}
+.moon-fx-btn--outline {
+    color: var(--moon-heading) !important;
+    background: var(--moon-surface);
+    border: 1px solid var(--moon-border);
+
+    &:hover {
+        border-color: var(--moon-fx-1);
+        box-shadow: 0 10px 24px -12px rgba($moon-fx-1, .5);
+    }
+}
+.moon-fx-btn--light {
+    color: $moon-fx-night !important;
+    background: #fff;
+    box-shadow: 0 10px 30px -10px rgba(255, 255, 255, .5);
+
+    &:hover {
+        box-shadow: 0 16px 40px -12px rgba(255, 255, 255, .7);
+    }
+}
+
+.moon-fx-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #fbbf24;
+    font-size: .875rem;
+}
+
+.moon-fx-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    font-weight: 700;
+    font-size: .95rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--fx-accent, #{$moon-fx-1}), var(--fx-accent-2, #{$moon-fx-2}));
+}
+
+// Hero.
+.moon-fx-hero {
+    --fx-hero-ink: #fff;
+    --fx-hero-muted: rgba(255, 255, 255, .72);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(72px, 9vw, 128px) 0 clamp(120px, 12vw, 176px);
+    color: var(--fx-hero-ink);
+    background: $moon-fx-night;
+
+    .moon-fx-pill {
+        color: #fff;
+        background: rgba(255, 255, 255, .08);
+        border-color: rgba(255, 255, 255, .16);
+        backdrop-filter: blur(8px);
+    }
+}
+.moon-fx-hero--brand {
+    background: linear-gradient(135deg, $moon-brand-strong, mix($moon-fx-2, $moon-fx-night, 55%));
+}
+.moon-fx-hero--light {
+    --fx-hero-ink: #{$moon-heading};
+    --fx-hero-muted: #{$moon-muted};
+    background: linear-gradient(180deg, $moon-surface-alt, $moon-surface);
+
+    .moon-fx-pill {
+        color: $moon-heading;
+        background: rgba($moon-fx-1, .08);
+        border-color: rgba($moon-fx-1, .2);
+    }
+    .moon-fx-hero__blob { opacity: .28; }
+    .moon-fx-hero__grid { opacity: .5; filter: invert(1); }
+    .moon-fx-search {
+        background: #fff;
+        border-color: $moon-border;
+        box-shadow: 0 20px 50px -24px rgba($moon-heading, .35);
+    }
+    .moon-fx-search__input { color: $moon-heading; }
+    .moon-fx-search__input::placeholder { color: $moon-muted; }
+    .moon-fx-search__icon { color: $moon-muted; }
+    .moon-fx-btn--ghost {
+        color: $moon-heading !important;
+        background: #fff;
+        border-color: $moon-border;
+    }
+    .moon-fx-avatar { border-color: $moon-surface; }
+}
+html[data-bs-theme="dark"] .moon-fx-hero--light {
+    --fx-hero-ink: #fff;
+    --fx-hero-muted: #{$moon-dark-muted};
+    background: linear-gradient(180deg, $moon-dark-alt, $moon-dark-bg);
+
+    .moon-fx-pill { color: #fff; }
+    .moon-fx-search { background: $moon-dark-card; border-color: $moon-dark-border; }
+    .moon-fx-search__input { color: #fff; }
+    .moon-fx-btn--ghost { color: #fff !important; background: $moon-dark-card; border-color: $moon-dark-border; }
+    .moon-fx-avatar { border-color: $moon-dark-bg; }
+}
+.moon-fx-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.moon-fx-hero__blob {
+    position: absolute;
+    width: 46vw;
+    height: 46vw;
+    max-width: 720px;
+    max-height: 720px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .55;
+    will-change: transform;
+}
+.moon-fx-hero__blob--1 {
+    top: -18%;
+    left: -10%;
+    background: var(--moon-fx-1);
+}
+.moon-fx-hero__blob--2 {
+    top: 10%;
+    right: -14%;
+    background: var(--moon-fx-2);
+}
+.moon-fx-hero__blob--3 {
+    bottom: -30%;
+    left: 30%;
+    background: var(--moon-fx-3);
+    opacity: .38;
+}
+.moon-fx .moon-fx-hero__blob--1 { animation: moon-fx-drift-1 18s ease-in-out infinite alternate; }
+.moon-fx .moon-fx-hero__blob--2 { animation: moon-fx-drift-2 22s ease-in-out infinite alternate; }
+.moon-fx .moon-fx-hero__blob--3 { animation: moon-fx-drift-1 26s ease-in-out infinite alternate-reverse; }
+.moon-fx-hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.moon-fx-hero__inner {
+    position: relative;
+}
+.moon-fx-hero__title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    color: var(--fx-hero-ink) !important;
+}
+.moon-fx-words {
+    display: inline-block;
+    padding-bottom: .08em;
+    white-space: nowrap;
+
+    &::after {
+        content: "";
+        display: inline-block;
+        width: .07em;
+        height: .9em;
+        margin-left: .06em;
+        vertical-align: -.08em;
+        border-radius: 2px;
+        background: var(--moon-fx-3);
+        -webkit-text-fill-color: initial;
+    }
+}
+.moon-fx .moon-fx-words::after {
+    animation: moon-fx-blink 1s steps(1) infinite;
+}
+.moon-fx-hero__lead {
+    max-width: 36rem;
+    margin: 0 0 2rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.65;
+    color: var(--fx-hero-muted);
+}
+.moon-fx-hero__copy--center {
+    .moon-fx-hero__lead,
+    .moon-fx-search {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .moon-fx-actions,
+    .moon-fx-trust {
+        justify-content: center;
+    }
+}
+.moon-fx-search {
+    display: flex;
+    align-items: center;
+    max-width: 34rem;
+    margin-bottom: 1.5rem;
+    padding: 6px 6px 6px 1.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(12px);
+    transition: border-color .3s ease, box-shadow .3s ease;
+
+    &:focus-within {
+        border-color: rgba($moon-fx-2, .8);
+        box-shadow: 0 0 0 4px rgba($moon-fx-2, .25);
+    }
+}
+.moon-fx-search__icon {
+    color: rgba(255, 255, 255, .6);
+}
+.moon-fx-search__input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 .9rem;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    outline: 0;
+
+    &::placeholder {
+        color: rgba(255, 255, 255, .55);
+    }
+    &::-webkit-search-cancel-button {
+        filter: invert(1);
+    }
+}
+.moon-fx-search__button {
+    flex: none;
+    height: 46px;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--moon-fx-gradient);
+    background-size: 160% auto;
+    transition: background-position .5s ease, transform .3s $moon-fx-ease;
+
+    &:hover {
+        background-position: 100% center;
+    }
+}
+.moon-fx-hero .moon-fx-actions {
+    margin-bottom: 2.25rem;
+}
+.moon-fx-trust {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: .9rem;
+    color: var(--fx-hero-muted);
+
+    strong {
+        color: var(--fx-hero-ink);
+    }
+}
+.moon-fx-avatars {
+    display: flex;
+
+    .moon-fx-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: .8rem;
+        border: 2px solid $moon-fx-night;
+
+        + .moon-fx-avatar {
+            margin-left: -12px;
+        }
+    }
+}
+.moon-fx-trust__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.moon-fx-trust__rating {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+// Hero visual.
+.moon-fx-hero__visual {
+    position: relative;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 40px 0;
+    perspective: 1200px;
+}
+.moon-fx-hero__halo {
+    position: absolute;
+    inset: 8% 4%;
+    z-index: -1;
+    border-radius: 40px;
+    background: var(--moon-fx-gradient);
+    filter: blur(60px);
+    opacity: .45;
+}
+.moon-fx-hero__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6);
+}
+.moon-fx-course {
+    --fx-rx: 0deg;
+    --fx-ry: 0deg;
+    position: relative;
+    width: min(420px, 86%);
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 26px;
+    color: $moon-heading;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, .5);
+    box-shadow: 0 50px 100px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
+    transform: rotateX(var(--fx-rx)) rotateY(var(--fx-ry));
+    transform-style: preserve-3d;
+    transition: transform .4s $moon-fx-ease;
+}
+html[data-bs-theme="dark"] .moon-fx-course {
+    color: #fff;
+    background: $moon-dark-card;
+    border-color: $moon-dark-border;
+}
+.moon-fx-course__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, .35), transparent 30%),
+        radial-gradient(circle at 80% 80%, $moon-fx-3, transparent 55%),
+        radial-gradient(circle at 85% 15%, $moon-fx-2, transparent 50%),
+        linear-gradient(135deg, $moon-fx-1, $moon-fx-2);
+}
+.moon-fx-course__play {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding-left: 4px;
+    border-radius: 50%;
+    color: $moon-fx-2;
+    background: #fff;
+    box-shadow: 0 12px 30px -6px rgba(0, 0, 0, .35);
+}
+.moon-fx-course__ring {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+}
+.moon-fx .moon-fx-course__ring {
+    animation: moon-fx-pulse 2s ease-out infinite;
+}
+.moon-fx-course__tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, .2);
+    border: 1px solid rgba(255, 255, 255, .3);
+    backdrop-filter: blur(6px);
+}
+.moon-fx-course__body {
+    padding: 1.4rem 1.5rem 1.5rem;
+}
+.moon-fx-course__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+.moon-fx-course__meta {
+    margin-top: .2rem;
+    font-size: .85rem;
+    color: $moon-muted;
+}
+.moon-fx-course__progress {
+    margin-top: 1.1rem;
+}
+.moon-fx-course__progress-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .45rem;
+    font-size: .8rem;
+    color: $moon-muted;
+
+    strong {
+        color: $moon-fx-2;
+    }
+}
+.moon-fx-course__bar {
+    height: 8px;
+    border-radius: 8px;
+    background: rgba($moon-fx-1, .14);
+    overflow: hidden;
+
+    span {
+        display: block;
+        width: var(--fx-value);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--moon-fx-gradient);
+        transition: width 1.6s $moon-fx-ease .5s;
+    }
+}
+.moon-fx [data-fx-reveal]:not(.is-in) .moon-fx-course__bar span {
+    width: 0;
+}
+.moon-fx-course__lessons {
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        padding: .5rem 0;
+        font-size: .9rem;
+        border-top: 1px dashed rgba($moon-heading, .1);
+    }
+    li.is-done {
+        color: $moon-muted;
+    }
+    li.is-current {
+        font-weight: 600;
+    }
+}
+html[data-bs-theme="dark"] .moon-fx-course__lessons li {
+    border-color: $moon-dark-border;
+}
+.moon-fx-course__check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: .6rem;
+    border: 1.5px solid rgba($moon-heading, .2);
+
+    .is-done & {
+        color: #fff;
+        background: #22c55e;
+        border-color: #22c55e;
+    }
+    .is-current & {
+        color: #fff;
+        background: var(--moon-fx-gradient);
+        border-color: transparent;
+        box-shadow: 0 0 0 4px rgba($moon-fx-2, .2);
+    }
+}
+.moon-fx-chip {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem 1rem .7rem .7rem;
+    border-radius: 18px;
+    color: $moon-heading;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(255, 255, 255, .6);
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .45);
+    backdrop-filter: blur(10px);
+}
+html[data-bs-theme="dark"] .moon-fx-chip {
+    color: #fff;
+    background: rgba($moon-dark-card, .92);
+    border-color: $moon-dark-border;
+}
+.moon-fx-chip__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--fx-accent), var(--fx-accent-2));
+}
+.moon-fx-chip__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    strong {
+        font-size: 1.05rem;
+    }
+    span {
+        font-size: .78rem;
+        color: $moon-muted;
+    }
+}
+html[data-bs-theme="dark"] .moon-fx-chip__text span {
+    color: $moon-dark-muted;
+}
+.moon-fx-chip--1 { top: 12%; left: -6%; }
+.moon-fx-chip--2 { top: 30%; right: -8%; }
+.moon-fx-chip--3 { bottom: 3%; right: -4%; }
+.moon-fx .moon-fx-chip { animation: moon-fx-bob 6s ease-in-out infinite; }
+.moon-fx .moon-fx-chip--2 { animation-delay: -2s; animation-duration: 7s; }
+.moon-fx .moon-fx-chip--3 { animation-delay: -4s; animation-duration: 8s; }
+
+@media (max-width: 575.98px) {
+    .moon-fx-chip { padding: .5rem .75rem .5rem .5rem; }
+    .moon-fx-chip__icon { width: 34px; height: 34px; border-radius: 10px; }
+    .moon-fx-chip--1 { left: 0; }
+    .moon-fx-chip--2 { right: 0; }
+    .moon-fx-chip--3 { right: 0; }
+    .moon-fx-search__button { padding: 0 1rem; }
+}
+
+// Section heading.
+.moon-fx-heading {
+    max-width: 46rem;
+    margin: 0 0 clamp(2.5rem, 4vw, 3.5rem);
+}
+.moon-fx-heading--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+
+    .moon-fx-heading__text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .moon-fx-actions {
+        justify-content: center;
+    }
+}
+.moon-fx-heading__title {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    color: var(--moon-heading);
+}
+.moon-fx-heading__text {
+    max-width: 40rem;
+    margin: 1.1rem 0 0;
+    font-size: 1.075rem;
+    line-height: 1.7;
+    color: var(--moon-muted);
+}
+.moon-fx-heading__actions {
+    margin-top: 1.75rem;
+}
+.moon-fx-heading--light {
+    .moon-fx-heading__title { color: #fff; }
+    .moon-fx-heading__text { color: rgba(255, 255, 255, .72); }
+}
+@media (min-width: 992px) {
+    .moon-fx-heading--split {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 3rem;
+        align-items: end;
+        max-width: none;
+
+        .moon-fx-heading__text {
+            margin-top: 0;
+        }
+        .moon-fx-heading__actions {
+            grid-column: 2;
+            margin-top: 0;
+        }
+    }
+}
+
+// Feature cards.
+.moon-fx-features {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+    .moon-fx-features { grid-template-columns: repeat(2, 1fr); }
+    .moon-fx-features--bento .moon-fx-card--wide { grid-column: span 2; }
+}
+@media (min-width: 992px) {
+    .moon-fx-features--bento,
+    .moon-fx-features--grid3 { grid-template-columns: repeat(3, 1fr); }
+    .moon-fx-features--grid4 { grid-template-columns: repeat(4, 1fr); }
+}
+.moon-fx-card {
+    --fx-x: 50%;
+    --fx-y: 50%;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 2rem;
+    overflow: hidden;
+    border-radius: $moon-fx-radius;
+    background: var(--moon-surface);
+    border: 1px solid var(--moon-border);
+    box-shadow: 0 1px 2px rgba($moon-heading, .04);
+    transition: transform .5s $moon-fx-ease, box-shadow .5s ease, border-color .5s ease;
+
+    // Border that lights up near the pointer.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        padding: 1px;
+        border-radius: inherit;
+        background: radial-gradient(260px circle at var(--fx-x) var(--fx-y), var(--fx-accent), transparent 60%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: 0;
+        transition: opacity .4s ease;
+        pointer-events: none;
+    }
+    &:hover {
+        transform: translateY(-6px);
+        border-color: transparent;
+        box-shadow: 0 30px 60px -30px rgba($moon-heading, .35);
+    }
+    &:hover::after,
+    &:hover .moon-fx-card__glow {
+        opacity: 1;
+    }
+}
+html[data-bs-theme="dark"] .moon-fx-card:hover {
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8);
+}
+.moon-fx-card__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(420px circle at var(--fx-x) var(--fx-y), color-mix(in srgb, var(--fx-accent) 14%, transparent), transparent 55%);
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+.moon-fx-card__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.5rem;
+    border-radius: 16px;
+    font-size: 1.35rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--fx-accent), var(--fx-accent-2));
+    box-shadow: 0 12px 24px -10px var(--fx-accent);
+    transition: transform .5s $moon-fx-ease;
+
+    .moon-fx-card:hover & {
+        transform: scale(1.08) rotate(-6deg);
+    }
+}
+.moon-fx-card__title {
+    margin: 0 0 .6rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--moon-heading);
+}
+.moon-fx-card__text {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--moon-muted);
+}
+.moon-fx-card__link {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    font-weight: 600;
+    color: var(--fx-accent) !important;
+    text-decoration: none !important;
+
+    i {
+        font-size: .8em;
+        transition: transform .3s $moon-fx-ease;
+    }
+    .moon-fx-card:hover & i {
+        transform: translateX(5px);
+    }
+}
+.moon-fx-card--wide {
+    padding: 2.5rem;
+    color: #fff;
+    background: linear-gradient(140deg, $moon-fx-night, $moon-fx-night-2);
+    border-color: transparent;
+
+    .moon-fx-card__title {
+        max-width: 26rem;
+        font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+        color: #fff;
+    }
+    .moon-fx-card__text {
+        max-width: 28rem;
+        color: rgba(255, 255, 255, .7);
+    }
+    .moon-fx-card__link {
+        color: #fff !important;
+    }
+    .moon-fx-card__glow {
+        opacity: .6;
+        background: radial-gradient(460px circle at var(--fx-x) var(--fx-y), color-mix(in srgb, var(--fx-accent) 35%, transparent), transparent 60%);
+    }
+}
+.moon-fx-card__deco {
+    position: absolute;
+    right: -70px;
+    bottom: -70px;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    pointer-events: none;
+
+    span {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .12);
+    }
+    span:nth-child(2) { inset: 40px; border-color: rgba(255, 255, 255, .16); }
+    span:nth-child(3) {
+        inset: 80px;
+        border: 0;
+        background: var(--moon-fx-gradient);
+        opacity: .85;
+        filter: blur(2px);
+    }
+}
+.moon-fx .moon-fx-card__deco span:nth-child(3) {
+    animation: moon-fx-bob 7s ease-in-out infinite;
+}
+
+// Process steps.
+.moon-fx-steps {
+    --fx-progress: 1;
+    position: relative;
+}
+.moon-fx .moon-fx-steps {
+    --fx-progress: 0;
+}
+.moon-fx-steps__list {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.moon-fx-steps__line {
+    position: absolute;
+    top: 36px;
+    bottom: 36px;
+    left: 35px;
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--moon-border) 0 8px, transparent 8px 14px);
+
+    span {
+        position: absolute;
+        inset: 0;
+        background: var(--moon-fx-gradient);
+        transform: scaleY(var(--fx-progress));
+        transform-origin: top;
+    }
+}
+.moon-fx-step {
+    position: relative;
+    padding-left: 100px;
+    min-height: 72px;
+}
+.moon-fx-step__badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: #{darken($moon-fx-2, 4%)};
+    background: var(--moon-surface);
+    border: 1px solid var(--moon-border);
+    box-shadow: 0 0 0 8px var(--moon-surface-alt), 0 18px 36px -18px rgba($moon-fx-1, .6);
+    transition: transform .5s $moon-fx-ease, box-shadow .5s ease;
+
+    .moon-fx-step:hover & {
+        transform: translateY(-4px);
+        box-shadow: 0 0 0 8px var(--moon-surface-alt), 0 24px 40px -14px rgba($moon-fx-2, .7);
+    }
+}
+.moon-fx-step__number {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--moon-fx-gradient);
+    box-shadow: 0 6px 14px -4px rgba($moon-fx-2, .6);
+}
+.moon-fx-step__title {
+    margin: .4rem 0 .5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--moon-heading);
+}
+.moon-fx-step__text {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--moon-muted);
+}
+@media (min-width: 992px) {
+    .moon-fx-steps__list {
+        grid-template-columns: repeat(var(--fx-steps), 1fr);
+        gap: 2rem;
+    }
+    .moon-fx-steps__line {
+        top: 35px;
+        bottom: auto;
+        left: calc(50% / var(--fx-steps));
+        right: calc(50% / var(--fx-steps));
+        width: auto;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--moon-border) 0 8px, transparent 8px 14px);
+
+        span {
+            transform: scaleX(var(--fx-progress));
+            transform-origin: left;
+        }
+    }
+    .moon-fx-step {
+        padding: 0 .5rem;
+        text-align: center;
+    }
+    .moon-fx-step__badge {
+        position: relative;
+        margin: 0 auto 1.5rem;
+    }
+}
+
+// Testimonial wall.
+.moon-fx-wall {
+    display: grid;
+    gap: 24px;
+}
+.moon-fx-wall__row {
+    overflow-x: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.moon-fx-wall__track {
+    display: flex;
+    width: max-content;
+}
+.moon-fx-wall__list {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 8px 24px 8px 0;
+    list-style: none;
+
+    + .moon-fx-wall__list {
+        display: none;
+    }
+}
+.moon-fx {
+    .moon-fx-wall__row {
+        overflow: hidden;
+    }
+    .moon-fx-wall__list + .moon-fx-wall__list {
+        display: flex;
+    }
+    .moon-fx-wall__track {
+        animation: moon-fx-marquee var(--fx-duration, 45s) linear infinite;
+    }
+    .moon-fx-wall__row--reverse .moon-fx-wall__track {
+        animation-direction: reverse;
+    }
+    .moon-fx-wall__row:hover .moon-fx-wall__track {
+        animation-play-state: paused;
+    }
+}
+.moon-fx-quote {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(360px, 80vw);
+    padding: 1.75rem;
+    border-radius: 20px;
+    background: var(--moon-surface);
+    border: 1px solid var(--moon-border);
+    transition: transform .4s $moon-fx-ease, box-shadow .4s ease, border-color .4s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: rgba($moon-fx-1, .4);
+        box-shadow: 0 24px 50px -28px rgba($moon-fx-1, .55);
+    }
+}
+.moon-fx-quote__mark {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.75rem;
+    color: rgba($moon-fx-1, .18);
+}
+.moon-fx-quote__text {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-style: normal;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--moon-ink);
+}
+.moon-fx-quote__author {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--moon-border);
+
+    > span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+    }
+    strong {
+        color: var(--moon-heading);
+    }
+    span span {
+        font-size: .85rem;
+        color: var(--moon-muted);
+    }
+}
+
+// FAQ.
+.moon-fx-faq {
+    display: grid;
+    gap: 14px;
+}
+.moon-fx-faq__item {
+    border-radius: 18px;
+    background: var(--moon-surface);
+    border: 1px solid var(--moon-border);
+    transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+
+    &[open] {
+        border-color: rgba($moon-fx-1, .35);
+        box-shadow: 0 24px 50px -32px rgba($moon-fx-1, .6);
+    }
+    &:hover {
+        border-color: rgba($moon-fx-1, .35);
+    }
+}
+.moon-fx-faq__question {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.075rem;
+    font-weight: 600;
+    color: var(--moon-heading);
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+    &:focus-visible {
+        outline: 3px solid rgba($moon-fx-1, .45);
+        outline-offset: 2px;
+        border-radius: 18px;
+    }
+}
+.moon-fx-faq__number {
+    flex: none;
+    font-size: .85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #{darken($moon-fx-2, 6%)};
+}
+.moon-fx-faq__label {
+    flex: 1;
+}
+.moon-fx-faq__icon {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--moon-surface-alt);
+    transition: transform .4s $moon-fx-ease, background .3s ease;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 12px;
+        height: 2px;
+        margin: -1px 0 0 -6px;
+        border-radius: 2px;
+        background: var(--moon-heading);
+        transition: background .3s ease;
+    }
+    &::after {
+        transform: rotate(90deg);
+    }
+    [open] > summary & {
+        transform: rotate(135deg);
+        background: var(--moon-fx-gradient);
+
+        &::before,
+        &::after {
+            background: #fff;
+        }
+    }
+}
+.moon-fx-faq__answer {
+    padding: 0 1.5rem 1.4rem calc(1.5rem + 2.1rem);
+    line-height: 1.7;
+    color: var(--moon-muted);
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+.moon-fx .moon-fx-faq__item[open] .moon-fx-faq__answer {
+    animation: moon-fx-open .45s $moon-fx-ease;
+}
+
+// Call to action.
+.moon-fx-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 32px;
+    color: #fff;
+    background: linear-gradient(140deg, $moon-fx-night, $moon-fx-night-2);
+    box-shadow: 0 50px 100px -50px rgba($moon-fx-2, .7);
+
+    // Moving gradient border.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        padding: 1.5px;
+        border-radius: inherit;
+        background: conic-gradient(from var(--fx-angle), $moon-fx-1, $moon-fx-2, $moon-fx-3, rgba($moon-fx-1, .1), $moon-fx-1);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        pointer-events: none;
+    }
+}
+.moon-fx .moon-fx-cta::before {
+    animation: moon-fx-spin 6s linear infinite;
+}
+.moon-fx-cta__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.moon-fx-cta__orb {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .55;
+}
+.moon-fx-cta__orb--1 {
+    top: -200px;
+    left: -120px;
+    background: $moon-fx-1;
+}
+.moon-fx-cta__orb--2 {
+    right: -140px;
+    bottom: -220px;
+    background: $moon-fx-3;
+}
+.moon-fx .moon-fx-cta__orb--1 { animation: moon-fx-drift-1 16s ease-in-out infinite alternate; }
+.moon-fx .moon-fx-cta__orb--2 { animation: moon-fx-drift-2 20s ease-in-out infinite alternate; }
+.moon-fx-cta__dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000);
+    mask-image: linear-gradient(90deg, transparent 30%, #000);
+}
+.moon-fx-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: clamp(2.5rem, 6vw, 4.5rem);
+}
+.moon-fx-cta__copy {
+    max-width: 40rem;
+
+    .moon-fx-pill {
+        color: #fff;
+        background: rgba(255, 255, 255, .08);
+        border-color: rgba(255, 255, 255, .16);
+    }
+}
+.moon-fx-cta__title {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: #fff !important;
+}
+.moon-fx-cta__text {
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, .72);
+}
+.moon-fx-cta__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .95rem;
+    color: rgba(255, 255, 255, .85);
+
+    i {
+        margin-right: .5rem;
+        color: #4ade80;
+    }
+}
+.moon-fx-cta__actions {
+    flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon-fx-card,
+    .moon-fx-btn,
+    .moon-fx-quote,
+    .moon-fx-course {
+        transition: none;
+    }
+}
+
+// Statistics band (Moon Kit stats_band) as a floating card over the section above
+// (section custom class "moon-fx-stats-card", together with "moon-fx-section--fade-top").
+.moon-fx-stats-card {
+    .moon-statsband {
+        margin: 0;
+        padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem);
+        border-radius: $moon-fx-radius;
+        background: var(--moon-surface);
+        border: 1px solid var(--moon-border);
+        box-shadow: 0 40px 80px -40px rgba($moon-heading, .35);
+    }
+    .moon-stat__icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 1.25rem;
+        color: #fff !important;
+        background: var(--moon-fx-gradient);
+        box-shadow: 0 12px 24px -12px rgba($moon-fx-2, .8);
+    }
+    .moon-statsband .moon-statsband__grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+    .moon-stat {
+        gap: 1rem;
+    }
+    .moon-stat__label {
+        margin: .25rem 0 .35rem;
+    }
+    .moon-stat__text {
+        margin: 0;
+        font-size: .9rem;
+    }
+    .moon-stat__value {
+        font-weight: 800;
+        letter-spacing: -.02em;
+    }
+}
+@media (max-width: 575.98px) {
+    .moon-fx-stats-card {
+        .moon-statsband .moon-statsband__grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem 1rem;
+        }
+        .moon-stat {
+            flex-direction: column;
+            gap: .75rem;
+        }
+        .moon-stat__text {
+            display: none;
+        }
+    }
+}
+html[data-bs-theme="dark"] .moon-fx-stats-card .moon-statsband {
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+}

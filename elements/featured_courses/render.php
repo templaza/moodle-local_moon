@@ -34,6 +34,12 @@ $categories = is_array($category) ? $category : (json_decode((string) $category,
 $limit = max(1, (int) $params->get('course_limit', 6));
 
 $courses = [];
+if ($params->get('course_source', 'category') === 'latest') {
+    // Newest visible courses of the whole site, so the block works on any site without choosing categories.
+    $categories = [];
+    $courses = \core_course_category::top()->get_courses(['recursive' => true, 'sort' => ['id' => -1],
+        'limit' => $limit]);
+}
 foreach ($categories as $cat) {
     $id = is_array($cat) ? ($cat['value'] ?? 0) : $cat;
     $coursecat = \core_course_category::get((int) $id, IGNORE_MISSING);

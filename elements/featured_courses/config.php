@@ -51,8 +51,19 @@ class moon_element_featured_courses extends moon_element {
             'type'  => 'group',
             'label' => 'featured_options',
         ]);
+        $this->add_field('course_source', [
+            'group'   => 'featured_options',
+            'type'    => 'list',
+            'label'   => 'featured_source',
+            'default' => 'category',
+            'options' => [
+                'category' => 'featured_source_category',
+                'latest'   => 'featured_source_latest',
+            ],
+        ]);
         $this->add_field('course_category', [
             'group'   => 'featured_options',
+            'conditions' => "[course_source]=='category'",
             'type'    => 'multiselect',
             'label'   => 'choose_category',
             'default' => ['1', '2'],
