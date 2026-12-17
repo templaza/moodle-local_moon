@@ -1,57 +1,221 @@
-[![Github All Releases](https://img.shields.io/github/downloads/templaza/moodle-local_moon/total.svg)](https://github.com/templaza/moodle-local_moon/releases)
-[![GitHub release](https://img.shields.io/github/release/templaza/moodle-local_moon.svg)](https://github.com/templaza/moodle-local_moon/releases)
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)
+<div align="center">
 
-# Moon Framework - Powerful Moodle Framework
+# 🌙 Moon Framework for Moodle
 
-Moon Framework is a Moodle LMS-focused version of the [Astroid Framework](https://github.com/templaza/astroid-framework). It brings Astroid’s flexible, modern design approach into the Moodle ecosystem, helping developers and institutions build engaging, responsive, and customizable learning experiences.
+**Design a beautiful, modern Moodle site without writing code, and build Moodle themes faster when you do.**
+
+[![GitHub release](https://img.shields.io/github/release/templaza/moodle-local_moon.svg)](https://github.com/templaza/moodle-local_moon/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/templaza/moodle-local_moon/total.svg)](https://github.com/templaza/moodle-local_moon/releases)
+[![Moodle 4.3 – 5.x](https://img.shields.io/badge/Moodle-4.3%20%E2%80%93%205.x-f98012.svg)](https://moodle.org)
+[![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4.svg)](https://www.php.net)
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
+[Website](https://moonframe.work) · [Documentation](https://docs.moonframe.work) · [Download](https://github.com/templaza/moodle-local_moon/releases/latest) · [Theme Moon](https://github.com/templaza/moodle-theme_moon) · [Report an issue](https://github.com/templaza/moodle-local_moon/issues)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/moon-hero-dark.jpg">
+  <img src=".github/images/moon-hero-light.jpg" alt="A Moodle front page built with Moon Framework: animated hero with course search, a floating course card and a statistics band" width="860">
+</picture>
+
+<sub>The default front page of Theme Moon, built entirely with Moon Framework widgets. It follows the user's light or dark mode.</sub>
+
+</div>
+
+---
+
+## What is Moon Framework?
+
+Moon Framework (`local_moon`) brings the drag-and-drop design workflow of
+[Astroid Framework](https://github.com/templaza/astroid-framework), TemPlaza's popular Joomla template framework, to
+**Moodle LMS**. It is a local plugin that powers Moon-based themes such as
+[Theme Moon](https://github.com/templaza/moodle-theme_moon) and gives them:
+
+- a **visual layout builder** for every Moodle page type, from the front page to the course page,
+- **60 ready-made widgets** for courses, events, blogs, marketing sections and more,
+- **a complete set of theme options** for colours, typography, header, dark mode and effects,
+- the **Moon Kit**, a toolkit that lets developers ship a complete Moodle theme in hours instead of weeks.
+
+Moodle stays Moodle: courses, activities, enrolments, the mobile app and every core page keep working as
+usual. Moon only changes how your site looks and how fast you can change it.
+
+## Who is it for?
+
+| You are… | Moon gives you… |
+| --- | --- |
+| **A school, university or training company** | A professional, on-brand learning site that you edit yourself, with light and dark mode, without hiring a front-end developer for every change. |
+| **A Moodle administrator** | One settings screen for layout, colours, fonts and header, with presets and import/export to copy a design between sites. |
+| **A designer or agency** | Sections, rows, columns and widgets you drag into place, responsive controls per breakpoint, animations and custom SCSS when you need the last 5%. |
+| **A theme developer** | Design tokens, shared styles, renderers, page features and a CLI that creates a new Moon-based theme for you. |
 
 ## Features
-* Moodle 5 Compatible
-* Built for Moodle 4, Moodle 5
-* Drag and Drop Layout Builder
-* Sub-layouts Builder
-* Advanced Responsive Controls
-* Advanced Typography Controls
-* Unlimited Custom Code
-* Logo and Header Options
-* Enhanced User Experience
-* Import/Export Settings
-* Only Enable What You Need
-* Social Icons & Share
-* Sass ready
-* Responsive & Accessible Design
-* Refactored Codebase
-* RTL Support
-* Light & Dark Color Mode
-* Transform Color Mode (Light to Dark or Dark to Light)
-* SVG Logo Support
-* Customize Breakpoint
-* Many widgets integrated
-* Advanced Custom SCSS & CSS
-* Animation Effects
-* Cursor Effects
+
+### 🧱 Layout Builder
+- Drag-and-drop **sections, rows, columns and widgets** with live settings for each item.
+- **Sub-layouts** for reusable parts such as headers and footers.
+- Separate layouts for Moodle's page types: front page, course, in course, course category, admin,
+  report, popup, print, maintenance and more.
+- Per-breakpoint **responsive controls** (show, hide, column widths, spacing) and customisable breakpoints.
+- Background images, videos, parallax and gradients for any section.
+
+### 🎨 Design and styling
+- **Light and dark colour mode**, with an optional switch for users and colour transformation between modes.
+- **Typography** controls with Google Fonts and your own uploaded fonts, per element (body, headings, menus).
+- **Theming**: Bootstrap colour palette, design tokens and **SCSS overrides** compiled by Moodle.
+- **Presets**: save a whole design, switch between designs, import and export settings as a file.
+- **Custom code**: your own CSS and SCSS, written in a built-in code editor.
+- **RTL support** and accessible, responsive markup.
+
+### 🧭 Header, navigation and site-wide options
+- Logo options with **SVG logo** support, mobile logo and sticky header.
+- Header modes, off-canvas menu, header blocks and a polished user menu.
+- Preloader, back-to-top button, web app manifest, social profiles and contact details.
+- **Animation and cursor effects**: reveal on scroll, counters, typed words, tilt, spotlight and scroll progress.
+
+### 🧩 60 widgets
+Drop them into any layout. Each widget has its own design options and inherits your colours and fonts.
+
+| Group | Widgets |
+| --- | --- |
+| **Moon FX (marketing sections)** | Hero – Aurora, Section heading, Feature cards, Process steps, Testimonial wall, FAQ, Call to action – Glow, Statistics band, Logo strip, Pricing plans, Team members |
+| **Courses** | Featured courses (latest, by category or hand-picked), Course by category, Course by category tab, Course popular |
+| **Events and blog** | Events grid, Event detail, Event info sidebar, Other events, Blog recent, Blog – Other posts |
+| **Content** | Heading, Text, Button, Image, Icons, List, Accordion, Grid, Gallery, Counter, Progress, Testimonials, Pricing table, Video button, Circle text, Run text, Shape, Raw HTML |
+| **Sliders (Swiper and UIkit)** | Art slider, UK slider, UK image carousel, UK image, UK testimonials, UK pricing table, UK event |
+| **Contact** | Contact form, Contact info, Contact map, Map |
+| **Moodle page parts** | Main content, Blocks, Menu, Header, Full header, Breadcrumb, Course content header and footer, Activity header, Activity navigation |
+
+See every widget and its options in the [widget documentation](https://docs.moonframe.work/category/widgets).
+
+### ⚡ Built for Moodle
+- Works on **Moodle 4.3 to 5.x**, including the new `public/` folder layout of Moodle 5.1 and later.
+- Uses Moodle's own APIs: capabilities, caches, web services, the privacy API and the SCSS compiler.
+- Checked on every pull request with `moodle-plugin-ci` (coding style, PHPDoc, Mustache, Grunt) on
+  PostgreSQL and MariaDB.
 
 ## Requirements
-* Moodle: 4.x, 5.x
-* PHP : 8.2+
+
+| | |
+| --- | --- |
+| **Moodle** | 4.3 or later, 5.x |
+| **PHP** | 8.1 or later, within the range your Moodle version supports (Moodle 5.x needs PHP 8.2+) |
+| **Database** | Any database your Moodle version supports (PostgreSQL, MariaDB, MySQL) |
+| **PHP settings** | `max_input_vars` of at least **5000** (the settings screen sends many fields at once), `memory_limit` 512M recommended |
+| **Theme** | A Moon-based theme, for example [Theme Moon](https://github.com/templaza/moodle-theme_moon) |
 
 ## Installation
-1. Download and install the Moon Framework (`local_moon.zip`) from the [GitHub releases page](https://github.com/templaza/moodle-local_moon/releases/latest).
-2. Download the latest release of Theme Moon (`theme_moon.zip`) from the [GitHub releases page](https://github.com/templaza/moodle-theme_moon/releases/latest).
-3. Go to your Moodle site and navigate to Site administration > Plugins > Install plugins.
-4. Upload the downloaded zip file (`local_moon.zip` and `theme_moon.zip`) and follow the on-screen instructions to complete the installation.
-5. After installation, go to Site administration > Appearance > Themes > Select theme and choose "Moon" as your active theme.
-6. You can now start customizing your Moodle site using the Moon Framework's features and options.
 
-## Links
-* [Official Website](https://moonframe.work)
-* [Documentation](https://docs.moonframe.work)
-* [Moon Kit for theme developers](https://docs.moonframe.work/category/moon-kit-theme-developers) (design tokens, shared styles, renderers, page features, motion, widgets)
+> [!IMPORTANT]
+> Install **Moon Framework first, then the theme**. The theme depends on this plugin.
 
-The documentation lives in [templaza/moon-document](https://github.com/templaza/moon-document).
+### From the Moodle admin screen
 
-## Browser Support
-| ![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/master/src/chrome/chrome_48x48.png)|![Firefox](https://raw.githubusercontent.com/alrra/browser-logos/master/src/firefox/firefox_48x48.png)|![Edge](https://raw.githubusercontent.com/alrra/browser-logos/master/src/edge/edge_48x48.png)|![Safari](https://raw.githubusercontent.com/alrra/browser-logos/master/src/safari/safari_48x48.png)|
-| :---: | :---:	|:---:|:---:|
-| &nbsp;&nbsp;Chrome 64+&nbsp;&nbsp; | &nbsp;&nbsp;Firefox 58+&nbsp;&nbsp; | &nbsp;&nbsp;Edge 14+&nbsp;&nbsp; | &nbsp;&nbsp;Safari 10+ &nbsp;&nbsp; |
+1. Download `moon.zip` from the [latest Moon Framework release](https://github.com/templaza/moodle-local_moon/releases/latest).
+2. Go to **Site administration › Plugins › Install plugins**, upload the zip and finish the upgrade.
+   It installs as `local/moon`.
+3. Download `moon.zip` from the [latest Theme Moon release](https://github.com/templaza/moodle-theme_moon/releases/latest)
+   and install it the same way. It installs as `theme/moon`.
+4. Go to **Site administration › Appearance › Themes** and select **Moon**.
+5. Purge all caches (**Site administration › Development › Purge caches**).
+
+### With Git
+
+```bash
+# Moodle 4.x and 5.0: run from the Moodle root
+git clone https://github.com/templaza/moodle-local_moon.git local/moon
+git clone https://github.com/templaza/moodle-theme_moon.git theme/moon
+
+# Moodle 5.1 and later: plugins live in the public/ folder
+git clone https://github.com/templaza/moodle-local_moon.git public/local/moon
+git clone https://github.com/templaza/moodle-theme_moon.git public/theme/moon
+
+php admin/cli/upgrade.php
+php admin/cli/purge_caches.php
+```
+
+Full guide: [Installation](https://docs.moonframe.work/getting-started/installation).
+
+## Getting started
+
+1. Open **Site administration › Appearance › Themes › Moon** (or any Moon-based theme). This opens the
+   **Moon Framework settings** screen.
+2. Pick a **preset**, then adjust **Colours**, **Typography** and **Header** to match your brand.
+3. Open **Layout**, choose a page type (for example the front page) and drag widgets into place.
+4. Save. Your changes are live, no file editing and no theme rebuild needed.
+
+New to Moon? Start with [Layout Manager for dummies](https://docs.moonframe.work/getting-started/layout-manager-for-dummies)
+and the [Layout Builder guide](https://docs.moonframe.work/layout-builder/layout-builder).
+
+## For theme developers: the Moon Kit
+
+The Moon Kit lets you build a complete Moodle theme on top of Moon with only design tokens and a brand
+stylesheet. Moon provides the rest: shared SCSS for Moodle's UI, course cards, blocks, the user menu,
+renderers, templates, motion and page features.
+
+Create a new theme in one command:
+
+```bash
+php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy"
+```
+
+This writes `theme/acme` with design tokens, a brand stylesheet and the Moon Kit stubs, and copies the
+layouts and presets of Theme Moon. Visit **Site administration › Notifications** to install it.
+
+Switch on shared behaviour from your theme's `page_init`:
+
+```php
+function theme_acme_page_init(moodle_page $page) {
+    \local_moon\library\features::page_init($page, \local_moon\library\features::ALL);
+}
+```
+
+Learn more:
+- [Moon Kit introduction](https://docs.moonframe.work/moon-kit/introduction) ·
+  [Create a theme](https://docs.moonframe.work/moon-kit/create-a-theme) ·
+  [Design tokens](https://docs.moonframe.work/moon-kit/design-tokens) ·
+  [Page features](https://docs.moonframe.work/moon-kit/page-features)
+- [Create your own widget](https://docs.moonframe.work/developer-guide/create-a-widget) and the
+  [widget field reference](https://docs.moonframe.work/developer-guide/widget-fields)
+- [moodle-theme_moon](https://github.com/templaza/moodle-theme_moon) and
+  [moodle-theme_unilearn](https://github.com/templaza/moodle-theme_unilearn) are complete example themes.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `classes/library/` | Framework core: theme, document, layout builder, elements, helpers, Moon Kit features |
+| `classes/external/` | Web services used by the settings screen (registered in `db/services.php`) |
+| `elements/<name>/` | Widgets: `config.php` (options) and `render.php` (output) |
+| `options/` | Theme option groups shown in the settings screen |
+| `scss/` | Framework styles and the Moon Kit (`scss/kit/`) |
+| `templates/` | Mustache templates |
+| `amd/src/` | AMD JavaScript (built files in `amd/build/`) |
+| `cli/` | Command line tools, such as `create_theme.php` |
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome.
+
+1. Fork the repository and create a branch from `main`.
+2. Follow the [Moodle coding style](https://moodledev.io/general/development/policies/codingstyle).
+   CI runs `moodle-plugin-ci` with phpcs and phpdoc at zero warnings.
+3. If you change `amd/src/`, rebuild `amd/build/` with `npx grunt amd` in a Moodle checkout.
+4. If you change `db/`, bump `$plugin->version` in `version.php`.
+5. Open a pull request that explains what changed and how you tested it.
+
+Please report bugs in [GitHub Issues](https://github.com/templaza/moodle-local_moon/issues) with your
+Moodle version, PHP version, theme and steps to reproduce.
+
+## Browser support
+
+Chrome 64+, Firefox 58+, Edge 14+ (Chromium), Safari 10+, plus current mobile browsers.
+
+## Credits
+
+Moon Framework is made by [TemPlaza](https://www.templaza.com), the team behind
+[Astroid Framework](https://github.com/templaza/astroid-framework). It ships with Bootstrap, UIkit, Swiper,
+GSAP, Font Awesome, Fancybox, Monaco Editor, TinyMCE and Vue. See [`thirdpartylibs.xml`](thirdpartylibs.xml)
+for versions and licences.
+
+## License
+
+Moon Framework is free software, released under the [GNU General Public License v3 or later](LICENSE).
