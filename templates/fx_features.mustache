@@ -1,0 +1,44 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/fx_features
+
+    Feature cards (Moon element feature_cards): icon, title, text and link, with a spotlight that follows the
+    pointer. The "bento" layout makes the first card twice as wide.
+
+    Example context (json):
+    {
+        "layout": "bento",
+        "cards": [{"icon": "fa-solid fa-layer-group", "title": "Drag and drop", "text": "Build pages visually.",
+            "linktext": "Learn more", "url": "https://example.com", "accent": "moon-fx-accent--brand", "delay": 0,
+            "wide": true}]
+    }
+}}
+<div class="moon-fx-features moon-fx-features--{{layout}}" data-fx-spot>
+    {{#cards}}
+    <div class="moon-fx-card {{accent}}{{#wide}} moon-fx-card--wide{{/wide}}" data-fx-spot-item data-fx-reveal style="--fx-delay: {{delay}}ms">
+        <span class="moon-fx-card__glow" aria-hidden="true"></span>
+        <span class="moon-fx-card__icon" aria-hidden="true"><i class="{{icon}}"></i></span>
+        <h3 class="moon-fx-card__title">{{title}}</h3>
+        {{#text}}<p class="moon-fx-card__text">{{text}}</p>{{/text}}
+        {{#url}}
+        <a class="moon-fx-card__link stretched-link" href="{{url}}">{{#linktext}}{{linktext}}{{/linktext}}{{^linktext}}{{title}}{{/linktext}}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        {{/url}}
+        {{#wide}}<span class="moon-fx-card__deco" aria-hidden="true"><span></span><span></span><span></span></span>{{/wide}}
+    </div>
+    {{/cards}}
+</div>

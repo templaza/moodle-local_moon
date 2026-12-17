@@ -1,0 +1,147 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/fx_hero
+
+    Hero with an animated aurora background (Moon element hero_aurora): badge, heading with typed words,
+    lead text, course search, buttons, trust line, and a course card mock-up or a picture with floating chips.
+
+    Example context (json):
+    {
+        "variant": "dark", "eyebrow": "New courses every week", "before": "Learn", "firstword": "design",
+        "words": "[\"design\",\"coding\"]", "after": "with experts", "lead": "Short, practical courses.",
+        "search": true, "searchurl": "https://example.com/course/search.php", "searchplaceholder": "Search",
+        "searchbutton": "Search",
+        "buttons": [{"text": "Browse courses", "url": "https://example.com/course/index.php", "primary": true, "icon": ""}],
+        "hastrust": true, "avatars": [{"initial": "A", "accent": "moon-fx-accent--brand"}], "rating": "4.9",
+        "stars": [1, 2, 3, 4, 5], "trusttext": "from 2,000+ learners",
+        "hasvisual": true, "card": true, "image": "", "imagealt": "", "cardtag": "Design", "cardtitle": "UX basics",
+        "cardmeta": "12 lessons", "progress": 68, "progresslabel": "Your progress",
+        "lessons": [{"text": "Welcome", "done": true, "current": false}],
+        "chips": [{"icon": "fa-solid fa-users", "value": "12k", "count": "12k", "label": "Learners",
+            "accent": "moon-fx-accent--violet", "position": "moon-fx-chip--1"}],
+        "wwwroot": "https://example.com", "uniqid": "hero1"
+    }
+}}
+<div class="moon-fx-hero moon-fx-hero--{{variant}}">
+    <div class="moon-fx-hero__bg" aria-hidden="true">
+        <span class="moon-fx-hero__blob moon-fx-hero__blob--1"></span>
+        <span class="moon-fx-hero__blob moon-fx-hero__blob--2"></span>
+        <span class="moon-fx-hero__blob moon-fx-hero__blob--3"></span>
+        <span class="moon-fx-hero__grid"></span>
+    </div>
+    <div class="container moon-fx-hero__inner">
+        <div class="row align-items-center gy-5">
+            <div class="{{#hasvisual}}col-lg-6{{/hasvisual}}{{^hasvisual}}col-lg-9 mx-auto text-center moon-fx-hero__copy--center{{/hasvisual}} moon-fx-hero__copy">
+                {{#eyebrow}}
+                <div class="moon-fx-pill" data-fx-reveal>
+                    <span class="moon-fx-pill__dot" aria-hidden="true"></span>{{eyebrow}}
+                </div>
+                {{/eyebrow}}
+                <h1 class="moon-fx-hero__title" data-fx-reveal style="--fx-delay: 80ms">
+                    {{#before}}{{before}} {{/before}}{{#firstword}}<span class="moon-fx-words"{{#words}} data-fx-words="{{words}}"{{/words}}><span class="moon-fx-words__text">{{firstword}}</span></span>{{/firstword}}{{#after}} {{after}}{{/after}}
+                </h1>
+                {{#lead}}
+                <p class="moon-fx-hero__lead" data-fx-reveal style="--fx-delay: 160ms">{{lead}}</p>
+                {{/lead}}
+                {{#search}}
+                <form class="moon-fx-search" action="{{searchurl}}" method="get" role="search" data-fx-reveal style="--fx-delay: 240ms">
+                    <i class="fa-solid fa-magnifying-glass moon-fx-search__icon" aria-hidden="true"></i>
+                    <label class="visually-hidden" for="moon-fx-search-{{uniqid}}">{{searchplaceholder}}</label>
+                    <input class="moon-fx-search__input" id="moon-fx-search-{{uniqid}}" type="search" name="search" placeholder="{{searchplaceholder}}" autocomplete="off">
+                    <button class="moon-fx-search__button" type="submit">{{searchbutton}}</button>
+                </form>
+                {{/search}}
+                {{#buttons.0}}
+                <div class="moon-fx-actions" data-fx-reveal style="--fx-delay: 320ms">
+                    {{#buttons}}
+                    <a class="moon-fx-btn {{#primary}}moon-fx-btn--primary{{/primary}}{{^primary}}moon-fx-btn--ghost{{/primary}}" href="{{url}}">
+                        {{#icon}}<i class="{{icon}}" aria-hidden="true"></i>{{/icon}}<span>{{text}}</span>{{#primary}}<i class="fa-solid fa-arrow-right moon-fx-btn__arrow" aria-hidden="true"></i>{{/primary}}
+                    </a>
+                    {{/buttons}}
+                </div>
+                {{/buttons.0}}
+                {{#hastrust}}
+                <div class="moon-fx-trust" data-fx-reveal style="--fx-delay: 400ms">
+                    {{#avatars.0}}
+                    <div class="moon-fx-avatars" aria-hidden="true">
+                        {{#avatars}}<span class="moon-fx-avatar {{accent}}">{{initial}}</span>{{/avatars}}
+                    </div>
+                    {{/avatars.0}}
+                    <div class="moon-fx-trust__text">
+                        {{#rating}}
+                        <div class="moon-fx-trust__rating">
+                            <span class="moon-fx-stars" aria-hidden="true">{{#stars}}<i class="fa-solid fa-star"></i>{{/stars}}</span>
+                            <strong>{{rating}}</strong>
+                        </div>
+                        {{/rating}}
+                        {{#trusttext}}<span>{{trusttext}}</span>{{/trusttext}}
+                    </div>
+                </div>
+                {{/hastrust}}
+            </div>
+            {{#hasvisual}}
+            <div class="col-lg-6">
+                <div class="moon-fx-hero__visual" data-fx-reveal style="--fx-delay: 200ms">
+                    <div class="moon-fx-hero__halo" aria-hidden="true"></div>
+                    {{#card}}
+                    <div class="moon-fx-course" data-fx-tilt="8">
+                        <div class="moon-fx-course__media">
+                            <span class="moon-fx-course__ring" aria-hidden="true"></span>
+                            <span class="moon-fx-course__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                            {{#cardtag}}<span class="moon-fx-course__tag">{{cardtag}}</span>{{/cardtag}}
+                        </div>
+                        <div class="moon-fx-course__body">
+                            {{#cardtitle}}<div class="moon-fx-course__title">{{cardtitle}}</div>{{/cardtitle}}
+                            {{#cardmeta}}<div class="moon-fx-course__meta">{{cardmeta}}</div>{{/cardmeta}}
+                            <div class="moon-fx-course__progress">
+                                <div class="moon-fx-course__progress-head">
+                                    <span>{{progresslabel}}</span><strong data-fx-count="{{progress}}%">{{progress}}%</strong>
+                                </div>
+                                <div class="moon-fx-course__bar"><span style="--fx-value: {{progress}}%"></span></div>
+                            </div>
+                            {{#lessons.0}}
+                            <ul class="moon-fx-course__lessons">
+                                {{#lessons}}
+                                <li class="{{#done}}is-done{{/done}}{{#current}}is-current{{/current}}">
+                                    <span class="moon-fx-course__check" aria-hidden="true">{{#done}}<i class="fa-solid fa-check"></i>{{/done}}{{#current}}<i class="fa-solid fa-play"></i>{{/current}}</span>
+                                    <span>{{text}}</span>
+                                </li>
+                                {{/lessons}}
+                            </ul>
+                            {{/lessons.0}}
+                        </div>
+                    </div>
+                    {{/card}}
+                    {{#image}}
+                    <img class="moon-fx-hero__image" src="{{image}}" alt="{{imagealt}}" loading="eager">
+                    {{/image}}
+                    {{#chips}}
+                    <div class="moon-fx-chip {{position}} {{accent}}">
+                        <span class="moon-fx-chip__icon"><i class="{{icon}}" aria-hidden="true"></i></span>
+                        <span class="moon-fx-chip__text">
+                            {{#value}}<strong{{#count}} data-fx-count="{{count}}"{{/count}}>{{value}}</strong>{{/value}}
+                            {{#label}}<span>{{label}}</span>{{/label}}
+                        </span>
+                    </div>
+                    {{/chips}}
+                </div>
+            </div>
+            {{/hasvisual}}
+        </div>
+    </div>
+</div>
