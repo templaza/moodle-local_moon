@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die;
 use local_moon\library\helper\style;
 global $PAGE;
-$show_admin = (int) $this->params->get('show_admin', 1);
+$show_admin = (int) $this->params->get('show_admin', 0);
 if (is_siteadmin() && $show_admin==0) {
     return;
 }

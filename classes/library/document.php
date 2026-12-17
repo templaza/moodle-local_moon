@@ -408,7 +408,7 @@ class document {
             return '';
         }
 
-        $preloader_setting = $params->get('preloader_setting', 'animations');
+        $preloader_setting = $params->get('preloader_setting', 'animation');
         $preloader_animation = $params->get('preloader_animation', 'circle');
         if($preloader_setting == "animation"){
             switch ($preloader_animation) {

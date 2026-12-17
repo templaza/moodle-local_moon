@@ -43,8 +43,8 @@ $min_height         =   $params->get('min_height', '');
 $slider_height      =   $params->get('slider_height', '');
 $slider_nav_position      =   $params->get('slider_nav_position', '');
 $autoplay           =   $params->get('autoplay', 0);
-$interval           =   $params->get('interval', 5);
-$interval           =   $interval * 1000;
+$interval           =   (float) $params->get('autoplay_interval', '');
+$interval           =   $interval > 0 ? (int) round($interval * 1000) : 0;
 $center             =   $params->get('center', 0);
 $overlay_position   =   $params->get('overlay_position', 'justify-content-center align-items-center');
 $overlay_position   =   $overlay_position !== '' ? ' ' . $overlay_position : '';
@@ -128,6 +128,7 @@ $height = $params->get('slider_height', '');
 
 $attrs_slideshow[] = '';
 $attrs_slideshow[] = (  $autoplay  ) ? 'autoplay: true' : '';
+$attrs_slideshow[] = ( $autoplay && $interval ) ? 'autoplay-interval: ' . $interval : '';
 $attrs_slideshow[] = (  $center  ) ? 'center: true' : '';
 $attrs_slideshow   = ' uk-slider="' . implode( '; ', array_filter( $attrs_slideshow ) ) . '"';
 

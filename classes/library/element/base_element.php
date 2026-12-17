@@ -583,7 +583,13 @@ class base_element
         $custom_css = $this->params->get('custom_css', '');
         if (!empty($custom_css)) {
             $scss = new \ScssPhp\ScssPhp\Compiler();
-            $css = $scss->compileString('#' . $this->id .'{'.$custom_css.'}')->getCss();
+            try {
+                $css = $scss->compileString('#' . $this->id .'{'.$custom_css.'}')->getCss();
+            } catch (\Exception $e) {
+                // Invalid SCSS in the element's Custom CSS must not break the page.
+                debugging('Moon element ' . $this->id . ': invalid Custom CSS: ' . $e->getMessage(), DEBUG_DEVELOPER);
+                return;
+            }
             if (!empty($css)) {
                 framework::get_document()->add_style_declaration($css);
             }

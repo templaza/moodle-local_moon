@@ -825,7 +825,7 @@ class utilities
             return;
         }
 
-        $preloader_setting = $params->get('preloader_setting', 'animations');
+        $preloader_setting = $params->get('preloader_setting', 'animation');
         $preloader_animation = $params->get('preloader_animation', 'circle');
         $preloader_size = $params->get('preloader_size', 40);
         $preloader_color = style::get_color($params->get('preloader_color', ''));

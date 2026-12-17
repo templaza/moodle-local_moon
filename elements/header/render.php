@@ -67,8 +67,7 @@ if ($logo_type == 'text') {
     $system_logo = $OUTPUT->should_display_navbar_logo() ? $OUTPUT->get_compact_logo_url() : '';
     $logo->default = $params->get('default_logo', $system_logo);
     $logo->default_dark = $params->get('default_logo_dark', $system_logo);
-    $logo->mobile = $params->get('mobile_logo', $system_logo);
-    $logo->mobile_dark = $params->get('mobile_logo_dark', $system_logo);
+    $logo->has_mobile = false;
     $logo->sticky_header = $params->get('sticky_header_logo', $system_logo);
     $logo->sticky_header_dark = $params->get('sticky_header_logo_dark', $system_logo);
 
@@ -77,10 +76,40 @@ if ($logo_type == 'text') {
     $style = new style('.moon-logo', '', true);
 
     if ($default_logo_width !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $default_logo_width)) {
-        $style->child('.moon-logo-image > .moon-logo-default')->add_css('max-width', $default_logo_width);
+        $style->child('.moon-logo-image > .moon-logo-desktop')->add_css('max-width', $default_logo_width);
     }
     if ($default_logo_height !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $default_logo_height)) {
-        $style->child('.moon-logo-image > .moon-logo-default')->add_css('max-height', $default_logo_height);
+        $style->child('.moon-logo-image > .moon-logo-desktop')->add_css('max-height', $default_logo_height);
+    }
+    // Mobile logo: shown instead of the default logo below the header breakpoint.
+    $mobile_logo = trim((string) $params->get('mobile_logo', ''));
+    if ($mobile_logo !== '') {
+        $mobile_logo_dark = trim((string) $params->get('mobile_logo_dark', ''));
+        $logo->has_mobile = true;
+        $logo->mobile = $mobile_logo;
+        $logo->mobile_dark = $mobile_logo_dark !== '' ? $mobile_logo_dark : $mobile_logo;
+
+        $mobile_logo_width  = trim((string) $params->get('mobile_logo_width', ''));
+        $mobile_logo_height = trim((string) $params->get('mobile_logo_height', ''));
+        if ($mobile_logo_width !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $mobile_logo_width)) {
+            $style->child('.moon-logo-image > .moon-logo-mobile')->add_css('max-width', $mobile_logo_width);
+        }
+        if ($mobile_logo_height !== '' && preg_match('/^\d+(\.\d+)?(px|rem|em|%|vw|vh)?$/', $mobile_logo_height)) {
+            $style->child('.moon-logo-image > .moon-logo-mobile')->add_css('max-height', $mobile_logo_height);
+        }
+
+        $breakpoints = ['sm' => 576, 'md' => 768, 'lg' => 992, 'xl' => 1200, 'xxl' => 1400];
+        $header_breakpoint = $params->get('header_breakpoint', 'lg');
+        $document = framework::get_document();
+        if ($header_breakpoint === 'always') {
+            $document->add_style_declaration('.moon-logo .moon-logo-image > .moon-logo-desktop{display:none !important}');
+        } else {
+            $breakpoint = $breakpoints[$header_breakpoint] ?? $breakpoints['lg'];
+            $document->add_style_declaration('@media (max-width: ' . ($breakpoint - 0.02) . 'px){'
+                . '.moon-logo .moon-logo-image > .moon-logo-desktop{display:none !important}}');
+            $document->add_style_declaration('@media (min-width: ' . $breakpoint . 'px){'
+                . '.moon-logo .moon-logo-image > .moon-logo-mobile{display:none !important}}');
+        }
     }
     $style->render();
 }

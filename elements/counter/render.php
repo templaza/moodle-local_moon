@@ -93,6 +93,7 @@ $card_hover_transition     = $params->get('card_hover_transition', '');
 $card_hover_transition     = $card_hover_transition !== '' ? ' as-transition-' . $card_hover_transition : '';
 
 $use_masonry        =   $params->get('use_masonry', 0);
+$has_counter        =   false;
 echo '<div class="row'.($use_masonry ? ' as-masonry as-loading' : '').$row_column_cls.'">';
 foreach ($items->data as $key => $grid) {
 
@@ -100,8 +101,28 @@ foreach ($items->data as $key => $grid) {
 
     echo '<div class="card-body' . $card_size . '">'; // Start Card-Body
 
-    if (!empty($grid->params->get('title', ''))) {
-        echo '<div class="moon-number">' . $grid->params->get('title', '') . '</div>';
+    $number = trim((string) $grid->params->get('title', ''));
+    if ($number !== '') {
+        $alignment = match ($grid->params->get('alignment', 'center')) {
+            'left'  => ' text-start',
+            'right' => ' text-end',
+            default => ' text-center',
+        };
+        $prefix = s($grid->params->get('prefix', ''));
+        $prefix_after = $grid->params->get('prefix_position', 'before') === 'after';
+        $separator = $grid->params->get('use_number_format', 0) ? (string) $grid->params->get('separator', ',') : '';
+        if (is_numeric($number)) {
+            $decimals = str_contains($number, '.') ? strlen(substr(strrchr($number, '.'), 1)) : 0;
+            $value = number_format((float) $number, $decimals, '.', $separator);
+            $duration = (int) $grid->params->get('duration', '');
+            $duration = $duration > 0 ? $duration : 500;
+            $value = '<span class="moon-counter-value" data-moon-counter="' . s($number) . '" data-decimals="' . $decimals
+                . '" data-separator="' . s($separator) . '" data-duration="' . $duration . '">' . s($value) . '</span>';
+            $has_counter = true;
+        } else {
+            $value = s($number);
+        }
+        echo '<div class="moon-number' . $alignment . '">' . ($prefix_after ? $value . $prefix : $prefix . $value) . '</div>';
     }
 
     echo '</div>'; // End Card-Body
@@ -109,6 +130,10 @@ foreach ($items->data as $key => $grid) {
     echo '</div></div>';
 }
 echo '</div>';
+if ($has_counter) {
+    global $PAGE;
+    $PAGE->requires->js_call_amd('local_moon/counter', 'init', ['#' . $element->id]);
+}
 if ($use_masonry) {
     $document->load_masonry('#'. $element->id .' .as-masonry');
 }
