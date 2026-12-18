@@ -85,7 +85,15 @@ class legacy_data {
             if (!$file || !str_ends_with($file->get_filename(), '.json')) {
                 continue;
             }
-            $data = json_decode($file->get_content(), true);
+            try {
+                $content = $file->get_content();
+            } catch (\Exception $e) {
+                // An unreadable file (e.g. missing from the file pool) must not stop the whole upgrade.
+                debugging('local_moon: cannot read layout ' . $file->get_filepath() . $file->get_filename() .
+                    ': ' . $e->getMessage(), DEBUG_DEVELOPER);
+                continue;
+            }
+            $data = json_decode($content, true);
             if (!is_array($data)) {
                 continue;
             }
