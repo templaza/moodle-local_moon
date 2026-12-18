@@ -40,12 +40,17 @@ $target         = $params->get('target', '');
 $target         = $target !== '' ? ' target="'.$target.'"' : '';
 
 $shape          = $params->get('img_mask', '');
+if ($shape === '') {
+    // Layouts saved before local_moon 1.0.20 keep the mask in "img_shape".
+    $shape      = $params->get('img_shape', '');
+}
 
 $border_radius      =   $params->get('img_border_radius', '');
 $rounded_size       =   $params->get('image_rounded_size', '3');
 if ($border_radius == 'rounded') {
     $border_radius  =   ' ' . $border_radius . '-' . $rounded_size;
 } elseif($border_radius =='custom') {
+    $border_radius  =   ' custom';
     $image_radius=  $params->get('image_radius', '');
     if (!empty($image_radius)) {
         style::set_spacing_style($element->style->child('.moon-image-element'), $image_radius, 'radius');
