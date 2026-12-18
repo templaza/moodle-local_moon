@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121800; // 2026-12-18: guest login fix for Moon pages.
+$plugin->version   = 2026121801; // 2026-12-18: update data saved by older versions (db/upgrade.php).
 $plugin->requires  = 2023100900;
-$plugin->release   = '1.0.19';
+$plugin->release   = '1.0.20';
 $plugin->maturity  = MATURITY_STABLE;
