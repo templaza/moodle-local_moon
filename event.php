@@ -37,7 +37,7 @@ $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/moon/event.php', ['id' => $id]));
 
 if (!empty($CFG->forcelogin)) {
-    require_login(null, false);
+    require_login();
 }
 require_capability('local/moon:view', $context);
 

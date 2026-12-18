@@ -25,13 +25,18 @@ require_once(__DIR__ . '/../../config.php');
 
 defined('MOODLE_INTERNAL') || die();
 
-$context = context_system::instance();
-$PAGE->set_context($context);
-
-require_capability('local/moon:view', $context);
-
 use local_moon\library\framework;
 $filename = optional_param('id', '', PARAM_ALPHANUMEXT);
+
+$context = context_system::instance();
+$PAGE->set_context($context);
+$PAGE->set_url(new moodle_url('/local/moon/page.php', ['id' => $filename]));
+
+// With forcelogin a new visitor is not logged in yet: log them in (as guest when allowed) before checking the capability.
+if (!empty($CFG->forcelogin)) {
+    require_login();
+}
+require_capability('local/moon:view', $context);
 
 if (!$filename) {
     redirect(new moodle_url('/'));
@@ -47,7 +52,6 @@ if (!in_array($filename, $registeredlayouts, true)) {
     throw new \moodle_exception('layoutnotregistered', 'local_moon', '', $filename);
 }
 
-$PAGE->set_url(new moodle_url('/local/moon/page.php?id=' . $filename));
 $PAGE->set_pagelayout($filename);
 $PAGE->set_title($layout['title']);
 $PAGE->set_heading($layout['title']);
