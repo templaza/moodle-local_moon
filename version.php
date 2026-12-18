@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121700; // 2026-12-17: Moon FX widgets.
+$plugin->version   = 2026121800; // 2026-12-18: guest login fix for Moon pages.
 $plugin->requires  = 2023100900;
-$plugin->release   = '1.0.18';
+$plugin->release   = '1.0.19';
 $plugin->maturity  = MATURITY_STABLE;
