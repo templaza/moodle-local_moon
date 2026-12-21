@@ -40,6 +40,7 @@ class section extends base_element
             $content .= $row->render();
         }
         $container = $this->_container();
+        $this->set_element_height(!empty($container) ? '> .' . strtok($container, ' ') : '');
         if (!empty($content) && !empty($container)) {
             $this->content .= '<div class="' . $container . '">';
         }

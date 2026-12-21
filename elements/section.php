@@ -71,5 +71,39 @@ class moon_element_section extends moon_element {
                 'main'    => 'main',
             ],
         ]);
+        $this->add_field('moon_element_height_type', [
+            "group" => "general",
+            "type" => "list",
+            "label" => "section_height",
+            "description" => "section_height_desc",
+            'default' => '',
+            'options' => [
+                '' => 'inherit',
+                'basic' => 'basic',
+                'custom' => 'custom',
+            ],
+        ]);
+        $this->add_field('moon_element_height', [
+            "group" => "general",
+            "type" => "range",
+            "label" => "element_height_value",
+            "description" => "element_height_value_desc",
+            "attributes" => [
+                'min' => 0,
+                'max' => 2000,
+                'step' => 1,
+                'postfix' => 'px|vh',
+                'responsive' => true,
+            ],
+            "conditions" => "[moon_element_height_type]=='basic'",
+        ]);
+        $this->add_field('moon_element_custom_height', [
+            "group" => "general",
+            "type" => "text",
+            "label" => "element_height_value",
+            "description" => "element_height_custom_desc",
+            "attributes" => ['hint' => 'calc(100vh - 80px)'],
+            "conditions" => "[moon_element_height_type]=='custom'",
+        ]);
     }
 }

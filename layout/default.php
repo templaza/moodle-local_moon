@@ -100,6 +100,10 @@ $coursefullname = ($PAGE->course?->fullname) ? format_string(
 ) : '';
 $courseurl = $PAGE->course ? new \core\url('/course/view.php', ['id' => $PAGE->course->id]) : null;
 
+// Render the layout first: elements and theme-wide scripts must request their <head> assets before the header is printed.
+$layoutbuilder = layout::render('root');
+$document->get_scripts();
+
 $templatecontext = [
     'output' => $OUTPUT,
     'coursefullname' => $coursefullname,
@@ -117,7 +121,7 @@ $templatecontext = [
     'hasregionmainsettingsmenu' => !empty($regionmainsettingsmenu),
     'addblockbutton' => $addblockbutton,
     'document' => $document,
-    'layoutbuilder' => layout::render('root'),
+    'layoutbuilder' => $layoutbuilder,
     'has_sidebar' => $header_mode == 'sidebar',
     'layout_container_class' => implode(' ', $layout_container_class),
     'layout_content_class' => implode(' ', $layout_content_class),

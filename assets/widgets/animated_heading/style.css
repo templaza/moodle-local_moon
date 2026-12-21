@@ -1,0 +1,102 @@
+/* Astroid Pro - Animated Heading */
+.as-animated-heading .as-ah-words {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.as-animated-heading .as-ah-word {
+  display: none;
+}
+.as-animated-heading .as-ah-word.is-active {
+  display: inline-block;
+}
+
+/* Typewriter */
+.as-animated-heading.as-ah-has-cursor .as-ah-words::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  min-width: 2px;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: as-ah-blink 1s steps(1) infinite;
+}
+.as-animated-heading .as-ah-words.is-typing .as-ah-word.is-active {
+  min-width: 0.05em;
+}
+@keyframes as-ah-blink {
+  50% { opacity: 0; }
+}
+
+/* Slide / fade / blur: words are stacked, the wrapper follows the active width */
+.as-animated-heading .as-ah-words.is-rotating {
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.as-animated-heading .as-ah-words.is-rotating .as-ah-word {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
+}
+.as-animated-heading .as-ah-words.is-rotating .as-ah-word.is-active {
+  position: relative;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.as-animated-heading.as-ah-effect-slide .as-ah-words.is-rotating .as-ah-word:not(.is-active) { transform: translateY(100%); }
+.as-animated-heading.as-ah-effect-slide .as-ah-words.is-rotating .as-ah-word.is-leaving { transform: translateY(-100%); }
+.as-animated-heading.as-ah-effect-blur .as-ah-words.is-rotating .as-ah-word:not(.is-active) { filter: blur(12px); transform: scale(1.08); }
+.as-animated-heading.as-ah-effect-blur .as-ah-words.is-rotating .as-ah-word.is-leaving { filter: blur(12px); transform: scale(0.92); }
+
+/* Highlights: drawn on the wrapper, under the text (works with gradient words too) */
+.as-animated-heading.as-ah-highlight-underline .as-ah-words,
+.as-animated-heading.as-ah-highlight-marker .as-ah-words {
+  --as-ah-highlight: var(--bs-primary, currentColor);
+  isolation: isolate;
+}
+.as-animated-heading.as-ah-highlight-underline .as-ah-words::before,
+.as-animated-heading.as-ah-highlight-marker .as-ah-words::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  border-radius: 0.1em;
+  transform-origin: left center;
+}
+.as-animated-heading.as-ah-highlight-underline .as-ah-words::before {
+  bottom: 0;
+  height: 0.08em;
+  background: var(--as-ah-highlight);
+}
+.as-animated-heading.as-ah-highlight-marker .as-ah-words::before {
+  bottom: 0.08em;
+  height: 0.35em;
+  background: color-mix(in srgb, var(--as-ah-highlight) 30%, transparent);
+}
+.as-animated-heading .as-ah-words.is-rotating::before {
+  transform: scaleX(0);
+}
+.as-animated-heading .as-ah-words.is-rotating.is-drawn::before {
+  animation: as-ah-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+@keyframes as-ah-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-animated-heading .as-ah-words::after { animation: none; }
+  .as-animated-heading .as-ah-words::before { transform: none !important; animation: none !important; }
+  .as-animated-heading .as-ah-words.is-rotating,
+  .as-animated-heading .as-ah-words.is-rotating .as-ah-word { transition: none; }
+}

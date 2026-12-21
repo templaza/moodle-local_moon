@@ -34,6 +34,9 @@ defined('MOODLE_INTERNAL') || die;
 
 class base_element
 {
+    /** @var bool|null Set once the animation background module script is on the page. */
+    protected static $_animation_background_module = null;
+
     protected $_data, $_tag = 'div', $_classes = [], $_attributes = [];
     public $id, $unqid, $params, $type, $style, $style_dark, $content = '';
     public int $state = 1;
@@ -113,6 +116,7 @@ class base_element
             $class_maxwidth         =   '';
         }
 //        Helper::triggerEvent('onMoonPrepareContent', [&$this, 'layout.element.content']);
+        $this->_animation_background();
         $this->_transform();
         $this->_animation();
         $this->_background();
@@ -508,6 +512,8 @@ class base_element
                         }
                     }
                 }
+                $from = self::filter_props($from);
+                $to = self::filter_props($to);
                 if (!empty($from) && !empty($to)) {
                     $to = array_merge($to, $config);
                     $scenes[] = [
@@ -594,5 +600,124 @@ class base_element
                 framework::get_document()->add_style_declaration($css);
             }
         }
+    }
+
+    /**
+     * Turn the transform filter values (blur, brightness, contrast, grayscale) into one CSS filter for GSAP.
+     *
+     * @param array $props GSAP properties of one scene state.
+     * @return array
+     */
+    protected static function filter_props(array $props): array
+    {
+        $filters = [];
+        foreach (['blur' => 'px', 'brightness' => '', 'contrast' => '', 'grayscale' => ''] as $name => $unit) {
+            if (isset($props[$name]) && $props[$name] !== '') {
+                $filters[] = $name . '(' . (float) $props[$name] . $unit . ')';
+                unset($props[$name]);
+            }
+        }
+        if (!empty($filters)) {
+            $props['filter'] = implode(' ', $filters);
+        }
+        return $props;
+    }
+
+    /**
+     * Minimum height of a section or row (design option "Height"), applied to the given child.
+     *
+     * @param string $selector Child selector; empty for the element itself.
+     */
+    protected function set_element_height(string $selector = ''): void
+    {
+        $type = $this->params->get('moon_element_height_type', '');
+        $target = $selector === '' ? $this->style : $this->style->child($selector);
+        if ($type === 'basic') {
+            $height = json_decode((string) $this->params->get('moon_element_height', ''), true);
+            if (is_array($height)) {
+                $target->add_responsive_css('min-height', $height, $height['postfix'] ?? 'px');
+            }
+        } else if ($type === 'custom') {
+            $height = trim((string) $this->params->get('moon_element_custom_height', ''));
+            if ($height !== '' && preg_match('/^[a-z0-9.%()+\-*\/\s,]+$/i', $height)) {
+                $target->add_css('min-height', $height);
+            }
+        }
+    }
+
+    /**
+     * Turn a colour value (hex or rgb/rgba) into "r, g, b" for CSS variables used with rgba().
+     *
+     * @param string $color
+     * @return string Empty when the colour can't be read.
+     */
+    protected static function rgb_triplet(string $color): string
+    {
+        $color = trim($color);
+        if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color, $m)) {
+            $hex = strlen($m[1]) === 3 ? preg_replace('/(.)/', '$1$1', $m[1]) : $m[1];
+            return implode(', ', array_map('hexdec', str_split($hex, 2)));
+        }
+        if (preg_match('/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i', $color, $m)) {
+            return $m[1] . ', ' . $m[2] . ', ' . $m[3];
+        }
+        return '';
+    }
+
+    /**
+     * Animated background behind the element content (design option "Animation background").
+     */
+    protected function _animation_background(): void
+    {
+        $type = (string) $this->params->get('animation_background_type', '');
+        if (!in_array($type, ['waves', 'physics', 'hawking', 'quantum', 'heuristics'], true)) {
+            return;
+        }
+        global $CFG;
+        $document = framework::get_document();
+        $first = style::get_color($this->params->get('animation_background_first_color', ''));
+        $second = style::get_color($this->params->get('animation_background_second_color', ''));
+        if ($type === 'waves') {
+            $third = style::get_color($this->params->get('animation_background_third_color', ''));
+            $document->load_widget_asset('animation_waves', ['animation_background/style.css'], ['animation_background/waves.js']);
+            $this->add_class('position-relative as-waves-background');
+            foreach (['light' => $this->style, 'dark' => $this->style_dark] as $mode => $style) {
+                foreach (['--line1' => $first, '--line2' => $second, '--line3' => $third] as $var => $color) {
+                    $style->child('.astroid-waves')->add_css($var, self::rgb_triplet((string) $color[$mode]));
+                }
+            }
+            $this->content = '<canvas class="astroid-waves" aria-hidden="true"></canvas>' . $this->content;
+            return;
+        }
+        $document->load_widget_asset('animation_background', ['animation_background/style.css'], ['animation_background/perlin.js']);
+        $width = json_decode((string) $this->params->get('animation_background_width', ''), true);
+        if (is_array($width)) {
+            $this->style->child('.as-animation-background')->add_responsive_css('width', $width, $width['postfix'] ?? 'px');
+        }
+        $height = json_decode((string) $this->params->get('animation_background_height', ''), true);
+        if (is_array($height)) {
+            $this->style->child('.as-animation-background')->add_responsive_css('height', $height, $height['postfix'] ?? 'px');
+        }
+        $position = match ((string) $this->params->get('animation_background_position', '')) {
+            'left top' => 'justify-content-start align-items-start',
+            'left center' => 'justify-content-start align-items-center',
+            'left bottom' => 'justify-content-start align-items-end',
+            'center top' => 'justify-content-center align-items-start',
+            'center bottom' => 'justify-content-center align-items-end',
+            'right top' => 'justify-content-end align-items-start',
+            'right center' => 'justify-content-end align-items-center',
+            'right bottom' => 'justify-content-end align-items-end',
+            default => 'justify-content-center align-items-center',
+        };
+        $this->add_class('position-relative');
+        $html = '<div class="position-absolute pe-none overflow-hidden top-0 start-0 bottom-0 end-0 d-flex ' . $position . '">'
+            . '<canvas class="as-animation-background" data-type="' . $type . '" data-color1="' . s(json_encode($first))
+            . '" data-color2="' . s(json_encode($second)) . '"></canvas></div>';
+        if (!isset(self::$_animation_background_module)) {
+            // three.js is an ES module, so it can't go through $PAGE->requires->js().
+            $html .= '<script type="module" src="' . $CFG->wwwroot . '/local/moon/assets/widgets/animation_background/index.js"></script>';
+            self::$_animation_background_module = true;
+        }
+        $this->content = $html . $this->content;
     }
 }

@@ -1,0 +1,27 @@
+:root {
+    --as-img-motion-width: 190px;
+    --as-img-motion-ratio: 1.1;
+    --as-img-motion-offset-x: 20px;
+    --as-img-motion-offset-y: 20px;
+    --as-img-motion-border-radius: 7px;
+}
+.as-img-motion-item {
+    width: var(--as-img-motion-width);
+    aspect-ratio: var(--as-img-motion-ratio);
+    border-radius: var(--as-img-motion-border-radius);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    overflow: hidden;
+    will-change: transform, filter;
+}
+.as-img-motion-item-inner {
+    background-position: 50% 50%;
+    width: calc(100% + var(--as-img-motion-offset-x));
+    height: calc(100% + var(--as-img-motion-offset-y));
+    background-size: cover;
+    position: absolute;
+    top: calc( -1 * var(--as-img-motion-offset-y) / 2 );
+    left: calc( -1 * var(--as-img-motion-offset-x) / 2 );
+}
