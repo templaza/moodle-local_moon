@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026121801; // 2026-12-18: update data saved by older versions (db/upgrade.php).
+$plugin->version   = 2026122100; // 2026-12-21: Bootstrap 5 classes on Moodle 4.x (scss/utility/_bs5compat4x.scss).
 $plugin->requires  = 2023100900;
-$plugin->release   = '1.0.20';
+$plugin->release   = '1.0.21';
 $plugin->maturity  = MATURITY_STABLE;
