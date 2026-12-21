@@ -50,4 +50,32 @@ class event_handler {
         }
         return $opts;
     }
+
+    /**
+     * Link to a Moodle event: the activity it belongs to, or the calendar day view.
+     *
+     * Used by the uk_event widget. Returns '' when the event no longer exists, so a layout that still
+     * points at a deleted event does not break the page.
+     *
+     * @param int $eventid
+     * @return string
+     */
+    public function moon_get_event_link(int $eventid): string {
+        global $DB;
+        $event = $DB->get_record('event', ['id' => $eventid]);
+        if (!$event) {
+            return '';
+        }
+        if (!empty($event->modulename) && !empty($event->instance)) {
+            $cm = get_coursemodule_from_instance($event->modulename, $event->instance, $event->courseid);
+            if ($cm) {
+                return (new \moodle_url('/mod/' . $event->modulename . '/view.php', ['id' => $cm->id]))->out(false);
+            }
+        }
+        return (new \moodle_url('/calendar/view.php', [
+            'view' => 'day',
+            'time' => $event->timestart,
+            'event' => $event->id,
+        ]))->out(false);
+    }
 }

@@ -67,9 +67,12 @@ class legacy_data {
     /**
      * Update the layouts saved in the database (file areas of every theme_* component).
      *
+     * @param bool $showdescription What course_popular widgets without "show_description" showed: true for
+     *        layouts saved before local_moon 1.0.6 (the description was always shown), false from 1.0.6 on
+     *        (the option existed and defaulted to off, so it was only saved when switched on).
      * @return int Number of widgets changed.
      */
-    public static function update_saved_layouts(): int {
+    public static function update_saved_layouts(bool $showdescription = true): int {
         global $DB;
         $fs = get_file_storage();
         $context = context_system::instance();
@@ -97,7 +100,7 @@ class legacy_data {
             if (!is_array($data)) {
                 continue;
             }
-            $count = self::update_layout($data);
+            $count = self::update_layout($data, $showdescription);
             if ($count) {
                 $filerecord = [
                     'contextid' => $file->get_contextid(), 'component' => $file->get_component(),
@@ -116,20 +119,22 @@ class legacy_data {
     /**
      * Update the widgets of one layout (decoded JSON), recursively.
      *
-     * - course_popular: layouts without "show_description" always showed the course description (15 words in
-     *   style 2, 20 otherwise); the option now defaults to off, so it is set explicitly.
+     * - course_popular: before local_moon 1.0.6, layouts without "show_description" always showed the course
+     *   description (15 words in style 2, 20 otherwise). The widget now shows it for layouts without the option,
+     *   so it is set explicitly: on for those old layouts, off for layouts saved by 1.0.6 or later.
      * - image: the mask was saved as "img_shape"; it is now "img_mask".
      *
      * @param array $node Layout or part of it, changed in place.
+     * @param bool $showdescription Value for course_popular widgets without "show_description".
      * @return int Number of widgets changed.
      */
-    public static function update_layout(array &$node): int {
+    public static function update_layout(array &$node, bool $showdescription = true): int {
         $count = 0;
         if (isset($node['type'], $node['params']) && is_array($node['params'])) {
             $names = array_column($node['params'], 'name');
             if ($node['type'] === 'course_popular' && !in_array('show_description', $names, true)) {
                 $style = self::value($node['params'], 'course_style');
-                $node['params'][] = ['name' => 'show_description', 'value' => '1'];
+                $node['params'][] = ['name' => 'show_description', 'value' => $showdescription ? '1' : '0'];
                 if (!in_array('description_limit', $names, true)) {
                     $node['params'][] = ['name' => 'description_limit', 'value' => $style === 'style2' ? 15 : 20];
                 }
@@ -149,7 +154,7 @@ class legacy_data {
         }
         foreach ($node as &$child) {
             if (is_array($child)) {
-                $count += self::update_layout($child);
+                $count += self::update_layout($child, $showdescription);
             }
         }
         return $count;

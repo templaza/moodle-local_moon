@@ -33,7 +33,7 @@
                     {{#is_media_inside}}{{> local_moon/elements/grid/media }}{{/is_media_inside}}
                     {{#is_meta_before}}<div class="moon-meta {{meta_position}}">{{{meta}}}</div>{{/is_meta_before}}
                     {{#has_title}}
-                        {{#is_left_title}}<div class="d-flex justify-content-start"><{{title_html_element}} class="moon-heading">{{{title}}}</{{title_html_element}}></div>{{/is_left_title}}
+                        {{#is_left_title}}<div class="d-flex justify-content-start">{{> local_moon/elements/grid/media }}<{{title_html_element}} class="moon-heading">{{{title}}}</{{title_html_element}}></div>{{/is_left_title}}
                         {{^is_left_title}}<{{title_html_element}} class="moon-heading">{{{title}}}</{{title_html_element}}>{{/is_left_title}}
                     {{/has_title}}
                     {{#is_meta_after}}<div class="moon-meta {{meta_position}}">{{{meta}}}</div>{{/is_meta_after}}
