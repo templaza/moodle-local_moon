@@ -64,7 +64,7 @@ foreach ($responsive_key as $key => $min_width) {
     if (!empty($column)) {
         if (!count($slide_settings)) {
             $slide_settings[]       =   'slidesPerView: ' . $column;
-            if ($slidesPerGroup == '') {
+            if ($slidesPerGroup !== '') {
                 $slide_settings[]       =   'slidesPerGroup: ' . $slidesPerGroup;
             }
             $slide_settings[]       =   'spaceBetween: ' . $gutter;
@@ -98,7 +98,8 @@ if (!empty($freemode)) {
     $slide_settings[]   =   'freeMode: true';
 }
 $dir                =   $params->get('direction', '');
-//$slide_settings[]   =   'autoHeight: true';
+// The slider is hidden (.as-loading) until Swiper has laid it out.
+$slide_settings[]   =   'on: {init: function() {this.el.classList.remove("as-loading");}}';
 if (count($slide_responsive)) {
     $slide_settings[]       =   'breakpoints: {'.implode(',', $slide_responsive).'}';
 }
@@ -127,16 +128,16 @@ foreach ($images->get_data() as $image) {
     if (!empty($image->params->get('image'))) {
         echo '<div class="swiper-slide">';
         if ($image->params->get('use_link')) {
-            echo '<a href="'.$image->params->get('link').'" title="'.$image->params->get('title').'">';
+            echo '<a href="'.s($image->params->get('link')).'" title="'.s($image->params->get('title')).'">';
         }
         echo '<div class="astroid-image-overlay-cover position-relative overflow-hidden' . ($enable_image_cover ? ' as-image-cover' : '') . $border_radius . $box_shadow . $hover_effect . '">';
-        echo '<img src="'. ($image->params->get('image')).'" alt="'.$image->params->get('title').'" class="d-inline-block w-100'.($enable_image_cover ? ' object-fit-cover h-100' : '').'">';
+        echo '<img src="'. s($image->params->get('image')).'" alt="'.s($image->params->get('title')).'" class="d-inline-block w-100'.($enable_image_cover ? ' object-fit-cover h-100' : '').'">';
         echo '</div>';
         if ($image->params->get('use_link')) {
             echo '</a>';
         }
         if ($enable_title && $image->params->get('title')) {
-            echo '<div class="position-absolute pe-none top-0 start-0 end-0 bottom-0 p-'.$overlay_padding.' d-flex '.$overlay_position.'"><'.$title_html_element.' class="astroid-heading mb-0">'.$image->params->get('title').'</'.$title_html_element.'></div>';
+            echo '<div class="position-absolute pe-none top-0 start-0 end-0 bottom-0 p-'.$overlay_padding.' d-flex '.$overlay_position.'"><'.$title_html_element.' class="astroid-heading mb-0">'.format_string($image->params->get('title')).'</'.$title_html_element.'></div>';
         }
         echo '</div>';
     }

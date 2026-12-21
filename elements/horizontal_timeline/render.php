@@ -159,7 +159,7 @@ $transition_speed     =   max(0, (int) $params->get('transition_speed', 500));
 $nav_html             =   '';
 ob_start();
 foreach ($grids->get_data() as $key => $grid) {
-    $link_target    =   !empty($grid->params->get('link_target', '')) ? ' target="'.$grid->params->get('link_target', '').'"' : '';
+    $link_target    =   !empty($grid->params->get('link_target', '')) ? ' target="'.s($grid->params->get('link_target', '')).'"' : '';
         $time           =   $grid->params->get('start_date', '');
     if ($time) {
         $time       =   date($date_format, strtotime($time));
@@ -182,7 +182,7 @@ foreach ($grids->get_data() as $key => $grid) {
         $media      .=  $layout == 'overlay' ? '</div>' : '';
         $media      .=  '</div>';
         if ( !empty($grid->params->get('link', '')) ) {
-            $media      =   '<a href="'. $grid->params->get('link', '') . '"'.$link_target.' class="'.($media_position == 'bottom' ? 'order-2 ' : '').'">'. $media .'</a>';
+            $media      =   '<a href="'. s($grid->params->get('link', '')) . '"'.$link_target.' class="'.($media_position == 'bottom' ? 'order-2 ' : '').'">'. $media .'</a>';
         }
     } elseif ($grid->params->get('type', '') == 'icon') {
         switch ($grid->params->get('icon_type', '')) {
@@ -198,7 +198,7 @@ foreach ($grids->get_data() as $key => $grid) {
                 break;
         }
         if ( !empty($grid->params->get('link', '')) && !empty($params->get('enable_icon_link', 0)) ) {
-            $media      =   '<a href="'. $grid->params->get('link', '') . '"'.$link_target.' class="'.($media_position == 'bottom' ? 'order-2 ' : '').'">'. $media .'</a>';
+            $media      =   '<a href="'. s($grid->params->get('link', '')) . '"'.$link_target.' class="'.($media_position == 'bottom' ? 'order-2 ' : '').'">'. $media .'</a>';
         }
     }
 
@@ -222,9 +222,9 @@ foreach ($grids->get_data() as $key => $grid) {
         echo $media;
     }
     if (!empty($grid->params->get('meta', '')) && $meta_position == 'before') {
-        echo '<div class="astroid-meta">' . $grid->params->get('meta', '') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($grid->params->get('meta', '')) . '</div>';
     }
-    $title = $grid->params->get('title', '');
+    $title = format_string($grid->params->get('title', ''));
     if (!empty($title)) {
         $enable_animation = (int) $grid->params->get('enable_animation', 0);
 
@@ -249,15 +249,15 @@ foreach ($grids->get_data() as $key => $grid) {
         echo '<'.$title_html_element.' class="astroid-heading">'. $title . '</'.$title_html_element.'>';
     }
     if (!empty($grid->params->get('meta', '')) && $meta_position == 'after') {
-        echo '<div class="astroid-meta">' . $grid->params->get('meta', '') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($grid->params->get('meta', '')) . '</div>';
     }
     if (!empty($grid->params->get('description', ''))) {
-        echo '<div class="astroid-text">' . $grid->params->get('description', '') . '</div>';
+        echo '<div class="astroid-text">' . format_text($grid->params->get('description', ''), FORMAT_HTML) . '</div>';
     }
-    if (!empty($grid->params->get('link', '')) && !empty($grid->params->get('link_title', ''))) {
+    if (!empty($grid->params->get('link', '')) && !empty(format_string($grid->params->get('link_title', '')))) {
         $button_class   =   $button_style !== 'text' ? 'btn btn-' . (intval($button_outline) ? 'outline-' : '') . $button_style . $button_size. $button_bd_radius : 'as-btn-text text-uppercase text-reset';
-        $btn_title      =   $button_style == 'text' ? '<small>'. $grid->params->get('link_title', '') . '</small>' : $grid->params->get('link_title', '');
-        echo '<a class="d-block '. $button_class . (!empty($button_margin_top) ? ' mt-' . $button_margin_top : '') .'" href="'.$grid->params->get('link', '').'" role="button"'.$link_target.'>' . $btn_title . '</a>';
+        $btn_title      =   $button_style == 'text' ? '<small>'. format_string($grid->params->get('link_title', '')) . '</small>' : format_string($grid->params->get('link_title', ''));
+        echo '<a class="d-block '. $button_class . (!empty($button_margin_top) ? ' mt-' . $button_margin_top : '') .'" href="'.s($grid->params->get('link', '')).'" role="button"'.$link_target.'>' . $btn_title . '</a>';
     }
 
     echo '</div>'; // End Card-Body

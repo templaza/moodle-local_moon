@@ -68,15 +68,15 @@ $sm_column              =   $params->get('nav_column_sm', '');
 $nav_column_cls        .=  $sm_column ? ' as-column-sm-' . $sm_column : '';
 $xs_column              =   $params->get('nav_column_xs', '');
 $nav_column_cls        .=  $xs_column ? ' as-column-' . $xs_column : '';
-echo '<nav id="'.$element->id.'-nav" class="'.$nav_column_cls.'" aria-label="'.$params->get('title', '').'">';
+echo '<nav id="'.$element->id.'-nav" class="'.$nav_column_cls.'" aria-label="'.s($params->get('title', '')).'">';
 echo '<ul class="nav' . $alignment . $list_style . '">';
 foreach ($menu_items->get_data() as $item) {
-    $target         =   $item->params->get('target') ? ' target="'.$item->params->get('target').'"' : '';
-    $show_title     =   $item->params->get('show_title', 0) ? ' title="'.$item->params->get('title', '').'"' : '';
+    $target         =   $item->params->get('target') ? ' target="'.s($item->params->get('target')).'"' : '';
+    $show_title     =   $item->params->get('show_title', 0) ? ' title="'.s($item->params->get('title', '')).'"' : '';
     $active         =   $item->params->get('active', 0) ? ' active' : '';
-    $rel            =   $item->params->get('rel', '') ? ' rel="'.$item->params->get('rel', '').'"' : '';
+    $rel            =   $item->params->get('rel', '') ? ' rel="'.s($item->params->get('rel', '')).'"' : '';
     $icon           =   $item->params->get('icon', '') ? '<i class="me-2 '.$item->params->get('icon', '').'"></i>' : '';
-    echo '<li class="nav-item"><a id="item-'.$item->id.'"  class="nav-link'.$active.'" href="' .$item->params->get('link', ''). '"'. $show_title . $target . $rel . '>'.$icon.$item->params->get('title', '').'</a></li>';
+    echo '<li class="nav-item"><a id="item-'.$item->id.'"  class="nav-link'.$active.'" href="' .s($item->params->get('link', '')). '"'. $show_title . $target . $rel . '>'.$icon.format_string($item->params->get('title', '')).'</a></li>';
 }
 echo '</ul>';
 echo '</nav>';

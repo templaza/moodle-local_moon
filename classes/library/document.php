@@ -44,6 +44,8 @@ class document {
     protected static array $_layout_paths = [];
     protected array $script_options = [];
     protected array $_is_loaded = [];
+    /** @var bool Whether get_scripts() has run. */
+    protected bool $_scripts_loaded = false;
     public bool $rtl = false;
 
     public function __construct() {
@@ -68,7 +70,17 @@ class document {
         utilities::page_settings();
     }
 
+    /**
+     * Theme-wide scripts (colour mode, sticky menu, smooth scroll, cursor effect, cookie notice).
+     *
+     * Runs once. The layout calls it before the page header is printed, because UMD libraries such as GSAP and
+     * Lenis have to be in <head>: loaded in the footer they register with RequireJS instead of as globals.
+     */
     public function get_scripts() : void{
+        if ($this->_scripts_loaded) {
+            return;
+        }
+        $this->_scripts_loaded = true;
         utilities::color_mode();
         utilities::sticky_menu();
         utilities::smooth_scroll();
@@ -79,10 +91,10 @@ class document {
     public function get_moon_assets() : string{
         $this->get_styles();
         $this->custom_css();
+        // Scripts first: some of them (smooth scroll, cursor effect) add their own stylesheets.
+        $this->get_scripts();
         $content = $this->render_links();
         $content .= $this->get_stylesheets();
-
-        $this->get_scripts();
         return $content;
     }
 
@@ -627,7 +639,12 @@ class document {
         }
         global $PAGE;
         foreach ($css as $file) {
-            $PAGE->requires->css('/local/moon/assets/widgets/' . $file);
+            if ($PAGE->requires->is_head_done()) {
+                // Too late for the page requirements manager: print it with the Moon stylesheets instead.
+                $this->add_style_sheet('/local/moon/assets/widgets/' . $file);
+            } else {
+                $PAGE->requires->css('/local/moon/assets/widgets/' . $file);
+            }
         }
         foreach ($js as $file) {
             $PAGE->requires->js('/local/moon/assets/widgets/' . $file);

@@ -44,15 +44,15 @@ $toast_maxwidth = $params->get('toast_maxwidth', '500');
 $toast_padding  = $params->get('toast_padding', '');
 $toast_background = $params->get('toast_background', '');
 
-$title          = $params->get('heading', '');
+$title          = format_string($params->get('heading', ''));
 $html_element   = $params->get('html_element', 'h5');
 $font_style     = $params->get('heading_font_style');
 
-$meta           = $params->get('meta', '');
+$meta           = format_string($params->get('meta', ''));
 $meta_font_style    = $params->get('meta_font_style');
 $meta_html_element  = $params->get('meta_html_element', 'div');
 
-$content        = video::get_video_from_content($params->get('content', ''));
+$content        = video::get_video_from_content(format_text($params->get('content', ''), FORMAT_HTML));
 $content_font_style= $params->get('content_font_style');
 
 $style = $element->style;
@@ -109,9 +109,9 @@ if (!empty($content)) {
                     $bd_radius = '';
                 }
             }
-            $title = $button->params->get('title', '');
+            $title = format_string($button->params->get('title', ''));
             if ($button->params->get('icon', '')) {
-                $title      =   $button->params->get('icon_position', '') === 'first' ? '<i class="'.$button->params->get('icon', '').' me-2"></i>' . $title : $title . '<i class="'.$button->params->get('icon', '').' ms-2"></i>';
+                $title      =   $button->params->get('icon_position', '') === 'first' ? '<i class="'.s($button->params->get('icon', '')).' me-2"></i>' . $title : $title . '<i class="'.s($button->params->get('icon', '')).' ms-2"></i>';
             }
             $btn_element_size = $button_size;
             if ($button->params->get('button_size', '')) {
@@ -154,7 +154,7 @@ if (!empty($content)) {
                 }
             }
 
-            $link_target    =   !empty($button->params->get('link_target', '')) ? ' target="'.$button->params->get('link_target', '').'"' : '';
+            $link_target    =   !empty($button->params->get('link_target', '')) ? ' target="'.s($button->params->get('link_target', '')).'"' : '';
             $button_class   =   $button_style !== 'text' ? 'btn btn-' . (intval($button->params->get('button_outline', '')) ? 'outline-' : '') . $button_style . $btn_element_size. $bd_radius : 'as-btn-text text-uppercase text-reset';
             $btn_title      =   $button_style == 'text' ? '<small>'. $title . '</small>' : $title;
             $button_attributes  = new sub_form($button->params->get('button_attributes', ''));
@@ -175,7 +175,7 @@ if (!empty($content)) {
 
                 $btn_attrs .= ' ' . $name . '="' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '"';
             }
-            echo '<a id="btn-'.$button->id.'" href="' .$button->params->get('link', ''). '" class="' .$button_class . '"'.$link_target.$btn_attrs.'>'.$btn_title.'</a>';
+            echo '<a id="btn-'.$button->id.'" href="' .s($button->params->get('link', '')). '" class="' .$button_class . '"'.$link_target.$btn_attrs.'>'.$btn_title.'</a>';
             $btn_font_style =   $button->params->get('btn_font_style');
             if (!empty($btn_font_style)) {
                 style::render_typography('#'.$element->id.' #btn-' . $button->id , $btn_font_style, null, $element->is_root);

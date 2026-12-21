@@ -1556,11 +1556,6 @@ $string['before'] = 'Before';
 $string['after'] = 'After';
 
 // Widgets and options ported from Astroid Framework and Astroid Pro.
-$string['1'] = '1';
-$string['2'] = '2';
-$string['3'] = '3';
-$string['4'] = '4';
-$string['5'] = '5';
 $string['add_youtube_shorts'] = 'Add YouTube Shorts';
 $string['always_display'] = 'Always Display?';
 $string['angle'] = 'Angle';

@@ -99,7 +99,7 @@ foreach ($galleries->get_data() as $key => $slide) {
     $output .= '<div class="uk-article uk-card uk-overflow-hidden ">';
 
     $output .= '<div class="ui-gallery-thumbnail uk-display-block uk-card-media-top'.$cover_image.'">    
-    <img class=" uk-transition-scale-up uk-transition-opaque" alt="'.$slide->params->get('title').'" src="'. ($slide->params->get('image')) .'" />
+    <img class=" uk-transition-scale-up uk-transition-opaque" alt="'.s($slide->params->get('title')).'" src="'. (s($slide->params->get('image'))) .'" />
     </div>';
 
     $output .= '<div class="uk-position-cover uk-overlay uk-overlay-primary uk-transition-fade"></div>';
@@ -112,7 +112,7 @@ foreach ($galleries->get_data() as $key => $slide) {
     $output .= '</div>';
     $output .= '</div>';
     if($image_lightbox){
-        $output .= '<a class="uk-position-cover gallery-lightbox" data-fancybox="gallery-'.$element->id.'" href="'. ($slide->params->get('image')) .'"></a>';
+        $output .= '<a class="uk-position-cover gallery-lightbox" data-fancybox="gallery-'.$element->id.'" href="'. (s($slide->params->get('image'))) .'"></a>';
     }
     $output .=  '</div>';//end gallery item
     $output .=  '</div>';

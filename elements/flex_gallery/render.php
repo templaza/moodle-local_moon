@@ -103,27 +103,27 @@ echo '<div class="tz-flex-items '.$gallerytype.'">';
 foreach ($items->get_data() as $key => $item) {
     $cls_bg_overlay    =   $params->get('show_lightbox', 1) || !empty($item->params->get('meta')) || !empty($item->params->get('title')) || !empty($item->params->get('description')) || ($show_button && !empty($item->params->get('link'))) ? ' bg-dark bg-gradient bg-opacity-75' : '';
     echo '<div class="tz-flex-item'.$bd_radius.'">';
-    echo '<div class="tz-flex-grid-media object-fit-cover w-100 h-100"><img src="'. ($item->params->get('image')) .'" class="object-fit-cover w-100 h-100" alt="'.$item->params->get('title').'"></div>';
+    echo '<div class="tz-flex-grid-media object-fit-cover w-100 h-100"><img src="'. (s($item->params->get('image'))) .'" class="object-fit-cover w-100 h-100" alt="'.s($item->params->get('title')).'"></div>';
     echo '<div class="tz-flex-grid-content d-flex card-img-overlay'.$overlay_position.$cls_bg_overlay.'">';
     if ($params->get('show_lightbox', 1)) {
-        echo '<a href="'. ($item->params->get('image')) .'" data-fancybox="astroid-'.$element->id.'" class="tz-flex-lightbox p-5 position-absolute top-0 start-0 bottom-0 end-0 text-end text-light"><i class="as-icon as-icon-plus fa-xl"></i></a>';
+        echo '<a href="'. (s($item->params->get('image'))) .'" data-fancybox="astroid-'.$element->id.'" class="tz-flex-lightbox p-5 position-absolute top-0 start-0 bottom-0 end-0 text-end text-light"><i class="as-icon as-icon-plus fa-xl"></i></a>';
     }
     echo '<div class="astroid-text-container z-1 overlay-inner'.(empty($item->params->get('link')) ? ' pe-none' : '').'">';
     if (!empty($item->params->get('meta')) && $meta_position == 'before') {
-        echo '<div class="astroid-meta">' . $item->params->get('meta') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($item->params->get('meta')) . '</div>';
     }
     if (!empty($item->params->get('title'))) {
-        echo '<'.$title_html_element.' class="astroid-heading as-light">'. (!empty($item->params->get('link')) ? '<a href="' . $item->params->get('link') . '">' : '') . $item->params->get('title') . (!empty($item->params->get('link')) ? '</a>' : '') . '</'.$title_html_element.'>';
+        echo '<'.$title_html_element.' class="astroid-heading as-light">'. (!empty($item->params->get('link')) ? '<a href="' . s($item->params->get('link')) . '">' : '') . format_string($item->params->get('title')) . (!empty($item->params->get('link')) ? '</a>' : '') . '</'.$title_html_element.'>';
     }
     if (!empty($item->params->get('meta')) && $meta_position == 'after') {
-        echo '<div class="astroid-meta">' . $item->params->get('meta') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($item->params->get('meta')) . '</div>';
     }
     if (!empty($item->params->get('description'))) {
-        echo '<div class="astroid-text">' . $item->params->get('description') . '</div>';
+        echo '<div class="astroid-text">' . format_text($item->params->get('description'), FORMAT_HTML) . '</div>';
     }
-    $target = !empty($item->params->get('link_target')) ? ' target="'.$item->params->get('link_target').'"' : '';
+    $target = !empty($item->params->get('link_target')) ? ' target="'.s($item->params->get('link_target')).'"' : '';
     if ($show_button && !empty($item->params->get('link'))) {
-        echo '<div class="astroid-button'.$btn_margin_top.'"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', '') . $button_size . $btn_radius . '" href="' . $item->params->get('link') . '"'.$target.'>' . $item->params->get('link_title') . '</a></div>';
+        echo '<div class="astroid-button'.$btn_margin_top.'"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', '') . $button_size . $btn_radius . '" href="' . s($item->params->get('link')) . '"'.$target.'>' . format_string($item->params->get('link_title')) . '</a></div>';
     }
     echo '</div>'; // astroid-text-container
     echo '</div>'; // tz-flex-grid-content

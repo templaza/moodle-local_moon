@@ -105,23 +105,23 @@ echo '</div>';
 echo '<div class="carousel-inner">';
 foreach ($slides->get_data() as $key => $slide) {
     echo '<div id="' . $slide->id . '" class="carousel-item'.($key == 0 ? ' active' : '').'" data-bs-interval="'.$interval.'" data-interval="'.$interval.'">';
-    echo '<div class="position-absolute top-0 start-0 end-0 bottom-0 astroid-image-overlay-cover"><img src="'. ($slide->params->get('image')) .'" class="object-fit-cover w-100 h-100" alt="'.s($slide->params->get('title')).'"></div>';
+    echo '<div class="position-absolute top-0 start-0 end-0 bottom-0 astroid-image-overlay-cover"><img src="'. (s($slide->params->get('image'))) .'" class="object-fit-cover w-100 h-100" alt="'.s($slide->params->get('title')).'"></div>';
     echo '<div class="carousel-caption d-flex card-img-overlay'.$overlay_position.'"><div class="overlay-inner'.$overlay_max_width.'">';
     if (!empty($slide->params->get('meta')) && $meta_position == 'before') {
-        echo '<div class="astroid-meta">' . $slide->params->get('meta') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($slide->params->get('meta')) . '</div>';
     }
     if (!empty($slide->params->get('title'))) {
-        echo '<'.$title_html_element.' class="astroid-heading">'. $slide->params->get('title') . '</'.$title_html_element.'>';
+        echo '<'.$title_html_element.' class="astroid-heading">'. format_string($slide->params->get('title')) . '</'.$title_html_element.'>';
     }
     if (!empty($slide->params->get('meta')) && $meta_position == 'after') {
-        echo '<div class="astroid-meta">' . $slide->params->get('meta') . '</div>';
+        echo '<div class="astroid-meta">' . format_string($slide->params->get('meta')) . '</div>';
     }
     if (!empty($slide->params->get('description'))) {
-        echo '<div class="astroid-text">' . $slide->params->get('description') . '</div>';
+        echo '<div class="astroid-text">' . format_text($slide->params->get('description'), FORMAT_HTML) . '</div>';
     }
-    $target = !empty($slide->params->get('link_target')) ? ' target="'.$slide->params->get('link_target').'"' : '';
+    $target = !empty($slide->params->get('link_target')) ? ' target="'.s($slide->params->get('link_target')).'"' : '';
     if (!empty($slide->params->get('link'))) {
-        echo '<div class="astroid-button mt-5"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', '') . $button_size . $btn_radius . '" href="' . s($slide->params->get('link')) . '"'.$target.'>' . $slide->params->get('link_title') . '</a></div>';
+        echo '<div class="astroid-button mt-5"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', '') . $button_size . $btn_radius . '" href="' . s($slide->params->get('link')) . '"'.$target.'>' . format_string($slide->params->get('link_title')) . '</a></div>';
     }
     echo '</div></div>';
     echo '</div>';

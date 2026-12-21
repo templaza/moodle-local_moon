@@ -70,7 +70,7 @@ foreach ($images as $index => $image) {
     if (!empty($image->params->get('image'))) {
         echo '<div class="as-hover-motion-row-item">';
         echo '<div class="as-hover-motion-row-item-inner position-relative overflow-hidden' . $border_radius . $view_detail . '">';
-        echo '<img src="'. ($image->params->get('image')).'" alt="'.$image->params->get('title').'" class="as-hover-motion-row-item-image">';
+        echo '<img src="'. (s($image->params->get('image'))).'" alt="'.s($image->params->get('title')).'" class="as-hover-motion-row-item-image">';
         echo '</div>';
         echo '</div>';
     }

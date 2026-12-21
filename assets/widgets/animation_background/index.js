@@ -26,9 +26,20 @@ class AnimationBackground {
 
         if (typeMethods[this.type]) typeMethods[this.type]();
     }
-    rgbaToHex(rgba) {
+    rgbaToHex(value) {
+        // Colours come per colour mode ({light, dark}); fall back to light, and accept hex as well as rgba().
+        let rgba = value;
+        if (rgba && typeof rgba === 'object') {
+            rgba = rgba[this.theme] || rgba.light || '';
+        }
+        rgba = typeof rgba === 'string' ? rgba.trim() : '';
+        const hex = rgba.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+        if (hex) {
+            const full = hex[1].length === 3 ? hex[1].replace(/(.)/g, '$1$1') : hex[1];
+            return { color: '#' + full.toLowerCase(), alpha: 1 };
+        }
         const match = rgba.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+),?\s*([\d.]+)?\)$/);
-        if (!match) return { color: '#000000', alpha: 0 };
+        if (!match) return { color: '', alpha: 0 };
 
         const [_, r, g, b, a] = match;
         return {
@@ -57,7 +68,7 @@ class AnimationBackground {
 
         const sphere = new THREE.Group();
         scene.add(sphere);
-        const {color, alpha} = this.rgbaToHex(this.color1[this.theme]);
+        const {color, alpha} = this.rgbaToHex(this.color1);
         const material = new THREE.LineBasicMaterial({
             color: (color ? color : '#fe0e55'),
             transparent: true, // Enables transparency
@@ -179,7 +190,7 @@ class AnimationBackground {
         const hemisphereLight = new THREE.HemisphereLight(0xffffff, 0x0C056D, 0.6);
         scene.add(hemisphereLight);
 
-        const { color, alpha } = this.rgbaToHex(this.color1[this.theme]);
+        const { color, alpha } = this.rgbaToHex(this.color1);
         const directionalLight1 = new THREE.DirectionalLight((color ? color : '#590D82'), (alpha ? alpha : 0.5));
         directionalLight1.position.set(200, 300, 400);
         scene.add(directionalLight1);
@@ -279,13 +290,13 @@ class AnimationBackground {
 
         const sphere = new THREE.Group();
         scene.add(sphere);
-        const color1 = this.rgbaToHex(this.color1[this.theme]);
+        const color1 = this.rgbaToHex(this.color1);
         const mat1 = new THREE.LineBasicMaterial({
             color: (color1.color ? color1.color : '#4a4a4a'),
             transparent: true, // Enables transparency
             opacity: (color1.alpha ? color1.alpha : 1)
         });
-        const color2 = this.rgbaToHex(this.color2[this.theme]);
+        const color2 = this.rgbaToHex(this.color2);
         const mat2 = new THREE.LineBasicMaterial({
             color: (color2.color ? color2.color : '#3F51B5'),
             transparent: true, // Enables transparency
@@ -388,7 +399,7 @@ class AnimationBackground {
         const geometry = new THREE.BoxGeometry(49, 49, 49, 7, 7, 7);
         const positionAttribute = geometry.attributes.position;
         const originalPositions = positionAttribute.array.slice();
-        const {color, alpha} = this.rgbaToHex(this.color1[this.theme]);
+        const {color, alpha} = this.rgbaToHex(this.color1);
 
         const material = [
             new THREE.MeshBasicMaterial({

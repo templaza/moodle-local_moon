@@ -1,4 +1,7 @@
 .as-countdown {
+  .counter-wrap:not(.flex-column) .label {
+    margin-inline-start: .25em;
+  }
   .countdown-expired {
     font-size: 1.5em;
   }

@@ -124,12 +124,12 @@ foreach ($pie_items->get_data() as $key => $item) {
     echo '<span class="astroid-pie-progress__value">0%</span>';
     echo '</div>';
 
-    $title = $item->params->get('title', '');
+    $title = format_string($item->params->get('title', ''));
     if (!empty($title)) {
         echo '<'.$title_html_element.' class="astroid-pie-progress__title">'. $title . '</'.$title_html_element.'>';
     }
     if (!empty($item->params->get('description', ''))) {
-        echo '<div class="astroid-pie-progress__text">' . $item->params->get('description', '') . '</div>';
+        echo '<div class="astroid-pie-progress__text">' . format_text($item->params->get('description', ''), FORMAT_HTML) . '</div>';
     }
 
     echo '</div></div>';
