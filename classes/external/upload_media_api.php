@@ -25,9 +25,9 @@ namespace local_moon\external;
 
 defined('MOODLE_INTERNAL') || die();
 
-use external_function_parameters;
-use external_value;
-use external_single_structure;
+use core_external\external_function_parameters;
+use core_external\external_value;
+use core_external\external_single_structure;
 
 class upload_media_api extends api {
     public static function execute_parameters(): external_function_parameters {

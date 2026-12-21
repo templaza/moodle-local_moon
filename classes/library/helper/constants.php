@@ -52,7 +52,6 @@ class constants
     public static function manager_configs($mode = '') : array
     {
         global $DB, $USER, $CFG;
-        require_once($CFG->libdir . '/externallib.php');
         $theme = framework::get_theme();
         $enable_widget  =   1;
         $tiny_mce_license =   '';
