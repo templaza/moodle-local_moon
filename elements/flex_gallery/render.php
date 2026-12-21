@@ -123,7 +123,7 @@ foreach ($items->get_data() as $key => $item) {
     }
     $target = !empty($item->params->get('link_target')) ? ' target="'.s($item->params->get('link_target')).'"' : '';
     if ($show_button && !empty($item->params->get('link'))) {
-        echo '<div class="astroid-button'.$btn_margin_top.'"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', '') . $button_size . $btn_radius . '" href="' . s($item->params->get('link')) . '"'.$target.'>' . format_string($item->params->get('link_title')) . '</a></div>';
+        echo '<div class="astroid-button'.$btn_margin_top.'"><a class="btn btn-' .(intval($params->get('button_outline', 0)) ? 'outline-' : ''). $params->get('button_style', 'primary') . $button_size . $btn_radius . '" href="' . s($item->params->get('link')) . '"'.$target.'>' . format_string($item->params->get('link_title')) . '</a></div>';
     }
     echo '</div>'; // astroid-text-container
     echo '</div>'; // tz-flex-grid-content
