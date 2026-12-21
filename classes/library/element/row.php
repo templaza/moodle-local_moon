@@ -42,6 +42,7 @@ class row extends base_element
 
     public function render()
     {
+        $this->set_element_height('> .moon-column');
         $columns = $this->_data['cols'];
         $buffer_size = [
             'xxl' => 0,

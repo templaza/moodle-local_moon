@@ -1,0 +1,89 @@
+/* Astroid Pro - Marquee */
+.as-marquee {
+  --as-mq-duration: 40s;
+  --as-mq-gap: 48px;
+  --as-mq-icon-size: 24px;
+  --as-mq-image-height: 40px;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+.as-marquee.as-mq-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.as-marquee .as-mq-track {
+  display: flex;
+  flex-shrink: 0;
+  animation: as-mq-scroll var(--as-mq-duration) linear infinite;
+  will-change: transform;
+}
+.as-marquee.as-mq-right .as-mq-track {
+  animation-direction: reverse;
+}
+.as-marquee.as-mq-pause:hover .as-mq-track,
+.as-marquee.as-mq-pause:focus-within .as-mq-track {
+  animation-play-state: paused;
+}
+.as-marquee .as-mq-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--as-mq-gap);
+  margin: 0;
+  padding: 0 var(--as-mq-gap) 0 0;
+}
+.as-marquee .as-mq-item,
+.as-marquee .as-mq-sep {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.as-marquee .as-mq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+.as-marquee .as-mq-item > .as-mq-icon + .as-mq-text {
+  margin-left: 0.5em;
+}
+.as-marquee .as-mq-icon,
+.as-marquee .as-mq-sep i {
+  font-size: var(--as-mq-icon-size);
+  line-height: 1;
+}
+.as-marquee .as-mq-sep i {
+  font-size: calc(var(--as-mq-icon-size) * 0.6);
+  opacity: 0.6;
+}
+.as-marquee .as-mq-image {
+  display: block;
+  width: auto;
+  height: var(--as-mq-image-height);
+  max-width: none;
+  object-fit: contain;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.as-marquee.as-mq-grayscale .as-mq-image {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.as-marquee.as-mq-grayscale .as-mq-item:hover .as-mq-image {
+  filter: none;
+  opacity: 1;
+}
+@keyframes as-mq-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-marquee .as-mq-track { animation: none; flex-wrap: wrap; min-width: 0; }
+  .as-marquee .as-mq-group[aria-hidden="true"] { display: none; }
+  .as-marquee .as-mq-group { flex-wrap: wrap; justify-content: center; row-gap: 1rem; }
+  .as-marquee.as-mq-fade { -webkit-mask-image: none; mask-image: none; }
+}

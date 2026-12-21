@@ -1026,4 +1026,57 @@ class utilities
             return $m[1] . str_replace('/', $m[1], $path) . $m[1];
         }, $text);
     }
+
+    /**
+     * Smooth scrolling with Lenis (theme option Basic > Smooth Scroll).
+     */
+    public static function smooth_scroll(): void {
+        $params = framework::get_theme()->get_params();
+        if ((string) $params->get('enable_smooth_scroll', '0') !== '1') {
+            return;
+        }
+        $speed = (float) $params->get('smooth_scroll_speed', 1200);
+        $options = ['duration: ' . round(max(1, $speed) / 1000, 3)];
+        $easing = (string) $params->get('smooth_scroll_easing', '');
+        if ($easing !== '' && isset(constants::$easing[$easing])) {
+            $options[] = 'easing: ' . constants::$easing[$easing];
+        }
+        $prevent = [];
+        foreach (explode(',', (string) $params->get('smooth_scroll_prevent', '')) as $selector) {
+            $selector = trim($selector);
+            if ($selector !== '') {
+                $prevent[] = $selector;
+            }
+        }
+        $document = framework::get_document();
+        $document->load_lenis();
+        $script = '(function(){var lenis=new Lenis({' . implode(',', $options) . '});'
+            . 'if(typeof ScrollTrigger!=="undefined"&&typeof gsap!=="undefined"){'
+            . 'lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);'
+            . '}else{var raf=function(t){lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);}';
+        if (!empty($prevent)) {
+            $script .= 'document.querySelectorAll(' . json_encode(implode(',', $prevent)) . ').forEach(function(el){'
+                . 'el.setAttribute("data-lenis-prevent","");});';
+        }
+        $script .= '})();';
+        $document->add_script_declaration($script);
+    }
+
+    /**
+     * Custom mouse cursor (theme option Basic > Cursor Effect).
+     */
+    public static function cursor_effect(): void {
+        $params = framework::get_theme()->get_params();
+        if (!$params->get('enable_cursor_effect', 0)) {
+            return;
+        }
+        $effect = (string) $params->get('cursor_effect', 'filled-circle');
+        $effects = ['filled-circle', 'two-circles', 'filter-1', 'filter-2', 'filter-3', 'filter-4', 'filter-5', 'filter-6'];
+        if (!in_array($effect, $effects, true)) {
+            return;
+        }
+        $document = framework::get_document();
+        $document->load_gsap();
+        $document->load_widget_asset('cursor', ['cursors/' . $effect . '/base.css'], ['cursors/' . $effect . '/index.js']);
+    }
 }

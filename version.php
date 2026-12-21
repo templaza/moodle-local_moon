@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122100; // 2026-12-21: Bootstrap 5 classes on Moodle 4.x (scss/utility/_bs5compat4x.scss).
+$plugin->version   = 2026122101; // 2026-12-21: widgets and options ported from Astroid and Astroid Pro.
 $plugin->requires  = 2023100900;
 $plugin->release   = '1.0.21';
 $plugin->maturity  = MATURITY_STABLE;

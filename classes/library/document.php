@@ -71,6 +71,9 @@ class document {
     public function get_scripts() : void{
         utilities::color_mode();
         utilities::sticky_menu();
+        utilities::smooth_scroll();
+        utilities::cursor_effect();
+        $this->load_cookie_consent_assets();
     }
 
     public function get_moon_assets() : string{
@@ -84,7 +87,7 @@ class document {
     }
 
     public function render_footer() : string{
-        return $this->load_preloader() . $this->load_back_to_top();
+        return $this->load_preloader() . $this->load_back_to_top() . $this->load_cookie_consent();
     }
 
     public function get_theme_mode() : string{
@@ -608,5 +611,112 @@ class document {
             $this->add_script('/local/moon/assets/imagesloaded/imagesloaded.pkgd.min.js', [], true);
             $this->_is_loaded['imagesloaded'] = true;
         }
+    }
+
+    /**
+     * Load the CSS and JS files of a widget from assets/widgets/ once per page.
+     *
+     * @param string $name Asset key (also the folder name under assets/widgets/ when files are relative).
+     * @param array $css CSS files, relative to assets/widgets/.
+     * @param array $js JS files, relative to assets/widgets/, loaded in the footer in this order.
+     */
+    public function load_widget_asset(string $name, array $css = [], array $js = []): void
+    {
+        if (isset($this->_is_loaded['widget_' . $name])) {
+            return;
+        }
+        global $PAGE;
+        foreach ($css as $file) {
+            $PAGE->requires->css('/local/moon/assets/widgets/' . $file);
+        }
+        foreach ($js as $file) {
+            $PAGE->requires->js('/local/moon/assets/widgets/' . $file);
+        }
+        $this->_is_loaded['widget_' . $name] = true;
+    }
+
+    /**
+     * Pie progress charts.
+     */
+    public function load_pie_progress(): void
+    {
+        $this->load_widget_asset('pie_progress', [], ['pie_progress.js']);
+    }
+
+    /**
+     * Count-up numbers ([data-as-animation-counter]) started by GSAP ScrollTrigger.
+     */
+    public function load_animation_counter(): void
+    {
+        $this->load_gsap('ScrollTrigger');
+        $this->load_widget_asset('animation_counter', [], ['animate-counter.js']);
+    }
+
+    /**
+     * Lenis smooth scrolling library.
+     */
+    public function load_lenis(): void
+    {
+        $this->load_widget_asset('lenis', ['lenis/lenis.css'], ['lenis/lenis.min.js']);
+    }
+
+    /**
+     * Name of the cookie that remembers the visitor accepted the cookie notice.
+     *
+     * @return string
+     */
+    protected function cookie_consent_name(): string
+    {
+        return 'moon_cookie_' . md5(framework::get_theme()->name);
+    }
+
+    /**
+     * Whether the cookie notice should be shown on this page.
+     *
+     * @return bool
+     */
+    protected function show_cookie_consent(): bool
+    {
+        $params = framework::get_theme()->get_params();
+        return !empty($params->get('enable_cookie_consent', 0)) && empty($_COOKIE[$this->cookie_consent_name()]);
+    }
+
+    /**
+     * Script that hides the cookie notice and stores the visitor's choice for 30 days.
+     */
+    public function load_cookie_consent_assets(): void
+    {
+        if (!$this->show_cookie_consent()) {
+            return;
+        }
+        $this->add_script_declaration('(function(){var box=document.getElementById("moon-cookie-consent");if(!box){return;}'
+            . 'box.querySelectorAll(".moon-cookie-allow").forEach(function(btn){btn.addEventListener("click",function(e){'
+            . 'e.preventDefault();document.cookie=' . json_encode($this->cookie_consent_name() . '=ok; max-age=2592000; path=/; SameSite=Lax')
+            . ';box.classList.add("moon-cookie-consent-hide");setTimeout(function(){box.remove();},300);});});})();');
+    }
+
+    /**
+     * Cookie notice markup (theme option Miscellaneous > Cookie Consent).
+     *
+     * @return string
+     */
+    public function load_cookie_consent(): string
+    {
+        if (!$this->show_cookie_consent()) {
+            return '';
+        }
+        $params = framework::get_theme()->get_params();
+        $styles = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'];
+        $card = in_array($params->get('cookie_card_style', 'primary'), $styles, true) ? $params->get('cookie_card_style', 'primary') : 'primary';
+        $button = in_array($params->get('cookie_button_style', 'light'), $styles, true) ? $params->get('cookie_button_style', 'light') : 'light';
+        $position = in_array($params->get('cookie_display_position', 'bottom_left'), ['bottom_left', 'bottom_right', 'bottom'], true)
+            ? $params->get('cookie_display_position', 'bottom_left') : 'bottom_left';
+        $content = format_text((string) $params->get('cookie_content', ''), FORMAT_HTML, ['context' => \context_system::instance()]);
+        $label = format_string((string) $params->get('cookie_button_text', get_string('cookie_accept', 'local_moon')));
+        return '<div id="moon-cookie-consent" class="moon-cookie-consent position-' . $position . ' card text-bg-' . $card
+            . ' bg-' . $card . '" role="region" aria-label="' . s(get_string('cookie_consent_region', 'local_moon')) . '">'
+            . '<div class="card-body"><div class="moon-cookie-consent-content">' . $content . '</div>'
+            . '<div class="moon-cookie-consent-action"><a class="moon-cookie-allow btn btn-' . $button . '" href="#" role="button">'
+            . $label . '</a></div></div></div>';
     }
 }
