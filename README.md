@@ -31,7 +31,7 @@ Moon Framework (`local_moon`) brings the drag-and-drop design workflow of
 [Theme Moon](https://github.com/templaza/moodle-theme_moon) and gives them:
 
 - a **visual layout builder** for every Moodle page type, from the front page to the course page,
-- **60 ready-made widgets** for courses, events, blogs, marketing sections and more,
+- **80+ ready-made widgets** for courses, events, blogs, marketing sections and more,
 - **a complete set of theme options** for colours, typography, header, dark mode and effects,
 - the **Moon Kit**, a toolkit that lets developers ship a complete Moodle theme in hours instead of weeks.
 
@@ -70,8 +70,9 @@ usual. Moon only changes how your site looks and how fast you can change it.
 - Header modes, off-canvas menu, header blocks and a polished user menu.
 - Preloader, back-to-top button, web app manifest, social profiles and contact details.
 - **Animation and cursor effects**: reveal on scroll, counters, typed words, tilt, spotlight and scroll progress.
+- **Smooth scroll** (Lenis), **cursor effects**, a **cookie consent** notice and **animated backgrounds** (waves, particles) for any section.
 
-### 🧩 60 widgets
+### 🧩 80+ widgets
 Drop them into any layout. Each widget has its own design options and inherits your colours and fonts.
 
 | Group | Widgets |
@@ -79,8 +80,9 @@ Drop them into any layout. Each widget has its own design options and inherits y
 | **Moon FX (marketing sections)** | Hero – Aurora, Section heading, Feature cards, Process steps, Testimonial wall, FAQ, Call to action – Glow, Statistics band, Logo strip, Pricing plans, Team members |
 | **Courses** | Featured courses (latest, by category or hand-picked), Course by category, Course by category tab, Course popular |
 | **Events and blog** | Events grid, Event detail, Event info sidebar, Other events, Blog recent, Blog – Other posts |
-| **Content** | Heading, Text, Button, Image, Icons, List, Accordion, Grid, Gallery, Counter, Progress, Testimonials, Pricing table, Video button, Circle text, Run text, Shape, Raw HTML |
-| **Sliders (Swiper and UIkit)** | Art slider, UK slider, UK image carousel, UK image, UK testimonials, UK pricing table, UK event |
+| **Content** | Heading, Animated heading, Text, Button, Image, SVG, Icons, List, Listing Pro, Navigation, Divider, Accordion, Grid, UK grid, Gallery, Counter, Countdown, Progress, Pie progress, Testimonials, Pricing table, Video, Video button, Circle text, Run text, Marquee, Shape, Toast, Timeline, Horizontal timeline, Codepen, Raw HTML |
+| **Galleries** | Image group, Flex gallery, UK gallery, Hover motion gallery, Image motion cursor |
+| **Sliders (Swiper and UIkit)** | Slideshow, Image carousel, Art slider, UK slider, UK image carousel, UK image, UK testimonials, UK pricing table, UK event |
 | **Contact** | Contact form, Contact info, Contact map, Map |
 | **Moodle page parts** | Main content, Blocks, Menu, Header, Full header, Breadcrumb, Course content header and footer, Activity header, Activity navigation |
 
