@@ -125,6 +125,10 @@ foreach ($list_events->data as $key => $grid) {
     $eventid = $grid->params->get('event', '');
     if($eventid){
         $event = $DB->get_record('event', ['id' => $eventid]);
+        if (!$event) {
+            // The event does not exist on this site (layout made on another site, or event deleted).
+            continue;
+        }
         $moonEventHandler = new event_handler();
         $url = $moonEventHandler->moon_get_event_link($eventid);
     }

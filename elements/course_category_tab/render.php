@@ -64,9 +64,12 @@ $moonCourseHandler = new course_handler();
 
 $courses = [];
 
-foreach ($categories as $cat) {
-    $category = core_course_category::get($cat['value']);
-    $courses += $category->get_courses();
+foreach ((array) $categories as $cat) {
+    // A layout made on another site can name categories that do not exist here.
+    $category = core_course_category::get((int) ($cat['value'] ?? 0), IGNORE_MISSING);
+    if ($category) {
+        $courses += $category->get_courses();
+    }
 }
 $layout_cl  = '';
 $text = '';
