@@ -44,7 +44,9 @@ $slider_height      =   $params->get('slider_height', '');
 $autoplay           =   $params->get('autoplay', 0);
 $interval           =   (float) $params->get('autoplay_interval', '');
 $interval           =   $interval > 0 ? (int) round($interval * 1000) : 0;
-$overlay_type       =   $params->get('overlay_type', '');
+// Layouts saved before the Overlay Type option existed have no "overlay_type": the overlay colour was always
+// drawn. Use the form default ("color") for them; an explicit "none" is saved as an empty string and kept.
+$overlay_type       =   $params->exists('overlay_type') ? (string) $params->get('overlay_type', '') : 'color';
 $effect_type        =   $params->get('effect_type', 'theater');
 
 $overlay_position   =   $params->get('overlay_position', 'justify-content-center align-items-center');
