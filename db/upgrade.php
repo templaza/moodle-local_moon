@@ -34,7 +34,8 @@ function xmldb_local_moon_upgrade($oldversion) {
         // Sites that started on an older local_moon: guests and users may view Moon pages, and layouts saved
         // with old widget options keep their look (course description, image mask).
         \local_moon\library\helper\legacy_data::grant_view_capability();
-        \local_moon\library\helper\legacy_data::update_saved_layouts();
+        // local_moon 1.0.6 (2026082503) added the course_popular "show_description" option (off by default).
+        \local_moon\library\helper\legacy_data::update_saved_layouts($oldversion < 2026082503);
         upgrade_plugin_savepoint(true, 2026121801, 'local', 'moon');
     }
     return true;

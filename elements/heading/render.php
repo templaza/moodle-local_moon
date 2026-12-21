@@ -81,6 +81,11 @@ if($meta_line==1){
     $style_dark->child('.meta-line:before')->add_css('background-color', $line_color['dark']);
 }
 
+// The template escapes these texts; layouts typed with HTML entities (e.g. "&nbsp;" as an empty meta text)
+// showed the entity itself, so decode entities first (tags are still escaped).
+$title = html_entity_decode((string) $title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$meta = html_entity_decode((string) $meta, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$title_clone_txt = html_entity_decode((string) $title_clone_txt, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $template_context['has_title'] = !empty($title);
 $template_context['is_meta_before'] = ($meta !== '' || $meta_line === 1) && $meta_position === 'before';
 $template_context['is_meta_after'] = ($meta !== '' || $meta_line === 1) && $meta_position === 'after';
