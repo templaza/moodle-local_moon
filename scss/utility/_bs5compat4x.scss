@@ -1,0 +1,54 @@
+// Moodle 4.x ships Bootstrap 4. Moon templates use a few Bootstrap 5 classes that Moodle 5 has, so on
+// Moodle 4.x they need these rules (from Bootstrap 5.3).
+
+// Screen-reader-only text, e.g. the course name after "Enroll now" on course cards.
+.visually-hidden,
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+// Switches (light/dark mode switch in the header): Bootstrap 4 shows a plain checkbox.
+.form-switch {
+    padding-left: 2.5em;
+    min-height: 1.5rem;
+
+    .form-check-input {
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e");
+        position: static;
+        float: left;
+        width: 2em;
+        height: 1em;
+        margin: .25em 0 0 -2.5em;
+        vertical-align: top;
+        -webkit-appearance: none;
+        appearance: none;
+        background-color: $white;
+        background-image: var(--bs-form-switch-bg);
+        background-repeat: no-repeat;
+        background-position: left center;
+        background-size: contain;
+        border: 1px solid rgba($black, .25);
+        border-radius: 2em;
+        transition: background-position .15s ease-in-out;
+
+        &:focus {
+            outline: 0;
+            box-shadow: 0 0 0 .2rem rgba($primary, .25);
+        }
+
+        &:checked {
+            --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+            background-position: right center;
+            background-color: $primary;
+            border-color: $primary;
+        }
+    }
+}
