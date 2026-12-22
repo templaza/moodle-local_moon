@@ -50,6 +50,7 @@ $document->add_script_options('astroid_content', settings::prepare_manager_form(
 // Get Language
 $document->add_script_options('astroid_lang', settings::load_language());
 $PAGE->requires->css('/local/moon/assets/manage/index.css');
+$PAGE->requires->css('/local/moon/assets/manage/moodle.css');
 $PAGE->requires->css('/local/moon/assets/fontawesome/css/all.min.css');
 $PAGE->requires->css('/local/moon/assets/linearicons/font.min.css');
 $document->add_script('/local/moon/assets/bootstrap/js/bootstrap.bundle.min.js', ['version' => $config['version']], true);

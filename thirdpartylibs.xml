@@ -85,7 +85,7 @@
     <library>
         <location>assets/manage/</location>
         <name>@guolao/vue-monaco-editor</name>
-        <version>1.5.5</version>
+        <version>1.6.0</version>
         <license>GPL</license>
         <licenseversion>3.0</licenseversion>
     </library>
@@ -99,7 +99,7 @@
     <library>
         <location>assets/manage/</location>
         <name>@tinymce/tinymce-vue</name>
-        <version>6.2.0</version>
+        <version>6.3.0</version>
         <license>GPL</license>
         <licenseversion>3.0</licenseversion>
     </library>
@@ -113,21 +113,21 @@
     <library>
         <location>assets/manage/</location>
         <name>axios</name>
-        <version>1.10.0</version>
+        <version>1.20.0</version>
         <license>GPL</license>
         <licenseversion>3.0</licenseversion>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>bootstrap</name>
-        <version>5.3.7</version>
+        <version>5.3.8</version>
         <license>GPL</license>
         <licenseversion>3.0</licenseversion>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vue</name>
-        <version>3.5.17</version>
+        <version>3.5.43</version>
         <license>GPL</license>
         <licenseversion>3.0</licenseversion>
     </library>
