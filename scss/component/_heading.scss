@@ -48,6 +48,21 @@
         color: var(--mf-stick-header-menu-link-active-color);
       }
     }
+    // The notification and message popovers are not menu links: keep Moodle's own colours,
+    // or the hovered item's text takes the link colour of the sticky menu on the hover background.
+    .popover-region-container {
+      a {
+        color: var(--bs-link-color);
+        &:hover {
+          color: var(--bs-link-hover-color);
+        }
+      }
+      .content-item-container .context-link,
+      .content-item-container:hover .view-more,
+      .content-item-container .view-more:hover {
+        color: inherit;
+      }
+    }
   }
   &.inactive {
     &:before, >.header-wrap {
