@@ -1,0 +1,18 @@
+/**
+ * Adjustments of the Moon manager for the Moodle page around it.
+ *
+ * index.css is built from astroid-vuejs; the theme and UIkit styles of the page
+ * win over some of its rules, so those are repeated here with more weight.
+ *
+ * @package   local_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
+ */
+#astroid-app .as-navbar .as-navbar-body > ul {
+    margin-top: 0;
+}
+
+body #region-main #astroid-app .as-search input.as-search-input.form-control {
+    padding-left: 2.125rem;
+    padding-right: 3.5rem;
+}
