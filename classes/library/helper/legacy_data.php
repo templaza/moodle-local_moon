@@ -67,9 +67,9 @@ class legacy_data {
     /**
      * Update the layouts saved in the database (file areas of every theme_* component).
      *
-     * @param bool $showdescription What course_popular widgets without "show_description" showed: true for
-     *        layouts saved before local_moon 1.0.6 (the description was always shown), false from 1.0.6 on
-     *        (the option existed and defaulted to off, so it was only saved when switched on).
+     * @param bool $showdescription True for layouts saved before local_moon 1.0.6: course_popular always showed
+     *        the description and uk_slider always drew the overlay colour. False from 1.0.6 on (the
+     *        "show_description" option existed and defaulted to off, and "overlay_type" chose the overlay).
      * @return int Number of widgets changed.
      */
     public static function update_saved_layouts(bool $showdescription = true): int {
@@ -120,12 +120,14 @@ class legacy_data {
      * Update the widgets of one layout (decoded JSON), recursively.
      *
      * - course_popular: before local_moon 1.0.6, layouts without "show_description" always showed the course
-     *   description (15 words in style 2, 20 otherwise). The widget now shows it for layouts without the option,
+     *   description (20 words in style 2, 15 otherwise). The widget now shows it for layouts without the option,
      *   so it is set explicitly: on for those old layouts, off for layouts saved by 1.0.6 or later.
+     * - uk_slider: before local_moon 1.0.6 the overlay colour was always drawn, whatever "overlay_type" held.
+     *   Old layouts with an overlay colour and no (or an empty) "overlay_type" get "color", so it stays visible.
      * - image: the mask was saved as "img_shape"; it is now "img_mask".
      *
      * @param array $node Layout or part of it, changed in place.
-     * @param bool $showdescription Value for course_popular widgets without "show_description".
+     * @param bool $showdescription True for layouts saved before local_moon 1.0.6 (see update_saved_layouts()).
      * @return int Number of widgets changed.
      */
     public static function update_layout(array &$node, bool $showdescription = true): int {
@@ -136,9 +138,23 @@ class legacy_data {
                 $style = self::value($node['params'], 'course_style');
                 $node['params'][] = ['name' => 'show_description', 'value' => $showdescription ? '1' : '0'];
                 if (!in_array('description_limit', $names, true)) {
-                    $node['params'][] = ['name' => 'description_limit', 'value' => $style === 'style2' ? 15 : 20];
+                    $node['params'][] = ['name' => 'description_limit', 'value' => $style === 'style2' ? 20 : 15];
                 }
                 $count++;
+            }
+            if ($node['type'] === 'uk_slider' && $showdescription && (string) self::value($node['params'], 'overlay_type') === '') {
+                $raw = (string) self::value($node['params'], 'overlay_bg_color');
+                $color = json_decode($raw, true);
+                $color = is_array($color) ? ($color['light'] ?? '') . ($color['dark'] ?? '') : $raw;
+                if ($color !== '') {
+                    $type = array_search('overlay_type', $names, true);
+                    if ($type === false) {
+                        $node['params'][] = ['name' => 'overlay_type', 'value' => 'color'];
+                    } else {
+                        $node['params'][$type]['value'] = 'color';
+                    }
+                    $count++;
+                }
             }
             if ($node['type'] === 'image') {
                 $shape = (string) self::value($node['params'], 'img_shape');

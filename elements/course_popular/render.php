@@ -74,9 +74,9 @@ $show_description                = $params->get('show_description', 0);
 $description_limit =  $params->get('description_limit', 20);
 if (!$params->exists('show_description')) {
     // Layouts saved before local_moon 1.0.20 have no "show_description": the description was always shown,
-    // with 15 words in style 2 and 20 in the other styles.
+    // with 20 words in style 2 and 15 in the other styles.
     $show_description  = 1;
-    $description_limit = $params->get('course_style', '') === 'style2' ? 15 : 20;
+    $description_limit = $params->get('course_style', '') === 'style2' ? 20 : 15;
 }
 
 $attrs_slider[] = '';
