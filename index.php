@@ -53,8 +53,25 @@ $PAGE->requires->css('/local/moon/assets/manage/index.css');
 $PAGE->requires->css('/local/moon/assets/manage/moodle.css');
 $PAGE->requires->css('/local/moon/assets/fontawesome/css/all.min.css');
 $PAGE->requires->css('/local/moon/assets/linearicons/font.min.css');
-$document->add_script('/local/moon/assets/bootstrap/js/bootstrap.bundle.min.js', ['version' => $config['version']], true);
-$document->add_script('/local/moon/assets/manage/index.js', ['version' => $config['version']]);
+if ($CFG->branch >= 500) {
+    // Boost already runs Bootstrap 5 here. A second copy would answer every click on a dialog button twice,
+    // so the manager uses Boost's copy and starts once that is loaded.
+    $managerurl = new moodle_url('/local/moon/assets/manage/index.js', [
+        'version' => $config['version'],
+        'rev' => $CFG->jsrev ?? -1,
+    ]);
+    $PAGE->requires->js_amd_inline("
+        require(['theme_boost/loader'], function(loader) {
+            window.bootstrap = loader.Bootstrap;
+            var script = document.createElement('script');
+            script.src = " . json_encode($managerurl->out(false)) . ";
+            document.body.appendChild(script);
+        });
+    ");
+} else {
+    $document->add_script('/local/moon/assets/bootstrap/js/bootstrap.bundle.min.js', ['version' => $config['version']], true);
+    $document->add_script('/local/moon/assets/manage/index.js', ['version' => $config['version']]);
+}
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_moon/manage', [
