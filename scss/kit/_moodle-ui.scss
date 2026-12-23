@@ -1180,11 +1180,12 @@ table#participants.generaltable {
     // B3. Open tab: primary-colour text + 3px underline. Moon removes the border of .active, so
     //     previously no tab was highlighted. "More" is also highlighted when one of its sub-pages
     //     is open (core/moremenu adds .active to the More button in that case).
+    // The leading * is needed: scssphp logs "Array to string conversion" for an [attribute] in :has() without it.
     .nav-tabs > .nav-item > .nav-link.active,
     .nav-tabs > .nav-item > .nav-link[aria-current="true"],
     .nav-tabs > .nav-item > .nav-link[aria-selected="true"],
     .dropdownmoremenu > .dropdown-toggle.active,
-    .dropdownmoremenu:has(.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
+    .dropdownmoremenu:has(*.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
         color: var(--bs-primary) !important;
         box-shadow: inset 0 -3px 0 var(--bs-primary);
     }
@@ -1248,11 +1249,12 @@ table#participants.generaltable {
 }
 
 [data-bs-theme="dark"] .secondary-navigation .moremenu {
+    // The leading * is needed: scssphp logs "Array to string conversion" for an [attribute] in :has() without it.
     .nav-tabs > .nav-item > .nav-link.active,
     .nav-tabs > .nav-item > .nav-link[aria-current="true"],
     .nav-tabs > .nav-item > .nav-link[aria-selected="true"],
     .dropdownmoremenu > .dropdown-toggle.active,
-    .dropdownmoremenu:has(.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
+    .dropdownmoremenu:has(*.dropdown-menu .active, .dropdown-menu [aria-current="true"]) > .dropdown-toggle {
         color: #fff !important;
         box-shadow: inset 0 -3px 0 $moon-dark-indicator;
     }
@@ -1414,7 +1416,8 @@ body:not(.pagelayout-frontpage):not(.pagelayout-login) #region-main {
 }
 
 @media (min-width: 768px) {
-    .stickyfooter .sticky-footer-content:has([data-groupname="buttonar"]) {
+    // The leading * is needed: scssphp logs "Array to string conversion" for an [attribute] in :has() without it.
+    .stickyfooter .sticky-footer-content:has(*[data-groupname="buttonar"]) {
         justify-content: flex-start !important;
         // Form label column width = 25% of (container + 24px gutter).
         padding-left: calc((100% + 24px) * .25) !important;
@@ -1809,7 +1812,8 @@ body.pagelayout-report .moon-component-section:has(#region-main) {
 // ---- C7. Edit mode: hide EMPTY block columns (only an "Add a block" button) so the content keeps its full
 //          width; add blocks via the right block drawer (Moodle's standard "Add a block" button).
 body.editing {
-    .moon-row > .moon-column:has(> .moon-blocks):not(:has([data-block])) {
+    // The leading * is needed: scssphp logs "Array to string conversion" for an [attribute] in :has() without it.
+    .moon-row > .moon-column:has(> .moon-blocks):not(:has(*[data-block])) {
         display: none !important;
     }
 
@@ -2640,7 +2644,10 @@ html[data-bs-theme="dark"] {
 
     // K2: Moodle image icons (black) that are not recoloured yet -> make them light.
     // Leave activity icons that already have their own colour (.activityiconcontainer).
-    #page :is(img.icon.itemicon, img.icon[src*="/t/"], img.icon[src*="/i/"]):not(.activityicon):not(.activityiconcontainer img) {
+    // Written out instead of :is(): scssphp logs "Array to string conversion" for an [attribute] in :is().
+    #page img.icon.itemicon:not(.activityicon):not(.activityiconcontainer img),
+    #page img.icon[src*="/t/"]:not(.activityicon):not(.activityiconcontainer img),
+    #page img.icon[src*="/i/"]:not(.activityicon):not(.activityiconcontainer img) {
         filter: invert(1) brightness(.92) !important;
     }
 
