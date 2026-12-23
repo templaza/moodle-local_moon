@@ -27,6 +27,13 @@ require_once($CFG->libdir . '/behat/lib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 use local_moon\library\element\layout;
 use local_moon\library\framework;
+
+// Pages that need the whole window, such as the assignment grader: no header, banner or footer.
+if ($PAGE->pagelayout === 'embedded') {
+    require(__DIR__ . '/embedded.php');
+    return;
+}
+
 // Moon Asset Manager.
 $document = framework::get_document();
 $params = framework::get_theme()->get_params();

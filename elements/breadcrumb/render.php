@@ -29,7 +29,13 @@ if (is_siteadmin() && $show_admin==0) {
     return;
 }
 $heading = '';
-$breadcrumbs = $PAGE->navbar->get_items();
+// Items can hold text that people typed (course and activity names): get_content() filters and cleans it.
+$breadcrumbs = array_map(static function($item) {
+    return (object) [
+        'text' => method_exists($item, 'get_content') ? $item->get_content() : format_string((string) $item->text),
+        'action' => $item->action,
+    ];
+}, $PAGE->navbar->get_items());
 // Skip an item that repeats the text of the item before it (e.g. "Home / Home / Profile" when the
 // site node has the same name as the home node), like Boost's navbar does.
 $uniquebreadcrumbs = [];

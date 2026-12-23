@@ -511,7 +511,7 @@ class document {
         if (!isset($this->_is_loaded['uikit'])) {
             global $PAGE;
             if ($this->rtl) {
-                $PAGE->requires->css('/local/moon/assets/uikit/css/uikit.rtl.min.css');
+                $PAGE->requires->css('/local/moon/assets/uikit/css/uikit-rtl.min.css');
             } else {
                 $PAGE->requires->css('/local/moon/assets/uikit/css/uikit.min.css');
             }

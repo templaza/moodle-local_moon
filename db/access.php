@@ -34,6 +34,7 @@ $capabilities = [
         ],
     ],
     'local/moon:manage' => [
+        'riskbitmask' => RISK_XSS | RISK_CONFIG,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [

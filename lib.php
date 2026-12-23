@@ -40,7 +40,7 @@ function local_moon_pluginfile($course, $cm, $context, $filearea, $args, $forced
 
     $file = $fs->get_file($context->id, 'local_moon', $filearea, $itemid, $filepath, $filename);
 
-    if (!$file || $file->is_directory()) {
+    if (!$file || $file->is_directory() || !\local_moon\library\helper\media::can_download($file)) {
         return false;
     }
 

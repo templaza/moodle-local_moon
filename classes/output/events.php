@@ -118,7 +118,9 @@ class events {
             'calendar', 'event_description', $event->id);
         $meta = self::parse_meta($description);
         $image = self::first_image($description) ?: $defaultimage;
-        $name = format_string($event->name, true, ['context' => $context]);
+        // Plain text: the templates and the map address escape these values.
+        $options = ['context' => $context, 'escape' => false];
+        $name = format_string($event->name, true, $options);
 
         return [
             'id' => $event->id,
@@ -126,7 +128,7 @@ class events {
             'url' => self::url($event)->out(false),
             'image' => $image,
             'hasimage' => $image !== '',
-            'location' => trim(format_string((string) $event->location, true, ['context' => $context])),
+            'location' => trim(format_string((string) $event->location, true, $options)),
             'date' => self::date_range((int) $event->timestart, (int) $event->timeduration),
             'datetime' => date('c', (int) $event->timestart),
             'seats' => $meta['seats'] !== '' ? kit_strings::get('events_seats', $meta['seats']) : '',
