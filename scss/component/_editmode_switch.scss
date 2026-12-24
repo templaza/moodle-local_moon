@@ -7,7 +7,8 @@
   border-radius: 10px;
   padding: 7px 12px;
   box-shadow: 0 4px 15px rgb(0 0 0 / .07);
-  z-index: 9999;
+  // Above the page, below dialogs (1050 and up) so that it never covers their buttons.
+  z-index: 1031;
   display: flex;
   align-items: center;
   gap: 10px;
