@@ -20,8 +20,8 @@ namespace local_moon\local;
  * Creates the skeleton of a new Moon Kit based theme (used by cli/create_theme.php).
  *
  * The new theme is thin: design tokens, a brand stylesheet, and one-line stubs that use the Moon Kit
- * course renderer, user menu template and page features. Moon layouts and presets are copied from a
- * source theme (by default theme_moon), so the theme can be opened in the Moon layout builder at once.
+ * course renderer, user menu template and page features. It is a child theme of Boost and needs local_moon
+ * only. The Moon layouts and presets of an installed theme can be copied into it.
  *
  * @package   local_moon
  * @copyright 2026 TemPlaza
@@ -98,7 +98,6 @@ defined('MOODLE_INTERNAL') || die();
 \$plugin->release   = '0.1.0';
 \$plugin->dependencies = [
     'local_moon' => {$this->moonversion},
-    'theme_moon' => ANY_VERSION,
 ];
 
 PHP,
@@ -110,7 +109,7 @@ use local_moon\library\helper\utilities;
 \$THEME->name = '{$n}';
 \$THEME->sheets = [];
 \$THEME->editor_sheets = [];
-\$THEME->parents = ['boost', 'moon'];
+\$THEME->parents = ['boost'];
 \$THEME->enable_dock = false;
 \$THEME->yuicssmodules = [];
 \$THEME->requiredblocks = '';
