@@ -275,7 +275,7 @@ html body .moon-section.moon-section:has(> .container #tk-footer) { padding-bloc
     .tk-cats,
     .tk-bento { grid-template-columns: 1fr; }
     .tk-newsletter__row { input { min-width: 0; } }
-    .tk-hero__actions .tk-btn { width: 100%; }
+    .tk-hero__actions .tk-btn { min-height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .tk-card__image img { transition: none; } }
 
