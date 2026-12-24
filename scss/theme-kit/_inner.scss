@@ -887,3 +887,5 @@ html[data-bs-theme="dark"] .course-content .icons-collapse-expand { background-c
 // The page of one section: its panel leaves the same room around the activities as the panels of the course page.
 [id^="page-course-view-section"] .course-content .course-section > .section-item { padding: 24px 30px; }
 @media (max-width: 575.98px) { [id^="page-course-view-section"] .course-content .course-section > .section-item { padding: 20px; } }
+// An event date that needs two lines breaks between the day and the time.
+.moon-event-facts span, .tk-event__date time { text-wrap: balance; }
