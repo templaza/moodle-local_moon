@@ -56,6 +56,7 @@ body[class] .moon-breadcrumb {
     .breadcrumb-item,
     .breadcrumb-item > * { color: var(--tk-on-banner) !important; font-size: 14px !important; font-weight: 500; text-transform: none !important; }
     .breadcrumb-item.active > * { color: var(--tk-on-banner) !important; font-weight: 700; }
+    .breadcrumb-item { align-items: center; }
 }
 
 // 2. Moodle content on every page: buttons, fields, cards, tabs.
@@ -395,6 +396,9 @@ a:focus:not(:focus-visible) { outline: 0; box-shadow: none !important; }
 :is(.moon-header-section, .moon-header) :is(a, button, input):focus-visible,
 :is(.moon-header-section, .moon-header) [tabindex="0"]:focus-visible,
 .drawer-primary :is(a, button):focus-visible { outline: 3px solid var(--tk-focus, #{$tk-brand}) !important; outline-offset: 2px; box-shadow: none !important; }
+// The main menu is semi-bold, its submenus medium.
+:is(.primary-navigation, .drawer-primary) :is(.nav-link, .dropdown-item, .list-group-item) { font-weight: 500; }
+.primary-navigation .more-nav > .nav-item > .nav-link { font-weight: 600; }
 .moon-header .primary-navigation .nav-link:focus-visible { outline-offset: -3px !important; border-radius: 12px; }
 .drawer-primary .list-group-item:focus-visible { outline-offset: -3px; }
 .moon-breadcrumb a:focus-visible { outline: 3px solid $tk-accent !important; outline-offset: 2px; border-radius: 6px; }
@@ -406,6 +410,7 @@ html body .moon-section:has(.moon-breadcrumb) .singlebutton .btn { border: 0; ba
 #coursecat-management .bulk-actions { margin-top: 20px; .detail-pair { margin-bottom: 14px; } .detail-pair > * { flex: 0 0 100%; max-width: 100%; } .pair-key { margin-bottom: 6px; font-weight: 600; } .pair-value .d-flex, .pair-value form { gap: 10px; } }
 #coursecat-management .btn-secondary { border-color: $tk-dark; background-color: $tk-dark; color: #fff; &:hover { border-color: $tk-brand; background-color: $tk-brand; } }
 #page-content .btn-danger:not(.input-group .btn) { border-radius: $tk-btn-radius; }
+body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-height: 46px; padding-inline: 24px; font-weight: 600; }
 #region-main .alert { border-radius: 16px; }
 .maincalendar .calendarwrapper,
 .message-app.main { border: 1px solid var(--moon-border) !important; border-radius: $tk-card-radius; background: var(--moon-surface) !important; overflow: hidden; }
@@ -465,6 +470,7 @@ html[data-bs-theme="dark"] {
         max-width: 100%;
         padding: 8px 18px !important;
         &:has(> .breadcrumb-item:nth-child(4)) > .breadcrumb-item:nth-last-child(2)::before { content: "\2190" !important; display: inline-block !important; float: none; padding: 0 8px 0 0; color: inherit; }
+        &:not(:has(> .breadcrumb-item:nth-child(4))) > .breadcrumb-item + .breadcrumb-item { padding-left: 8px; }
     }
     // Previous, Mark as done, Next: one line on the smallest phones.
     .course-linear-navigation-footer-content { padding-inline: 0 !important; .gap-4 { gap: 10px !important; } .vr { display: none; } .btn { padding-inline: 12px; } }
@@ -494,11 +500,11 @@ html[data-bs-theme="dark"] body.pagelayout-admin .secondary-navigation .nav-tabs
 
 
 
-// The grader report scrolls inside its own box on small screens, not the whole page.
-@media (max-width: 991.98px) { .path-grade-report-grader .gradeparent { max-width: 100%; overflow-x: auto; } }
+// The grader report scrolls inside its own box on phones, tablets and small laptops, not the whole page.
+@media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent { max-width: 100%; overflow-x: auto; } }
 // Inside these boxes a sticky header starts at the top of the box, not below the page header.
 .gradingtable thead, .gradingtable thead th { top: 0 !important; }
-@media (max-width: 991.98px) { .path-grade-report-grader .gradeparent :is(thead, .heading, .heading th) { top: 0 !important; } }
+@media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent :is(thead, .heading, .heading th) { top: 0 !important; } }
 
 // User tours sit outside the page content.
 [data-flexitour="container"] .btn-primary { border-color: $tk-brand; background: $tk-brand; color: #fff; }
@@ -607,9 +613,12 @@ html[data-bs-theme="dark"] body.path-mod-assign {
     :is(.moon-map-embed-pin, .moon-event-map-pin) { transform: translate(50%, -92%); }
     .video-button.button-ripple::before,
     .video-button.button-ripple::after { left: auto; right: 50%; }
-    :is(.btn, .moon-fx-btn, .tk-go) .fa-arrow-right,
+    :is(.btn, .tk-btn, .moon-fx-btn, .tk-go, .moon-event-others) .fa-arrow-right,
     .tk-go.fa-arrow-right { scale: -1 1; }
     a[href^="tel:"] { /*rtl:ignore*/ direction: ltr; unicode-bidi: isolate; }
+    // Arrow of a course category: its borders are mirrored, so it turns the other way. Open: down, closed: in the direction of reading.
+    .course_category_tree .category.with_children > .info > .categoryname::before { transform: translateY(calc(-50% - 3px)) rotate(-45deg); }
+    .course_category_tree .category.with_children.collapsed > .info > .categoryname::before { transform: translateY(-50%) rotate(45deg); }
 }
 
 // Settings of the Moon Framework: colours and corners of the theme. The manager takes its colours from the --as-* variables.
@@ -784,6 +793,37 @@ html[data-bs-theme="dark"] {
     #page-content .fp-filename-field .fp-filename, .fp-content .fp-filename-field .fp-filename { background-color: transparent; }
     #page-content :is(.generaltable, .table) { --bs-table-bg: transparent; --bs-table-color: #{$tk-dm-text}; }
     #page-content .plugins-check-info .badge.text-dark, #page-admin-plugins #page-content .badge.text-dark { color: $tk-dm-text !important; }
+}
+// Grader report and activity report: Moodle 5.0 gives their cells white backgrounds.
+html[data-bs-theme="dark"] #page-grade-report-grader-index .gradereport-grader-table {
+    :is(th, td) { border-color: $moon-dark-border; background-color: $tk-dm-card; color: $tk-dm-text; }
+    :is(.heading, .avg, .range, .groupavg) > :is(th, td), th.category { background-color: $tk-dm-hover; }
+    :is(th, td) :is(a, .gradeitemheader, .gradevalue):not(.btn, .dropdown-item) { color: $tk-dm-text; }
+}
+html[data-bs-theme="dark"] body[id^="page-report-outline"] #page-content .generaltable :is(tr, td) { background-color: transparent !important; }
+// The blog section of a page takes no room while the visitor can see no entry.
+.moon-layout-content > .moon-section:has(.tk-blog__all):not(:has(.tk-post)) { display: none; }
+// Links that look like buttons: the words stand in the middle of the height.
+#page-content a.btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.d-none, .btn-icon, .btn-sm) { display: inline-flex; align-items: center; justify-content: center; column-gap: .35em; }
+// Activities stand on the panel of their section, not on a grey one.
+html:not([data-bs-theme="dark"]) .course-content :is(.section-content-inner, .activity-item:not(.bg-light)) { background-color: transparent; }
+// The white logo on the dark login page.
+html[data-bs-theme="dark"] .tk-login__logo img { content: url([[pix:theme|logo-white]]); }
+// The map fills the upper corners of the panel, without a dark line around it.
+.moon-event-side { background: linear-gradient($tk-soft 0 60px, $tk-dark 60px); }
+html[data-bs-theme="dark"] .moon-event-side { background: $tk-dm-alt; }
+#page-message-index .simplesearchform .form-control { border-start-start-radius: $tk-field-radius; border-end-start-radius: $tk-field-radius; }
+html[data-bs-theme="dark"] #page-content .fp-navbar .icon, html[data-bs-theme="dark"] #page-content .fp-pathbar a { color: $tk-dm-text; }
+@media (max-width: 991.98px) {
+    // The handle of the course index: at the edge of the window and narrow, so it covers less of the text.
+    .course-index-trigger { left: 0 !important; .button { padding: 9px 11px; } }
+}
+@media (max-width: 767.98px) {
+    // First and last names: one flow of letters instead of three rows of their own.
+    .initialbar { justify-content: flex-start !important; .initialbarlabel { width: 100%; }
+        .initialbargroups { justify-content: flex-start !important; .pagination { display: contents; } }
+    }
+    #page-course-view-participants #region-main .d-flex.justify-content-end:has(> .enrolusersbutton) { margin-top: 0 !important; }
 }
 // Front page with the course list of Moodle: the same distance above and below as every section.
 body.pagelayout-frontpage #region-main {

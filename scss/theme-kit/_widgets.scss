@@ -252,7 +252,6 @@ html body .moon-section.moon-section:has(> .container #tk-footer) { padding-bloc
 .tk-copyright { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; font-size: 15px; p { margin: 0; } ul { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; } a { color: inherit; } }
 
 @media (max-width: 1100px) {
-    .tk-hero { grid-template-columns: 1fr; }
     .tk-cats,
     .tk-courses__grid,
     .tk-posts,
@@ -267,9 +266,13 @@ html body .moon-section.moon-section:has(> .container #tk-footer) { padding-bloc
     .tk-posts { grid-template-columns: 1fr; }
     .tk-stats .moon-statsband__grid,
     .tk-team .moon-team__grid { gap: 28px 16px; }
-    .tk-hero__media { min-height: 0; }
     .tk-lesson { grid-template-columns: 90px 1fr; gap: 10px 16px; img { display: none; } .tk-btn, .tk-lesson__length { grid-column: 2; justify-self: start; } }
     .tk-lesson__when strong { font-size: 26px; }
+}
+@media (max-width: 991.98px) {
+    // Below the text the photo makes the first screen too long: only the words stay.
+    .tk-hero { grid-template-columns: minmax(0, 1fr); }
+    .tk-hero__media { display: none; }
 }
 @media (max-width: 480px) {
     .tk-cats,
@@ -297,3 +300,5 @@ html body .moon-section.moon-section:has(> .container #tk-footer) { padding-bloc
 }
 // Hand-drawn wave.
 @function tk-squiggle($colour) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 36'%3E%3Cpath d='M5 26C20 4 35 4 48 18s28 14 42 0 28-14 42 0 28 14 43-6' fill='none' stroke='%23#{$colour}' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"); }
+// A dark button on a dark page needs an edge.
+html[data-bs-theme="dark"] .tk-courses__more .tk-btn { border: 1px solid $tk-dm-accent; }

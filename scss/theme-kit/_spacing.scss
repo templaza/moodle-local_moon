@@ -79,6 +79,7 @@ html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content
 #tk-team .moon-member__role { margin-bottom: 0; }
 .moon-section .moon-event-others { margin-top: var(--tk-section); }
 #page-tag-index #region-main { padding-bottom: 6px; }
+:is(#page-tag-index, #page-tag-search) .tag_cloud { margin-top: 24px; li { display: inline-block; line-height: 1.2; } }
 
 // Page banner: one height for all pages, a lower one for activities. --tk-banner-wave: room for a wavy lower edge.
 html body[class] #page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.moon-breadcrumb) { padding-block: var(--tk-banner) calc(var(--tk-banner) + var(--tk-banner-wave, 0px)) !important; }
