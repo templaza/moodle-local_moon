@@ -169,6 +169,7 @@ A theme with `"kit": "theme"` in its `config.json` also uses the parts that fini
 
 | Part | Where |
 | --- | --- |
+| Demo content: import, removal that keeps the content of the site, automatic setup of a new site | `classes/kit/demo/` |
 | Widgets such as hero, course cards, pricing, newsletter | `kit/elements/`; a theme replaces one with `elements/NAME` |
 | Templates and renderers of the inner pages | `templates/kit/`, `classes/kit/` |
 | Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
