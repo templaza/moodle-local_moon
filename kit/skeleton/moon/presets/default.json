@@ -163,7 +163,7 @@
   "logo_link_target_blank": "0",
   "default_logo": "/theme/image.php/__theme__/theme/1/logo",
   "default_logo_dark": "/theme/image.php/__theme__/theme/1/logo-white",
-  "default_logo_width": "170px",
+  "default_logo_width": "__LOGOWIDTH__px",
   "default_logo_height": "44px",
   "mobile_logo": "/theme/image.php/__theme__/theme/1/logo",
   "mobile_logo_dark": "/theme/image.php/__theme__/theme/1/logo-white",

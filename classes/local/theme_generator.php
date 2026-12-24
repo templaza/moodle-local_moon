@@ -116,6 +116,8 @@ class theme_generator {
             $path = preg_replace('/\.txt$/', '', $path);
             if (!preg_match('/\.(jpe?g|png|ico|webp)$/i', $path)) {
                 $content = $this->fill($content);
+            } else if ($this->colours && preg_match('/\.jpg$/', $path)) {
+                $content = $this->recolour($content);
             }
             $files[$this->fill($path)] = $content;
         }
@@ -143,6 +145,7 @@ class theme_generator {
             '__RELEASE__' => '0.1.0',
             '__MOONVERSION__' => (string) $this->moonversion,
             '__MOONRELEASE__' => $this->moonrelease,
+            '__LOGOWIDTH__' => (string) $this->logo_width(),
             '__theme__' => $this->name,
             '__Theme__' => $this->fullname,
         ];
@@ -152,6 +155,66 @@ class theme_generator {
             $map['rgba(' . implode(', ', self::rgb(self::COLOURS[$key])) . ','] = 'rgba(' . implode(', ', self::rgb($colour)) . ',';
         }
         return strtr($text, $map);
+    }
+
+    /**
+     * Width of the sample logo: the mark and the name in bold type of 25 px.
+     *
+     * @return int
+     */
+    protected function logo_width(): int {
+        $width = 0;
+        foreach (preg_split('//u', $this->fullname, -1, PREG_SPLIT_NO_EMPTY) as $letter) {
+            if (preg_match('/[ijlIftr.,:;!|()\' -]/', $letter)) {
+                $width += 10;
+            } else if (preg_match('/[MWmw@%\x{2e80}-\x{ffff}]/u', $letter)) {
+                $width += 24;
+            } else {
+                $width += preg_match('/\p{Lu}/u', $letter) ? 19 : 15;
+            }
+        }
+        return max(120, 54 + $width);
+    }
+
+    /**
+     * Demo picture in the chosen colours. The pictures are plain shapes in the four colours of the skeleton; the pixels at
+     * the edges of a shape are a mix of two of them.
+     *
+     * @param string $jpeg
+     * @return string The picture as it was when the GD extension is missing.
+     */
+    protected function recolour(string $jpeg): string {
+        $image = function_exists('imagecreatefromstring') ? imagecreatefromstring($jpeg) : false;
+        if (!$image) {
+            return $jpeg;
+        }
+        $old = array_map([self::class, 'rgb'], array_values(self::COLOURS));
+        $new = array_map([self::class, 'rgb'], array_values(array_merge(self::COLOURS, $this->colours)));
+        imagetruecolortopalette($image, false, 128);
+        for ($index = 0; $index < imagecolorstotal($image); $index++) {
+            $pixel = array_values(array_slice(imagecolorsforindex($image, $index), 0, 3));
+            $best = null;
+            foreach ($old as $i => $from) {
+                for ($j = $i + 1; $j < count($old); $j++) {
+                    // Nearest point on the line between two colours.
+                    $line = array_map(fn($a, $b) => $b - $a, $from, $old[$j]);
+                    $offset = array_map(fn($a, $b) => $b - $a, $from, $pixel);
+                    $length = array_sum(array_map(fn($a) => $a * $a, $line));
+                    $share = array_sum(array_map(fn($a, $b) => $a * $b, $line, $offset)) / $length;
+                    $share = max(0, min(1, $share));
+                    $distance = array_sum(array_map(fn($a, $b) => ($b - $share * $a) ** 2, $line, $offset));
+                    if ($best === null || $distance < $best[0]) {
+                        $best = [$distance, $share, $new[$i], $new[$j]];
+                    }
+                }
+            }
+            [, $share, $from, $to] = $best;
+            $mixed = array_map(fn($a, $b) => (int) round($a + $share * ($b - $a)), $from, $to);
+            imagecolorset($image, $index, ...$mixed);
+        }
+        ob_start();
+        imagejpeg($image, null, 86);
+        return ob_get_clean();
     }
 
     /**
