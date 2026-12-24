@@ -58,3 +58,11 @@ html[data-bs-theme="dark"] #tk-footer { @include tk-bleed($tk-dm-footer); }
     #tk-hero .tk-hero { padding: 32px 0 60px; }
     #tk-about .tk-photos__img, #tk-about-intro .tk-photos__img { height: 240px; border-radius: $tk-photo-large-phone; }
 }
+
+// Phones: the logo leaves room for the icons of people who are logged in, they see the mark of the logo only.
+@media (max-width: 480px) {
+    .moon-logo .moon-logo-image > .moon-logo-mobile { max-width: calc(100vw - 220px); object-fit: contain; object-position: left center; }
+    body.tk-member .moon-logo .moon-logo-image > .moon-logo-mobile { width: 28px; height: 28px; object-fit: cover; }
+}
+// The heading of the login form is enough when the panel stands above it.
+@media (max-width: 991.98px) { .tk-login__brand .moon-fx-heading { display: none; } }

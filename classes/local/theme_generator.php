@@ -228,17 +228,21 @@ class theme_generator {
     }
 
     /**
-     * Contrast of a colour with white (WCAG 2); text and buttons need 4.5 or more.
+     * Contrast of two colours (WCAG 2); text and buttons need 4.5 or more.
      *
-     * @param string $colour Colour as #rrggbb.
+     * @param string $one Colour as #rrggbb.
+     * @param string $two Colour as #rrggbb.
      * @return float
      */
-    public static function contrast_with_white(string $colour): float {
-        [$r, $g, $b] = array_map(function (int $value): float {
-            $value /= 255;
-            return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
-        }, self::rgb($colour));
-        return 1.05 / (0.2126 * $r + 0.7152 * $g + 0.0722 * $b + 0.05);
+    public static function contrast(string $one, string $two): float {
+        $light = array_map(function (string $colour): float {
+            [$r, $g, $b] = array_map(function (int $value): float {
+                $value /= 255;
+                return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+            }, self::rgb($colour));
+            return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b + 0.05;
+        }, [$one, $two]);
+        return max($light) / min($light);
     }
 
     /**

@@ -94,8 +94,12 @@ try {
 }
 
 cli_writeln(count($files) . " files written to {$target}");
-if ($options['brand'] !== '' && \local_moon\local\theme_generator::contrast_with_white($options['brand']) < 4.5) {
+$chosen = array_filter(array_intersect_key($options, $colours)) + $colours;
+if (\local_moon\local\theme_generator::contrast('#ffffff', $chosen['brand']) < 4.5) {
     cli_writeln('Note: white text on the brand colour is hard to read. Set $tk-on-brand and $tk-brand-text in scss/_brand.scss.');
+}
+if (\local_moon\local\theme_generator::contrast($chosen['dark'], $chosen['accent']) < 4.5) {
+    cli_writeln('Note: the dark colour is hard to read on the accent colour. Choose a lighter accent or set $tk-on-accent.');
 }
 cli_writeln('Next: open Site administration > Notifications to install the theme.');
 cli_writeln('  Colours, shapes, fonts   scss/_brand.scss');
