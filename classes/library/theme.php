@@ -165,6 +165,10 @@ class theme {
         if (file_exists(path::clean($template_path . '/' . $type . '/render.php'))) {
             return path::clean($template_path . '/' . $type . '/render.php');
         }
+        $kit_path = helper\utilities::get_kit_elements_path($this->name);
+        if ($kit_path !== null && file_exists(path::clean($kit_path . '/' . $type . '/render.php'))) {
+            return path::clean($kit_path . '/' . $type . '/render.php');
+        }
         $local_path = $CFG->dirroot . '/local/moon/elements';
         if (file_exists(path::clean($local_path . '/' . $type . '/render.php'))) {
             return path::clean($local_path . '/' . $type . '/render.php');

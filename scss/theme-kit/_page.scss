@@ -1,0 +1,31 @@
+
+// Menu button below 992px: Moodle 4.x (Bootstrap 4) only draws this icon inside .navbar-light, so set it here.
+.moon-header .navbar-toggler-icon {
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23#{str-slice(ie-hex-str($tk-heading), 4)}' stroke-linecap='round' stroke-width='2.5' d='M4 8h22M4 15h22M4 22h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+}
+html[data-bs-theme="dark"] .moon-header .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+// Moodle 4.x ships Bootstrap 4, which has no offcanvas and no accordion button: without these rules the course index and
+// the block drawer are printed below the footer. :where() adds no weight, so Bootstrap 5 keeps its own rules.
+:where(.moon-offcanvas) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 1045;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    max-width: 100%;
+    visibility: hidden;
+    background: var(--moon-surface);
+    transition: transform .3s ease-in-out;
+}
+:where(.moon-offcanvas.offcanvas-start) { left: 0; transform: translateX(-100%); }
+:where(.moon-offcanvas.offcanvas-end) { right: 0; transform: translateX(100%); }
+:where(.moon-offcanvas.show, .moon-offcanvas.showing, .moon-offcanvas.hiding) { visibility: visible; }
+:where(.moon-offcanvas.show:not(.hiding), .moon-offcanvas.showing) { transform: none; }
+:where(.moon-offcanvas .offcanvas-header) { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+:where(.moon-offcanvas .offcanvas-body) { flex-grow: 1; padding: 16px; overflow-y: auto; }
+:where(.moon-section .accordion-button) { width: 100%; border: 0; background: none; text-align: left; }

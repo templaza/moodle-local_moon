@@ -93,6 +93,12 @@ class form
                     break;
             }
 
+            $kit_elements_directory = utilities::get_kit_elements_path($template_name);
+            if ($kit_elements_directory !== null && file_exists(path::clean($kit_elements_directory . '/' . $this->type . '/config.php'))) {
+                $this->config_file = path::clean($kit_elements_directory . '/' . $this->type . '/config.php');
+                $this->layout = path::clean($kit_elements_directory . '/' . $this->type . '/render.php');
+            }
+
             if (file_exists(path::clean($template_elements_directory . $this->type . '/config.php'))) {
                 $this->config_file = path::clean($template_elements_directory . $this->type . '/config.php');
                 $this->layout = path::clean($template_elements_directory . $this->type . '/render.php');

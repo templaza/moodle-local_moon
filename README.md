@@ -163,6 +163,16 @@ This writes `theme/acme` with design tokens, a brand stylesheet and the Moon Kit
 Boost and needs no other theme; add `--from=THEME` to copy the layouts and presets of an installed theme.
 Visit **Site administration › Notifications** to install it.
 
+### The theme kit
+
+A theme with `"kit": "theme"` in its `config.json` also uses the parts that finished themes share. Other themes are not affected.
+
+| Part | Where |
+| --- | --- |
+| Widgets such as hero, course cards, pricing, newsletter | `kit/elements/`; a theme replaces one with `elements/NAME` |
+| Templates and renderers of the inner pages | `templates/kit/`, `classes/kit/` |
+| Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
+
 Switch on shared behaviour from your theme's `page_init`:
 
 ```php
@@ -192,6 +202,7 @@ Learn more:
 | `scss/` | Framework styles and the Moon Kit (`scss/kit/`) |
 | `templates/` | Mustache templates |
 | `amd/src/` | AMD JavaScript (built files in `amd/build/`) |
+| `kit/`, `classes/kit/`, `scss/theme-kit/` | The theme kit, see above |
 | `cli/` | Command line tools, such as `create_theme.php` |
 
 ## Contributing

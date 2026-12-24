@@ -1,0 +1,36 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+    @template local_moon/kit/course
+
+    One course card of the home page. The parts are the same in every theme, the order and look come from scss/_site.scss.
+}}
+<article class="tk-card tk-card--{{number}} tk-tone-{{tone}}{{#dimmed}} tk-card--dimmed{{/dimmed}}" data-tabs="{{tabs}}">
+    <a class="tk-card__image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{imageurl}}" alt="" loading="lazy"></a>
+    <div class="tk-card__body">
+        <p class="tk-card__top"><span class="tk-card__cat">{{{category}}}</span>{{#rating}}<span class="tk-card__rating"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="visually-hidden">{{#str}}kit_rating, local_moon{{/str}} </span>{{rating}}</span>{{/rating}}</p>
+        <h3 class="tk-card__title"><a href="{{url}}">{{{name}}}</a></h3>
+        {{#summary}}<p class="tk-card__text">{{summary}}</p>{{/summary}}
+        <ul class="tk-card__meta">
+            <li class="tk-card__lessons"><i class="fa-regular fa-circle-play" aria-hidden="true"></i>{{lessons}}</li>
+            {{#duration}}<li class="tk-card__duration"><i class="fa-regular fa-clock" aria-hidden="true"></i>{{duration}}</li>{{/duration}}
+        </ul>
+        <div class="tk-card__foot">
+            {{#teacher}}<span class="tk-card__by">{{#teacheravatar}}<img src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}<span>{{teacher}}</span></span>{{/teacher}}
+            <strong class="tk-card__price">{{price}}</strong>
+            <a class="tk-card__cta" href="{{url}}"><span>{{cta}}</span><span class="visually-hidden">: {{{name}}}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,196 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_moon\kit;
+
+use local_moon\library\features;
+use local_moon\library\motion;
+use moodle_page;
+
+/**
+ * Page set-up of the themes that use the theme kit; a theme calls {@see self::init()} from its page_init function.
+ *
+ * @package   local_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class page {
+    /** @var bool An element of the layout already printed the header actions of the page. */
+    public static $actionsshown = false;
+
+    /** @var string[] Pages of the theme (/local/moon/page.php?id=…) with their own breadcrumb: string by id. */
+    const PAGES = [
+        'about' => 'kit_page_about', 'events' => 'kit_page_events', 'contact' => 'kit_page_contact',
+        'pricing' => 'kit_page_pricing', 'instructors' => 'kit_page_instructors', 'faq' => 'kit_page_faq',
+    ];
+
+    /** @var array Groups that appear one after another: selector, delay, columns, only on wide screens. */
+    const MOTION = [
+        'home' => [
+            ['.tk-card', 80, 3, true], ['.tk-cat', 60, 4, true], ['.tk-tile', 80, 0], ['.moon-member', 80, 4, true],
+            ['.testimonial-item', 80, 3, true], ['.tk-post', 80, 3, true],
+        ],
+        'about' => [
+            ['.moon-stat', 100, 0], ['.moon-team .moon-block-head', 0, 0], ['.moon-member', 100, 0],
+            ['.moon-pricing .moon-block-head', 0, 0], ['.moon-plan', 100, 0], ['#tk-testimonials .testimonial-item', 100, 3, true],
+        ],
+    ];
+
+    /**
+     * Everything the kit does for a page.
+     *
+     * @param moodle_page $page
+     * @param string $theme Theme name.
+     */
+    public static function init(moodle_page $page, string $theme): void {
+        // Guests keep Moodle's "Log in" label, the same words as on the login page.
+        features::page_init($page, array_diff(features::ALL, [features::SIGNIN_LABEL]));
+        self::pages($page);
+        self::meta_description($page);
+        self::mobile_menu($page);
+        self::body_classes($page);
+    }
+
+    /**
+     * Breadcrumb, menu item and motion of the home page and the pages of the theme.
+     *
+     * @param moodle_page $page
+     */
+    protected static function pages(moodle_page $page): void {
+        if ($page->pagetype === 'site-index') {
+            motion::init($page, ['groups' => self::MOTION['home']]);
+            return;
+        }
+        $id = $page->pagetype === 'local-moon-page' ? optional_param('id', '', PARAM_ALPHANUMEXT) : '';
+        if (!isset(self::PAGES[$id])) {
+            return;
+        }
+        $page->navbar->add(get_string(self::PAGES[$id], 'local_moon'));
+        $page->set_primary_active_tab($id);
+        if ($id === 'about') {
+            motion::init($page, ['groups' => self::MOTION['about']]);
+        } else if ($id === 'contact') {
+            self::contact_form($page);
+        }
+    }
+
+    /**
+     * Classes for the links at the bottom of the page: "Privacy" and "Terms" need policies on the site, and "Log in"
+     * is for visitors.
+     *
+     * @param moodle_page $page
+     */
+    protected static function body_classes(moodle_page $page): void {
+        global $CFG;
+        if (($CFG->sitepolicyhandler ?? '') !== 'tool_policy') {
+            $page->add_body_class('tk-nopolicies');
+        }
+        if (isloggedin() && !isguestuser()) {
+            $page->add_body_class('tk-member');
+        }
+    }
+
+    /**
+     * Description for search engines: the site summary on the home page, the course summary on a course page.
+     * Moon writes the one of a blog entry. The tag is added for this request only, nothing is saved.
+     *
+     * @param moodle_page $page
+     */
+    protected static function meta_description(moodle_page $page): void {
+        global $CFG;
+        if ($page->pagetype === 'site-index') {
+            $summary = get_site()->summary;
+            $format = get_site()->summaryformat;
+            $context = \context_course::instance(SITEID);
+        } else if ($page->pagelayout === 'course' && $page->course->id != SITEID) {
+            $summary = $page->course->summary ?? '';
+            $format = $page->course->summaryformat ?? FORMAT_HTML;
+            $context = \context_course::instance($page->course->id);
+        } else {
+            return;
+        }
+        if (trim((string) $summary) === '') {
+            return;
+        }
+        $summary = format_text($summary, $format, ['context' => $context, 'para' => false]);
+        $text = preg_replace('~</(?:p|div|li|h[1-6])>|<br\s*/?>~i', '$0 ', $summary);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES, 'UTF-8')));
+        if ($text === '') {
+            return;
+        }
+        $CFG->additionalhtmlhead = ($CFG->additionalhtmlhead ?? '') .
+            \html_writer::empty_tag('meta', ['name' => 'description', 'content' => shorten_text($text, 160)]) . "\n";
+    }
+
+    /**
+     * Menu on phones: Escape closes it and Tab stays inside.
+     *
+     * @param moodle_page $page
+     */
+    protected static function mobile_menu(moodle_page $page): void {
+        $page->requires->js_amd_inline(<<<'JS'
+    document.addEventListener('keydown', (e) => {
+        const menu = document.querySelector('.drawer-primary.show');
+        if (!menu || e.defaultPrevented) {
+            return;
+        }
+        if (e.key === 'Escape') {
+            const close = menu.querySelector('[data-action="closedrawer"]');
+            if (close) {
+                close.click();
+            }
+        } else if (e.key === 'Tab') {
+            // From the last item to the first one and back, not to the page behind the menu.
+            const items = [...menu.querySelectorAll('a[href], button, input, [tabindex="0"]')]
+                .filter((item) => item.tabIndex >= 0 && item.getClientRects().length);
+            const edge = e.shiftKey ? items[0] : items[items.length - 1];
+            if (items.length && (document.activeElement === edge || !menu.contains(document.activeElement))) {
+                e.preventDefault();
+                (e.shiftKey ? items[items.length - 1] : items[0]).focus();
+            }
+        }
+    });
+    JS);
+    }
+
+    /**
+     * Contact form: screen readers read the message of a field together with the field.
+     *
+     * @param moodle_page $page
+     */
+    protected static function contact_form(moodle_page $page): void {
+        $page->requires->js_amd_inline(<<<'JS'
+    document.querySelectorAll('.moon-contact-form .form-control').forEach((field) => {
+        const message = field.parentElement.querySelector('.invalid-feedback');
+        if (!message || !field.id) {
+            return;
+        }
+        message.id = field.id + '-error';
+        const update = () => {
+            const invalid = field.classList.contains('is-invalid');
+            field.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+            if (invalid) {
+                field.setAttribute('aria-describedby', message.id);
+            } else {
+                field.removeAttribute('aria-describedby');
+            }
+        };
+        new MutationObserver(update).observe(field, {attributes: true, attributeFilter: ['class']});
+        update();
+    });
+    JS);
+    }
+}

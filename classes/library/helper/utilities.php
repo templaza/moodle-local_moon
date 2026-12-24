@@ -185,6 +185,27 @@ class utilities
         return $form_template;
     }
 
+    /**
+     * Folder of the theme kit elements (local/moon/kit/elements), for the themes that use the kit.
+     *
+     * A theme opts in with "kit": "theme" in its config.json; the other themes see no difference.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return string|null
+     */
+    public static function get_kit_elements_path(?string $theme): ?string {
+        global $CFG;
+        static $uses = [];
+        // Moon names a theme "acme" in some places and "theme_acme" in others.
+        $theme = preg_replace('/^theme_/', '', (string) $theme);
+        if (!isset($uses[$theme])) {
+            $file = $CFG->dirroot . '/theme/' . $theme . '/config.json';
+            $config = $theme !== '' && is_readable($file) ? json_decode(file_get_contents($file), true) : null;
+            $uses[$theme] = is_array($config) && ($config['kit'] ?? '') === 'theme';
+        }
+        return $uses[$theme] ? $CFG->dirroot . '/local/moon/kit/elements' : null;
+    }
+
     public static function get_all_moon_elements(string $mode = ''): array
     {
         global $CFG;
@@ -197,6 +218,11 @@ class utilities
 
         // Getting Elements from Template Directories
         $elements = self::folders($elements_dir, '.', false, true);
+
+        $kit_elements_dir = self::get_kit_elements_path($template_name);
+        if ($kit_elements_dir !== null) {
+            $elements = array_merge($elements, self::folders($kit_elements_dir . '/', '.', false, true));
+        }
 
         if ($template_name && file_exists($template_elements_dir)) {
             $template_elements = self::folders($template_elements_dir, '.', false, true);

@@ -1,0 +1,32 @@
+// =============================================================================
+// Pages added by the theme: price plans, instructors, questions and the closing call.
+// =============================================================================
+#tk-cta .moon-row { margin-inline: 0; }
+#tk-cta .tk-cta__box {
+    padding: clamp(40px, 6vw, 84px) 24px;
+    border-radius: $tk-panel-shape;
+    background: $tk-dark;
+    text-align: center;
+        .moon-fx-heading__title { color: #fff; }
+    .moon-fx-heading__text { color: rgba(255, 255, 255, .82); }
+    .btn.btn.btn { border-color: $tk-accent; background: $tk-accent; color: $tk-on-accent; &:hover, &:focus { border-color: $tk-accent-hover; background: $tk-accent-hover; color: $tk-on-accent; } }
+}
+html body #page-content #tk-cta .btn.btn-primary { background: $tk-accent; color: $tk-on-accent; }
+#tk-about-intro .tk-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-right: clamp(0px, 3vw, 48px);
+    .tk-photos__img { height: clamp(300px, 34vw, 460px); border-radius: $tk-photo-large; }
+    .tk-photos__img--2 { margin-top: 56px; }
+    .tk-photos__badge { bottom: 20px; left: 20px; max-width: 220px; padding: 20px 24px; }
+}
+#tk-why .tk-features .moon-fx-card { padding: 32px; border: 1px solid var(--moon-border); background: var(--moon-surface); box-shadow: none; }
+#tk-why .moon-fx-card__icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: $tk-icon-radius; background: $tk-soft; color: $tk-brand-text; font-size: 22px; }
+.tk-list { ul, .list-group { display: grid; gap: 22px; margin: 0 0 32px; padding: 0; list-style: none; } h3 { margin: 0 0 4px; font-size: 20px; } p { margin: 0; } }
+
+// The call above the footer belongs to the public pages; on pages where people study or work it would be in the way.
+body:is(.pagelayout-course, .pagelayout-incourse, .pagelayout-mydashboard, .pagelayout-mycourses, .pagelayout-mypublic, .pagelayout-admin, .pagelayout-report, .pagelayout-standard:not(.path-blog)) {
+    --tk-lap: 0px;
+    .tk-promo { display: none; }
+}

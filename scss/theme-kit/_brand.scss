@@ -1,0 +1,85 @@
+// Theme kit: brand values that the theme leaves out (its own are in theme/<name>/scss/_brand.scss).
+// A theme needs four colours: $tk-brand, $tk-dark, $tk-soft and $tk-accent. The rest is mixed from them.
+
+$tk-brand: #2563eb !default;
+$tk-dark: #172554 !default;
+$tk-soft: #eff6ff !default;
+$tk-accent: #fbbf24 !default;
+$tk-muted: #596073 !default;
+$tk-heading: $tk-dark !default;
+$tk-text: $tk-muted !default;
+$tk-on-brand: #fff !default;
+$tk-on-accent: $tk-dark !default;
+$tk-brand-hover: mix($tk-brand, #000, 84%) !default;
+$tk-brand-text: $tk-brand !default;
+$tk-accent-hover: mix($tk-accent, #fff, 78%) !default;
+$tk-pop: $tk-accent !default;
+$tk-page: #fff !default;
+$tk-home-bg: #fff !default;
+$tk-border: mix($tk-dark, #fff, 10%) !default;
+$tk-border-strong: mix($tk-dark, #fff, 24%) !default;
+$tk-banner-bg: $tk-soft !default;
+$tk-on-banner: $tk-dark !default;
+$tk-banner-active: $tk-on-banner !default;
+
+// Dark mode.
+$tk-dm-bg: mix($tk-dark, #121216, 28%) !default;
+$tk-dm-alt: mix($tk-dm-bg, #fff, 95.5%) !default;
+$tk-dm-card: mix($tk-dm-bg, #fff, 91%) !default;
+$tk-dm-hover: mix($tk-dm-bg, #fff, 86%) !default;
+$tk-dm-footer: mix($tk-dm-bg, #000, 74%) !default;
+$tk-dm-banner: mix($tk-dm-bg, #fff, 93%) !default;
+$tk-dm-text: #f1f1f4 !default;
+$tk-dm-muted: mix($tk-dm-bg, #fff, 32%) !default;
+$tk-dm-accent: mix($tk-accent, #fff, 80%) !default;
+$tk-dm-brand: $tk-brand !default;
+$tk-dm-on-brand: $tk-on-brand !default;
+$tk-dm-brand-hover: mix($tk-dm-brand, #fff, 85%) !default;
+
+// Shapes.
+$tk-btn-radius: 999px !default;
+$tk-card-radius: 24px !default;
+$tk-panel-radius: 32px !default;
+$tk-panel-shape: $tk-panel-radius !default;
+$tk-field-radius: 12px !default;
+$tk-icon-radius: 16px !default;
+$tk-photo-card: 18px !default;
+$tk-photo-large: 24px !default;
+$tk-photo-large-phone: 18px !default;
+$tk-photo-ratio: 16 / 10 !default;
+$tk-container: 1240px !default;
+
+// Distances: between two blocks, heading to content, content to its button, inside the page banner. Tablet: up to 1199 px,
+// phone: up to 767 px.
+$tk-section: 100px !default;
+$tk-head: 40px !default;
+$tk-action: 40px !default;
+$tk-banner-space: 64px !default;
+$tk-section-tablet: 80px !default;
+$tk-head-tablet: 32px !default;
+$tk-action-tablet: 32px !default;
+$tk-banner-space-tablet: 48px !default;
+$tk-section-phone: 60px !default;
+$tk-head-phone: 28px !default;
+$tk-action-phone: 28px !default;
+$tk-banner-space-phone: 36px !default;
+
+// Type.
+$tk-display: system-ui, sans-serif !default;
+$tk-body: $tk-display !default;
+$tk-display-weight: 700 !default;
+$tk-display-spacing: -.02em !default;
+
+// Soft tones of the categories and tiles.
+$tk-tone-1: #ffe3d3 !default;
+$tk-tone-1-ink: #a8330a !default;
+$tk-tone-2: #d8ecff !default;
+$tk-tone-2-ink: #0b5a9c !default;
+$tk-tone-3: #ffedb8 !default;
+$tk-tone-3-ink: #7a4f00 !default;
+$tk-tone-4: #d5f1e0 !default;
+$tk-tone-4-ink: #12683b !default;
+$tk-tone-5: #ffdce6 !default;
+$tk-tone-5-ink: #a81c4d !default;
+$tk-tone-6: #e3ebd0 !default;
+$tk-tone-6-ink: #4c5f14 !default;

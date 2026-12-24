@@ -1,0 +1,47 @@
+<?php
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+namespace local_moon\kit;
+
+use local_moon\library\helper\scss;
+
+/**
+ * Styles of the themes that use the theme kit.
+ *
+ * @package   local_moon
+ * @copyright Copyright (C) 2026 MoonFrame.work.
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class styles {
+    /**
+     * Main SCSS of a theme, in this order: Moon variables, the brand values and tokens of the theme (scss/_brand.scss and
+     * the optional scss/_tokens.scss) with the defaults of the kit, Bootstrap, Moon and the Moon Kit, the theme kit, the
+     * own styles of the theme (scss/style.scss) and the spacing between the sections.
+     *
+     * @param string $name Theme name.
+     * @param \theme_config|null $theme
+     * @return string
+     */
+    public static function get(string $name, $theme = null): string {
+        global $CFG;
+        $dir = $CFG->dirroot . '/theme/' . $name . '/scss/';
+        $read = fn(string $file): string => is_readable($dir . $file) ? file_get_contents($dir . $file) . "\n" : '';
+        $tokens = $read('_brand.scss') . scss::get_file('theme-kit/brand');
+        $tokens .= $read('_tokens.scss') . scss::get_file('theme-kit/tokens');
+        $out = scss::get_main_scss($theme, $tokens) . scss::get_file('theme-kit/kit');
+        return $out . $read('style.scss') . scss::get_file('theme-kit/spacing');
+    }
+}

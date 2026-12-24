@@ -1,0 +1,8 @@
+// Theme kit: styles shared by the themes that name it in their config.json ("kit": "theme").
+// Loaded by \local_moon\kit\styles::get() after the brand values of the theme ($tk-*, see _brand.scss).
+@import "moodle-ui";
+@import "cards";
+@import "widgets";
+@import "inner";
+@import "pages";
+@import "page";

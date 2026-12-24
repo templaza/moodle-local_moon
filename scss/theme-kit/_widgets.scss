@@ -1,0 +1,299 @@
+// =============================================================================
+// Shared parts of the home page: buttons, headings, the elements of this theme (elements/tk_*) and the Moon elements.
+// Colours, shapes and fonts come from _brand.scss; the look that belongs to one theme only is in _site.scss.
+// =============================================================================
+body { font-family: $tk-body; }
+:is(h1, h2, h3, h4, .h1, .h2, .h3, .h4) { font-family: $tk-display; font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; }
+
+// Six colour tones for tiles and cards. Each sets its own background and text, so they read the same in dark mode.
+.tk-tone-1 { --tk-tone: #{$tk-tone-1}; --tk-tone-ink: #{$tk-tone-1-ink}; }
+.tk-tone-2 { --tk-tone: #{$tk-tone-2}; --tk-tone-ink: #{$tk-tone-2-ink}; }
+.tk-tone-3 { --tk-tone: #{$tk-tone-3}; --tk-tone-ink: #{$tk-tone-3-ink}; }
+.tk-tone-4 { --tk-tone: #{$tk-tone-4}; --tk-tone-ink: #{$tk-tone-4-ink}; }
+.tk-tone-5 { --tk-tone: #{$tk-tone-5}; --tk-tone-ink: #{$tk-tone-5-ink}; }
+.tk-tone-6 { --tk-tone: #{$tk-tone-6}; --tk-tone-ink: #{$tk-tone-6-ink}; }
+
+// Buttons.
+.tk-btn,
+.tk-buttons .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 28px;
+    border: 2px solid transparent;
+    border-radius: $tk-btn-radius;
+    background: $tk-brand;
+    color: $tk-on-brand;
+    font-family: $tk-body;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    box-shadow: none;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    &:hover,
+    &:focus { background: $tk-brand-hover; color: $tk-on-brand; }
+    &:focus-visible { outline: 3px solid $tk-dark; outline-offset: 3px; }
+    &:disabled { opacity: .6; }
+}
+.tk-btn--plain { border-color: var(--moon-border-strong, #{$tk-border-strong}); background: transparent; color: var(--moon-heading); &:hover, &:focus { background: $tk-dark; border-color: $tk-dark; color: #fff; } }
+.tk-btn--dark { background: $tk-dark; color: #fff; &:hover, &:focus { background: $tk-brand; color: $tk-on-brand; } }
+
+html body.pagelayout-frontpage:not(.pagelayout-login) #page-content.d-print-block { background: $tk-home-bg; }
+html[data-bs-theme="dark"] body.pagelayout-frontpage:not(.pagelayout-login) #page-content.d-print-block { background: $tk-dm-bg; }
+body.pagelayout-frontpage #tk-team { background: none; }
+// The front page shows the course list of Moodle only when the site asks for it.
+body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-main .frontpage-course-list-all, #region-main #frontpage-course-list, #region-main .alert, #region-main .section)) { display: none; }
+
+// The effects of the Moon elements use the two main colours of the theme instead of Moon's violet and pink.
+.moon-section :is(.moon-fx-faq, .moon-fx-features, .moon-fx-steps, .moon-fx-heading),
+.moon-section [class*="moon-fx-accent--"] { --fx-accent: #{$tk-brand}; --fx-accent-2: #{$tk-brand}; }
+.moon-fx-faq :is(.moon-fx-faq__num, .moon-fx-faq__number, summary > span:first-child) { color: var(--moon-heading); }
+.moon-fx-faq__item[open] .moon-fx-faq__icon { background: $tk-brand; color: $tk-on-brand; }
+.moon-fx-card__icon { box-shadow: none; }
+
+// Section rhythm and headings.
+.tk-heading.tk-heading,
+.tk-heading .moon-fx-heading { max-width: none; }
+.tk-heading .moon-fx-heading { margin: 0; }
+.tk-heading .moon-fx-heading__title {
+    margin: 0;
+    color: inherit;
+    font-family: $tk-display;
+    font-size: clamp(32px, 3.7vw, 52px);
+    font-weight: $tk-display-weight;
+    line-height: 1.1;
+    letter-spacing: $tk-display-spacing;
+    text-wrap: balance;
+}
+.moon-section .tk-heading .moon-fx-heading__title { color: var(--moon-heading); }
+.tk-heading .moon-fx-heading__title :is(em, mark, span) { background: none; color: inherit; font-style: normal; -webkit-text-fill-color: currentColor; }
+.tk-heading .moon-fx-heading__text { max-width: 620px; margin: 18px 0 0; font-size: 18px; line-height: 1.6; }
+.tk-heading .moon-fx-heading--center .moon-fx-heading__text { margin-inline: auto; }
+
+// Hero.
+.tk-hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; }
+.tk-hero__copy { position: relative; z-index: 2; }
+.tk-hero__title { margin: 0; color: var(--moon-heading); font-size: clamp(44px, 6vw, 84px); line-height: 1; }
+.tk-hero__line { display: block; }
+.tk-mark { position: relative; }
+.tk-hero__text { max-width: 540px; margin: 26px 0 0; font-size: 19px; line-height: 1.6; }
+.tk-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; .tk-btn { min-height: 62px; } }
+.tk-hero__proof { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; font-size: 16px; > span:last-child { display: grid; gap: 2px; } }
+.tk-hero__proof-text { color: var(--moon-heading); font-weight: 600; }
+.tk-faces { display: flex; img { width: 48px; height: 48px; border: 3px solid var(--moon-surface); border-radius: 50%; object-fit: cover; + img { margin-left: -14px; } } }
+.tk-stars { color: $tk-pop; font-size: 15px; i { margin-right: 3px; } }
+.tk-hero__media { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 560px; }
+.tk-hero__image { position: relative; z-index: 1; display: block; max-width: 100%; height: auto; }
+.tk-hero__shape,
+.tk-hero__shape span { position: absolute; display: block; pointer-events: none; }
+.tk-hero__shape { inset: 0; }
+.tk-float { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 20px 14px 14px; border-radius: 20px; background: #fff; color: $tk-dark; box-shadow: 0 18px 44px rgba($tk-dark, .16); font-size: 15px; line-height: 1.3;
+    > img { width: 52px; height: 52px; border-radius: 14px; object-fit: cover; }
+    strong { display: block; font-size: 16px; }
+    a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.tk-float__text > span { display: block; color: $tk-muted; }
+.tk-float__icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; background: $tk-soft; color: $tk-brand; font-size: 20px; }
+.tk-hero__search { display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 32px 0 0; padding: 8px 8px 8px 24px; border-radius: 999px; background: #fff; color: $tk-dark;
+    label { margin: 0; }
+    input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
+    &:focus-within { outline: 3px solid $tk-dark; outline-offset: 3px; }
+}
+
+// Course categories.
+.tk-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.tk-cat { min-width: 0; border-radius: $tk-card-radius; background: var(--tk-tone); color: var(--tk-tone-ink); }
+.tk-cat__link { position: relative; display: flex; align-items: center; gap: 20px; height: 100%; padding: 24px; border-radius: inherit; color: inherit; text-decoration: none; &:hover { color: inherit; .tk-cat__name { text-decoration: underline; } } &:focus-visible { outline: 3px solid $tk-dark; outline-offset: 3px; } }
+.tk-cat__icon { display: grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 24px; background: #fff; font-size: 28px; }
+.tk-cat__text { min-width: 0; }
+.tk-cat__name { display: block; color: $tk-dark; font-family: $tk-display; font-size: 22px; font-weight: $tk-display-weight; line-height: 1.2; }
+.tk-cat__count { font-size: 16px; font-weight: 600; }
+.tk-cat__go { display: none; }
+
+// Tabs (courses, prices).
+.tk-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 6px; border-radius: $tk-btn-radius; background: var(--moon-surface-alt, #{$tk-page}); }
+.tk-tab { min-height: 46px; padding: 0 22px; border: 0; border-radius: $tk-btn-radius; background: none; color: var(--moon-heading); font-size: 16px; font-weight: 600;
+    &:hover { background: rgba($tk-brand, .12); }
+    &[aria-pressed="true"] { background: $tk-dark; color: #fff; }
+    &:focus-visible { outline: 3px solid $tk-brand; outline-offset: 2px; }
+}
+
+// Course cards of the home page.
+.tk-courses__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tk-gap); }
+.tk-courses__more { margin: 0; text-align: center; }
+.tk-card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: $tk-card-radius; background: var(--moon-surface); &[hidden] { display: none; } }
+.tk-card__image { display: block; overflow: hidden; img { display: block; width: 100%; height: 236px; object-fit: cover; transition: transform .4s ease; } }
+.tk-card:hover .tk-card__image img { transform: scale(1.04); }
+.tk-card__body { display: flex; flex: 1; flex-direction: column; padding: 18px 8px 8px; }
+.tk-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.tk-card__rating { color: var(--moon-heading); i { margin-right: 6px; color: $tk-pop; } }
+.tk-card__title { margin: 0; font-size: 23px; line-height: 1.22; a { color: var(--moon-heading); text-decoration: none; &::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; } &:hover { text-decoration: underline; } } }
+.tk-card__text { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
+.tk-card__meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; padding: 0; font-size: 15px; list-style: none; i { margin-right: 7px; } }
+.tk-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; }
+.tk-card__by { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; font-weight: 600; img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; } }
+.tk-card__price { color: var(--moon-heading); font-family: $tk-display; font-size: 22px; font-weight: $tk-display-weight; }
+.tk-card__cta { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; }
+
+// Photo group.
+.tk-photos { position: relative; }
+.tk-photos__img { display: block; width: 100%; object-fit: cover; }
+.tk-photos__badge { position: absolute; z-index: 2; border-radius: 20px; background: $tk-accent; color: $tk-on-accent; strong { display: block; font-family: $tk-display; font-size: 34px; line-height: 1; } }
+
+// Check lists.
+.tk-checks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; li { display: flex; gap: 12px; line-height: 1.45; } i { flex: none; margin-top: .25em; font-size: .85em; } }
+
+// Tiles.
+.tk-bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.tk-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 260px; border-radius: $tk-card-radius; background: var(--tk-tone); color: var(--tk-tone-ink); overflow: hidden; }
+.tk-tile__image { display: block; }
+.tk-tile--photo .tk-tile__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tk-tile--cutout .tk-tile__image { max-width: 100%; margin: auto auto 0; }
+.tk-tile__text { position: relative; padding: 28px; p { margin: 10px 0 0; line-height: 1.5; } .tk-checks { margin-top: 16px; } .tk-btn { margin-top: 18px; } }
+.tk-tile__icon { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 18px; border-radius: 50%; background: rgba(255, 255, 255, .7); color: $tk-dark; font-size: 20px; }
+.tk-tile__value { display: block; font-family: $tk-display; font-size: clamp(44px, 5vw, 72px); font-weight: $tk-display-weight; line-height: 1; }
+.tk-tile__title { margin: 0; color: inherit; font-size: 25px; line-height: 1.15; }
+.tk-progress { height: 12px; margin-top: 18px; border-radius: 999px; background: rgba($tk-dark, .14); overflow: hidden; span { display: block; height: 100%; border-radius: inherit; background: currentColor; } }
+.tk-bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; margin: 18px 0 0; padding: 0; font-size: 13px; list-style: none; li { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 6px; height: 100%; text-align: center; } }
+.tk-bars__bar { display: block; border-radius: 8px; background: currentColor; }
+
+// Live lessons.
+.tk-lessons { margin: 0; padding: 0; list-style: none; }
+.tk-lesson { display: grid; grid-template-columns: 150px 64px 1fr auto auto; align-items: center; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .18);
+    img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+}
+.tk-lesson__when strong { display: block; font-family: $tk-display; font-size: 34px; line-height: 1; }
+.tk-lesson__what { min-width: 0; strong { display: block; font-size: 21px; line-height: 1.25; } span { opacity: .85; } }
+.tk-lessons__empty { margin: 0; font-size: 18px; }
+
+// Prices.
+.tk-pricing { text-align: center; }
+.tk-pricing__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tk-gap); text-align: start; }
+.tk-plan { display: flex; flex-direction: column; padding: 36px; border: 1px solid var(--moon-border); border-radius: $tk-panel-radius; background: var(--moon-surface); color: var(--moon-ink, #{$tk-text});
+    .tk-btn { margin-top: auto; }
+    .tk-checks { margin: 24px 0 32px; }
+    .tk-checks i { color: $tk-brand-text; }
+}
+.tk-plan__name { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: 25px; }
+.tk-plan__badge { padding: 7px 14px; border-radius: 999px; background: $tk-accent; color: $tk-on-accent; font-family: $tk-body; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.tk-plan__price { margin: 22px 0 0; strong { color: var(--moon-heading); font-family: $tk-display; font-size: 56px; font-weight: $tk-display-weight; line-height: 1; } }
+.tk-plan__text { margin: 14px 0 0; }
+.tk-plan--popular { border-color: $tk-dark; background: $tk-dark; color: rgba(255, 255, 255, .82); .tk-plan__name, .tk-plan__price strong { color: #fff; } .tk-checks i { color: $tk-accent; } .tk-btn { background: $tk-accent; color: $tk-on-accent; &:hover, &:focus { background: $tk-accent-hover; } } }
+.tk-pricing__note { margin: 28px 0 0; }
+
+// Newsletter form.
+.tk-newsletter__row { display: flex; gap: 8px; padding: 8px; border-radius: $tk-btn-radius; background: #fff;
+    input { flex: 1; min-width: 0; height: 56px; padding: 0 18px; border: 0; border-radius: $tk-btn-radius; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
+    &:focus-within { outline: 3px solid $tk-dark; outline-offset: 3px; }
+}
+.tk-newsletter__trap { position: absolute; left: -9999px; }
+.tk-newsletter__status { min-height: 1.5em; margin: 10px 0 0; font-weight: 600; }
+.tk-newsletter__note { margin: 0; }
+
+// Moving line of words.
+.tk-marquee { .as-marquee { overflow: hidden; } .as-marquee-item, .as-marquee-content { white-space: nowrap; } }
+
+// Moon elements: numbers, features, steps, people, reviews, questions, blog.
+.tk-list li > i, .tk-list .list-group-item i { flex: none; margin-right: 14px; }
+.tk-stats { .moon-block.moon-block { margin: 0; padding: 0; background: none; } .moon-block__inner { max-width: none; padding: 0; } .moon-statsband__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; border: 0; } .moon-stat__icon:not([class*="fa-"]), .moon-stat__text:empty { display: none; } .moon-stat { text-align: center; } .moon-stat__value { font-family: $tk-display; font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; } }
+.tk-features .moon-fx-card { height: 100%; border-radius: $tk-card-radius; }
+.tk-features .moon-fx-card__title { font-family: $tk-display; font-size: 23px; }
+.tk-team { .moon-block-label:empty { display: none; } .moon-block-head:has(.moon-block-title:empty) { display: none; } .moon-team__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tk-gap); } .moon-block { padding: 0; background: none; } .moon-block__inner { max-width: none; padding: 0; } .moon-member__media { width: 100%; aspect-ratio: auto; } .moon-member { min-width: 0; border: 0; background: none; box-shadow: none; } .moon-member__name { font-family: $tk-display; } }
+.tk-reviews {
+    .testimonial-item { height: auto; }
+    .card { height: 100%; border: 0; border-radius: $tk-card-radius !important; background: var(--moon-surface); box-shadow: none; }
+    .card-body { display: flex; flex-direction: column; gap: 20px; padding: 32px; }
+    .card-body > .d-flex { align-items: center !important; gap: 14px; }
+    .as-author-avatar { width: 60px; height: 60px; border-radius: 50% !important; flex: none; img { width: 100%; height: 100%; object-fit: cover; } }
+    .as-author-name { margin: 0; font-size: 18px; line-height: 1.3; }
+    .as-author-designation { font-size: 15px; }
+    .as-author-message { font-size: 18px; line-height: 1.55; p { margin: 0; } }
+}
+.tk-faq .moon-fx-faq { max-width: none; }
+
+.tk-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--tk-gap); }
+.tk-post { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.tk-post__image { display: block; margin-bottom: 20px; border-radius: $tk-card-radius; overflow: hidden; img { display: block; width: 100%; height: 270px; object-fit: cover; transition: transform .4s ease; } }
+.tk-post:hover .tk-post__image img { transform: scale(1.04); }
+.tk-post__meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; padding: 0; font-size: 15px; list-style: none; i { margin-right: 7px; } }
+.tk-post__title { margin: 0; font-size: 23px; line-height: 1.25; a { color: var(--moon-heading); text-decoration: none; &::after { content: ""; position: absolute; inset: 0; } &:hover { text-decoration: underline; } } }
+.tk-post__text { margin: 10px 0 0; }
+.tk-post__btn { display: none; }
+
+// The call above the footer: a panel with a picture that stands on its lower edge.
+.moon-section .moon-row.tk-promo-panel { position: relative; margin-inline: 0; overflow: hidden; }
+.moon-section .moon-row.tk-team-panel { margin-inline: 0; }
+.tk-cta-photo { display: flex; justify-content: center; img { position: relative; z-index: 1; display: block; max-width: 100%; } }
+.tk-list .list-item-inner { display: flex; align-items: center; gap: 14px; }
+.tk-list .as-list-icon { flex: none; }
+.tk-social .icons-group { flex-wrap: wrap; gap: 10px; }
+
+// Dark mode.
+html[data-bs-theme="dark"] {
+    .tk-btn:not(.tk-btn--plain, .tk-btn--dark, .tk-hero .tk-btn, .tk-plan .tk-btn, .tk-lesson .tk-btn),
+    .tk-buttons .btn { background: $tk-dm-brand; color: $tk-dm-on-brand; }
+    .tk-tab[aria-pressed="true"] { background: $tk-dm-accent; color: $tk-dark; }
+    .tk-checks i, .tk-card__rating i { color: $tk-dm-accent; }
+    .moon-header .usermenu .login a { background: $tk-dm-brand; color: $tk-dm-on-brand !important; }
+}
+
+// Footer: the sections of the footer layout sit inside a container, so their colour is drawn to the edges of the page.
+@mixin tk-bleed($colour) { background: $colour; box-shadow: 0 0 0 100vmax $colour; clip-path: inset(0 -100vmax); }
+html body .moon-section.moon-section:has(> .container #tk-footer) { padding-block: 0 !important; background: none !important; overflow-x: clip; &::before, &::after { display: none; } }
+.moon-sublayout .moon-section > .container { max-width: none; padding-inline: 0; }
+.tk-links { :is(h2, h3, .as-heading) { margin: 0 0 18px; font-size: 19px; } ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; } a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
+.tk-social { a { display: grid; flex: none; place-items: center; width: 46px; min-width: 46px; height: 46px; padding: 0; } }
+.tk-copyright { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; font-size: 15px; p { margin: 0; } ul { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; } a { color: inherit; } }
+
+@media (max-width: 1100px) {
+    .tk-hero { grid-template-columns: 1fr; }
+    .tk-cats,
+    .tk-courses__grid,
+    .tk-posts,
+    .tk-stats .moon-statsband__grid,
+    .tk-team .moon-team__grid,
+    .tk-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tk-pricing__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+    #tk-footer .moon-column + .moon-column { margin-top: 32px; }
+    .tk-courses__grid,
+    .tk-posts { grid-template-columns: 1fr; }
+    .tk-stats .moon-statsband__grid,
+    .tk-team .moon-team__grid { gap: 28px 16px; }
+    .tk-hero__media { min-height: 0; }
+    .tk-lesson { grid-template-columns: 90px 1fr; gap: 10px 16px; img { display: none; } .tk-btn, .tk-lesson__length { grid-column: 2; justify-self: start; } }
+    .tk-lesson__when strong { font-size: 26px; }
+}
+@media (max-width: 480px) {
+    .tk-cats,
+    .tk-bento { grid-template-columns: 1fr; }
+    .tk-newsletter__row { input { min-width: 0; } }
+    .tk-hero__actions .tk-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .tk-card__image img { transition: none; } }
+
+// The arrow of a button stands behind the words.
+.tk-btn > i.fa-arrow-right { order: 2; }
+// The header that stays on screen keeps the width of the normal one, so the logo does not jump.
+.moon-header.sticky-header-active > .header-wrap.container { max-width: $tk-container + 60px; padding-inline: 30px; }
+@media (max-width: 991.98px) {
+    #tk-footer .moon-column + .moon-column { margin-top: 32px; }
+    #tk-footer .moon-row:not(.tk-footer-panel) > .moon-column.col-lg-2 { flex: 0 0 50%; width: 50%; }
+}
+.tk-links { ul { gap: 6px; } a { display: inline-block; padding-block: 3px; } }
+// The person in the call above the footer looks out over the upper edge of the panel; the lower edge still cuts the picture.
+@mixin tk-rise($radius, $by, $height) {
+    @media (min-width: 992px) {
+        overflow: visible !important; clip-path: inset(#{-2 * $by} 0 0 0 round #{$radius});
+        > .moon-column:has(img) { margin-top: -$by; img { height: $height; } }
+    }
+}
+// Hand-drawn wave.
+@function tk-squiggle($colour) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 36'%3E%3Cpath d='M5 26C20 4 35 4 48 18s28 14 42 0 28-14 42 0 28 14 43-6' fill='none' stroke='%23#{$colour}' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"); }

@@ -1,0 +1,768 @@
+// =============================================================================
+// Theme kit — theme styles on top of the Moon Kit.
+// Moodle UI styles shared by Moon themes (forms, Edit mode switch, course and management pages,
+// blog and course lists, dark mode) now live in local/moon/scss/kit/_moodle-ui.scss (MK2); this file
+// keeps the pages of the theme and brand styles. Section numbers continue from the kit (19+).
+// =============================================================================
+// =====================================================================
+// BD4: course cards in the same row have equal height; Learners/Lectures labels right below the title,
+// instructor / price line always at the bottom of the card.
+.course_category_tree .content :is(.courses, .card-deck) {
+    align-items: stretch !important;
+}
+
+// BD3: responsive card title size (Blog and courses).
+//   >= 1200: 22px | 992–1199: 20px | 768–991: 22px | 576–767: 18px | < 576: 22px
+
+// =====================================================================
+// 22. AU1–AU7: About Us page (/local/moon/page.php?id=about)
+//     The theme's Moon elements: about_{intro,testimonials,faq,instructors,pricing}
+// =====================================================================
+
+.moon-accent {
+    color: var(--bs-primary);
+}
+
+// =====================================================================
+// 23. About Us: aligned with the sections taken from the homepage
+//     (titles 48/40/36/30px, 14px labels, section padding, original decorations)
+// =====================================================================
+// Homepage section decorations overflow the edges (by design) -> clip the overflow
+// horizontally so no horizontal scrollbar appears. Not applied to the top section (sticky).
+body.pagelayout-about .moon-section:not(.moon-header-section) {
+    overflow-x: clip;
+}
+
+// =====================================================================
+// EV8: dark mode.
+[data-bs-theme="dark"] {
+    .tk-events-section {
+        background-color: transparent !important;
+    }
+}
+
+// =====================================================================
+// 28. ED1–ED10: Event detail page (/local/moon/event.php?id=…) following design 4.2
+//     Moon "event" layout: row 1 = 8-column (event_detail) + 4-column (event_sidebar),
+//     row 2 = event_related ("Other events").
+// =====================================================================
+// ED1: gap between the 2 columns; the right column is sticky on scroll on large screens.
+.tk-event-detail-section .tk-event-detail-row {
+    --bs-gutter-x: 30px;
+    --bs-gutter-y: 30px;
+    align-items: flex-start;
+}
+@media (min-width: 992px) {
+    .tk-event-detail-section .tk-event-detail-row > :last-child {
+        position: sticky;
+        top: 100px;
+    }
+}
+
+// =====================================================================
+// 29. MN1: Primary menu following the design (Home | Pages ▾ | Courses ▾ | Event ▾ | Blog | Contact)
+//     16px padding per item (design ~21px, previously 25px) so it fits in the ~650px menu column
+//     and fewer items move into "More". The menu is set up by scripts/menu_setup.php; the wrong dropdown
+//     highlight when items move into "More" is fixed in JS by \local_moon\library\features::moremenu_active_fix().
+// =====================================================================
+@media (min-width: 992px) {
+    .primary-navigation .moremenu > .nav > .nav-item > .nav-link {
+        padding-right: 16px !important;
+        padding-left: 16px !important;
+    }
+}
+// Small laptops and landscape tablets: the whole menu fits next to the logo and the buttons.
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .primary-navigation .moremenu > .nav > .nav-item > .nav-link {
+        padding-right: 9px !important;
+        padding-left: 9px !important;
+        font-size: 15px;
+    }
+}
+
+// =====================================================================
+// 30. ED14: Events + event detail banner like Blog / Courses (section 17 S1-S2):
+//     80px padding (40px on phones), titles 40 / 32 / 26px.
+//     ED18B: dark mode footer uses charcoal #202322 instead of green $tk-dark.
+// =====================================================================
+body.pagelayout-event,
+body.pagelayout-events,
+body.pagelayout-contact {
+    .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+        padding-top: 80px !important;
+        padding-bottom: 80px !important;
+    }
+
+    .moon-breadcrumb .breadcrumb-heading {
+        font-size: 40px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-event,
+    body.pagelayout-events,
+    body.pagelayout-contact {
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 32px !important;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.pagelayout-event,
+    body.pagelayout-events,
+    body.pagelayout-contact {
+        .moon-section.moon-element-overlay:has(.moon-breadcrumb) {
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+        }
+
+        .moon-breadcrumb .breadcrumb-heading {
+            font-size: 26px !important;
+        }
+    }
+}
+
+// Moon footer in dark mode: see section 34 (AD1).
+// =====================================================================
+// 31. CT2–CT6: Contact page (/local/moon/page.php?id=contact) following design 6.0
+//     Moon "contact" layout: banner | contact block (Moon elements contact_info + contact_form)
+//     | logo_strip | contact_map. Base styles: local/moon/scss/kit/_content.scss.
+// =====================================================================
+// Contact block: 2 vertically centred columns (100/80/60px padding set in the Moon layout).
+.tk-contact-section {
+    .tk-contact-row {
+        align-items: center;
+        --bs-gutter-y: 40px;
+    }
+}
+
+// Contact form (Moon's contact_form element; the plugin's SCSS is not loaded into the theme, so it is written here).
+.tk-contact-section .moon-contact-form {
+    max-width: 680px;
+    margin-left: auto;
+}
+
+// Empty Moodle content area of the Contact page (only shown when there is a notification).
+body.pagelayout-contact #region-main:not(:has(.alert)) {
+    display: none;
+}
+@media (max-width: 991.98px) {
+    .tk-contact-section .moon-contact-form {
+        max-width: none;
+        margin-left: 0;
+    }
+}
+
+// CT6: dark mode.
+[data-bs-theme="dark"] {
+    // The layout's light green $tk-page background is for light mode only (like .tk-events-section).
+    .tk-contact-section,
+    .tk-contact-partners-section {
+        background-color: transparent !important;
+    }
+    .moon-contact-form .form-control {
+        border-color: rgba(255, 255, 255, .15);
+        background-color: rgba(255, 255, 255, .05);
+        color: #fff;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, .45);
+        }
+    }
+}
+
+// =====================================================================
+// 32. CT10–CT11: Banner on small screens (< 768px), applies to every page with a banner.
+//     CT10: title and breadcrumb closer together (~12px text gap instead of ~26px).
+//     CT11: breadcrumbs of ≤ 3 levels shown in full (e.g. "Home / Contact"); longer ones keep the C9 shortening.
+// =====================================================================
+@media (max-width: 767.98px) {
+    body[class] .moon-breadcrumb .breadcrumb-heading {
+        margin-bottom: 6px !important;
+    }
+
+    .moon-breadcrumb .breadcrumb {
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+
+        > .breadcrumb-item {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+    }
+
+    .moon-breadcrumb .breadcrumb:not(:has(> .breadcrumb-item:nth-child(4))) {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        > .breadcrumb-item {
+            display: inline-flex !important;
+        }
+
+        > .breadcrumb-item + .breadcrumb-item::before {
+            display: inline-block !important;
+        }
+    }
+}
+
+// =====================================================================
+// 33. CT16: Mobile menu (drawer): selected item in white text on green. Previously the text used
+//     --mf-offcanvas-active-link-color ($tk-brand) on green $tk-brand, contrast ~1.2:1.
+// =====================================================================
+.drawer-primary .list-group-item.active,
+.drawer-primary .list-group-item.active:hover,
+.drawer-primary .list-group-item.active:focus {
+    color: #fff !important;
+
+    .icon,
+    i {
+        color: inherit !important;
+    }
+}
+
+// =====================================================================
+// 34. AD1–AD10: Dark footer on every page, About Us page (per design 2.1 @1920px) in dark mode.
+// =====================================================================
+
+// AD3 (A): Testimonials + instructors on dark: very dark green, cards with a thin border to stand out.
+
+// AD6: instructors – title 60px from the cards like Testimonials.
+.moon-team .moon-block-head {
+    margin-bottom: 60px;
+}
+
+// =====================================================================
+// 35. HP1–HP14: Homepage following design 1.1 Homepage 1 (@1920px) + dark mode fixes.
+// =====================================================================
+
+// HP8 + SI-a + CR2: guest "Log in" button in the header. One rule set for every width and both modes
+// (the long text "You are currently using guest access" is hidden).
+// - >= 992px: dark green pill, 50px high; < 992px: 38px high (16px side padding < 576px).
+// - Slight shrink on press. Touch screens keep the resting colour after a tap (no hover colour).
+// - CR2: the link has no class, so Moodle's link focus style (a:not([class]):focus: light green band
+//   above, dark line below) showed after a click. Mouse focus keeps the resting look; keyboard focus
+//   shows a 2px ring.
+.usermenu .login {
+    font-size: 0;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        height: 50px;
+        padding: 0 26px;
+        border-radius: $tk-btn-radius;
+        background-color: $tk-dark;
+        color: #fff !important;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .12s ease;
+
+        &:focus {
+            background-color: $tk-dark;
+            box-shadow: none;
+        }
+        &:hover,
+        &:focus-visible {
+            background-color: var(--bs-primary);
+        }
+        &:focus-visible {
+            outline: 2px solid var(--bs-primary);
+            outline-offset: 2px;
+        }
+        &:active {
+            transform: scale(.97);
+        }
+    }
+}
+html[data-bs-theme="dark"] .usermenu .login a {
+    background-color: var(--bs-primary);
+
+    &:hover,
+    &:focus-visible {
+        background-color: $tk-brand-hover;
+    }
+    &:focus-visible {
+        outline-color: $tk-dm-accent;
+    }
+}
+@media (hover: none) {
+    .usermenu .login a:hover {
+        background-color: $tk-dark;
+    }
+    html[data-bs-theme="dark"] .usermenu .login a:hover {
+        background-color: var(--bs-primary);
+    }
+}
+@media (max-width: 991.98px) {
+    .usermenu .login a {
+        height: 38px;
+        padding: 0 18px;
+        font-size: 13px;
+    }
+}
+@media (max-width: 575.98px) {
+    // HM6: same filled pill as on larger screens (previously an outline button with a person icon).
+    .usermenu .login a {
+        padding: 0 16px;
+    }
+}
+
+
+// =====================================================================
+// 36. HQ1–HQ8: Dark palette for the whole site + homepage refinements.
+// =====================================================================
+// HQ4: dark palette (replaces the grey #3c3c3c taken from the Moon settings in the database). Set on html to
+// beat the [data-bs-theme="dark"] rule Moon generates; declared in the theme so it is versioned on GitHub.
+html[data-bs-theme="dark"] {
+    --tk-dark-footer: #{$tk-dm-footer}; // footer, darkest
+    --tk-dark-bg: #{$tk-dm-bg}; // page background
+    --tk-dark-alt: #{$tk-dm-alt}; // alternating section background
+    --tk-dark-card: #{$tk-dm-card}; // cards
+    --tk-dark-card-hover: #{$tk-dm-hover}; // cards on hover
+    --tk-dark-border: rgba(255, 255, 255, .08);
+    --tk-dark-text: #{$tk-dm-text};
+    --tk-dark-muted: #{$tk-dm-muted};
+    --tk-dark-accent: #{$tk-dm-accent};
+
+    --bs-body-bg: #{$tk-dm-bg};
+    --bs-body-bg-rgb: #{red($tk-dm-bg)}, #{green($tk-dm-bg)}, #{blue($tk-dm-bg)};
+    --bs-body-color: #{$tk-dm-text};
+    --bs-body-color-rgb: #{red($tk-dm-text)}, #{green($tk-dm-text)}, #{blue($tk-dm-text)};
+    --bs-heading-color: #fff;
+    --bs-emphasis-color: #fff;
+    --bs-secondary-color: #{$tk-dm-muted};
+    --bs-secondary-bg: #{$tk-dm-alt};
+    --bs-secondary-bg-rgb: #{red($tk-dm-alt)}, #{green($tk-dm-alt)}, #{blue($tk-dm-alt)};
+    --bs-tertiary-bg: #{$tk-dm-card};
+    --bs-tertiary-bg-rgb: #{red($tk-dm-card)}, #{green($tk-dm-card)}, #{blue($tk-dm-card)};
+    --bs-border-color: rgba(255, 255, 255, .1);
+    --bs-border-color-translucent: rgba(255, 255, 255, .1);
+    --bs-link-color: #{$tk-dm-accent};
+    --bs-link-color-rgb: #{red($tk-dm-accent)}, #{green($tk-dm-accent)}, #{blue($tk-dm-accent)};
+    --bs-link-hover-color: #{$tk-dm-accent};
+    --bs-link-hover-color-rgb: #{red($tk-dm-accent)}, #{green($tk-dm-accent)}, #{blue($tk-dm-accent)};
+    // Main green one step lighter so buttons stand out on dark ($tk-brand → $tk-dm-brand).
+    --bs-primary: #{$tk-dm-brand};
+    --bs-primary-rgb: #{red($tk-dm-brand)}, #{green($tk-dm-brand)}, #{blue($tk-dm-brand)};
+
+    // Moon variables: header, menu (previously cyan $tk-brand), mobile menu.
+    --mf-header-bg: #{$tk-dm-bg};
+    --mf-header-link-hover-color: #{$tk-dm-accent};
+    --mf-main-menu-link-hover-color: #{$tk-dm-accent};
+    --mf-main-menu-link-active-color: #{$tk-dm-accent};
+    --mf-offcanvas-backgroundcolor: #{$tk-dm-bg};
+
+    .btn-primary {
+        --bs-btn-bg: #{$tk-dm-brand};
+        --bs-btn-border-color: #{$tk-dm-brand};
+        --bs-btn-hover-bg: #{$tk-brand-hover};
+        --bs-btn-hover-border-color: #{$tk-brand-hover};
+        --bs-btn-active-bg: #{$tk-brand-hover};
+        --bs-btn-active-border-color: #{$tk-brand-hover};
+    }
+}
+
+// HQ8: dark homepage blocks share the palette (partner cards, FAQ, lighter buttons on hover).
+html[data-bs-theme="dark"] {
+    .moon-course-card:hover {
+        background-color: var(--tk-dark-card-hover);
+    }
+    .moon-course-card__btn:hover,
+    .moon-course-card__btn:focus-visible {
+        background-color: $tk-brand-hover;
+    }
+}
+
+// HQ6: hide the top-level "Calendar" item of the primary menu (duplicates Event ▸ Calendar), including the mobile
+// menu; the sub-item under Event is kept.
+nav.moremenu > ul > li:has(> a.nav-link[href*="/calendar/view.php"]),
+.drawer-primary .list-group > a.list-group-item[href*="/calendar/view.php"] {
+    display: none !important;
+}
+
+// HQ8: admin pages in dark mode – the main content element of Moon's admin layout uses light-mode text colours
+// for group headings ($tk-heading) and links ($tk-muted), so they almost vanish into the background.
+html[data-bs-theme="dark"] #mc-64247c186d40dc91719484 .tab-content {
+    h4 a {
+        color: #fff;
+    }
+    :is(ul, li) a {
+        color: var(--tk-dark-muted);
+    }
+    :is(h4, ul, li) a:hover,
+    :is(h4, ul, li) a:focus-visible {
+        color: var(--tk-dark-accent);
+    }
+}
+
+// =====================================================================
+// 37. HR1–HR8: dark homepage background rhythm, hero waves, dropdown menu, mobile menu, header < 992px.
+// =====================================================================
+
+// HR4: primary menu dropdown (desktop) – dark green text, green only on hover / selected; white panel
+// with a drop shadow to separate it from the header (dark: $tk-dm-card card with a thin border).
+.primary-navigation .dropdown-menu {
+    padding: 8px;
+    border: 0;
+    border-radius: 10px;
+    background-color: #fff !important;
+    box-shadow: 0 12px 32px rgba($tk-dark, .12);
+
+    .dropdown-item {
+        border-radius: 6px;
+        background-color: transparent !important;
+        color: $tk-heading !important;
+        padding: 8px 14px;
+
+        &:hover,
+        &:focus-visible,
+        &.active,
+        &[aria-current="true"] {
+            background-color: $tk-soft !important;
+            color: var(--bs-primary) !important;
+        }
+    }
+}
+html[data-bs-theme="dark"] .primary-navigation .dropdown-menu {
+    border: 1px solid var(--tk-dark-border);
+    background-color: var(--tk-dark-card) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+
+    .dropdown-item {
+        color: var(--tk-dark-text) !important;
+
+        &:hover,
+        &:focus-visible,
+        &.active,
+        &[aria-current="true"] {
+            background-color: rgba($tk-dm-accent, .1) !important;
+            color: var(--tk-dark-accent) !important;
+        }
+    }
+}
+
+// HR5: mobile menu – panel follows the palette (previously Bootstrap grey), level-1 items dark green / off-white,
+// sub-items grey, green on hover; the selected item keeps the green bar with white text.
+.drawer-primary {
+    background-color: #fff !important;
+
+    .drawerheader {
+        background-color: transparent !important;
+    }
+    .list-group-item {
+        border-color: $tk-border !important;
+        background-color: transparent !important;
+        color: $tk-heading !important;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-primary) !important;
+        }
+    }
+    .collapse .list-group-item,
+    .collapsing .list-group-item {
+        background-color: $tk-page !important;
+        color: $tk-muted !important;
+    }
+    .list-group-item.active,
+    .list-group-item.active:hover {
+        background-color: var(--bs-primary) !important;
+        color: #fff !important;
+    }
+}
+html[data-bs-theme="dark"] .drawer-primary {
+    background-color: var(--tk-dark-bg) !important;
+
+    .list-group-item {
+        border-color: rgba(255, 255, 255, .06) !important;
+        color: var(--tk-dark-text) !important;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--tk-dark-accent) !important;
+        }
+    }
+    .collapse .list-group-item,
+    .collapsing .list-group-item {
+        background-color: rgba(255, 255, 255, .02) !important;
+        color: var(--tk-dark-muted) !important;
+    }
+    .list-group-item.active,
+    .list-group-item.active:hover {
+        color: #fff !important;
+    }
+    :is(.collapse, .collapsing) .list-group-item.active {
+        background-color: $tk-brand !important;
+        color: #fff !important;
+    }
+}
+
+// HR7: light/dark switch in the mobile menu – Moon Kit (local/moon/scss/kit/_header.scss).
+@media (max-width: 991.98px) {
+    // HR6: logo centred on screen, menu button on the left.
+    .moon-header .header-wrap {
+        position: relative;
+    }
+    .moon-header .header-wrap > .header-left-section {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    // Moodle turns "left" into "right" for right-to-left languages, but keeps the movement.
+    [dir="rtl"] .moon-header .header-wrap:not(:has(#usernavigation .popover-region)) > .header-left-section {
+        transform: translate(50%, -50%);
+    }
+
+    // Logged in: notifications, messages and avatar on the right, so the logo stands next to the menu button.
+    .moon-header .header-wrap:has(#usernavigation .popover-region) > .header-left-section {
+        position: static;
+        transform: none;
+    }
+
+    // HR7: the right corner only keeps SIGN IN (guests) or notifications, messages and the avatar (logged in).
+    .moon-header .header-wrap > .header-right-section {
+        display: flex !important;
+        margin-left: auto;
+
+        > .navbar-nav:not(#usernavigation) {
+            display: none !important;
+        }
+    }
+    #usernavigation > :not(.usermenu-container, .popover-region) {
+        display: none !important;
+    }
+    #usernavigation .popover-region .nav-link {
+        padding-inline: 8px;
+    }
+    #usernavigation .usermenu .usertext,
+    #usernavigation .usermenu .userbutton > .usertext,
+    #usernavigation .usermenu .dropdown-toggle::after {
+        display: none !important;
+    }
+}
+@media (max-width: 399.98px) {
+    .moon-header .header-wrap > .header-left-section img {
+        max-height: 28px;
+        width: auto;
+    }
+    .moon-header .header-wrap > .header-left-section .site-name,
+    .moon-header .header-wrap > .header-left-section .moon-sitename {
+        font-size: 20px;
+    }
+}
+
+// The smallest phones: menu button, logo, notifications, messages and avatar on one line.
+@media (max-width: 359.98px) {
+    .moon-header .header-wrap:has(#usernavigation .popover-region) {
+        > .navbar-toggler { margin-inline-end: 0 !important; }
+        .usermenu .btn { padding-inline: 4px !important; }
+        #usernavigation .popover-region .nav-link { padding-inline: 5px; }
+    }
+}
+
+// =====================================================================
+// 38. HC1–HC4: Contact page + consistent banner spacing.
+// =====================================================================
+// HC2: the space between banner and content is set in _spacing.scss.
+@media (max-width: 767.98px) {
+    // The toolbar (Courses, Search…) has 10px top padding on phones, putting the content 59px below the banner.
+    html body .moon-section:has(.moon-breadcrumb) + .moon-section .tertiary-navigation {
+        padding-top: 0 !important;
+    }
+}
+
+// CR3: banner title + breadcrumb optically centred (>= 768px). Measured on the glyphs, the block sat ~3px
+// low (98px above the title, 95px below the breadcrumb): 3px moves from above the title to below the
+// breadcrumb, so the banner height does not change. Phones keep the CT10 spacing (section 32).
+@media (min-width: 768px) {
+    .moon-breadcrumb .breadcrumb-heading {
+        padding-top: 7px;
+    }
+    .moon-breadcrumb .breadcrumb {
+        margin-bottom: 3px;
+    }
+}
+
+// =====================================================================
+// BE9: dark mode.
+html[data-bs-theme="dark"] {
+    // The layout's light green $tk-page section background is for light mode only (like .tk-events-section).
+    .tk-blog-related-section {
+        background-color: transparent !important;
+    }
+}
+
+// =====================================================================
+// 41. BT2/BT3 + LX1: back-to-top button and homepage horizontal overflow.
+// =====================================================================
+// BT2/BT3: Moon back-to-top button (#moon-backtotop, rendered on every Moon page and shown by
+// local_moon/backtotop after 200px of scrolling). Brand colours instead of the Moon default pink.
+// "body" raises specificity above the rules Moon prints from its theme options. The AMD module
+// sets an inline "transition: opacity", so the full transition list needs !important.
+body #moon-backtotop {
+    right: 30px;
+    bottom: 30px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: $tk-dm-brand;
+    color: #fff;
+    box-shadow: 0 10px 24px rgba($tk-dm-brand, .35);
+    transition: opacity .2s ease, transform .2s ease, background-color .2s ease, box-shadow .2s ease !important;
+
+    > i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        font-size: 18px;
+        line-height: 48px;
+        color: #fff;
+        text-align: center;
+    }
+
+    &:hover {
+        background: $tk-brand-hover;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba($tk-dm-brand, .45);
+    }
+
+    &:focus-visible {
+        outline: 3px solid $tk-dm-accent;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 767.98px) {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+
+        > i {
+            line-height: 44px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &:hover {
+            transform: none;
+        }
+    }
+
+    @media print {
+        display: none !important;
+    }
+}
+
+html[data-bs-theme="dark"] body #moon-backtotop {
+    background: $tk-dm-brand;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+
+    &:hover {
+        background: $tk-brand-hover;
+    }
+}
+
+// LX1: homepage decorations (triangles, dot groups) stick out past the right edge at 1440-1600px
+// and caused a horizontal scrollbar. Clip horizontally only, like the About page above;
+// vertical overflow stays visible and the header section (sticky) is left alone.
+body.pagelayout-frontpage #page-content .moon-section:not(.moon-header-section) {
+    overflow-x: clip;
+}
+
+// =====================================================================
+// 42. LX2, LX5: floating buttons, My courses.
+// =====================================================================
+// UM2 + UM4: user menu styles come from the Moon Kit (local/moon/scss/kit/_usermenu.scss).
+// SI-a: guest "Log in" button: see section 35 (HP8).
+// LX2: below 992px the Edit mode switch floats at the bottom right; lift the back-to-top button above it.
+@media (max-width: 991.98px) {
+    body:has(.editmode-switch-form:not(.moon-in-header)) #moon-backtotop {
+        bottom: 76px;
+    }
+
+    body:has(#page.hasstickyfooter .editmode-switch-form:not(.moon-in-header)) #moon-backtotop {
+        bottom: 136px;
+    }
+}
+
+// LX5: "My courses" is in the user menu (scripts/usermenu_setup.php); hide the item core adds to the
+// primary menu and the mobile menu so the main menu stays as designed.
+nav.moremenu > ul > li:has(> a.nav-link[href*="/my/courses.php"]),
+.drawer-primary .list-group > a.list-group-item[href*="/my/courses.php"] {
+    display: none !important;
+}
+
+// =====================================================================
+// 43. HM1–HM11: homepage responsive review (side margins, section effects on small screens).
+// =====================================================================
+// HM5: below 1200px Bootstrap's fixed container widths (960 / 720 / 540px) left 128px (1199px) or 144px (991px)
+// at the sides. Moon sections now use the full width with even side padding: 30px (768–1199px), 24px
+// (576–767px), 20px (< 576px, previously 12px). Applies to every page (header, content and footer sections).
+@media (max-width: 1199.98px) {
+    .moon-section > .container {
+        max-width: none;
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+}
+@media (max-width: 767.98px) {
+    .moon-section > .container {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+@media (max-width: 575.98px) {
+    .moon-section > .container {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+}
+
+// HM1: course categories. The staggered row (cards 2 and 4 lower) and the scroll parallax are kept for
+// >= 1200px only. Below, a 2 x 2 grid (1 column < 576px) of equal cards with even gaps; the cards still
+// fade in one after another.
+
+// HM3: About section (homepage and About page). Below 992px the 3 photos were stacked full width (up to
+// 1032px high) and drifted with the scroll parallax until they touched. Now a 2-column collage without
+// parallax: the tall photo on the left, the two others stacked on the right, 420px high (300px < 576px).
+
+// HM4: the student photo stands on the bottom of the green card at every width >= 992px (between 992 and
+// 1199px it floated 114px above the bottom, because the card height follows the video on the right).
+
+// HM7: below 992px the green card is hidden, so the video no longer needs its 40px left spacing (it sat
+// 40px from the left edge and 12px from the right).
+
+// HM8: phones – the highlighted words stay on one line ("Start Learning?", "We've Got Answers!"), so the
+// curved stroke under "Start" / "We've" does not run into the next line of the title.
+
+// HM10: footer – below 992px "Programs" and "Resources" sit side by side instead of one long column.
+
+// HM11: phones and small tablets – the same 56px above and below the homepage content sections (previously
+// 60/70, 70/70, 60/48, 0/34px). Sections that continue the previous one keep no top padding.
+
+// =====================================================================
+// HE1: >= 1200px Bootstrap's fixed container widths (1140px, then 1320px from 1400px) made the side margin
+// jump (39px at 1200px, 138px at 1399px, 69px at 1440px). Moon sections now keep the same 1296px content
+// width as at 1440px, with at least 30px at each side: the margin grows evenly with the screen and joins the
+// 30px of HM5 (section 43) below about 1356px. Applies to every page.
+@media (min-width: 1200px) {
+    .moon-section > .container {
+        max-width: $tk-container + 60px;
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+}
+
+// HE3: About photos below 992px (homepage and About page). The photo frames kept the 430px desktop height
+// while the photos were 420px / 300px high, so the rounded bottom corners were empty frame and the text sat
+// up to 190px below the photos. The frames now take the photo heights, the two photo columns start at the
+// same height, and the text is 40px (32px on phones) below the photos.
+// >= 992px the tall photo's frame stays 430px; the photo fills its width and height (at 1200px it was 395px
+// high, so its rounded bottom corners were empty frame too).

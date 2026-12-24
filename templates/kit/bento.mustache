@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+    @template local_moon/kit/bento
+
+    Grid of tiles: text, photo, number, progress, chart or list.
+}}
+<div class="tk-bento">
+    {{#tiles}}
+    <div class="tk-tile tk-tile--{{number}} tk-tone-{{tone}}{{#image}} tk-tile--{{#cover}}photo{{/cover}}{{^cover}}cutout{{/cover}}{{/image}}">
+        {{#image}}<img class="tk-tile__image" src="{{image}}" alt="{{alt}}" loading="lazy">{{/image}}
+        {{#hastext}}
+        <div class="tk-tile__text">
+            {{#icon}}<span class="tk-tile__icon" aria-hidden="true"><i class="{{icon}}"></i></span>{{/icon}}
+            {{#value}}<strong class="tk-tile__value">{{value}}</strong>{{/value}}
+            {{#title}}<h3 class="tk-tile__title">{{title}}</h3>{{/title}}
+            {{#text}}<p>{{text}}</p>{{/text}}
+            {{#haslines}}<ul class="tk-checks">{{#lines}}<li><i class="fa-solid fa-check" aria-hidden="true"></i>{{text}}</li>{{/lines}}</ul>{{/haslines}}
+            {{#hasprogress}}<div class="tk-progress" role="img" aria-label="{{progress}}%"><span style="width: {{progress}}%"></span></div>{{/hasprogress}}
+            {{#hasbars}}<ul class="tk-bars">{{#bars}}<li><span class="tk-bars__bar" style="height: {{value}}%"></span><span>{{label}}</span></li>{{/bars}}</ul>{{/hasbars}}
+            {{#url}}{{#link}}<a class="tk-btn" href="{{url}}"><span>{{link}}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{{/link}}{{/url}}
+        </div>
+        {{/hastext}}
+    </div>
+    {{/tiles}}
+</div>

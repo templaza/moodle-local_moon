@@ -1,0 +1,117 @@
+// =============================================================================
+// Theme kit – brand values and the cards shared by the home page and the inner pages.
+// =============================================================================
+$tk-gutter: clamp(10px, 1vw, 18px);
+
+// One gap between the cards of every grid, columns and rows alike.
+:root { --tk-gap: 30px; }
+
+
+// Course card (templates/local_moon/course_card.mustache).
+.tk-course-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--tk-gap); }
+.tk-course {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 18px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--moon-border);
+    border-radius: $tk-card-radius;
+    background: var(--moon-surface);
+    transition: border-color .25s ease, box-shadow .25s ease;
+    &:hover { border-color: $tk-brand; box-shadow: 0 18px 40px rgba($tk-dark, .1); }
+}
+.moon-coursebox > .tk-course { flex: 1 1 100%; width: 100%; height: 100%; }
+.tk-course--dimmed { opacity: .6; }
+// The "U" of the logo: straight on top, round below.
+.tk-course__image {
+    position: relative;
+    display: block;
+    aspect-ratio: $tk-photo-ratio;
+    border-radius: $tk-photo-card;
+    overflow: hidden;
+    img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+}
+.tk-course:hover .tk-course__image img { transform: scale(1.05); }
+.tk-course__body { display: flex; flex-direction: column; min-width: 0; padding: 0 8px 6px; }
+.tk-course__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.tk-course__cat { padding: 5px 14px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand; font-size: 13px; font-weight: 600; }
+.tk-course__price { margin-left: auto; color: var(--moon-heading); font-family: $tk-display; font-size: 20px; font-weight: 700; }
+.tk-course__title { margin: 0 0 14px; font-family: $tk-display; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.tk-course__title a { color: var(--moon-heading); text-decoration: none; &:hover { color: $tk-brand; } }
+.tk-course__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0 0 20px;
+    padding: 0;
+    color: var(--moon-muted);
+    font-size: 14px;
+    list-style: none;
+    i { margin-right: 7px; color: $tk-brand; }
+}
+.tk-course__foot { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--moon-border); }
+.tk-course__by { display: flex; align-items: center; gap: 10px; color: var(--moon-heading); font-size: 15px; font-weight: 500; img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; } }
+.tk-go {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: $tk-accent;
+    color: $tk-dark;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    &:hover,
+    &:focus-visible,
+    .tk-event__more:is(:hover, :focus-visible) & { background: $tk-dark; color: #fff; transform: rotate(-45deg); }
+}
+// Large screens: picture beside the text on the home page and on the enrolment page.
+@media (min-width: 1200px) {
+    :is(.tk-course-list, .path-enrol .moon-coursebox) .tk-course {
+        grid-template-columns: 40% 1fr;
+        grid-template-rows: auto;
+        gap: 28px;
+        padding-right: 28px;
+        .tk-course__image { min-height: 248px; aspect-ratio: auto; border-radius: $tk-photo-card; }
+        .tk-course__body { padding: 10px 0 6px; }
+    }
+}
+@media (max-width: 767.98px) {
+    .tk-course-list { grid-template-columns: 1fr; }
+}
+
+// Event card (templates/local_moon/events_card.mustache).
+.tk-event.moon-event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid var(--moon-border);
+    border-radius: $tk-card-radius;
+    background: var(--moon-surface);
+    box-shadow: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+    &:hover { border-color: $tk-brand; box-shadow: 0 18px 40px rgba($tk-dark, .1); transform: none; }
+}
+.tk-event__image {
+    display: block;
+    border-radius: $tk-photo-card;
+    overflow: hidden;
+    img { display: block; width: 100%; aspect-ratio: $tk-photo-ratio; object-fit: cover; transition: transform .5s ease; }
+}
+.tk-event:hover .tk-event__image img { transform: scale(1.05); }
+.tk-event__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 8px 6px; }
+.tk-event__date { margin: 0 0 14px; padding: 6px 14px; border-radius: 16px; background: $tk-soft; color: $tk-brand; font-size: 13px; font-weight: 600; line-height: 1.5; i { margin-right: 8px; } }
+.tk-event__title { margin: 0 0 14px; font-family: $tk-display; font-size: 23px; font-weight: 700; line-height: 1.22; a { color: var(--moon-heading); text-decoration: none; &:hover { color: $tk-brand; } } }
+.tk-event__meta { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; color: var(--moon-muted); font-size: 15px; list-style: none; li { display: flex; gap: 8px; } a { color: inherit; text-decoration: none; &:hover { color: $tk-brand; } } i { flex: none; width: 20px; margin-top: 4px; color: $tk-brand; text-align: center; } }
+.tk-event__foot { display: flex; align-items: center; width: 100%; margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--moon-border); }
+.tk-event__more { display: flex; flex: 1; align-items: center; justify-content: space-between; color: var(--moon-heading); font-size: 16px; font-weight: 600; text-decoration: none; &:hover, &:focus { text-decoration: none; } &:hover { color: $tk-brand; } }
+
+html[data-bs-theme="dark"] {
+    :is(.tk-course__cat, .tk-event__date) { background: rgba(255, 255, 255, .1); color: #fff; }
+    :is(.tk-course__meta, .tk-event__meta) i { color: $tk-accent; }
+    :is(.tk-course__title, .tk-event__title, .tk-event__meta) a:hover, .tk-event__more:hover { color: $tk-accent; }
+    .tk-event.moon-event-card { background: var(--moon-surface); }
+}
