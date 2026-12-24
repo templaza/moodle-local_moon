@@ -1,7 +1,7 @@
 // Styles of __Theme__ alone: header, hero, home page sections, page banner, log in page and footer.
 // Colours, shapes and fonts are in _brand.scss; everything else comes from local/moon/scss/theme-kit.
 // $tk-fills: home sections with their own background; $tk-bare: sections that set their own distances.
-$tk-fills: "#tk-popular, #tk-testimonials, #tk-faq";
+$tk-fills: "#tk-popular, #tk-testimonials, #tk-questions";
 $tk-bare: "#tk-hero, #tk-show";
 
 // Drawings in the colours of the theme: a pen stroke below words, and thin waves for coloured blocks.
@@ -121,10 +121,10 @@ html[data-bs-theme="dark"] body #page-content :is(#tk-about, #tk-about-intro) .b
 html[data-bs-theme="dark"] #tk-testimonials { background-color: $tk-dm-alt; .tk-heading .moon-fx-heading__title { color: #fff; } .testimonial_icon { color: $tk-dm-accent; } }
 
 // Questions of the home page: one column in the middle.
-.pagelayout-frontpage #tk-faq { background: $tk-soft; .tk-faq .moon-fx-faq { max-width: 880px; margin-inline: auto; } }
-#tk-faq { .moon-fx-faq__item { border-radius: $tk-card-radius; &[open] { border-color: transparent; box-shadow: $moon-course-card-shadow-hover; .moon-fx-faq__label { color: $tk-brand-text; } } }
+#tk-questions { background: $tk-soft; .tk-faq .moon-fx-faq { max-width: 880px; margin-inline: auto; } }
+:is(#tk-faq, #tk-questions) { .moon-fx-faq__item { border-radius: $tk-card-radius; &[open] { border-color: transparent; box-shadow: $moon-course-card-shadow-hover; .moon-fx-faq__label { color: $tk-brand-text; } } }
     .moon-fx-faq__number { display: none; } .moon-fx-faq__question { padding: 22px 28px; font-size: 19px; font-weight: 700; } .moon-fx-faq__answer { padding: 0 28px 24px; } }
-html[data-bs-theme="dark"] { .pagelayout-frontpage #tk-faq { background: $tk-dm-alt; } #tk-faq .moon-fx-faq__item[open] .moon-fx-faq__label { color: $tk-dm-accent; } }
+html[data-bs-theme="dark"] { #tk-questions { background: $tk-dm-alt; } :is(#tk-faq, #tk-questions) .moon-fx-faq__item[open] .moon-fx-faq__label { color: $tk-dm-accent; } }
 
 // Call above the footer.
 #tk-cta .tk-cta__box { position: relative; padding: clamp(48px, 5vw, 72px) 24px; border-radius: $tk-panel-radius; background: linear-gradient($tk-brand, mix($tk-dark, $tk-brand, 75%));
