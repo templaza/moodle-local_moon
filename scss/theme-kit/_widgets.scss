@@ -99,7 +99,7 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
     a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
 }
 .tk-float__text > span { display: block; color: $tk-muted; }
-.tk-float__icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; background: $tk-soft; color: $tk-brand; font-size: 20px; }
+.tk-float__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: $tk-soft; color: $tk-brand; font-size: 20px; }
 .tk-hero__search { display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 32px 0 0; padding: 8px 8px 8px 24px; border-radius: 999px; background: #fff; color: $tk-dark;
     label { margin: 0; }
     input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }

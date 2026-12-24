@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122414; // 2026-12-24: theme kit, event dates with short months.
+$plugin->version   = 2026122415; // 2026-12-24: theme kit, labels of the home page in Firefox and Safari.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
