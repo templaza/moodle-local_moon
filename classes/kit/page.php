@@ -56,12 +56,30 @@ class page {
      * @param string $theme Theme name.
      */
     public static function init(moodle_page $page, string $theme): void {
+        // First page after the installation: main menu and, on a new site, front page and demo content.
+        if (get_config('theme_' . $theme, 'setuppending')) {
+            demo\setup::finish($theme);
+        }
         // Guests keep Moodle's "Log in" label, the same words as on the login page.
         features::page_init($page, array_diff(features::ALL, [features::SIGNIN_LABEL]));
         self::pages($page);
         self::meta_description($page);
         self::mobile_menu($page);
         self::body_classes($page);
+    }
+
+    /**
+     * Hook callback after_config: finish the setup of a new site before the page decides where to send the visitor
+     * (Moodle 5.3 sends visitors of a new site to the login page).
+     *
+     * @param string $theme Theme name.
+     */
+    public static function after_config(string $theme): void {
+        global $CFG;
+        // No database tables to read yet while Moodle installs, and no setup while it upgrades.
+        if (!during_initial_install() && empty($CFG->upgraderunning) && get_config('theme_' . $theme, 'setuppending')) {
+            demo\setup::finish($theme);
+        }
     }
 
     /**
