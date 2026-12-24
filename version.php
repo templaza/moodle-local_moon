@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122410; // 2026-12-24: fixes of the theme kit found with the first theme.
+$plugin->version   = 2026122411; // 2026-12-24: theme kit, one distance between cards on small screens.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
