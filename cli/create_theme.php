@@ -17,10 +17,11 @@
 /**
  * Create a new Moon Kit based theme.
  *
- *     php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy" [--from=moon]
+ *     php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy" [--from=unilearn]
  *
  * Writes theme/<name> with design tokens, a brand stylesheet and the Moon Kit stubs (course renderer,
- * user menu, page features), and copies the Moon layouts and presets of the --from theme (default: moon).
+ * user menu, page features). The theme is a child theme of Boost and needs local_moon only. With --from it also gets the
+ * Moon layouts and presets of that installed theme.
  * Then visit Site administration > Notifications to install it, and select it in the theme selector.
  *
  * @package   local_moon
@@ -34,7 +35,7 @@ require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 
 [$options, $unrecognized] = cli_get_params(
-    ['name' => '', 'fullname' => '', 'from' => 'moon', 'help' => false],
+    ['name' => '', 'fullname' => '', 'from' => '', 'help' => false],
     ['h' => 'help']
 );
 
@@ -43,7 +44,7 @@ $usage = "Create a new Moon Kit based theme.
 Options:
 --name=NAME          Theme name (lowercase letters, digits, underscores), e.g. acme -> theme_acme.
 --fullname=TEXT      Human readable name, e.g. \"Acme Academy\".
---from=THEME         Theme whose Moon layouts and presets are copied (default: moon). Use 'none' to skip.
+--from=THEME         Copy the Moon layouts and presets of this installed theme (default: none).
 -h, --help           Print this help.
 
 Example:
@@ -61,7 +62,7 @@ if ($options['help'] || $options['name'] === '') {
 $name = clean_param($options['name'], PARAM_ALPHANUMEXT);
 $target = $CFG->dirroot . '/theme/' . $name;
 $source = null;
-if ($options['from'] !== 'none') {
+if (!in_array($options['from'], ['', 'none'], true)) {
     $source = $CFG->dirroot . '/theme/' . clean_param($options['from'], PARAM_ALPHANUMEXT);
     if (!is_dir($source . '/moon')) {
         cli_error('No Moon layouts found in ' . $source . '/moon');

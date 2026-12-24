@@ -159,8 +159,9 @@ Create a new theme in one command:
 php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy"
 ```
 
-This writes `theme/acme` with design tokens, a brand stylesheet and the Moon Kit stubs, and copies the
-layouts and presets of Theme Moon. Visit **Site administration › Notifications** to install it.
+This writes `theme/acme` with design tokens, a brand stylesheet and the Moon Kit stubs. It is a child theme of
+Boost and needs no other theme; add `--from=THEME` to copy the layouts and presets of an installed theme.
+Visit **Site administration › Notifications** to install it.
 
 Switch on shared behaviour from your theme's `page_init`:
 
