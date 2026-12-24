@@ -12,6 +12,11 @@
 
 [Website](https://moonframe.work) · [Documentation](https://docs.moonframe.work) · [Download](https://github.com/templaza/moodle-local_moon/releases/latest) · [Theme Moon](https://github.com/templaza/moodle-theme_moon) · [Report an issue](https://github.com/templaza/moodle-local_moon/issues)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/moon-hero-dark.jpg">
+  <img src=".github/images/moon-hero-light.jpg" alt="A Moodle front page built with Moon Framework: animated hero with course search, a floating course card and a statistics band" width="860">
+</picture>
+
 <sub>The default front page of Theme Moon, built entirely with Moon Framework widgets. It follows the user's light or dark mode.</sub>
 
 </div>
