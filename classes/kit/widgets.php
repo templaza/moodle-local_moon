@@ -141,7 +141,7 @@ class widgets {
             return null;
         }
         $id = ctype_digit($value) ? (int) $value : 0;
-        $demo = \local_moon\library\framework::get_theme()->get_name() . '-demo-' . $value;
+        $demo = \local_moon\library\framework::get_theme()->name . '-demo-' . $value;
         foreach (['idnumber' => [$value, $demo], 'name' => [$value]] as $field => $values) {
             foreach ($values as $candidate) {
                 $id = $id ?: (int) $DB->get_field('course_categories', 'id', [$field => $candidate], IGNORE_MULTIPLE);
