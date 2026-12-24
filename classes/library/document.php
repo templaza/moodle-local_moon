@@ -511,7 +511,7 @@ class document {
         if (!isset($this->_is_loaded['uikit'])) {
             global $PAGE;
             if ($this->rtl) {
-                $PAGE->requires->css('/local/moon/assets/uikit/css/uikit.rtl.min.css');
+                $PAGE->requires->css('/local/moon/assets/uikit/css/uikit-rtl.min.css');
             } else {
                 $PAGE->requires->css('/local/moon/assets/uikit/css/uikit.min.css');
             }
@@ -557,11 +557,11 @@ class document {
 
     public function load_fancy_box(): void
     {
-        if (!isset($this->_is_loaded['fancybox'])) {
+        if (!isset($this->_is_loaded['lightbox'])) {
             global $PAGE;
-            $PAGE->requires->css("/local/moon/assets/fancybox/fancybox.css");
-            $PAGE->requires->js('/local/moon/assets/fancybox/fancybox.umd.js', true);
-            $this->_is_loaded['fancybox'] = true;
+            $PAGE->requires->css("/local/moon/assets/lightbox/lightbox.css");
+            $PAGE->requires->js('/local/moon/assets/lightbox/lightbox.js', true);
+            $this->_is_loaded['lightbox'] = true;
         }
     }
 

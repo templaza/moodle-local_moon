@@ -55,11 +55,28 @@ class media {
 
         $file = $fs->get_file($context->id, $component, $filearea, $itemid, $filepath, $filename);
 
-        if (!$file || $file->is_directory()) {
+        if (!$file || $file->is_directory() || !self::can_download($file)) {
             return false;
         }
 
         send_stored_file($file, 0, 0, $forcedownload, $options);
+    }
+
+    /**
+     * Whether the current user may download a file of Moon or a Moon theme.
+     *
+     * Saved layouts, presets and settings are JSON files that only the layout builder needs, so they are for
+     * people who can manage Moon. JSON files in the media library (animations, for example) stay public.
+     *
+     * @param stored_file $file
+     * @return bool
+     */
+    public static function can_download(stored_file $file): bool {
+        $isjson = strtolower(pathinfo($file->get_filename(), PATHINFO_EXTENSION)) === 'json';
+        if (!$isjson || in_array($file->get_filearea(), ['media', 'images'], true)) {
+            return true;
+        }
+        return has_capability('local/moon:manage', \context_system::instance());
     }
 
     /**

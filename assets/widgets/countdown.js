@@ -5,6 +5,8 @@
  * @copyright Copyright (C) 2026 MoonFrame.work.
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
  */
+'use strict';
+
 (function () {
     const pad = (n) => (n < 10 ? '0' : '') + n;
     const start = (el) => {

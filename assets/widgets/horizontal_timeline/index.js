@@ -1,3 +1,5 @@
+'use strict';
+
 (function () {
     function init(root) {
         var tabs = Array.prototype.slice.call(root.querySelectorAll('.as-htimeline-tab'));

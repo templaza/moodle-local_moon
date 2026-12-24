@@ -11,3 +11,8 @@
 @import "utility/carousel";
 @import "utility/cursor";
 @import "utility/cookieconsent";
+
+// Balances the menu button on the other side of a centred logo.
+.moon-header-spacer {
+    min-width: 30px;
+}

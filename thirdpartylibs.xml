@@ -17,7 +17,7 @@
         <location>assets/fontawesome/css/all.min.css</location>
         <name>FontAwesome</name>
         <version>7.3.1</version>
-        <license>CC</license>
+        <license>CC-BY</license>
         <licenseversion>4.0</licenseversion>
     </library>
     <library>
@@ -57,12 +57,6 @@
         <license>MIT</license>
     </library>
     <library>
-        <location>assets/fancybox/fancybox.umd.js</location>
-        <name>Fancybox</name>
-        <version>5.1</version>
-        <license>MIT</license>
-    </library>
-    <library>
         <location>assets/animate/animate.min.css</location>
         <name>Animate CSS</name>
         <version>4.1.1</version>
@@ -72,91 +66,80 @@
         <location>assets/linearicons/AstroidIcons.ttf</location>
         <name>Linearicons</name>
         <version>1.0.0</version>
-        <license>CC</license>
+        <license>CC-BY-SA</license>
         <licenseversion>4.0</licenseversion>
     </library>
     <library>
         <location>vendor/phenx/php-font-lib/</location>
         <name>php-font-lib</name>
         <version>1.0.2</version>
-        <license>GPL</license>
-        <licenseversion>2.1</licenseversion>
+        <license>LGPL</license>
+        <licenseversion>2.1+</licenseversion>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>@guolao/vue-monaco-editor</name>
         <version>1.6.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>@popperjs/core</name>
         <version>2.11.8</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>@tinymce/tinymce-vue</name>
         <version>6.3.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>@vuepic/vue-datepicker</name>
         <version>6.1.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>axios</name>
         <version>1.20.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>bootstrap</name>
         <version>5.3.8</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vue</name>
         <version>3.5.43</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vue-color-kit</name>
         <version>1.0.6</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vue-search-select</name>
         <version>3.2.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vue3-dropzone</name>
         <version>2.2.1</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>ISC</license>
     </library>
     <library>
         <location>assets/manage/</location>
         <name>vuedraggable</name>
         <version>4.1.0</version>
-        <license>GPL</license>
-        <licenseversion>3.0</licenseversion>
+        <license>MIT</license>
     </library>
 </libraries>

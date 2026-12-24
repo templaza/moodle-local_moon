@@ -75,7 +75,9 @@ class row extends base_element
                     if ($this->section->has_component) {
                         foreach ($columns[$component_index]->size as $key => $size) {
                             $columns[$component_index]->size[$key] += $buffer_size[$key];
-                            if ($columns[$component_index]->size[$key] > 12) $columns[$component_index]->size[$key] = 12;
+                            if ($columns[$component_index]->size[$key] > 12) {
+                                $columns[$component_index]->size[$key] = 12;
+                            }
                         }
                         $buffer_size = [
                             'xxl' => 0,
@@ -89,12 +91,16 @@ class row extends base_element
                         if (isset($columns[$prev_col_index])) {
                             foreach ($columns[$prev_col_index]->size as $key => $size) {
                                 $columns[$prev_col_index]->size[$key] += $buffer_size[$key];
-                                if ($columns[$prev_col_index]->size[$key] > 12) $columns[$prev_col_index]->size[$key] = 12;
+                                if ($columns[$prev_col_index]->size[$key] > 12) {
+                                    $columns[$prev_col_index]->size[$key] = 12;
+                                }
                             }
                         } else {
                             foreach ($columns[$col_index]->size as $key => $size) {
                                 $columns[$col_index]->size[$key] += $buffer_size[$key];
-                                if ($columns[$col_index]->size[$key] > 12) $columns[$col_index]->size[$key] = 12;
+                                if ($columns[$col_index]->size[$key] > 12) {
+                                    $columns[$col_index]->size[$key] = 12;
+                                }
                             }
                         }
                         $buffer_size = [
@@ -117,14 +123,18 @@ class row extends base_element
                     foreach ($columns[$component_index]->size as $key => $size) {
                         if ($buffer_size[$key]) {
                             $columns[$component_index]->size[$key] += $buffer_size[$key];
-                            if ($columns[$component_index]->size[$key] > 12) $columns[$component_index]->size[$key] = 12;
+                            if ($columns[$component_index]->size[$key] > 12) {
+                                $columns[$component_index]->size[$key] = 12;
+                            }
                         }
                     }
                 } else if ($prev_col_index !== null) {
                     foreach ($columns[$prev_col_index]->size as $key => $size) {
                         if ($buffer_size[$key]) {
                             $columns[$prev_col_index]->size[$key] += $buffer_size[$key];
-                            if ($columns[$prev_col_index]->size[$key]>12) $columns[$prev_col_index]->size[$key] = 12;
+                            if ($columns[$prev_col_index]->size[$key]>12) {
+                                $columns[$prev_col_index]->size[$key] = 12;
+                            }
                         }
                     }
                 }

@@ -20,6 +20,8 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
  */
 define([], function() {
+    'use strict';
+
     /**
      * Color transform function
      * @param {string} from The from color mode

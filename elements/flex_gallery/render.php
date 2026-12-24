@@ -106,7 +106,7 @@ foreach ($items->get_data() as $key => $item) {
     echo '<div class="tz-flex-grid-media object-fit-cover w-100 h-100"><img src="'. (s($item->params->get('image'))) .'" class="object-fit-cover w-100 h-100" alt="'.s($item->params->get('title')).'"></div>';
     echo '<div class="tz-flex-grid-content d-flex card-img-overlay'.$overlay_position.$cls_bg_overlay.'">';
     if ($params->get('show_lightbox', 1)) {
-        echo '<a href="'. (s($item->params->get('image'))) .'" data-fancybox="astroid-'.$element->id.'" class="tz-flex-lightbox p-5 position-absolute top-0 start-0 bottom-0 end-0 text-end text-light"><i class="as-icon as-icon-plus fa-xl"></i></a>';
+        echo '<a href="'. (s($item->params->get('image'))) .'" data-moon-lightbox="astroid-'.$element->id.'" class="tz-flex-lightbox p-5 position-absolute top-0 start-0 bottom-0 end-0 text-end text-light"><i class="as-icon as-icon-plus fa-xl"></i></a>';
     }
     echo '<div class="astroid-text-container z-1 overlay-inner'.(empty($item->params->get('link')) ? ' pe-none' : '').'">';
     if (!empty($item->params->get('meta')) && $meta_position == 'before') {
@@ -136,7 +136,7 @@ $document->load_widget_asset('flex_gallery', ['flex_gallery/style.css'], ['flex_
 if ($params -> get('show_lightbox', 1)){
     $document->load_fancy_box();
     $document->load_as_icon();
-    $document->add_script_declaration('Fancybox.bind(\'[data-fancybox="astroid-'.$element->id.'"]\');');
+    $document->add_script_declaration('MoonLightbox.bind(\'[data-moon-lightbox="astroid-'.$element->id.'"]\');');
 }
 
 switch ($gallerytype) {
@@ -174,7 +174,8 @@ switch ($gallerytype) {
         $flex_grid_height = utilities::is_json_string($flex_grid_height) ? \json_decode($flex_grid_height, true) : ['global' => $flex_grid_height];
         $js_grid_width = [];
         $last_width = 300;
-        foreach (style::$_devices as $device) {
+        // From the widest screen down: a device without its own width takes that of the next wider one.
+        foreach (array_reverse(style::$_devices) as $device) {
             if (!empty($flex_grid_width[$device])) {
                 $style  =   '#tz-flex-grid-'.$element -> id.' > .grid {grid-template-columns: repeat(auto-fill, minmax('.$flex_grid_width[$device].'px, 1fr));}';
                 $document->add_style_declaration($style, $device);
@@ -190,13 +191,13 @@ switch ($gallerytype) {
         }
 
         if ($flex_grid_style > 1) {
-            $document->add_script_declaration('
-                    const flex_grid_width = {'.implode(',', $js_grid_width).'};
-            tz_flex_grid.grid_style_'.$flex_grid_style.'("tz-flex-grid-'.$element -> id.'", flex_grid_width);
-            window.addEventListener("resize", function () {
-                tz_flex_grid.grid_style_'.$flex_grid_style.'("tz-flex-grid-'.$element -> id.'", flex_grid_width);
-        });
-        ');
+            // The braces keep the constants of several galleries on one page apart.
+            $document->add_script_declaration('{
+                const widths = {' . implode(',', $js_grid_width) . '};
+                const arrange = () => tz_flex_grid.grid_style_' . $flex_grid_style . '("tz-flex-grid-' . $element->id . '", widths);
+                arrange();
+                window.addEventListener("resize", arrange);
+            }');
         }
         break;
 }

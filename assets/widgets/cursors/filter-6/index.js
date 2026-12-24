@@ -1,3 +1,5 @@
+'use strict';
+
 // Initialize custom cursor
 (function () {
 	/**
