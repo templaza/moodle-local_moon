@@ -1,0 +1,29 @@
+// Assignment grader in dark mode: Moodle gives its panels a fixed light background, on which the light text of the dark
+// mode can't be read.
+[data-bs-theme="dark"] .path-mod-assign {
+    [data-region="grade-panel"],
+    [data-region="grade-panel"] .showmarkerdesc,
+    [data-region="grade-panel"] .showstudentdesc,
+    [data-region="configure-filters"] {
+        background-color: var(--bs-tertiary-bg);
+    }
+
+    [data-region="review-panel"] [data-region="review-panel-toggle"],
+    [data-region="grade-panel"] .gradingform_rubric .criterion .levels,
+    [data-region="grade-panel"] .mform .fitem.fitem_ftext,
+    [data-region="grade-panel"] .mform .fitem.fitem_f,
+    [data-region="grade-panel"] .mform .fitem.fitem_feditor,
+    [data-region="grade-panel"] .mform .fitem.fitem_fgrading,
+    [data-region="grade-panel"] .mform .fitem.fitem_ffilemanager {
+        border-color: var(--bs-border-color);
+        background-color: var(--bs-body-bg);
+    }
+
+    // Moodle's dark red is too dim on the dark panel.
+    [data-region="grade-panel"] .overdue,
+    [data-region="grade-panel"] .overduesubmission,
+    [data-region="grade-panel"] td.submissionnotgraded,
+    [data-region="grade-panel"] div.submissionnotgraded {
+        color: #ea868f;
+    }
+}
