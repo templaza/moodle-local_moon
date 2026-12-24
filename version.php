@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122412; // 2026-12-24: theme kit, distances on small screens, short event dates, inner pages.
+$plugin->version   = 2026122413; // 2026-12-24: theme kit, room around the activities on the page of one section.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
