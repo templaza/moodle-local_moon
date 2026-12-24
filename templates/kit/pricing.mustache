@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle. If not, see <https://www.gnu.org/licenses/>.
+    @template local_moon/kit/pricing
+
+    Price plans with a monthly / yearly switch.
+}}
+<div class="tk-pricing" id="{{id}}">
+    {{#switch}}
+    <div class="tk-tabs tk-pricing__switch" role="group" aria-label="{{#str}}kit_pricing_switch, local_moon{{/str}}">
+        <button type="button" class="tk-tab" aria-pressed="true" data-period="monthly">{{monthly}}</button>
+        <button type="button" class="tk-tab" aria-pressed="false" data-period="yearly">{{yearly}}</button>
+    </div>
+    {{/switch}}
+    <div class="tk-pricing__grid" aria-live="polite">
+        {{#plans}}
+        <article class="tk-plan tk-plan--{{tone}}{{#popular}} tk-plan--popular{{/popular}}">
+            <h3 class="tk-plan__name">{{name}}{{#popular}} <span class="tk-plan__badge">{{badge}}</span>{{/popular}}</h3>
+            <p class="tk-plan__price"><strong data-monthly="{{monthly}}" data-yearly="{{yearly}}">{{monthly}}</strong> <span data-monthly="{{period}}" data-yearly="{{periodyear}}">{{period}}</span></p>
+            {{#text}}<p class="tk-plan__text">{{text}}</p>{{/text}}
+            <ul class="tk-checks">{{#features}}<li><i class="fa-solid fa-check" aria-hidden="true"></i>{{text}}</li>{{/features}}</ul>
+            {{#button}}<a class="tk-btn{{^popular}} tk-btn--plain{{/popular}}" href="{{url}}"><span>{{button}}</span><span class="visually-hidden">: {{name}}</span></a>{{/button}}
+        </article>
+        {{/plans}}
+    </div>
+    {{#note}}<p class="tk-pricing__note">{{note}}</p>{{/note}}
+</div>

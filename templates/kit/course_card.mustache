@@ -1,0 +1,47 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/course_card
+
+    Theme kit: course card, used by the home page, the Courses pages and the enrolment page.
+    Data comes from \local_moon\output\course_card::export().
+
+    Example context (json):
+    {"url": "https://example.com/course/view.php?id=2", "name": "AI Strategy for Business Leaders",
+        "imageurl": "https://example.com/course.jpg", "category": "Business", "teacher": "Jenny Vu", "teacheravatar": "",
+        "by": "by", "lessons": "7 Lessons", "learners": "1.2k+ Learners", "price": "Free", "free": true, "cta": "Enroll now"}
+}}
+<article class="tk-course{{#dimmed}} tk-course--dimmed{{/dimmed}}">
+    <a class="tk-course__image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{imageurl}}" alt="" loading="lazy"></a>
+    <div class="tk-course__body">
+        <p class="tk-course__top">
+            {{#category}}<span class="tk-course__cat">{{{category}}}</span>{{/category}}
+            <span class="tk-course__price">{{price}}</span>
+        </p>
+        <h3 class="tk-course__title"><a href="{{url}}">{{{name}}}</a></h3>
+        <ul class="tk-course__meta">
+            <li><i class="fa-regular fa-file-lines" aria-hidden="true"></i>{{lessons}}</li>
+            <li><i class="fa-solid fa-users" aria-hidden="true"></i>{{learners}}</li>
+        </ul>
+        <div class="tk-course__foot">
+            {{#teacher}}
+            <span class="tk-course__by">{{#teacheravatar}}<img src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}{{teacher}}</span>
+            {{/teacher}}
+            <a class="tk-go" href="{{url}}" title="{{cta}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="visually-hidden">{{cta}}: {{{name}}}</span></a>
+        </div>
+    </div>
+</article>
