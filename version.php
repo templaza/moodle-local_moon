@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122415; // 2026-12-24: theme kit, labels of the home page in Firefox and Safari.
+$plugin->version   = 2026122416; // 2026-12-24: theme kit, labels of the home page and colour of the footer in Firefox and Safari.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;

@@ -244,7 +244,7 @@ html[data-bs-theme="dark"] {
 }
 
 // Footer: the sections of the footer layout sit inside a container, so their colour is drawn to the edges of the page.
-@mixin tk-bleed($colour) { background: $colour; box-shadow: 0 0 0 100vmax $colour; clip-path: inset(0 -100vmax); }
+@mixin tk-bleed($colour) { background: $colour; border-image: conic-gradient($colour 0 0) #{"fill 0 / 0 / 0 100vw"}; }
 html body .moon-section.moon-section:has(> .container #tk-footer) { padding-block: 0 !important; background: none !important; overflow-x: clip; &::before, &::after { display: none; } }
 .moon-sublayout .moon-section > .container { max-width: none; padding-inline: 0; }
 .tk-links { :is(h2, h3, .as-heading) { margin: 0 0 18px; font-size: 19px; } ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; } a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
