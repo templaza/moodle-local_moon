@@ -816,7 +816,22 @@ html[data-bs-theme="dark"] .moon-event-side { background: $tk-dm-alt; }
 html[data-bs-theme="dark"] #page-content .fp-navbar .icon, html[data-bs-theme="dark"] #page-content .fp-pathbar a { color: $tk-dm-text; }
 @media (max-width: 991.98px) {
     // The handle of the course index: at the edge of the window and narrow, so it covers less of the text.
-    .course-index-trigger { left: 0 !important; .button { padding: 9px 11px; } }
+    // The colour stays inside the margin of the page (20 px); the button is a little wider, for the finger.
+    .course-index-trigger {
+        left: 0 !important;
+        .button {
+            position: relative;
+            width: 26px;
+            height: 56px;
+            padding: 0 8px 0 0;
+            background: none !important;
+            font-size: 11px;
+            &:hover { background: none !important; }
+            &::before { position: absolute; inset: 0 8px 0 0; border-radius: 0 8px 8px 0; background: $tk-accent; content: ""; }
+            &:hover::before { background: $tk-accent-hover; }
+            i { position: relative; }
+        }
+    }
 }
 @media (max-width: 767.98px) {
     // First and last names: one flow of letters instead of three rows of their own.
@@ -832,3 +847,40 @@ body.pagelayout-frontpage #region-main {
     > [role="main"] > .skip-block-to { position: absolute; }
     .courses[class*="frontpage-course-list"] { margin-bottom: -8px; }
 }
+
+// The button that folds a section keeps to the colours of the dark mode.
+html[data-bs-theme="dark"] .course-content .icons-collapse-expand { background-color: rgba(255, 255, 255, .1); color: #fff; .icon { color: inherit; } &:hover { background-color: rgba(255, 255, 255, .2); } }
+// Grades of a learner: the table stands on the page, without the pale frame of Moodle.
+#region-main .user-report-container { padding: 0; background: none; }
+// "Other events" and "Other posts" have the size of every other heading.
+.moon-related-title { font-size: clamp(32px, 3.7vw, 52px); text-wrap: balance; }
+// Previous and next section: arrows in the middle of the height; on phones the list of sections has a row of its own.
+.section-navigation :is(.larrow, .rarrow) { display: flex; align-items: center; line-height: 0; }
+.section-navigation:is(.navigationtitle, .mdl-bottom) :is(.larrow, .rarrow)::before { font-family: "Font Awesome 6 Free"; font-size: 12px; font-weight: 900; }
+.section-navigation .larrow::before { content: "\f053"; }
+.section-navigation .rarrow::before { content: "\f054"; }
+[dir="rtl"] .section-navigation :is(.larrow, .rarrow)::before { transform: scaleX(-1); }
+@media (max-width: 575.98px) {
+    .section-navigation.mdl-bottom { flex-wrap: wrap; > div { max-width: calc(50% - 8px); } > div:not(.prevsection, .nextsection) { flex: 1 0 100%; order: 3; max-width: none; select { width: 100%; } } }
+    // Filters of the dashboard and the calendar: two columns, long fields over both.
+    .block_myoverview [data-region="filter"] > .d-flex {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+        > div { margin: 0 !important; }
+        > div:has(input, [data-action="limit-sort"], #sortingdropdown) { grid-column: 1 / -1; }
+        > div:has(input, [data-action="limit-sort"], #sortingdropdown) { order: -1; }
+        .dropdown, .dropdown-toggle { width: 100%; }
+    }
+    .maincalendar .header.d-flex {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+        padding: 0 !important;
+        > select { grid-column: 1 / -1; order: 2; }
+        > :is(select, .btn), .dropdown-toggle { width: 100%; margin: 0 !important; }
+    }
+}
+// Enrolment page: the banner has this heading already.
+#page-enrol-index:has(.breadcrumb-heading) #region-main [role="main"] > h2:first-of-type { display: none; }

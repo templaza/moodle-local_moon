@@ -315,6 +315,7 @@ $string['events_readmore_about'] = 'Read more: {$a}';
 $string['events_seats'] = 'We arrange {$a} seats';
 $string['events_empty'] = 'There are no upcoming events.';
 $string['events_manage'] = 'Manage events (Calendar > New event > Type: Site)';
+$string['events_strftimedateshort'] = '%a, %d %B %Y, %H:%M';
 $string['events_strftimedatetime'] = '%A, %d %B %Y %H:%M';
 $string['events_related'] = 'Number of other events below the details (0 = none)';
 $string['events_status_upcoming'] = 'Upcoming';

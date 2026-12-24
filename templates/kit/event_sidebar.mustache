@@ -25,7 +25,7 @@
     {
         "id": 1, "hasmap": true, "mapembed": "https://maps.google.com/maps?q=Berlin&output=embed", "maplink": "#",
         "location": "93047 Regensburg, Germany", "timestart": 1830000000, "timeend": 1830010000,
-        "joinurl": "#", "daterange": "Tuesday, 18 July 2028 16:58 - Thursday, 21 December 2028 16:58",
+        "joinurl": "#", "daterangeshort": "Tue, 18 July 2028, 16:58 - Thu, 21 December 2028, 16:58",
         "seatstext": "We arrange 850 seats", "phone": "1-700-345-6789", "phonehref": "17003456789",
         "strings": {"countdown": "This Event Will Be Started In", "countdown_value": "{d} Days", "ongoing": "Now",
             "ended": "Ended", "join": "Join event", "map": "Open map", "days": "Days", "hours": "Hours",
@@ -50,7 +50,7 @@
         <a class="moon-event-join" href="{{joinurl}}">{{strings.join}}</a>
         <ul class="moon-event-facts">
             {{#location}}<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{location}}</span></li>{{/location}}
-            <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>{{daterange}}</span></li>
+            <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>{{daterangeshort}}</span></li>
             {{#seatstext}}<li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>{{seatstext}}</span></li>{{/seatstext}}
             {{#phone}}<li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:{{phonehref}}">{{phone}}</a></li>{{/phone}}
         </ul>
