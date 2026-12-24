@@ -1,0 +1,56 @@
+name: Release package
+
+# Builds the plugin zip of a release and attaches it to that release, so nobody has to upload it by hand.
+# Runs when a release is published. To build the zip of an existing release again: Actions > Release package >
+# Run workflow, and enter the tag.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of an existing release, for example v2.0.2'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Check that version.php matches the tag
+        run: |
+          release=$(sed -nE "s/^\\\$plugin->release[[:space:]]*=[[:space:]]*'([^']+)'.*/\1/p" version.php)
+          if [ "$release" != "${TAG#v}" ]; then
+            echo "::error file=version.php::Tag $TAG does not match \$plugin->release '$release'. No zip was attached."
+            exit 1
+          fi
+          echo "ZIP=local_moon-$release.zip" >> "$GITHUB_ENV"
+
+      # Moodle needs the plugin in a folder named "moon". Files that are only for GitHub stay out.
+      - name: Build the zip
+        run: |
+          git archive --format=zip --prefix=moon/ --output="$RUNNER_TEMP/$ZIP" HEAD -- . \
+            ':(exclude).github' ':(exclude).gitignore' ':(exclude)CLAUDE.md'
+          unzip -tq "$RUNNER_TEMP/$ZIP"
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "$RUNNER_TEMP/$ZIP" --clobber --repo "$GITHUB_REPOSITORY"
