@@ -1,0 +1,38 @@
+<?php
+//__LICENSE__//
+
+/**
+ * CLI: make the installation package of __Theme__: php cli/pack.php [folder]. It needs no Moodle site.
+ *
+__DOC__
+ */
+
+// phpcs:disable moodle.Files.RequireLogin.Missing, moodle.Files.MoodleInternal.MoodleInternalNotNeeded
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+$root = dirname(__DIR__);
+$name = '__theme__';
+$dir = $argv[1] ?? getcwd();
+if (!preg_match("/release\\s*=\\s*'([^']+)'/", file_get_contents($root . '/version.php'), $match) || !is_dir($dir)) {
+    fwrite(STDERR, "No release in version.php, or no folder $dir\n");
+    exit(1);
+}
+$target = rtrim($dir, '/\\') . "/theme_{$name}_moodle_v{$match[1]}.zip";
+$zip = new ZipArchive();
+if ($zip->open($target, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+    fwrite(STDERR, "Cannot write $target\n");
+    exit(1);
+}
+$count = 0;
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)) as $file) {
+    $path = str_replace('\\', '/', substr($file->getPathname(), strlen($root) + 1));
+    // No version control files, notes for developers (docs), editor folders, logs or packages.
+    if (preg_match('~(^|/)(\.|node_modules/)|^docs/|\.(log|zip)$~', $path)) {
+        continue;
+    }
+    $zip->addFile($file->getPathname(), "$name/$path");
+    $count++;
+}
+$zip->close();
+echo basename($target) . ": $count files, " . round(filesize($target) / 1024) . " KB\n";

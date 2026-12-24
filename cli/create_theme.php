@@ -15,18 +15,17 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Create a new Moon Kit based theme.
+ * Create a new theme on the Moon theme kit.
  *
- *     php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy" [--from=unilearn]
+ *     php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy" --brand=#0f766e
  *
- * Writes theme/<name> with design tokens, a brand stylesheet and the Moon Kit stubs (course renderer,
- * user menu, page features). The theme is a child theme of Boost and needs local_moon only. With --from it also gets the
- * Moon layouts and presets of that installed theme.
- * Then visit Site administration > Notifications to install it, and select it in the theme selector.
+ * Writes theme/<name>, a child theme of Boost that needs local_moon only: brand values, a sample home page and inner pages
+ * (Moon layouts), pictures, demo content and cli/pack.php, which makes the zip to install.
+ * Then visit Site administration > Notifications to install it. On a new site it imports its demo content by itself.
  *
  * @package   local_moon
  * @copyright 2026 TemPlaza
- * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 define('CLI_SCRIPT', true);
@@ -34,21 +33,27 @@ define('CLI_SCRIPT', true);
 require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 
+$colours = \local_moon\local\theme_generator::COLOURS;
 [$options, $unrecognized] = cli_get_params(
-    ['name' => '', 'fullname' => '', 'from' => '', 'help' => false],
+    ['name' => '', 'fullname' => '', 'from' => '', 'target' => '', 'help' => false] + array_fill_keys(array_keys($colours), ''),
     ['h' => 'help']
 );
 
-$usage = "Create a new Moon Kit based theme.
+$usage = "Create a new theme on the Moon theme kit.
 
 Options:
 --name=NAME          Theme name (lowercase letters, digits, underscores), e.g. acme -> theme_acme.
 --fullname=TEXT      Human readable name, e.g. \"Acme Academy\".
---from=THEME         Copy the Moon layouts and presets of this installed theme (default: none).
+--brand=#RRGGBB      Main colour: buttons and links (default {$colours['brand']}).
+--dark=#RRGGBB       Dark colour: headings and footer (default {$colours['dark']}).
+--soft=#RRGGBB       Light background of banners and tiles (default {$colours['soft']}).
+--accent=#RRGGBB     Second colour (default {$colours['accent']}).
+--from=THEME         Copy the Moon layouts and presets of this installed theme in place of the sample pages.
+--target=FOLDER      Write the theme here (default: theme/NAME of this site).
 -h, --help           Print this help.
 
 Example:
-\$ php local/moon/cli/create_theme.php --name=acme --fullname=\"Acme Academy\"
+\$ php local/moon/cli/create_theme.php --name=acme --fullname=\"Acme Academy\" --brand=#0f766e --dark=#134e4a
 ";
 
 if ($unrecognized) {
@@ -59,29 +64,46 @@ if ($options['help'] || $options['name'] === '') {
     exit(0);
 }
 
-$name = clean_param($options['name'], PARAM_ALPHANUMEXT);
-$target = $CFG->dirroot . '/theme/' . $name;
+$name = (string) $options['name'];
+if (!preg_match('/^[a-z][a-z0-9_]*$/', $name)) {
+    cli_error('Invalid --name: use lowercase letters, digits and underscores, starting with a letter.');
+}
 $source = null;
-if (!in_array($options['from'], ['', 'none'], true)) {
-    $source = $CFG->dirroot . '/theme/' . clean_param($options['from'], PARAM_ALPHANUMEXT);
-    if (!is_dir($source . '/moon')) {
-        cli_error('No Moon layouts found in ' . $source . '/moon');
+if ($options['from'] !== '') {
+    $from = clean_param($options['from'], PARAM_PLUGIN);
+    $source = $CFG->dirroot . '/theme/' . $from;
+    if ($from === '' || !is_dir($source . '/moon')) {
+        cli_error("Theme '{$options['from']}' has no Moon layouts.");
     }
 }
-
+$target = $options['target'] !== '' ? rtrim($options['target'], '/\\') : $CFG->dirroot . '/theme/' . $name;
 $plugin = new stdClass();
 require($CFG->dirroot . '/local/moon/version.php');
 
 try {
-    $generator = new \local_moon\local\theme_generator($name, (string) $options['fullname'], (int) $plugin->version);
+    $generator = new \local_moon\local\theme_generator(
+        $name,
+        (string) $options['fullname'],
+        (int) $plugin->version,
+        (string) $plugin->release,
+        array_filter(array_intersect_key($options, $colours))
+    );
     $files = $generator->generate($target, $source);
-} catch (Exception $e) {
-    cli_error($e->getMessage());
+} catch (moodle_exception $e) {
+    cli_error($e->getMessage() . ($e->debuginfo ? ' ' . $e->debuginfo : ''));
 }
 
-cli_heading('Moon Kit theme created: theme_' . $name);
-foreach ($files as $file) {
-    echo '  ' . $file . "\n";
+cli_writeln(count($files) . " files written to {$target}");
+$chosen = array_filter(array_intersect_key($options, $colours)) + $colours;
+if (\local_moon\local\theme_generator::contrast('#ffffff', $chosen['brand']) < 4.5) {
+    cli_writeln('Note: white text on the brand colour is hard to read. Set $tk-on-brand and $tk-brand-text in scss/_brand.scss.');
 }
-echo "\nNext: visit Site administration > Notifications to install it, then choose it in the theme selector.\n";
-echo "Brand: edit theme/{$name}/scss/_tokens.scss (colours) and theme/{$name}/scss/style.scss (own styles).\n";
+if (\local_moon\local\theme_generator::contrast($chosen['dark'], $chosen['accent']) < 4.5) {
+    cli_writeln('Note: the dark colour is hard to read on the accent colour. Choose a lighter accent or set $tk-on-accent.');
+}
+cli_writeln('Next: open Site administration > Notifications to install the theme.');
+cli_writeln('  Colours, shapes, fonts   scss/_brand.scss');
+cli_writeln('  Own styles               scss/style.scss');
+cli_writeln('  Home page                Moon layout builder (Site administration > Appearance > Themes), layout "Home"');
+cli_writeln("  Package                  php theme/{$name}/cli/pack.php");
+exit(0);

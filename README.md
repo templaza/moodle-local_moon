@@ -12,10 +12,6 @@
 
 [Website](https://moonframe.work) · [Documentation](https://docs.moonframe.work) · [Download](https://github.com/templaza/moodle-local_moon/releases/latest) · [Theme Moon](https://github.com/templaza/moodle-theme_moon) · [Report an issue](https://github.com/templaza/moodle-local_moon/issues)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/moon-hero-dark.jpg">
-  <img src=".github/images/moon-hero-light.jpg" alt="A Moodle front page built with Moon Framework: animated hero with course search, a floating course card and a statistics band" width="860">
-</picture>
 
 <sub>The default front page of Theme Moon, built entirely with Moon Framework widgets. It follows the user's light or dark mode.</sub>
 
@@ -159,9 +155,10 @@ Create a new theme in one command:
 php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy"
 ```
 
-This writes `theme/acme` with design tokens, a brand stylesheet and the Moon Kit stubs. It is a child theme of
-Boost and needs no other theme; add `--from=THEME` to copy the layouts and presets of an installed theme.
-Visit **Site administration › Notifications** to install it.
+This writes `theme/acme` with brand values, a sample home page and inner pages, neutral pictures, demo content and
+`cli/pack.php`, which makes the installation zip. It needs no other theme. Set the colours with `--brand`, `--dark`,
+`--soft` and `--accent`, or copy the layouts of an installed theme with `--from=THEME`. Visit
+**Site administration › Notifications** to install it; a new site gets the demo content by itself.
 
 ### The theme kit
 
@@ -173,6 +170,7 @@ A theme with `"kit": "theme"` in its `config.json` also uses the parts that fini
 | Widgets such as hero, course cards, pricing, newsletter | `kit/elements/`; a theme replaces one with `elements/NAME` |
 | Templates and renderers of the inner pages | `templates/kit/`, `classes/kit/` |
 | Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
+| Files of a new theme | `kit/skeleton/` |
 
 Switch on shared behaviour from your theme's `page_init`:
 

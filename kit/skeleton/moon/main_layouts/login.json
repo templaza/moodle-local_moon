@@ -1,0 +1,251 @@
+{
+ "title": "Log in",
+ "desc": "",
+ "layout": "login",
+ "thumbnail": "",
+ "data": {
+  "sections": [
+   {
+    "id": "113410876091680158710",
+    "type": "section",
+    "state": 1,
+    "rows": [
+     {
+      "id": "995780787268380162019",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "670726108923098283681",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 6,
+         "xl": 6,
+         "lg": 6,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "152888058514221292622",
+          "type": "image",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "__Theme__"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-login__logo"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "image",
+            "value": "/theme/image.php/__theme__/theme/1/logo"
+           },
+           {
+            "name": "image_width",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "image_height",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "use_link",
+            "value": "1"
+           },
+           {
+            "name": "link",
+            "value": "/"
+           }
+          ]
+         },
+         {
+          "id": "848898118734781792131",
+          "type": "section_heading",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "section_heading"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-heading"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "fx_eyebrow",
+            "value": ""
+           },
+           {
+            "name": "fx_title",
+            "value": "Welcome back"
+           },
+           {
+            "name": "fx_highlight",
+            "value": "back"
+           },
+           {
+            "name": "fx_text",
+            "value": "Your courses, notes and messages are waiting."
+           },
+           {
+            "name": "fx_tag",
+            "value": "h2"
+           },
+           {
+            "name": "fx_align",
+            "value": "start"
+           },
+           {
+            "name": "fx_tone",
+            "value": "auto"
+           }
+          ]
+         },
+         {
+          "id": "972971222729241622770",
+          "type": "image",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "image"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-login__photo"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "image",
+            "value": "/theme/image.php/__theme__/theme/1/home/login"
+           },
+           {
+            "name": "image_width",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "image_height",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "use_link",
+            "value": "0"
+           },
+           {
+            "name": "link",
+            "value": ""
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": "tk-login__brand"
+         }
+        ]
+       },
+       {
+        "id": "811077786609099276220",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 6,
+         "xl": 6,
+         "lg": 6,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "878905619756580979000",
+          "type": "main_content",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "main_content"
+           },
+           {
+            "name": "customclass",
+            "value": ""
+           },
+           {
+            "name": "customid",
+            "value": ""
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": "tk-login__form"
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": "g-0"
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     }
+    ],
+    "params": [
+     {
+      "name": "title",
+      "value": "login"
+     },
+     {
+      "name": "customid",
+      "value": "tk-login"
+     },
+     {
+      "name": "customclass",
+      "value": ""
+     },
+     {
+      "name": "layout_type",
+      "value": "no-container"
+     },
+     {
+      "name": "moon_element_tag",
+      "value": "section"
+     },
+     {
+      "name": "background_setting",
+      "value": "0"
+     }
+    ]
+   }
+  ]
+ }
+}

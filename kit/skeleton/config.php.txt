@@ -1,0 +1,27 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Configuration of theme___theme__.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+use local_moon\library\helper\utilities;
+
+$THEME->name = '__theme__';
+$THEME->sheets = [];
+$THEME->editor_sheets = [];
+$THEME->parents = ['boost'];
+$THEME->haseditswitch = true;
+$THEME->enable_dock = false;
+$THEME->yuicssmodules = [];
+$THEME->requiredblocks = '';
+$THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
+$THEME->rendererfactory = 'theme_overridden_renderer_factory';
+$THEME->scss = function ($theme) {
+    return theme___theme___get_main_scss_content($theme);
+};
+$THEME->layouts = utilities::get_layouts($THEME->name);

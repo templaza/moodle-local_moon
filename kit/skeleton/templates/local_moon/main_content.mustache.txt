@@ -1,0 +1,9 @@
+{{!
+__MUSTACHELICENSE__
+}}
+{{!
+    @template theme___theme__/local_moon/main_content
+
+    The version of the theme kit (local/moon/templates/kit). Copy it here to change it for this theme only.
+}}
+{{> local_moon/kit/main_content }}

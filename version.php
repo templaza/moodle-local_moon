@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122406; // 2026-12-24: demo content of the theme kit.
+$plugin->version   = 2026122407; // 2026-12-24: complete themes from create_theme.php.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;

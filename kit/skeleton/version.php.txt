@@ -1,0 +1,20 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Version details of theme___theme__.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$plugin->component = 'theme___theme__';
+$plugin->version   = __VERSION__;
+$plugin->requires  = 2025041400; // Moodle 5.0.
+$plugin->supported = [500, 503];
+$plugin->maturity  = MATURITY_STABLE;
+$plugin->release   = '__RELEASE__';
+$plugin->dependencies = [
+    'local_moon' => __MOONVERSION__, // Moon Framework __MOONRELEASE__.
+];

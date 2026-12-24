@@ -1,0 +1,53 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Library functions of theme___theme__. The work is done by the theme kit of local_moon (local/moon/classes/kit).
+ *
+__DOC__
+ */
+
+// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
+defined('MOODLE_INTERNAL') || die();
+
+/**
+ * Page initialisation (Moodle calls it for every page).
+ *
+ * @param moodle_page $page
+ */
+function theme___theme___page_init(moodle_page $page) {
+    // Not there while the files of a newer version wait for the upgrade: the upgrade page must still open.
+    if (class_exists(\local_moon\kit\page::class)) {
+        \local_moon\kit\page::init($page, '__theme__');
+    }
+}
+
+/**
+ * Main SCSS: Moon and its theme kit with the tokens, the brand values and the own styles of this theme (folder scss).
+ *
+ * @param theme_config $theme
+ * @return string
+ */
+function theme___theme___get_main_scss_content($theme) {
+    if (!class_exists(\local_moon\kit\styles::class)) {
+        return theme_boost_get_main_scss_content(theme_config::load('boost'));
+    }
+    return \local_moon\kit\styles::get('__theme__', $theme);
+}
+
+/**
+ * Serve the files of the theme file areas (Moon layouts, media, generated CSS).
+ *
+ * @param stdClass $course
+ * @param stdClass $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
+ * @param array $options
+ * @return bool
+ */
+function theme___theme___pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    \local_moon\library\helper\media::plugin_file('theme___theme__', $context, $filearea, $args, $forcedownload, $options);
+    return true;
+}

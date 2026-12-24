@@ -1,0 +1,9 @@
+{{!
+__MUSTACHELICENSE__
+}}
+{{!
+    @template theme___theme__/core/user_action_menu_items
+
+    User menu of the Moon Kit.
+}}
+{{> local_moon/usermenu_items }}

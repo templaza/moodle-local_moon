@@ -1,0 +1,56 @@
+// Brand values of __Theme__: colours, shapes, distances and fonts used by every style of the theme.
+// The other colours, also those of the dark mode, are mixed from these. To set one yourself, copy its line from
+// local/moon/scss/theme-kit/_brand.scss to this file and change it.
+$tk-brand: #2563eb;
+$tk-dark: #172554;
+$tk-soft: #eff6ff;
+$tk-accent: #fbbf24;
+$tk-muted: #596073;
+$tk-page: #f8fafc;
+$tk-border: #e2e8f0;
+$tk-on-brand: #ffffff;
+
+$tk-btn-radius: 12px;
+$tk-card-radius: 20px;
+$tk-panel-radius: 24px;
+$tk-panel-shape: 24px;
+$tk-field-radius: 12px;
+$tk-icon-radius: 16px;
+$tk-photo-card: 18px;
+$tk-photo-large: 24px;
+$tk-photo-large-phone: 18px;
+$tk-photo-ratio: 16 / 10;
+$tk-container: 1240px;
+
+// Distances: between two blocks, heading to content, content to its button, inside the page banner.
+$tk-section: 100px;
+$tk-head: 40px;
+$tk-action: 40px;
+$tk-banner-space: 64px;
+$tk-section-tablet: 80px;
+$tk-head-tablet: 32px;
+$tk-action-tablet: 32px;
+$tk-banner-space-tablet: 48px;
+$tk-section-phone: 60px;
+$tk-head-phone: 28px;
+$tk-action-phone: 28px;
+$tk-banner-space-phone: 36px;
+
+$tk-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$tk-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$tk-display-weight: 700;
+$tk-display-spacing: -.02em;
+
+// Tiles and categories: background and text.
+$tk-tone-1: #dbeafe;
+$tk-tone-1-ink: #1e40af;
+$tk-tone-2: #fef3c7;
+$tk-tone-2-ink: #854d0e;
+$tk-tone-3: #dcfce7;
+$tk-tone-3-ink: #166534;
+$tk-tone-4: #ffe4e6;
+$tk-tone-4-ink: #9f1239;
+$tk-tone-5: #ede9fe;
+$tk-tone-5-ink: #5b21b6;
+$tk-tone-6: #e0f2fe;
+$tk-tone-6-ink: #075985;

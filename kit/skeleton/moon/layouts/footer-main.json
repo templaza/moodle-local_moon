@@ -1,0 +1,408 @@
+{
+ "title": "Footer",
+ "desc": "",
+ "thumbnail": "",
+ "data": {
+  "sections": [
+   {
+    "id": "870237117583256251018",
+    "type": "section",
+    "state": 1,
+    "rows": [
+     {
+      "id": "782142208740080099229",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "388768949087815752383",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 4,
+         "xl": 4,
+         "lg": 4,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "179229653121920197984",
+          "type": "image",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "__Theme__"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-footer__logo"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "image",
+            "value": "/theme/image.php/__theme__/theme/1/logo-white"
+           },
+           {
+            "name": "image_width",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "image_height",
+            "value": "{\"global\":\"\",\"larger_desktop\":\"\",\"large_desktop\":\"\",\"desktop\":\"\",\"tablet\":\"\",\"landscape_mobile\":\"\",\"mobile\":\"\",\"postfix\":{\"global\":\"px\",\"larger_desktop\":\"px\",\"large_desktop\":\"px\",\"desktop\":\"px\",\"tablet\":\"px\",\"landscape_mobile\":\"px\",\"mobile\":\"px\"}}"
+           },
+           {
+            "name": "use_link",
+            "value": "1"
+           },
+           {
+            "name": "link",
+            "value": "/"
+           }
+          ]
+         },
+         {
+          "id": "148882772870901091311",
+          "type": "text",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "text"
+           },
+           {
+            "name": "customclass",
+            "value": ""
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "heading",
+            "value": ""
+           },
+           {
+            "name": "html_element",
+            "value": "h3"
+           },
+           {
+            "name": "content",
+            "value": "<p>Online courses in small steps.</p>"
+           }
+          ]
+         },
+         {
+          "id": "183281826032828100689",
+          "type": "icons",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "icons"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-social"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "icons",
+            "value": "[{\"id\":\"772729343479299005759\",\"params\":[{\"name\":\"icon\",\"value\":\"fa-brands fa-facebook-f\"},{\"name\":\"title\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"https://www.facebook.com/\"},{\"name\":\"link_target\",\"value\":\"_blank\"}]},{\"id\":\"890798519381021421860\",\"params\":[{\"name\":\"icon\",\"value\":\"fa-brands fa-instagram\"},{\"name\":\"title\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"https://www.instagram.com/\"},{\"name\":\"link_target\",\"value\":\"_blank\"}]},{\"id\":\"927304132858212907272\",\"params\":[{\"name\":\"icon\",\"value\":\"fa-brands fa-youtube\"},{\"name\":\"title\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"https://www.youtube.com/\"},{\"name\":\"link_target\",\"value\":\"_blank\"}]},{\"id\":\"489991799712468388877\",\"params\":[{\"name\":\"icon\",\"value\":\"fa-brands fa-linkedin-in\"},{\"name\":\"title\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"https://www.linkedin.com/\"},{\"name\":\"link_target\",\"value\":\"_blank\"}]}]"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       },
+       {
+        "id": "100002422701932349608",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 3,
+         "xl": 3,
+         "lg": 3,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "712181171216398406969",
+          "type": "text",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "text"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-links"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "heading",
+            "value": "Learn"
+           },
+           {
+            "name": "html_element",
+            "value": "h2"
+           },
+           {
+            "name": "content",
+            "value": "<ul><li><a href=\"/course/index.php\">All courses</a></li><li><a href=\"/local/moon/page.php?id=events\">Events</a></li><li><a href=\"/local/moon/page.php?id=pricing\">Pricing</a></li></ul>"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       },
+       {
+        "id": "178315702198230749828",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 3,
+         "xl": 3,
+         "lg": 3,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "771141131711711616265",
+          "type": "text",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "text"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-links"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "heading",
+            "value": "About"
+           },
+           {
+            "name": "html_element",
+            "value": "h2"
+           },
+           {
+            "name": "content",
+            "value": "<ul><li><a href=\"/local/moon/page.php?id=about\">About us</a></li><li><a href=\"/local/moon/page.php?id=instructors\">Instructors</a></li><li><a href=\"/blog/index.php\">Blog</a></li></ul>"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       },
+       {
+        "id": "887841161596307011882",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 2,
+         "xl": 2,
+         "lg": 2,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "878777772999003791797",
+          "type": "text",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "text"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-links"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "heading",
+            "value": "Help"
+           },
+           {
+            "name": "html_element",
+            "value": "h2"
+           },
+           {
+            "name": "content",
+            "value": "<ul><li><a href=\"/local/moon/page.php?id=faq\">Questions</a></li><li><a href=\"/local/moon/page.php?id=contact\">Contact</a></li><li><a href=\"/login/index.php\">Log in</a></li></ul>"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": ""
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     },
+     {
+      "id": "732272179792478968518",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "192697897998126548972",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 12,
+         "xl": 12,
+         "lg": 12,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "422100037802136100138",
+          "type": "tk_copyright",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "tk_copyright"
+           },
+           {
+            "name": "customclass",
+            "value": ""
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "tk_text",
+            "value": "Copyright © {year} {name}. All Rights Reserved."
+           },
+           {
+            "name": "tk_name",
+            "value": "__Theme__"
+           },
+           {
+            "name": "tk_links",
+            "value": "[{\"id\":\"222126236811009971153\",\"params\":[{\"name\":\"text\",\"value\":\"Privacy\"},{\"name\":\"url\",\"value\":\"/admin/tool/policy/viewall.php\"}]},{\"id\":\"524577799808072222082\",\"params\":[{\"name\":\"text\",\"value\":\"Terms\"},{\"name\":\"url\",\"value\":\"/admin/tool/policy/viewall.php\"}]},{\"id\":\"150173728922765764127\",\"params\":[{\"name\":\"text\",\"value\":\"Contact\"},{\"name\":\"url\",\"value\":\"/local/moon/page.php?id=contact\"}]}]"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": ""
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     }
+    ],
+    "params": [
+     {
+      "name": "title",
+      "value": "footer"
+     },
+     {
+      "name": "customid",
+      "value": "tk-footer"
+     },
+     {
+      "name": "customclass",
+      "value": ""
+     },
+     {
+      "name": "layout_type",
+      "value": "container"
+     },
+     {
+      "name": "moon_element_tag",
+      "value": "section"
+     },
+     {
+      "name": "background_setting",
+      "value": "0"
+     }
+    ]
+   }
+  ]
+ }
+}

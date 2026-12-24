@@ -1,0 +1,17 @@
+<?php
+//__LICENSE__//
+
+namespace theme___theme__\output;
+
+// Boost's renderer takes over while the files of a newer version wait for the upgrade.
+if (!class_exists(\local_moon\kit\core_renderer::class)) {
+    class_alias(\theme_boost\output\core_renderer::class, 'local_moon\kit\core_renderer');
+}
+
+/**
+ * Core renderer of __Theme__.
+ *
+__DOC__
+ */
+class core_renderer extends \local_moon\kit\core_renderer {
+}
