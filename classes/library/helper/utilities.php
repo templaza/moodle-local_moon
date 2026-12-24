@@ -190,13 +190,14 @@ class utilities
      *
      * A theme opts in with "kit": "theme" in its config.json; the other themes see no difference.
      *
-     * @param string|null $theme Theme name.
+     * @param string|null $theme Theme name, with or without "theme_".
      * @return string|null
      */
     public static function get_kit_elements_path(?string $theme): ?string {
         global $CFG;
         static $uses = [];
-        $theme = (string) $theme;
+        // Moon names a theme "acme" in some places and "theme_acme" in others.
+        $theme = preg_replace('/^theme_/', '', (string) $theme);
         if (!isset($uses[$theme])) {
             $file = $CFG->dirroot . '/theme/' . $theme . '/config.json';
             $config = $theme !== '' && is_readable($file) ? json_decode(file_get_contents($file), true) : null;
