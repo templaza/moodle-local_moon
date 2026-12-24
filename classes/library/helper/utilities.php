@@ -125,6 +125,9 @@ class utilities
                 ];
             }
         }
+        // Upgrade and maintenance pages: no block regions. Moodle would build every block, and with them the whole
+        // administration menu, while its caches are off. That can take more memory than PHP may use.
+        $return['maintenance'] = ['file' => 'default.php', 'regions' => []];
         return $return;
     }
     /**

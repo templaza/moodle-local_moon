@@ -16,6 +16,7 @@
 
 namespace local_moon\output;
 
+use context_course;
 use context_system;
 use moodle_url;
 
@@ -105,6 +106,30 @@ class events {
     }
 
     /**
+     * Description of a site event with working addresses of its files.
+     *
+     * The calendar keeps these files in the context of the front page course. Files that an import put in the system
+     * context, which Moodle serves as well, are found too.
+     *
+     * @param \stdClass $event
+     * @return string
+     */
+    protected static function description(\stdClass $event): string {
+        $context = context_course::instance(SITEID);
+        $system = context_system::instance();
+        $fs = get_file_storage();
+        if (
+            strpos((string) $event->description, '@@PLUGINFILE@@') !== false
+            && $fs->is_area_empty($context->id, 'calendar', 'event_description', $event->id)
+            && !$fs->is_area_empty($system->id, 'calendar', 'event_description', $event->id)
+        ) {
+            $context = $system;
+        }
+        return file_rewrite_pluginfile_urls((string) $event->description, 'pluginfile.php', $context->id, 'calendar',
+            'event_description', $event->id);
+    }
+
+    /**
      * One event card.
      *
      * @param \stdClass $event
@@ -114,8 +139,7 @@ class events {
      */
     protected static function item(\stdClass $event, string $buttontext, string $defaultimage): array {
         $context = context_system::instance();
-        $description = file_rewrite_pluginfile_urls($event->description, 'pluginfile.php', $context->id,
-            'calendar', 'event_description', $event->id);
+        $description = self::description($event);
         $meta = self::parse_meta($description);
         $image = self::first_image($description) ?: $defaultimage;
         // Plain text: the templates and the map address escape these values.
@@ -177,8 +201,7 @@ class events {
         $card = self::item($event, $buttontext, $defaultimage);
 
         // Description: drop the first image (already shown above) and the Seats/Phone lines (already in the info box).
-        $description = file_rewrite_pluginfile_urls($event->description, 'pluginfile.php', $context->id,
-            'calendar', 'event_description', $event->id);
+        $description = self::description($event);
         $description = self::strip_detail_extras($description);
         $description = format_text($description, $event->format, ['context' => $context, 'overflowdiv' => false]);
 
@@ -204,8 +227,7 @@ class events {
             'back' => kit_strings::get('events_detail_back'),
             'related' => kit_strings::get('events_detail_related'),
         ];
-        $card['seatsnumber'] = self::parse_meta(file_rewrite_pluginfile_urls($event->description, 'pluginfile.php',
-            $context->id, 'calendar', 'event_description', $event->id))['seats'];
+        $card['seatsnumber'] = self::parse_meta(self::description($event))['seats'];
 
         // Other events: the nearest upcoming events, excluding the current one.
         $limit = max(0, min(6, (int) ($options['related'] ?? 3)));
