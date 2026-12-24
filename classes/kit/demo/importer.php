@@ -594,7 +594,7 @@ class importer {
      * @return int
      */
     protected function event_offset(array $data): int {
-        // "start": minutes after midnight; otherwise from 9 am, the hour of the first day.
+        // Field "start": minutes after midnight; otherwise from 9 am, the hour of the first day.
         return $data['offsetdays'] * DAYSECS + (isset($data['start']) ? $data['start'] * MINSECS - 9 * HOURSECS : 0);
     }
 
@@ -605,7 +605,7 @@ class importer {
      * @return int
      */
     protected function event_length(array $data): int {
-        // "minutes": length of a short lesson; otherwise whole days from 9 am.
+        // Field "minutes": length of a short lesson; otherwise whole days from 9 am.
         return isset($data['minutes']) ? $data['minutes'] * MINSECS : max(0, $data['days'] * DAYSECS - 15 * HOURSECS);
     }
 

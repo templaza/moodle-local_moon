@@ -500,11 +500,11 @@ html[data-bs-theme="dark"] body.pagelayout-admin .secondary-navigation .nav-tabs
 
 
 
-// The grader report scrolls inside its own box on small screens, not the whole page.
-@media (max-width: 991.98px) { .path-grade-report-grader .gradeparent { max-width: 100%; overflow-x: auto; } }
+// The grader report scrolls inside its own box on phones, tablets and small laptops, not the whole page.
+@media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent { max-width: 100%; overflow-x: auto; } }
 // Inside these boxes a sticky header starts at the top of the box, not below the page header.
 .gradingtable thead, .gradingtable thead th { top: 0 !important; }
-@media (max-width: 991.98px) { .path-grade-report-grader .gradeparent :is(thead, .heading, .heading th) { top: 0 !important; } }
+@media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent :is(thead, .heading, .heading th) { top: 0 !important; } }
 
 // User tours sit outside the page content.
 [data-flexitour="container"] .btn-primary { border-color: $tk-brand; background: $tk-brand; color: #fff; }
