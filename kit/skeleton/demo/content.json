@@ -331,6 +331,142 @@
      ]
     }
    ]
+  },
+  {
+   "key": "data",
+   "category": "business",
+   "teacher": "marco",
+   "fullname": "Read and explain data",
+   "shortname": "DATA101",
+   "summary": "<p>Turn a table of numbers into a chart that people understand.</p>",
+   "image": "data.jpg",
+   "duration": "16 hours",
+   "rating": "4.7",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Ask one clear question",
+       "text": "This lesson is about “Ask one clear question”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Clean up a table",
+       "text": "“Clean up a table” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Choose the right chart",
+       "text": "A short lesson on “Choose the right chart”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "Say what it means",
+       "text": "This lesson is about “Say what it means”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Presenting your findings",
+       "text": "“Presenting your findings” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "photo",
+   "category": "design",
+   "teacher": "anna",
+   "fullname": "Photos that tell a story",
+   "shortname": "PHOTO101",
+   "summary": "<p>Take better pictures with the camera you already have.</p>",
+   "image": "photo.jpg",
+   "duration": "12 hours",
+   "rating": "4.9",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Light before anything else",
+       "text": "This lesson is about “Light before anything else”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Where to stand",
+       "text": "“Where to stand” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Colour and mood",
+       "text": "A short lesson on “Colour and mood”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "Edit with a light hand",
+       "text": "This lesson is about “Edit with a light hand”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Choosing your best ten",
+       "text": "“Choosing your best ten” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
   }
  ],
  "blog": [

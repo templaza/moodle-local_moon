@@ -633,18 +633,18 @@
     "state": 1
    },
    {
-    "id": "404987711981031801292",
+    "id": "172886296863621032007",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "868377930874290829509",
+      "id": "290104532930982012782",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "198201108017172864979",
+        "id": "040455594072206420463",
         "type": "column",
         "state": 1,
         "size": {
@@ -657,7 +657,7 @@
         },
         "elements": [
          {
-          "id": "541707828095177837482",
+          "id": "334636707706095780789",
           "type": "tk_hero",
           "state": 1,
           "params": [
@@ -674,20 +674,24 @@
             "value": ""
            },
            {
+            "name": "tk_eyebrow",
+            "value": "Learn from the top experts"
+           },
+           {
             "name": "tk_title",
-            "value": "Learn something|useful today"
+            "value": "Upgrade your skills,|elevate your life"
            },
            {
             "name": "tk_highlight",
-            "value": "useful"
+            "value": "skills"
            },
            {
             "name": "tk_text",
-            "value": "Online courses in small steps, with teachers who answer your questions."
+            "value": "Join learners who gain new skills, move their career forward and shape a better tomorrow, one lesson at a time."
            },
            {
             "name": "tk_buttons",
-            "value": "[{\"id\":\"907978741084293954237\",\"params\":[{\"name\":\"text\",\"value\":\"Explore courses\"},{\"name\":\"url\",\"value\":\"/course/index.php\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"style\",\"value\":\"primary\"}]},{\"id\":\"728929079921480451329\",\"params\":[{\"name\":\"text\",\"value\":\"About us\"},{\"name\":\"url\",\"value\":\"/local/moon/page.php?id=about\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"style\",\"value\":\"plain\"}]}]"
+            "value": "[{\"id\":\"784929226829682965988\",\"params\":[{\"name\":\"text\",\"value\":\"Explore courses\"},{\"name\":\"url\",\"value\":\"/course/index.php\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"style\",\"value\":\"primary\"}]}]"
            },
            {
             "name": "tk_search",
@@ -699,7 +703,7 @@
            },
            {
             "name": "tk_image",
-            "value": "/theme/image.php/__theme__/theme/1/home/hero"
+            "value": ""
            },
            {
             "name": "tk_image_alt",
@@ -776,18 +780,18 @@
     ]
    },
    {
-    "id": "191782179709707359009",
+    "id": "334398276645066414564",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "057177192372008715035",
+      "id": "372025423559843825732",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "185908339268802009144",
+        "id": "202792814887475215933",
         "type": "column",
         "state": 1,
         "size": {
@@ -800,7 +804,225 @@
         },
         "elements": [
          {
-          "id": "747959027441005852412",
+          "id": "052360080634498724073",
+          "type": "tk_bento",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "tk_bento"
+           },
+           {
+            "name": "customclass",
+            "value": ""
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "tk_items",
+            "value": "[{\"id\":\"109493557668626556369\",\"params\":[{\"name\":\"title\",\"value\":\"\"},{\"name\":\"text\",\"value\":\"\"},{\"name\":\"value\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/hero\"},{\"name\":\"image_alt\",\"value\":\"\"},{\"name\":\"image_fit\",\"value\":\"cutout\"},{\"name\":\"lines\",\"value\":\"Top class courses\\nHelp from real teachers\\nA certificate at the end\"},{\"name\":\"progress\",\"value\":\"\"},{\"name\":\"bars\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"url\",\"value\":\"\"},{\"name\":\"tone\",\"value\":\"5\"}]},{\"id\":\"078616160148001027302\",\"params\":[{\"name\":\"title\",\"value\":\"\"},{\"name\":\"text\",\"value\":\"\"},{\"name\":\"value\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/show\"},{\"name\":\"image_alt\",\"value\":\"\"},{\"name\":\"image_fit\",\"value\":\"cover\"},{\"name\":\"lines\",\"value\":\"\"},{\"name\":\"progress\",\"value\":\"\"},{\"name\":\"bars\",\"value\":\"\"},{\"name\":\"link\",\"value\":\"See how it works\"},{\"name\":\"url\",\"value\":\"/local/moon/page.php?id=about\"},{\"name\":\"tone\",\"value\":\"5\"}]}]"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": ""
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     }
+    ],
+    "params": [
+     {
+      "name": "title",
+      "value": "show"
+     },
+     {
+      "name": "customid",
+      "value": "tk-show"
+     },
+     {
+      "name": "customclass",
+      "value": ""
+     },
+     {
+      "name": "layout_type",
+      "value": "container"
+     },
+     {
+      "name": "moon_element_tag",
+      "value": "section"
+     },
+     {
+      "name": "background_setting",
+      "value": "0"
+     }
+    ]
+   },
+   {
+    "id": "155133727680860236422",
+    "type": "section",
+    "state": 1,
+    "rows": [
+     {
+      "id": "383386019428496098588",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "271529554514531817862",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 12,
+         "xl": 12,
+         "lg": 12,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "059903857466028956619",
+          "type": "logo_strip",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "logo_strip"
+           },
+           {
+            "name": "customclass",
+            "value": ""
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "partners_title",
+            "value": "Our trusted partners"
+           },
+           {
+            "name": "partner_logo_1",
+            "value": "/theme/image.php/__theme__/theme/1/demo/logo-1"
+           },
+           {
+            "name": "partner_logo_2",
+            "value": "/theme/image.php/__theme__/theme/1/demo/logo-2"
+           },
+           {
+            "name": "partner_logo_3",
+            "value": "/theme/image.php/__theme__/theme/1/demo/logo-3"
+           },
+           {
+            "name": "partner_logo_4",
+            "value": "/theme/image.php/__theme__/theme/1/demo/logo-4"
+           },
+           {
+            "name": "partner_logo_5",
+            "value": "/theme/image.php/__theme__/theme/1/demo/logo-5"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": ""
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": ""
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     }
+    ],
+    "params": [
+     {
+      "name": "title",
+      "value": "partners"
+     },
+     {
+      "name": "customid",
+      "value": "tk-partners"
+     },
+     {
+      "name": "customclass",
+      "value": "tk-section"
+     },
+     {
+      "name": "layout_type",
+      "value": "container"
+     },
+     {
+      "name": "moon_element_tag",
+      "value": "section"
+     },
+     {
+      "name": "background_setting",
+      "value": "0"
+     }
+    ]
+   },
+   {
+    "id": "338634667361461471104",
+    "type": "section",
+    "state": 1,
+    "rows": [
+     {
+      "id": "964867495976139072310",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "855477872308480741267",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 12,
+         "xl": 12,
+         "lg": 12,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "738427325587146945466",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -818,19 +1040,19 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "Category"
            },
            {
             "name": "fx_title",
-            "value": "What do you want to learn?"
+            "value": "Online course categories"
            },
            {
             "name": "fx_highlight",
-            "value": ""
+            "value": "categories"
            },
            {
             "name": "fx_text",
-            "value": ""
+            "value": "Pick a subject and start with the first step. Every course says what you need to know before you begin."
            },
            {
             "name": "fx_tag",
@@ -847,7 +1069,7 @@
           ]
          },
          {
-          "id": "650979187279872698143",
+          "id": "864590136179549770011",
           "type": "tk_categories",
           "state": 1,
           "params": [
@@ -865,7 +1087,7 @@
            },
            {
             "name": "tk_items",
-            "value": "[{\"id\":\"073025665265126577974\",\"params\":[{\"name\":\"category\",\"value\":\"design\"},{\"name\":\"title\",\"value\":\"Design\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-pen-nib\"},{\"name\":\"image\",\"value\":\"\"},{\"name\":\"tone\",\"value\":\"1\"}]},{\"id\":\"011665231866726891870\",\"params\":[{\"name\":\"category\",\"value\":\"development\"},{\"name\":\"title\",\"value\":\"Coding\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-code\"},{\"name\":\"image\",\"value\":\"\"},{\"name\":\"tone\",\"value\":\"2\"}]},{\"id\":\"280300203999194910289\",\"params\":[{\"name\":\"category\",\"value\":\"business\"},{\"name\":\"title\",\"value\":\"Business\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-briefcase\"},{\"name\":\"image\",\"value\":\"\"},{\"name\":\"tone\",\"value\":\"3\"}]},{\"id\":\"887128521147997604865\",\"params\":[{\"name\":\"category\",\"value\":\"marketing\"},{\"name\":\"title\",\"value\":\"Marketing\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-bullhorn\"},{\"name\":\"image\",\"value\":\"\"},{\"name\":\"tone\",\"value\":\"4\"}]}]"
+            "value": "[{\"id\":\"684061927001852955841\",\"params\":[{\"name\":\"category\",\"value\":\"design\"},{\"name\":\"title\",\"value\":\"Design\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-pen-nib\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/category-1\"},{\"name\":\"tone\",\"value\":\"1\"}]},{\"id\":\"688120818222782221253\",\"params\":[{\"name\":\"category\",\"value\":\"development\"},{\"name\":\"title\",\"value\":\"Coding\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-code\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/category-2\"},{\"name\":\"tone\",\"value\":\"2\"}]},{\"id\":\"234618594251889560767\",\"params\":[{\"name\":\"category\",\"value\":\"business\"},{\"name\":\"title\",\"value\":\"Business\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-briefcase\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/category-3\"},{\"name\":\"tone\",\"value\":\"3\"}]},{\"id\":\"592863894524005245114\",\"params\":[{\"name\":\"category\",\"value\":\"marketing\"},{\"name\":\"title\",\"value\":\"Marketing\"},{\"name\":\"icon\",\"value\":\"fa-solid fa-bullhorn\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/category-4\"},{\"name\":\"tone\",\"value\":\"4\"}]}]"
            },
            {
             "name": "tk_limit",
@@ -926,18 +1148,18 @@
     ]
    },
    {
-    "id": "304946990002137853973",
+    "id": "316754690812455594344",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "692527089091992562094",
+      "id": "511519984355443823614",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "448717875808152601587",
+        "id": "617563462219829763505",
         "type": "column",
         "state": 1,
         "size": {
@@ -950,7 +1172,7 @@
         },
         "elements": [
          {
-          "id": "079775117236870980011",
+          "id": "414458735989701273929",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -968,19 +1190,19 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "Our courses"
            },
            {
             "name": "fx_title",
-            "value": "Popular courses"
+            "value": "Our featured courses"
            },
            {
             "name": "fx_highlight",
-            "value": ""
+            "value": "courses"
            },
            {
             "name": "fx_text",
-            "value": ""
+            "value": "Practical courses with clear instruction, made by people who do the work."
            },
            {
             "name": "fx_tag",
@@ -988,7 +1210,7 @@
            },
            {
             "name": "fx_align",
-            "value": "start"
+            "value": "center"
            },
            {
             "name": "fx_tone",
@@ -997,7 +1219,7 @@
           ]
          },
          {
-          "id": "498120227100819869209",
+          "id": "196089484521533378925",
           "type": "tk_courses",
           "state": 1,
           "params": [
@@ -1015,15 +1237,11 @@
            },
            {
             "name": "tk_limit",
-            "value": "3"
+            "value": "6"
            },
            {
             "name": "tk_sort",
             "value": "first"
-           },
-           {
-            "name": "tk_categories",
-            "value": ""
            },
            {
             "name": "tk_tabs",
@@ -1092,18 +1310,18 @@
     ]
    },
    {
-    "id": "320110782202410271951",
+    "id": "071273498649952403549",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "283620485305077273554",
+      "id": "981847457621919391937",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "515065192118477851439",
+        "id": "945148406958696087040",
         "type": "column",
         "state": 1,
         "size": {
@@ -1116,7 +1334,7 @@
         },
         "elements": [
          {
-          "id": "990108184160441380556",
+          "id": "113485027137195987766",
           "type": "tk_photos",
           "state": 1,
           "params": [
@@ -1134,15 +1352,15 @@
            },
            {
             "name": "tk_images",
-            "value": "[{\"id\":\"809935132912588170113\",\"params\":[{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/about\"},{\"name\":\"alt\",\"value\":\"\"}]},{\"id\":\"705791599725249101977\",\"params\":[{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/about-2\"},{\"name\":\"alt\",\"value\":\"\"}]}]"
+            "value": "[{\"id\":\"473340155586499248765\",\"params\":[{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/about\"},{\"name\":\"alt\",\"value\":\"\"}]},{\"id\":\"119397283726473102084\",\"params\":[{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/about-2\"},{\"name\":\"alt\",\"value\":\"\"}]},{\"id\":\"597044931622641536198\",\"params\":[{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/about-3\"},{\"name\":\"alt\",\"value\":\"\"}]}]"
            },
            {
             "name": "tk_value",
-            "value": "94%"
+            "value": ""
            },
            {
             "name": "tk_text",
-            "value": "would recommend their course"
+            "value": ""
            }
           ]
          }
@@ -1155,7 +1373,7 @@
         ]
        },
        {
-        "id": "700052847762161986017",
+        "id": "151907732983833544909",
         "type": "column",
         "state": 1,
         "size": {
@@ -1168,7 +1386,7 @@
         },
         "elements": [
          {
-          "id": "309348738961713068004",
+          "id": "222730454399156477127",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -1186,19 +1404,19 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "About us"
            },
            {
             "name": "fx_title",
-            "value": "A calm way to keep learning"
+            "value": "A smarter way to learn in the digital world"
            },
            {
             "name": "fx_highlight",
-            "value": ""
+            "value": "A smarter way to learn"
            },
            {
             "name": "fx_text",
-            "value": "Pick a subject, follow a clear plan and practise as you go."
+            "value": "Pick a subject, follow a clear plan and practise as you go. You decide when you learn and how fast you move on."
            },
            {
             "name": "fx_tag",
@@ -1215,7 +1433,7 @@
           ]
          },
          {
-          "id": "270205019782820406874",
+          "id": "026075129491574256291",
           "type": "list",
           "state": 1,
           "params": [
@@ -1241,12 +1459,12 @@
            },
            {
             "name": "list_items",
-            "value": "[{\"id\":\"620559845690841990608\",\"params\":[{\"name\":\"title\",\"value\":\"Short lessons\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]},{\"id\":\"259905809275308202968\",\"params\":[{\"name\":\"title\",\"value\":\"Help from real teachers\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]},{\"id\":\"231796275082172439754\",\"params\":[{\"name\":\"title\",\"value\":\"A certificate at the end\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]}]"
+            "value": "[{\"id\":\"675781916128455061568\",\"params\":[{\"name\":\"title\",\"value\":\"Short lessons\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]},{\"id\":\"761260349585848441364\",\"params\":[{\"name\":\"title\",\"value\":\"Help from real teachers\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]},{\"id\":\"486823179172075578423\",\"params\":[{\"name\":\"title\",\"value\":\"Learn from anywhere\"},{\"name\":\"description\",\"value\":\"\"},{\"name\":\"icon_type\",\"value\":\"fontawesome\"},{\"name\":\"fa_icon\",\"value\":\"fa-solid fa-check\"}]}]"
            }
           ]
          },
          {
-          "id": "013785238818940890061",
+          "id": "941182717592883385598",
           "type": "button",
           "state": 1,
           "params": [
@@ -1264,19 +1482,7 @@
            },
            {
             "name": "buttons",
-            "value": "[{\"id\":\"281944789013707569971\",\"params\":[{\"name\":\"title\",\"value\":\"How it works\"},{\"name\":\"link\",\"value\":\"/local/moon/page.php?id=about\"},{\"name\":\"link_target\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"icon_position\",\"value\":\"last\"},{\"name\":\"button_style\",\"value\":\"primary\"},{\"name\":\"button_outline\",\"value\":0},{\"name\":\"button_size\",\"value\":\"\"}]}]"
-           },
-           {
-            "name": "button_group",
-            "value": 0
-           },
-           {
-            "name": "button_size",
-            "value": ""
-           },
-           {
-            "name": "btn_border_radius",
-            "value": ""
+            "value": "[{\"id\":\"207674256083656124387\",\"params\":[{\"name\":\"title\",\"value\":\"How it works\"},{\"name\":\"link\",\"value\":\"/local/moon/page.php?id=about\"},{\"name\":\"link_target\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"icon_position\",\"value\":\"last\"},{\"name\":\"button_style\",\"value\":\"primary\"},{\"name\":\"button_outline\",\"value\":0},{\"name\":\"button_size\",\"value\":\"\"}]}]"
            }
           ]
          }
@@ -1333,18 +1539,18 @@
     ]
    },
    {
-    "id": "106407941918200190546",
+    "id": "932962457229290767451",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "252922040123602722873",
+      "id": "098551263379720163464",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "173972743855544797357",
+        "id": "388559015043639444257",
         "type": "column",
         "state": 1,
         "size": {
@@ -1357,7 +1563,7 @@
         },
         "elements": [
          {
-          "id": "331916560830224107705",
+          "id": "167182396392839418550",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -1375,11 +1581,11 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "Testimonials"
            },
            {
             "name": "fx_title",
-            "value": "Meet the teachers"
+            "value": "What learners say about us"
            },
            {
             "name": "fx_highlight",
@@ -1404,169 +1610,7 @@
           ]
          },
          {
-          "id": "253221291881280517264",
-          "type": "team_members",
-          "state": 1,
-          "params": [
-           {
-            "name": "title",
-            "value": "team_members"
-           },
-           {
-            "name": "customclass",
-            "value": "tk-team"
-           },
-           {
-            "name": "customid",
-            "value": ""
-           },
-           {
-            "name": "team_label",
-            "value": ""
-           },
-           {
-            "name": "team_title",
-            "value": ""
-           },
-           {
-            "name": "team_source",
-            "value": "custom"
-           },
-           {
-            "name": "team_limit",
-            "value": "3"
-           },
-           {
-            "name": "team_items",
-            "value": "[{\"id\":\"541076710788025942072\",\"params\":[{\"name\":\"name\",\"value\":\"Nadia Brooks\"},{\"name\":\"role\",\"value\":\"Product designer\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/team-1\"},{\"name\":\"rating\",\"value\":\"\"},{\"name\":\"facebook\",\"value\":\"\"},{\"name\":\"x\",\"value\":\"\"},{\"name\":\"linkedin\",\"value\":\"\"},{\"name\":\"youtube\",\"value\":\"\"}]},{\"id\":\"651629141107020039138\",\"params\":[{\"name\":\"name\",\"value\":\"Amir Nasser\"},{\"name\":\"role\",\"value\":\"Business coach\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/team-2\"},{\"name\":\"rating\",\"value\":\"\"},{\"name\":\"facebook\",\"value\":\"\"},{\"name\":\"x\",\"value\":\"\"},{\"name\":\"linkedin\",\"value\":\"\"},{\"name\":\"youtube\",\"value\":\"\"}]},{\"id\":\"714981704717221196977\",\"params\":[{\"name\":\"name\",\"value\":\"Sofia Marin\"},{\"name\":\"role\",\"value\":\"Data analyst\"},{\"name\":\"image\",\"value\":\"/theme/image.php/__theme__/theme/1/home/team-3\"},{\"name\":\"rating\",\"value\":\"\"},{\"name\":\"facebook\",\"value\":\"\"},{\"name\":\"x\",\"value\":\"\"},{\"name\":\"linkedin\",\"value\":\"\"},{\"name\":\"youtube\",\"value\":\"\"}]}]"
-           }
-          ]
-         }
-        ],
-        "params": [
-         {
-          "name": "customclass",
-          "value": ""
-         }
-        ]
-       }
-      ],
-      "params": [
-       {
-        "name": "title",
-        "value": ""
-       },
-       {
-        "name": "customclass",
-        "value": ""
-       },
-       {
-        "name": "element_tag",
-        "value": "div"
-       }
-      ]
-     }
-    ],
-    "params": [
-     {
-      "name": "title",
-      "value": "team"
-     },
-     {
-      "name": "customid",
-      "value": "tk-team"
-     },
-     {
-      "name": "customclass",
-      "value": "tk-section"
-     },
-     {
-      "name": "layout_type",
-      "value": "container"
-     },
-     {
-      "name": "moon_element_tag",
-      "value": "section"
-     },
-     {
-      "name": "background_setting",
-      "value": "0"
-     }
-    ]
-   },
-   {
-    "id": "863774298712449369533",
-    "type": "section",
-    "state": 1,
-    "rows": [
-     {
-      "id": "764918607006499825007",
-      "type": "row",
-      "state": 1,
-      "fill": true,
-      "cols": [
-       {
-        "id": "773932099914674896077",
-        "type": "column",
-        "state": 1,
-        "size": {
-         "xxl": 12,
-         "xl": 12,
-         "lg": 12,
-         "md": 12,
-         "sm": 12,
-         "xs": 12
-        },
-        "elements": [
-         {
-          "id": "164064144717241123375",
-          "type": "section_heading",
-          "state": 1,
-          "params": [
-           {
-            "name": "title",
-            "value": "section_heading"
-           },
-           {
-            "name": "customclass",
-            "value": "tk-heading"
-           },
-           {
-            "name": "customid",
-            "value": ""
-           },
-           {
-            "name": "fx_eyebrow",
-            "value": ""
-           },
-           {
-            "name": "fx_title",
-            "value": "What learners say"
-           },
-           {
-            "name": "fx_highlight",
-            "value": ""
-           },
-           {
-            "name": "fx_text",
-            "value": ""
-           },
-           {
-            "name": "fx_tag",
-            "value": "h2"
-           },
-           {
-            "name": "fx_align",
-            "value": "start"
-           },
-           {
-            "name": "fx_tone",
-            "value": "auto"
-           }
-          ]
-         },
-         {
-          "id": "172711739086628708921",
+          "id": "312900083249746902102",
           "type": "testimonials",
           "state": 1,
           "params": [
@@ -1584,7 +1628,7 @@
            },
            {
             "name": "testimonials",
-            "value": "[{\"id\":\"970497816192617195580\",\"params\":[{\"name\":\"title\",\"value\":\"Clara Whitt\"},{\"name\":\"designation\",\"value\":\"UI design course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-1\"},{\"name\":\"message\",\"value\":\"<p>A real teacher looked at my work every week. That made all the difference.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"199964308998214012372\",\"params\":[{\"name\":\"title\",\"value\":\"Ben Archer\"},{\"name\":\"designation\",\"value\":\"Web course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-2\"},{\"name\":\"message\",\"value\":\"<p>The lessons are short enough to fit around my job.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"885875181291367721929\",\"params\":[{\"name\":\"title\",\"value\":\"Rosa Lind\"},{\"name\":\"designation\",\"value\":\"Marketing course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-3\"},{\"name\":\"message\",\"value\":\"<p>Clear, friendly and never boring.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]}]"
+            "value": "[{\"id\":\"161260874869212845116\",\"params\":[{\"name\":\"title\",\"value\":\"Clara Whitt\"},{\"name\":\"designation\",\"value\":\"UI design course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-1\"},{\"name\":\"message\",\"value\":\"<p>A real teacher looked at my work every week. That made all the difference.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"051438162653212232966\",\"params\":[{\"name\":\"title\",\"value\":\"Ben Archer\"},{\"name\":\"designation\",\"value\":\"Web course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-2\"},{\"name\":\"message\",\"value\":\"<p>The lessons are short enough to fit around my job.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"149770084901347196122\",\"params\":[{\"name\":\"title\",\"value\":\"Rosa Lind\"},{\"name\":\"designation\",\"value\":\"Marketing course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-3\"},{\"name\":\"message\",\"value\":\"<p>Clear, friendly and never boring. I used the first idea at work the next day.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"257893245703564140096\",\"params\":[{\"name\":\"title\",\"value\":\"Dina Okoye\"},{\"name\":\"designation\",\"value\":\"Business course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-4\"},{\"name\":\"message\",\"value\":\"<p>I started with a rough idea and ended with a plan that I could show to others.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"808855058294137044827\",\"params\":[{\"name\":\"title\",\"value\":\"Leo Marsh\"},{\"name\":\"designation\",\"value\":\"Web course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-5\"},{\"name\":\"message\",\"value\":\"<p>Every question I asked was answered, and the answer was always kind.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]},{\"id\":\"945063002102235359651\",\"params\":[{\"name\":\"title\",\"value\":\"Ines Prado\"},{\"name\":\"designation\",\"value\":\"UI design course\"},{\"name\":\"link\",\"value\":\"\"},{\"name\":\"link_title\",\"value\":\"\"},{\"name\":\"avatar\",\"value\":\"/theme/image.php/__theme__/theme/1/home/review-6\"},{\"name\":\"message\",\"value\":\"<p>I learn on the train, on my phone. The course simply continues where I stopped.</p>\"},{\"name\":\"rating\",\"value\":\"5\"}]}]"
            },
            {
             "name": "column_responsive",
@@ -1632,15 +1676,15 @@
            },
            {
             "name": "avatar_position",
-            "value": "top"
+            "value": "bottom"
            },
            {
-            "name": "enable_slider",
-            "value": "0"
+            "name": "testimonial_icon",
+            "value": "fa-solid fa-quote-right"
            },
            {
             "name": "enable_rating",
-            "value": "1"
+            "value": "0"
            }
           ]
          }
@@ -1697,18 +1741,18 @@
     ]
    },
    {
-    "id": "681191258023070869800",
+    "id": "519162174024373632473",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "778076188722003730981",
+      "id": "484327481122078340172",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "616997747833418501903",
+        "id": "745180579050917277759",
         "type": "column",
         "state": 1,
         "size": {
@@ -1721,7 +1765,7 @@
         },
         "elements": [
          {
-          "id": "734821998470216086089",
+          "id": "738159924929648829684",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -1739,15 +1783,15 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "Frequently asked questions"
            },
            {
             "name": "fx_title",
-            "value": "From the blog"
+            "value": "Got questions? We have answers!"
            },
            {
             "name": "fx_highlight",
-            "value": ""
+            "value": "We have answers!"
            },
            {
             "name": "fx_text",
@@ -1759,7 +1803,7 @@
            },
            {
             "name": "fx_align",
-            "value": "start"
+            "value": "center"
            },
            {
             "name": "fx_tone",
@@ -1768,33 +1812,33 @@
           ]
          },
          {
-          "id": "822609129897019735287",
-          "type": "blog_recent",
+          "id": "840415019390419495707",
+          "type": "faq",
           "state": 1,
           "params": [
            {
             "name": "title",
-            "value": "blog_recent"
+            "value": "faq"
            },
            {
             "name": "customclass",
-            "value": "tk-blog"
+            "value": "tk-faq"
            },
            {
             "name": "customid",
             "value": ""
            },
            {
-            "name": "blog_limit",
-            "value": "3"
+            "name": "faq_single",
+            "value": 1
            },
            {
-            "name": "blog_since",
-            "value": "1557600000"
+            "name": "faq_first_open",
+            "value": 1
            },
            {
-            "name": "content_limit",
-            "value": "18"
+            "name": "faq_items",
+            "value": "[{\"id\":\"643498107046885838275\",\"params\":[{\"name\":\"question\",\"value\":\"Do I need any experience?\"},{\"name\":\"answer\",\"value\":\"<p>No. Every course page shows its level, and most of them start from zero.</p>\"}]},{\"id\":\"570273980065169086184\",\"params\":[{\"name\":\"question\",\"value\":\"Do I have to be online at a certain time?\"},{\"name\":\"answer\",\"value\":\"<p>No. Lessons are open day and night. Live sessions are announced in the calendar.</p>\"}]},{\"id\":\"281382902470547069517\",\"params\":[{\"name\":\"question\",\"value\":\"How long do I keep a course?\"},{\"name\":\"answer\",\"value\":\"<p>For as long as you have your account. You can come back to a lesson whenever you like.</p>\"}]},{\"id\":\"689131104999714400483\",\"params\":[{\"name\":\"question\",\"value\":\"Can I learn on my phone?\"},{\"name\":\"answer\",\"value\":\"<p>Yes. The site works on phones and tablets, and your progress is saved for you.</p>\"}]},{\"id\":\"122645267770034869181\",\"params\":[{\"name\":\"question\",\"value\":\"Do I get a certificate?\"},{\"name\":\"answer\",\"value\":\"<p>Yes, when you have finished all the tasks of a course that offers one.</p>\"}]}]"
            }
           ]
          }
@@ -1826,11 +1870,157 @@
     "params": [
      {
       "name": "title",
-      "value": "blog"
+      "value": "faq"
      },
      {
       "name": "customid",
-      "value": "tk-blog"
+      "value": "tk-questions"
+     },
+     {
+      "name": "customclass",
+      "value": "tk-section"
+     },
+     {
+      "name": "layout_type",
+      "value": "container"
+     },
+     {
+      "name": "moon_element_tag",
+      "value": "section"
+     },
+     {
+      "name": "background_setting",
+      "value": "0"
+     }
+    ]
+   },
+   {
+    "id": "080931475882046240840",
+    "type": "section",
+    "state": 1,
+    "rows": [
+     {
+      "id": "882490802589284157068",
+      "type": "row",
+      "state": 1,
+      "fill": true,
+      "cols": [
+       {
+        "id": "003331771567732130623",
+        "type": "column",
+        "state": 1,
+        "size": {
+         "xxl": 12,
+         "xl": 12,
+         "lg": 12,
+         "md": 12,
+         "sm": 12,
+         "xs": 12
+        },
+        "elements": [
+         {
+          "id": "904137147737431463354",
+          "type": "section_heading",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "section_heading"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-heading"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "fx_eyebrow",
+            "value": "Get started"
+           },
+           {
+            "name": "fx_title",
+            "value": "Ready to start learning?"
+           },
+           {
+            "name": "fx_highlight",
+            "value": "start learning"
+           },
+           {
+            "name": "fx_text",
+            "value": "Choose a course, open the first lesson and see how it feels."
+           },
+           {
+            "name": "fx_tag",
+            "value": "h2"
+           },
+           {
+            "name": "fx_align",
+            "value": "center"
+           },
+           {
+            "name": "fx_tone",
+            "value": "auto"
+           }
+          ]
+         },
+         {
+          "id": "134133099618529100917",
+          "type": "button",
+          "state": 1,
+          "params": [
+           {
+            "name": "title",
+            "value": "button"
+           },
+           {
+            "name": "customclass",
+            "value": "tk-buttons"
+           },
+           {
+            "name": "customid",
+            "value": ""
+           },
+           {
+            "name": "buttons",
+            "value": "[{\"id\":\"617588205288517255122\",\"params\":[{\"name\":\"title\",\"value\":\"Start learning\"},{\"name\":\"link\",\"value\":\"/course/index.php\"},{\"name\":\"link_target\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"icon_position\",\"value\":\"last\"},{\"name\":\"button_style\",\"value\":\"primary\"},{\"name\":\"button_outline\",\"value\":0},{\"name\":\"button_size\",\"value\":\"\"}]}]"
+           }
+          ]
+         }
+        ],
+        "params": [
+         {
+          "name": "customclass",
+          "value": "tk-cta__box"
+         }
+        ]
+       }
+      ],
+      "params": [
+       {
+        "name": "title",
+        "value": ""
+       },
+       {
+        "name": "customclass",
+        "value": ""
+       },
+       {
+        "name": "element_tag",
+        "value": "div"
+       }
+      ]
+     }
+    ],
+    "params": [
+     {
+      "name": "title",
+      "value": "cta"
+     },
+     {
+      "name": "customid",
+      "value": "tk-cta"
      },
      {
       "name": "customclass",

@@ -35,6 +35,7 @@ class moon_element_tk_hero extends \local_moon\kit\widget {
      */
     protected function options(): array {
         return [
+            'tk_eyebrow' => self::text('fx_eyebrow'),
             'tk_title' => self::text('kit_title_lines'),
             'tk_highlight' => self::text('kit_highlight'),
             'tk_text' => self::text('kit_text', '', 'textarea'),

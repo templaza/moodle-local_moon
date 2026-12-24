@@ -29,7 +29,7 @@ namespace local_moon\local;
  */
 class theme_generator {
     /** @var string[] Colours of the skeleton that can be chosen. */
-    const COLOURS = ['brand' => '#2563eb', 'dark' => '#172554', 'soft' => '#eff6ff', 'accent' => '#fbbf24'];
+    const COLOURS = ['brand' => '#4a1bb8', 'dark' => '#1d0061', 'soft' => '#f8f6fb', 'accent' => '#c9b8ff'];
 
     /** @var string Theme name (frankenstyle without "theme_"). */
     protected $name;
@@ -177,7 +177,7 @@ class theme_generator {
     }
 
     /**
-     * Demo picture in the chosen colours. The pictures are plain shapes in the four colours of the skeleton; the pixels at
+     * Demo picture in the chosen colours. The pictures are drawn in the four colours of the skeleton; the pixels at
      * the edges of a shape are a mix of two of them.
      *
      * @param string $jpeg

@@ -19,6 +19,7 @@
 }}
 <div class="tk-hero">
     <div class="tk-hero__copy">
+        {{#eyebrow}}<p class="tk-eyebrow">{{eyebrow}}</p>{{/eyebrow}}
         <h1 class="tk-hero__title">{{#lines}}<span class="tk-hero__line">{{#parts}}{{#mark}}<span class="tk-mark">{{text}}</span>{{/mark}}{{^mark}}{{text}}{{/mark}}{{/parts}}</span> {{/lines}}</h1>
         {{#text}}<p class="tk-hero__text">{{text}}</p>{{/text}}
         {{#search}}

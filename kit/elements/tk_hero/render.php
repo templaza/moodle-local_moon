@@ -47,6 +47,7 @@ foreach (widgets::items($params, 'tk_faces') as $item) {
 $stars = min(5, max(0, (int) $params->get('tk_stars', 0)));
 $proof = widgets::text($params, 'tk_proof');
 echo $OUTPUT->render_from_template('local_moon/kit/hero', [
+    'eyebrow' => widgets::text($params, 'tk_eyebrow'),
     'lines' => widgets::title(widgets::text($params, 'tk_title'), widgets::text($params, 'tk_highlight')),
     'text' => widgets::text($params, 'tk_text'),
     'buttons' => $buttons, 'hasbuttons' => !empty($buttons),
