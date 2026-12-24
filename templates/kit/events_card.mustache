@@ -21,7 +21,7 @@
 
     Example context (json):
     {"id": 1, "url": "https://example.com/local/moon/event.php?id=1", "name": "Creative Teaching Seminar", "hasimage": false,
-        "location": "Main campus", "date": "25 February 2027", "datetime": "2027-02-25T09:00:00+07:00",
+        "location": "Main campus", "dateshort": "Thu, 25 February 2027, 09:00 - 11:00", "datetime": "2027-02-25T09:00:00+07:00",
         "seats": "We arrange 120 seats", "phone": "1-700-345-6789", "phonehref": "17003456789", "buttontext": "Read more", "buttonlabel": "Read more about Creative Teaching Seminar"}
 }}
 <article class="tk-event moon-event-card" aria-labelledby="moon-event-{{id}}-title">
@@ -29,7 +29,7 @@
     <a class="tk-event__image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{image}}" alt="" loading="lazy"></a>
     {{/hasimage}}
     <div class="tk-event__body">
-        <p class="tk-event__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><time datetime="{{datetime}}">{{date}}</time></p>
+        <p class="tk-event__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><time datetime="{{datetime}}">{{dateshort}}</time></p>
         <h3 class="tk-event__title" id="moon-event-{{id}}-title"><a href="{{url}}">{{name}}</a></h3>
         <ul class="tk-event__meta">
             {{#location}}<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{location}}</span></li>{{/location}}
