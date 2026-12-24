@@ -111,10 +111,10 @@ See every widget and its options in the [widget documentation](https://docs.moon
 
 ### From the Moodle admin screen
 
-1. Download `moon.zip` from the [latest Moon Framework release](https://github.com/templaza/moodle-local_moon/releases/latest).
+1. Download `local_moon-<version>.zip` from the [latest Moon Framework release](https://github.com/templaza/moodle-local_moon/releases/latest).
 2. Go to **Site administration › Plugins › Install plugins**, upload the zip and finish the upgrade.
    It installs as `local/moon`.
-3. Download `moon.zip` from the [latest Theme Moon release](https://github.com/templaza/moodle-theme_moon/releases/latest)
+3. Download the theme zip from the [latest Theme Moon release](https://github.com/templaza/moodle-theme_moon/releases/latest)
    and install it the same way. It installs as `theme/moon`.
 4. Go to **Site administration › Appearance › Themes** and select **Moon**.
 5. Purge all caches (**Site administration › Development › Purge caches**).
