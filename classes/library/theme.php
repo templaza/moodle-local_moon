@@ -80,7 +80,9 @@ class theme {
     }
     public function get_theme_configs() : array|null
     {
-        if ($this->config) return $this->config;
+        if ($this->config) {
+            return $this->config;
+        }
         $this->config = utilities::get_theme_configs($this->name);
         return $this->config;
     }

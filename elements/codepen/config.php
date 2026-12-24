@@ -107,7 +107,7 @@ class moon_element_codepen extends moon_element {
                 'gsap.Flip' => 'GSAP.Flip',
                 'gsap.ScrollTrigger' => 'GSAP.ScrollTrigger',
                 'uikit' => 'UI Kit',
-                'fancybox' => 'FancyBox',
+                'fancybox' => 'Lightbox',
                 'masonry' => 'Masonry',
                 'imagesloaded' => 'Images Loaded',
                 'lenis' => 'Lenis',

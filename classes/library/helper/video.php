@@ -59,7 +59,7 @@ class video
         if ($meta) {
             $content .= '<meta itemprop="thumbnailURL" content="https://i.ytimg.com/vi/' . $id . '/maxresdefault.jpg" /><meta itemprop="embedURL" content="https://youtube.googleapis.com/v/' . $id . '" />';
         }
-        $content = '<iframe width="560" height="315" src="https://www.youtube.com/embed/' . $id . '?rel=0&amp;showinfo=0" style="border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+        $content = '<iframe width="560" height="315" src="https://www.youtube.com/embed/' . $id . '?rel=0&amp;showinfo=0" class="border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         return $content;
     }
 
@@ -72,7 +72,7 @@ class video
         if ($autoplay) {
             $id .= '?autoplay=1&loop=1&muted=1&autopause=0';
         }
-        $content = '<iframe src="https://player.vimeo.com/video/' . $id . '" width="640" height="269" style="border:0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
+        $content = '<iframe src="https://player.vimeo.com/video/' . $id . '" width="640" height="269" class="border-0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>';
         return $content;
     }
 
@@ -93,7 +93,9 @@ class video
     {
         $thumbnail = '';
         $id = self::_id($type, $url);
-        if (empty($id)) return $thumbnail;
+        if (empty($id)) {
+            return $thumbnail;
+        }
 
         switch ($type) {
             case 'youtube':

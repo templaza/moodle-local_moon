@@ -6,7 +6,7 @@
 
 [![GitHub release](https://img.shields.io/github/release/templaza/moodle-local_moon.svg)](https://github.com/templaza/moodle-local_moon/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/templaza/moodle-local_moon/total.svg)](https://github.com/templaza/moodle-local_moon/releases)
-[![Moodle 4.3 – 5.x](https://img.shields.io/badge/Moodle-4.3%20%E2%80%93%205.x-f98012.svg)](https://moodle.org)
+[![Moodle 4.5 – 5.x](https://img.shields.io/badge/Moodle-4.5%20%E2%80%93%205.x-f98012.svg)](https://moodle.org)
 [![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4.svg)](https://www.php.net)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
@@ -89,7 +89,7 @@ Drop them into any layout. Each widget has its own design options and inherits y
 See every widget and its options in the [widget documentation](https://docs.moonframe.work/category/widgets).
 
 ### ⚡ Built for Moodle
-- Works on **Moodle 4.3 to 5.x**, including the new `public/` folder layout of Moodle 5.1 and later.
+- Works on **Moodle 4.5 to 5.x**, including the new `public/` folder layout of Moodle 5.1 and later.
 - Uses Moodle's own APIs: capabilities, caches, web services, the privacy API and the SCSS compiler.
 - Checked on every pull request with `moodle-plugin-ci` (coding style, PHPDoc, Mustache, Grunt) on
   PostgreSQL and MariaDB.
@@ -98,7 +98,7 @@ See every widget and its options in the [widget documentation](https://docs.moon
 
 | | |
 | --- | --- |
-| **Moodle** | 4.3 or later, 5.x |
+| **Moodle** | 4.5 or later, 5.x |
 | **PHP** | 8.1 or later, within the range your Moodle version supports (Moodle 5.x needs PHP 8.2+) |
 | **Database** | Any database your Moodle version supports (PostgreSQL, MariaDB, MySQL) |
 | **PHP settings** | `max_input_vars` of at least **5000** (the settings screen sends many fields at once), `memory_limit` 512M recommended |
@@ -215,7 +215,7 @@ Chrome 64+, Firefox 58+, Edge 14+ (Chromium), Safari 10+, plus current mobile br
 
 Moon Framework is made by [TemPlaza](https://www.templaza.com), the team behind
 [Astroid Framework](https://github.com/templaza/astroid-framework). It ships with Bootstrap, UIkit, Swiper,
-GSAP, Font Awesome, Fancybox, Monaco Editor, TinyMCE and Vue. See [`thirdpartylibs.xml`](thirdpartylibs.xml)
+GSAP, Font Awesome, Monaco Editor, TinyMCE and Vue. See [`thirdpartylibs.xml`](thirdpartylibs.xml)
 for versions and licences.
 
 ## License

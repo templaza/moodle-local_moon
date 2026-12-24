@@ -45,7 +45,9 @@ switch ($map_option) {
         break;
     case 'advanced':
         $map = $params->get('map', '');
-        if (!$map) return false;
+        if (!$map) {
+            return false;
+        }
         $map = explode(',', $map);
         $gmap_data->lat = trim($map[0]);
         $gmap_data->lng = trim($map[1]);

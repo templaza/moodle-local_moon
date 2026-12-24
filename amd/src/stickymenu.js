@@ -20,6 +20,8 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
  */
 define([], function() {
+    'use strict';
+
     /**
      * Sticky Menu function
      * @param {HTMLElement} el The element to get the offset top for

@@ -28,8 +28,8 @@ require_once($CFG->dirroot . '/course/lib.php');
 use local_moon\library\element\layout;
 use local_moon\library\framework;
 
-// Pages that need the whole window, such as the assignment grader: no header, banner or footer.
-if ($PAGE->pagelayout === 'embedded') {
+// Pages that need the whole window (the assignment grader) and pop-up windows: no header, banner or footer.
+if (in_array($PAGE->pagelayout, ['embedded', 'popup'], true)) {
     require(__DIR__ . '/embedded.php');
     return;
 }

@@ -36,7 +36,9 @@ $fontsize                   = $params->get('social_profiles_fontsize', '16px');
 $social_icon_color          = style::get_color($params->get('social_icon_color', ''));
 $social_icon_color_hover    = style::get_color($params->get('social_icon_color_hover', ''));
 
-if (!$enable_social_profiler) return false;
+if (!$enable_social_profiler) {
+    return false;
+}
 
 if (!empty($social_profiles)) {
     $social_profiles = json_decode($social_profiles);

@@ -43,13 +43,13 @@ $border_color           = style::get_color($params->get('border_color', ''));
 $template_context['has_video'] = !empty($url);
 $template_context['video_url'] = $url;
 $template_context['title'] = $title;
-$template_context['data_fancybox'] = 'moon-'.$this->id;
+$template_context['lightbox'] = 'moon-'.$this->id;
 // The lightbox is only needed with a video. Without a URL the play button is still shown (not a link), so
 // the layout reads as a video until one is added.
 if (!empty($url)) {
     $document = framework::get_document();
     $document->load_fancy_box();
-    $document->add_script_declaration("Fancybox.bind('[data-fancybox=\"moon-{$this->id}\"]');");
+    $document->add_script_declaration("MoonLightbox.bind('[data-moon-lightbox=\"moon-{$this->id}\"]');");
 }
 $style = $this->style;
 $style_dark = $this->style_dark;

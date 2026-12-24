@@ -22,6 +22,8 @@
  * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
  */
 define('local_moon/contact_form', ['core/ajax', 'core/str'], function(Ajax, Str) {
+    'use strict';
+
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     var PHONE = /^[0-9+().\-\s]{6,40}$/;
 

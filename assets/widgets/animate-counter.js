@@ -1,3 +1,5 @@
+'use strict';
+
 gsap.registerPlugin(ScrollTrigger);
 document.addEventListener('DOMContentLoaded', function () {
     gsap.utils.toArray('[data-as-animation-counter]').forEach(counter => {

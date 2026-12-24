@@ -5,6 +5,8 @@
  * @license https://www.gnu.org/licenses/gpl-2.0.html GNU/GPLv2 or Later
  */
 
+'use strict';
+
 (function () {
   const ImageMotion = function () {
     const lerp = (a, b, n) => (1 - n) * a + n * b;

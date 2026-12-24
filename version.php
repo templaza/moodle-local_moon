@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122301; // 2026-12-23: Moon Framework 2.0.1.
-$plugin->requires  = 2023100900;
-$plugin->release   = '2.0.1';
+$plugin->version   = 2026122400; // 2026-12-24: Moon Framework 2.0.2.
+$plugin->requires  = 2024100700;
+$plugin->release   = '2.0.2';
 $plugin->maturity  = MATURITY_STABLE;

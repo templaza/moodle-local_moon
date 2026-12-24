@@ -15,6 +15,8 @@
  */
 
 
+'use strict';
+
 (function(global){
   var module = global.noise = {};
 

@@ -1,0 +1,100 @@
+.moon-lightbox-open {
+    overflow: hidden;
+}
+.moon-lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 64px 24px 24px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+}
+.moon-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.moon-lightbox::backdrop {
+    background: rgba(12, 16, 20, .92);
+}
+.moon-lightbox__stage {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+}
+.moon-lightbox__stage img,
+.moon-lightbox__stage video {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+}
+.moon-lightbox__stage iframe {
+    width: min(100%, 1200px, calc((100vh - 120px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #000;
+}
+.moon-lightbox__caption {
+    margin: 0;
+    text-align: center;
+}
+.moon-lightbox__caption:empty {
+    display: none;
+}
+.moon-lightbox__button {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0 0 4px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+.moon-lightbox__button:hover {
+    background: rgba(255, 255, 255, .3);
+}
+.moon-lightbox__button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+.moon-lightbox__close {
+    inset-block-start: 8px;
+    inset-inline-end: 16px;
+}
+.moon-lightbox__previous,
+.moon-lightbox__next {
+    display: none;
+    top: calc(50% - 24px);
+}
+.moon-lightbox--group .moon-lightbox__previous,
+.moon-lightbox--group .moon-lightbox__next {
+    display: grid;
+}
+.moon-lightbox__previous {
+    inset-inline-start: 16px;
+}
+.moon-lightbox__next {
+    inset-inline-end: 16px;
+}
+[dir="rtl"] .moon-lightbox__previous,
+[dir="rtl"] .moon-lightbox__next {
+    transform: scaleX(-1);
+}

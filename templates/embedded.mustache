@@ -17,11 +17,12 @@
 {{!
     @template local_moon/embedded
 
-    Page without header and footer that uses the whole window (assignment grader, content in a frame).
+    Page without header and footer: assignment grader, content in a frame, pop-up windows.
 
     Context variables required for this template:
     * output - The core renderer for the page
     * document - Moon document, for the assets and the colour mode
+    * ispopup - true for a pop-up window, which needs space around the content
     * headercontent - context of core/activity_header
     * hasfakeblocks - true if there are fake blocks on this page
     * fakeblocks - HTML for the fake blocks
@@ -34,6 +35,7 @@
             "favicon": "favicon.ico",
             "main_content": "<h1>Headings make html validators happier</h1>"
         },
+        "ispopup": false,
         "hasfakeblocks": false,
         "fakeblocks": ""
     }
@@ -50,7 +52,7 @@
             {{{ fakeblocks }}}
         </div>
     {{/hasfakeblocks}}
-    <section class="embedded-main">
+    <section class="embedded-main{{#ispopup}} container-fluid py-4{{/ispopup}}">
         {{#headercontent}}
             {{> core/activity_header }}
         {{/headercontent}}

@@ -29,7 +29,6 @@ Use \core_external\util;
 class constants
 {
     public static $fontawesome_version = '7.3.1';
-    public static $fancybox_version = '6.0';
     public static $animatecss_version = '3.7.0';
     public static $lenis_version = '1.3.8';
     public static $forum_link = 'https://github.com/templaza/moon-framework/issues';

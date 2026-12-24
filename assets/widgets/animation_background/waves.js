@@ -5,6 +5,8 @@
  * @license Released under the MIT License
  */
 
+'use strict';
+
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

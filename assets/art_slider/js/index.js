@@ -4,6 +4,8 @@
  * @copyright Copyright (C) 2026 MoonFrame.work.
  * @license https://www.gnu.org/licenses/gpl-3.0.html GNU/GPLv3 or Later
  */
+'use strict';
+
 class ArtSlideshow {
     /**
      * Holds references to relevant DOM elements.

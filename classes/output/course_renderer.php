@@ -73,10 +73,8 @@ class course_renderer extends \core_course_renderer {
         if (!$count || strpos($content, 'class="numberofcourse"') !== false) {
             return $content;
         }
-        $badge = html_writer::span($count, 'moon-catcount', [
-            'title' => get_string('numberofcourses'),
-            'aria-label' => get_string('numberofcourses') . ': ' . $count,
-        ]);
+        $label = html_writer::span(get_string('numberofcourses') . ': ', 'visually-hidden');
+        $badge = html_writer::span($label . $count, 'moon-catcount', ['title' => get_string('numberofcourses')]);
         // Insert the badge at the end of the category name heading (the first h3/h4 of the block).
         return preg_replace('~(<h[34] class="categoryname[^"]*">.*?)(</h[34]>)~s', '$1' . $badge . '$2', $content, 1);
     }

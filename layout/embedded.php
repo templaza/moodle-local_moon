@@ -15,9 +15,10 @@
 // along with Moodle. If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Layout of pages that need the whole window: the assignment grader, content inside a frame, redirect messages.
+ * Layout of pages without the header, banner and footer of the theme: the assignment grader and content inside a frame,
+ * which use the whole window, and pop-up windows (help, a page or a link that opens in a pop-up).
  *
- * No header, banner or footer of the theme, like Boost's embedded layout. Included by layout/default.php.
+ * Like Boost's embedded and popup layouts. Included by layout/default.php.
  *
  * @package   local_moon
  * @author    Moon Framework Team https://moonframe.work
@@ -34,6 +35,7 @@ $document->get_scripts();
 echo $OUTPUT->render_from_template('local_moon/embedded', [
     'output' => $OUTPUT,
     'document' => $document,
+    'ispopup' => $PAGE->pagelayout === 'popup',
     'headercontent' => $PAGE->activityheader->export_for_template($PAGE->get_renderer('core')),
     'hasfakeblocks' => strpos($fakeblockshtml, 'data-block="_fake"') !== false,
     'fakeblocks' => $fakeblockshtml,

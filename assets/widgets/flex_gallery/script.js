@@ -412,6 +412,8 @@ const tz_flex_grid = {
     },
 
     getColumnWidth: function(columnWidthResponsive) {
-        return columnWidthResponsive[astroid.getDocumentDevice(astroid.deviceBreakpoint(true))];
+        const devices = {mobile: 576, landscape_mobile: 768, tablet: 992, desktop: 1200, large_desktop: 1400, larger_desktop: 1600};
+        const device = Object.keys(devices).find((name) => window.innerWidth < devices[name]) || "global";
+        return Number(columnWidthResponsive[device]);
     }
 };

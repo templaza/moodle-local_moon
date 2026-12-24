@@ -34,7 +34,9 @@ class header {
     }
     public function get_options(): array
     {
-        if (!method_exists($this, $this->mode)) return self::horizontal();
+        if (!method_exists($this, $this->mode)) {
+            return self::horizontal();
+        }
         return self::{$this->mode}();
     }
     public static function horizontal(): array

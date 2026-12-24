@@ -110,7 +110,7 @@ foreach ($galleries->get_data() as $key => $slide) {
     $output .= '</div>';
     $output .= '</div>';
     if($image_lightbox){
-        $output .= '<a class="uk-position-cover gallery-lightbox" data-fancybox="gallery-'.$this->id.'" href="'. $slide->params->get('image') .'"></a>';
+        $output .= '<a class="uk-position-cover gallery-lightbox" data-moon-lightbox="gallery-'.$this->id.'" href="'. $slide->params->get('image') .'"></a>';
     }
     $output .=  '</div>';//end gallery item
     $output .=  '</div>';
@@ -122,4 +122,4 @@ $output     .=  '</div>';
 
 echo $output;
 
-$document->add_script_declaration("Fancybox.bind('[data-fancybox=\"gallery-{$this->id}\"]');");
+$document->add_script_declaration("MoonLightbox.bind('[data-moon-lightbox=\"gallery-{$this->id}\"]');");

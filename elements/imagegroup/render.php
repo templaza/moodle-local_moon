@@ -199,7 +199,7 @@ foreach ($images->get_data() as $image) {
         if ($image->params->get('use_link')) {
             echo '<a href="'.s($image->params->get('link')).'" title="'.s($image->params->get('title')).'">';
         } elseif ($use_lightbox) {
-            echo '<a href="'. (s($image->params->get('image'))).'" data-fancybox="astroid-'.$element->id.'">';
+            echo '<a href="'. (s($image->params->get('image'))).'" data-moon-lightbox="astroid-'.$element->id.'">';
         }
         echo '<div class="as-image-group-item position-relative overflow-hidden' . ($enable_image_cover ? ' as-image-cover' : '') . $border_radius . $box_shadow . $hover_effect_cls . $transition . '">';
         echo '<img src="'. (s($image->params->get('image'))).'" alt="'.s($image->params->get('title')).'" class="d-inline-block'.($enable_image_cover ? ' object-fit-cover w-100 h-100' : '').'">';
@@ -226,7 +226,7 @@ $document = framework::get_document();
 
 if ($use_lightbox) {
     $document->load_fancy_box();
-    $document->add_script_declaration('Fancybox.bind(\'[data-fancybox="astroid-'.$element->id.'"]\');');
+    $document->add_script_declaration('MoonLightbox.bind(\'[data-moon-lightbox="astroid-'.$element->id.'"]\');');
 }
 if ($enable_slider) {
     // Swiper replaces Astroid's jQuery Slick carousel (Moodle has no global jQuery).
