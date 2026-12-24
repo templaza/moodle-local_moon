@@ -1,0 +1,419 @@
+{
+ "instructors": [
+  {
+   "key": "anna",
+   "username": "__theme___demo_anna",
+   "firstname": "Anna",
+   "lastname": "Reyes",
+   "email": "anna.demo@example.com",
+   "country": "US",
+   "description": "<p>Designer who has worked on apps for schools and hospitals.</p>",
+   "picture": "anna.jpg"
+  },
+  {
+   "key": "marco",
+   "username": "__theme___demo_marco",
+   "firstname": "Marco",
+   "lastname": "Silva",
+   "email": "marco.demo@example.com",
+   "country": "US",
+   "description": "<p>Web developer and patient explainer of strange browser behaviour.</p>",
+   "picture": "marco.jpg"
+  },
+  {
+   "key": "mia",
+   "username": "__theme___demo_mia",
+   "firstname": "Mia",
+   "lastname": "Torres",
+   "email": "mia.demo@example.com",
+   "country": "US",
+   "description": "<p>Marketing lead for small brands, and a teacher at heart.</p>",
+   "picture": "mia.jpg"
+  }
+ ],
+ "categories": [
+  {
+   "key": "design",
+   "layoutid": 1,
+   "name": "Design",
+   "description": "Courses about design, from first steps to finished projects."
+  },
+  {
+   "key": "development",
+   "layoutid": 2,
+   "name": "Coding",
+   "description": "Courses about coding, from first steps to finished projects."
+  },
+  {
+   "key": "business",
+   "layoutid": 3,
+   "name": "Business",
+   "description": "Courses about business, from first steps to finished projects."
+  },
+  {
+   "key": "marketing",
+   "layoutid": 4,
+   "name": "Marketing",
+   "description": "Courses about marketing, from first steps to finished projects."
+  }
+ ],
+ "courses": [
+  {
+   "key": "ui-design",
+   "category": "design",
+   "teacher": "anna",
+   "fullname": "UI design from first sketch to handoff",
+   "shortname": "UI101",
+   "summary": "<p>Go from a rough sketch to a finished screen.</p>",
+   "image": "ui-design.jpg",
+   "price": 49,
+   "duration": "18 hours",
+   "rating": "4.9",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "What makes a screen clear",
+       "text": "This lesson is about “What makes a screen clear”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Sketching ideas quickly",
+       "text": "“Sketching ideas quickly” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Grids, type and colour",
+       "text": "A short lesson on “Grids, type and colour”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "A small component set",
+       "text": "This lesson is about “A small component set”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Preparing the handoff",
+       "text": "“Preparing the handoff” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "web-dev",
+   "category": "development",
+   "teacher": "marco",
+   "fullname": "Front-end web development",
+   "shortname": "WEB101",
+   "summary": "<p>Write HTML, CSS and JavaScript by hand and publish a site.</p>",
+   "image": "web-dev.jpg",
+   "duration": "42 hours",
+   "rating": "4.8",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Your first page",
+       "text": "This lesson is about “Your first page”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Styling with CSS",
+       "text": "“Styling with CSS” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Layouts that adapt",
+       "text": "A short lesson on “Layouts that adapt”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "A little JavaScript",
+       "text": "This lesson is about “A little JavaScript”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Publishing your site",
+       "text": "“Publishing your site” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "business",
+   "category": "business",
+   "teacher": "mia",
+   "fullname": "Start your own business",
+   "shortname": "BUS101",
+   "summary": "<p>Test an idea with real customers and write a one-page plan.</p>",
+   "image": "business.jpg",
+   "price": 59,
+   "duration": "20 hours",
+   "rating": "4.8",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Is it a good idea?",
+       "text": "This lesson is about “Is it a good idea?”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Talking to customers",
+       "text": "“Talking to customers” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Setting a price",
+       "text": "A short lesson on “Setting a price”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "Money in, money out",
+       "text": "This lesson is about “Money in, money out”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "The one-page plan",
+       "text": "“The one-page plan” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "marketing",
+   "category": "marketing",
+   "teacher": "mia",
+   "fullname": "Digital marketing essentials",
+   "shortname": "MKT101",
+   "summary": "<p>Plan a small campaign and learn from the numbers.</p>",
+   "image": "marketing.jpg",
+   "duration": "15 hours",
+   "rating": "4.7",
+   "sections": [
+    {
+     "name": "Getting started",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Who are you talking to?",
+       "text": "This lesson is about “Who are you talking to?”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "page",
+       "name": "Writing for one reader",
+       "text": "“Writing for one reader” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "forum",
+       "name": "Say hello",
+       "text": "Tell the group who you are, and what you would like to be able to do at the end of this course."
+      }
+     ]
+    },
+    {
+     "name": "Practice",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Choosing your channels",
+       "text": "A short lesson on “Choosing your channels”. Keep your notes beside you: the task at the end of the course uses this idea again."
+      },
+      {
+       "type": "page",
+       "name": "Reading the numbers",
+       "text": "This lesson is about “Reading the numbers”. You will see one worked example from start to finish and try the same steps yourself."
+      },
+      {
+       "type": "assign",
+       "name": "First exercise",
+       "text": "Use what you have learned so far in one small piece of work and upload it. A rough version is fine."
+      }
+     ]
+    },
+    {
+     "name": "Bring it together",
+     "activities": [
+      {
+       "type": "page",
+       "name": "Your campaign plan",
+       "text": "“Your campaign plan” is easier than it sounds. We look at the most common mistake first, then at a simple way around it."
+      },
+      {
+       "type": "assign",
+       "name": "Final project",
+       "text": "Finish one complete project and hand it in. Add two sentences about the choice you found hardest."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "blog": [
+  {
+   "key": "short-lessons",
+   "subject": "Why our lessons are short",
+   "tags": [
+    "Learning"
+   ],
+   "image": "blog-3.jpg",
+   "summary": "<p>Attention is not a fixed number of minutes, but every lesson has a point after which nothing new goes in. Short lessons stop before that point.</p><p>A short lesson also fits into a day that is already full. It is easier to begin something when the end is in sight.</p><p>Between lessons your memory does its share of the work. Two short sessions on two days beat one long session on one.</p>"
+  },
+  {
+   "key": "notes",
+   "subject": "Take fewer notes and remember more",
+   "tags": [
+    "Study tips"
+   ],
+   "image": "blog-2.jpg",
+   "summary": "<p>Copying what a teacher says keeps your hands busy and your head idle. Good notes are short, in your own words, and written after the lesson.</p><p>Try one page per week: three ideas, one example, one question. Read the page again before the next week begins.</p><p>The question matters most. It gives you something to look for, and that makes the next lesson easier to follow.</p>"
+  },
+  {
+   "key": "week-two",
+   "subject": "How to keep going after week two of an online course",
+   "tags": [
+    "Study tips"
+   ],
+   "image": "blog-1.jpg",
+   "summary": "<p>The first week of a course is easy: everything is new. The second week is where most people stop, and rarely because the lessons got harder.</p><p>Make the next step small. Decide the evening before which lesson you will open, and keep it to one. Ten minutes that happen are worth more than two hours that do not.</p><p>Tell somebody what you are learning. A short message to a friend after each lesson keeps the course alive between sessions, and it shows you how much you already understand.</p>"
+  }
+ ],
+ "events": [
+  {
+   "key": "open-day",
+   "name": "Open day: meet our teachers",
+   "offsetdays": 3,
+   "days": 1,
+   "location": "__Theme__ Studio, 12 Example Street, Springfield",
+   "images": [
+    "event-1.jpg"
+   ],
+   "description": "<p><img src=\"@@PLUGINFILE@@/event-1.jpg\" alt=\"\" class=\"img-fluid\"></p><p>Look around, ask questions and take part in three short trial lessons.</p><h3>What to expect</h3><ul><li>A short introduction to the topic</li><li>Practice in small groups</li><li>Time for your questions</li></ul><h3>How to join</h3><p>The session is open to everybody. Doors open fifteen minutes before the start.</p><p>Seats: 60<br>Phone: +1 555 0100 200</p>"
+  },
+  {
+   "key": "show",
+   "name": "Show your work evening",
+   "offsetdays": 9,
+   "days": 1,
+   "location": "Online",
+   "images": [
+    "event-2.jpg"
+   ],
+   "description": "<p><img src=\"@@PLUGINFILE@@/event-2.jpg\" alt=\"\" class=\"img-fluid\"></p><p>Bring one finished piece and get friendly, practical feedback.</p><h3>What to expect</h3><ul><li>A short introduction to the topic</li><li>Practice in small groups</li><li>Time for your questions</li></ul><h3>How to join</h3><p>The session is open to everybody. Doors open fifteen minutes before the start.</p><p>Seats: 60<br>Phone: +1 555 0100 200</p>"
+  },
+  {
+   "key": "founders",
+   "name": "Breakfast for new founders",
+   "offsetdays": 16,
+   "days": 1,
+   "location": "__Theme__ Studio, 12 Example Street, Springfield",
+   "images": [
+    "event-3.jpg"
+   ],
+   "description": "<p><img src=\"@@PLUGINFILE@@/event-3.jpg\" alt=\"\" class=\"img-fluid\"></p><p>Coffee, short stories from people who started a business, and time to talk.</p><h3>What to expect</h3><ul><li>A short introduction to the topic</li><li>Practice in small groups</li><li>Time for your questions</li></ul><h3>How to join</h3><p>The session is open to everybody. Doors open fifteen minutes before the start.</p><p>Seats: 60<br>Phone: +1 555 0100 200</p>"
+  }
+ ],
+ "settings": {
+  "core": {
+   "frontpage": "",
+   "frontpageloggedin": "",
+   "custommenuitems": "Courses\n-All courses|/course/index.php\n-Course search|/course/search.php\n-Pricing|/local/moon/page.php?id=pricing\nPages\n-About us|/local/moon/page.php?id=about\n-Instructors|/local/moon/page.php?id=instructors\n-Questions|/local/moon/page.php?id=faq\nEvents|/local/moon/page.php?id=events\nBlog|/blog/index.php\nContact|/local/moon/page.php?id=contact",
+   "customusermenuitems": "mycourses,core|/my/courses.php\nprofile,moodle|/user/profile.php\ngrades,grades|/grade/report/mygrades.php\nprivatefiles,moodle|/user/files.php\nreports,core_reportbuilder|/reportbuilder/index.php",
+   "enablemycourses": "1",
+   "enableblogs": "1",
+   "bloglevel": "5",
+   "autologinguests": 1,
+   "allowguestmymoodle": 0
+  },
+  "tool_dataprivacy": {
+   "showdataretentionsummary": "0"
+  },
+  "theme___theme__": {
+   "demolearners": "1"
+  }
+ }
+}

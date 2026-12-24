@@ -1,0 +1,30 @@
+// Styles of __Theme__ alone: hero, home page sections, page banner and footer.
+// Colours, shapes and fonts are in _brand.scss; everything else comes from local/moon/scss/theme-kit.
+// $tk-fills: home sections with their own background; $tk-bare: sections that set their own distances.
+$tk-fills: "#tk-about";
+$tk-bare: "#tk-hero";
+
+// Hero.
+#tk-hero, body.pagelayout-frontpage .moon-header-section { background: $tk-soft; }
+#tk-hero .tk-hero { padding: 56px 0 80px; }
+.tk-hero__title { font-size: clamp(40px, 5vw, 68px); }
+.tk-mark { color: $tk-brand-text; }
+.tk-hero__media { height: auto; min-height: 0; }
+.tk-hero__image { width: 100%; height: auto; aspect-ratio: 1; border-radius: $tk-panel-radius; object-fit: cover; }
+html[data-bs-theme="dark"] { #tk-hero, body.pagelayout-frontpage .moon-header-section { background: $tk-dm-banner; } .tk-mark { color: $tk-dm-accent; } }
+
+// About.
+#tk-about { background: $tk-soft; }
+html[data-bs-theme="dark"] #tk-about { background: $tk-dm-alt; }
+
+// Footer.
+#tk-footer { padding: 0 0 30px; @include tk-bleed($tk-dark); color: mix($tk-dark, #fff, 25%);
+    p, a { color: mix($tk-dark, #fff, 25%); }
+    a:hover { color: #fff; }
+    :is(h2, h3) { color: #fff; font-size: 18px; }
+    .tk-footer__logo { margin-bottom: 18px; img { width: 170px; } }
+    .tk-social { margin-top: 20px; a { border-radius: $tk-field-radius; background: rgba(255, 255, 255, .12); color: #fff; &:hover { background: $tk-brand; } } }
+    .tk-copyright { margin-top: 56px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .16); }
+}
+html[data-bs-theme="dark"] #tk-footer { @include tk-bleed($tk-dm-footer); }
+@media (max-width: 767.98px) { #tk-hero .tk-hero { padding: 32px 0 60px; } }

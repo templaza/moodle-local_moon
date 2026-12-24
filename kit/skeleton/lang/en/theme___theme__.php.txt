@@ -1,0 +1,32 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Strings of theme___theme__. A string of local_moon with the same name is replaced on the pages of this theme.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['choosereadme'] = '__Theme__ is an education theme for Moodle, built on Boost and the Moon Framework.';
+$string['contact_address'] = '12 Example Street, Springfield';
+$string['contact_desc'] = 'Our dedicated customer support team is just a message or call away.';
+$string['contact_email'] = 'hello@example.com';
+$string['contact_map_location'] = 'Springfield, Illinois, United States';
+$string['contact_phone'] = '+1 555 0100 200';
+$string['pluginname'] = '__Theme__';
+$string['privacy:metadata'] = 'The __Theme__ Theme only displays existing Moodle data.';
+$string['region-bottom-1'] = 'Bottom 1';
+$string['region-bottom-2'] = 'Bottom 2';
+$string['region-bottom-3'] = 'Bottom 3';
+$string['region-bottom-4'] = 'Bottom 4';
+$string['region-footer'] = 'Footer';
+$string['region-left-sidebar'] = 'Left sidebar';
+$string['region-main-bottom'] = 'Below the content';
+$string['region-main-top'] = 'Above the content';
+$string['region-right-sidebar'] = 'Right sidebar';
+$string['region-side-post'] = 'Left';
+$string['region-side-pre'] = 'Right';
+$string['region-topbar-left'] = 'Top bar, left';
+$string['region-topbar-right'] = 'Top bar, right';

@@ -17,23 +17,30 @@
 namespace local_moon\local;
 
 /**
- * Creates the skeleton of a new Moon Kit based theme (used by cli/create_theme.php).
+ * Creates a new theme from the theme kit skeleton (local/moon/kit/skeleton); used by cli/create_theme.php.
  *
- * The new theme is thin: design tokens, a brand stylesheet, and one-line stubs that use the Moon Kit
- * course renderer, user menu template and page features. It is a child theme of Boost and needs local_moon
- * only. The Moon layouts and presets of an installed theme can be copied into it.
+ * The new theme holds what is its own: brand values, header, footer and home page styles, Moon layouts (with a sample home
+ * page), pictures, demo content and a packing script. The code, the shared elements, templates and styles stay in
+ * local_moon (config.json: "kit": "theme").
  *
  * @package   local_moon
  * @copyright 2026 TemPlaza
- * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
+ * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class theme_generator {
+    /** @var string[] Colours of the skeleton that can be chosen. */
+    const COLOURS = ['brand' => '#2563eb', 'dark' => '#172554', 'soft' => '#eff6ff', 'accent' => '#fbbf24'];
+
     /** @var string Theme name (frankenstyle without "theme_"). */
     protected $name;
     /** @var string Human readable theme name. */
     protected $fullname;
     /** @var int local_moon version the theme requires. */
     protected $moonversion;
+    /** @var string local_moon release the theme requires. */
+    protected $moonrelease;
+    /** @var string[] Chosen colours, by the keys of COLOURS. */
+    protected $colours;
 
     /**
      * Constructor.
@@ -41,41 +48,58 @@ class theme_generator {
      * @param string $name Theme name, lowercase letters, digits and underscores, starting with a letter.
      * @param string $fullname Human readable name.
      * @param int $moonversion local_moon version to require.
+     * @param string $moonrelease local_moon release, for the comments and the README.
+     * @param string[] $colours Colours (#rrggbb) by name: brand, dark, soft, accent. The others are mixed from them.
      */
-    public function __construct(string $name, string $fullname, int $moonversion) {
+    public function __construct(string $name, string $fullname, int $moonversion, string $moonrelease = '', array $colours = []) {
         if (!preg_match('/^[a-z][a-z0-9_]*$/', $name)) {
             throw new \coding_exception('Invalid theme name: ' . $name);
         }
+        foreach ($colours as $key => $colour) {
+            if (!isset(self::COLOURS[$key]) || !preg_match('/^#[0-9a-f]{6}$/i', $colour)) {
+                throw new \coding_exception('Invalid colour: ' . $key . ' ' . $colour);
+            }
+        }
         $this->name = $name;
-        $this->fullname = $fullname !== '' ? $fullname : ucfirst($name);
+        $this->fullname = trim($fullname) !== '' ? trim($fullname) : ucfirst($name);
+        // The name is written into PHP, JSON, SVG, SCSS and Mustache files.
+        if (preg_match('/["\'\\\\<>&{}$\x00-\x1f]/', $this->fullname)) {
+            throw new \coding_exception('Quotes, brackets, &, $ and \\ are not allowed in the name: ' . $this->fullname);
+        }
         $this->moonversion = $moonversion;
+        $this->moonrelease = $moonrelease;
+        $this->colours = $colours;
     }
 
     /**
      * Write the theme into $target (must not exist yet).
      *
      * @param string $target Folder of the new theme, e.g. $CFG->dirroot . '/theme/xyz'.
-     * @param string|null $moonsource Folder whose "moon" sub-folder (layouts, presets) is copied, or null.
+     * @param string|null $moonsource Theme folder whose Moon layouts and presets replace the sample ones, or null.
      * @return string[] Files written, relative to $target.
      */
     public function generate(string $target, ?string $moonsource = null): array {
         if (file_exists($target)) {
             throw new \moodle_exception('generalexceptionmessage', 'error', '', 'Folder already exists: ' . $target);
         }
-        $written = [];
-        foreach ($this->files() as $path => $content) {
-            $file = $target . '/' . $path;
-            if (!is_dir(dirname($file))) {
-                mkdir(dirname($file), 0777, true);
-            }
-            file_put_contents($file, $content);
-            $written[] = $path;
-        }
+        $files = $this->files();
         if ($moonsource !== null && is_dir($moonsource . '/moon')) {
-            foreach ($this->copy_tree($moonsource . '/moon', $target . '/moon') as $path) {
-                $written[] = 'moon/' . $path;
+            $files = array_filter($files, fn($path) => strpos($path, 'moon/') !== 0, ARRAY_FILTER_USE_KEY);
+            foreach ($this->read_tree($moonsource . '/moon') as $path => $content) {
+                $files['moon/' . $path] = $content;
             }
         }
+        foreach ($files as $path => $content) {
+            $file = $target . '/' . $path;
+            if (!is_dir(dirname($file)) && !mkdir(dirname($file), 0777, true)) {
+                throw new \moodle_exception('cannotcreatedir', 'error', '', dirname($file));
+            }
+            if (file_put_contents($file, $content) === false) {
+                throw new \moodle_exception('cannotwritefile', 'error', '', $file);
+            }
+        }
+        $written = array_keys($files);
+        sort($written);
         return $written;
     }
 
@@ -85,235 +109,99 @@ class theme_generator {
      * @return string[]
      */
     public function files(): array {
-        $n = $this->name;
-        $component = 'theme_' . $n;
-        $files = [
-            'version.php' => $this->php_header("Version information for {$component}.") . <<<PHP
-defined('MOODLE_INTERNAL') || die();
-
-\$plugin->component = '{$component}';
-\$plugin->version   = {$this->today()}00;
-\$plugin->requires  = 2022041900;
-\$plugin->maturity  = MATURITY_ALPHA;
-\$plugin->release   = '0.1.0';
-\$plugin->dependencies = [
-    'local_moon' => {$this->moonversion},
-];
-
-PHP,
-            'config.php' => $this->php_header("Theme config for {$component}.") . <<<PHP
-defined('MOODLE_INTERNAL') || die();
-
-use local_moon\library\helper\utilities;
-
-\$THEME->name = '{$n}';
-\$THEME->sheets = [];
-\$THEME->editor_sheets = [];
-\$THEME->parents = ['boost'];
-\$THEME->enable_dock = false;
-\$THEME->yuicssmodules = [];
-\$THEME->requiredblocks = '';
-\$THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
-\$THEME->rendererfactory = 'theme_overridden_renderer_factory';
-\$THEME->scss = function (\$theme) {
-    return {$component}_get_main_scss_content(\$theme);
-};
-\$THEME->layouts = utilities::get_layouts(\$THEME->name);
-
-PHP,
-            'lib.php' => $this->php_header("Library functions for {$component}.") . <<<PHP
-// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalNotNeeded
-defined('MOODLE_INTERNAL') || die();
-
-/**
- * Page initialisation: Moon Kit page features (admin layout for management pages, Edit mode switch in
- * the header, user menu email, primary menu fixes, "Sign in" label, light/dark switch in the mobile menu).
- *
- * @param moodle_page \$page
- */
-function {$component}_page_init(moodle_page \$page) {
-    \\local_moon\\library\\features::page_init(\$page, \\local_moon\\library\\features::ALL);
-}
-
-/**
- * Main SCSS: Moon variables, the theme's design tokens, Moon styles, the Moon Kit, then the theme's styles.
- *
- * @param theme_config \$theme
- * @return string
- */
-function {$component}_get_main_scss_content(\$theme) {
-    global \$CFG;
-
-    \$tokens = file_get_contents(\$CFG->dirroot . '/theme/{$n}/scss/_tokens.scss');
-    \$scss = \\local_moon\\library\\helper\\scss::get_main_scss(\$theme, \$tokens);
-    \$scss .= file_get_contents(\$CFG->dirroot . '/theme/{$n}/scss/style.scss');
-    return \$scss;
-}
-
-/**
- * Serve the files of the theme file areas (Moon layouts, generated CSS...).
- *
- * @param stdClass \$course
- * @param stdClass \$cm
- * @param context \$context
- * @param string \$filearea
- * @param array \$args
- * @param bool \$forcedownload
- * @param array \$options
- * @return bool
- */
-function {$component}_pluginfile(\$course, \$cm, \$context, \$filearea, \$args, \$forcedownload, array \$options = []) {
-    \\local_moon\\library\\helper\\media::plugin_file('{$component}', \$context, \$filearea, \$args, \$forcedownload, \$options);
-    return true;
-}
-
-PHP,
-            "lang/en/{$component}.php" => $this->php_header("Language strings for {$component}.") . <<<PHP
-defined('MOODLE_INTERNAL') || die();
-
-\$string['choosereadme'] = '{$this->escape($this->fullname)} – a Moon Kit theme.';
-\$string['pluginname'] = '{$this->escape($this->fullname)}';
-\$string['privacy:metadata'] = 'The {$this->escape($this->fullname)} theme only displays existing Moodle data.';
-
-PHP,
-            'classes/privacy/provider.php' => $this->php_header("Privacy provider for {$component}.") . <<<PHP
-namespace {$component}\\privacy;
-
-/**
- * Declares that this theme stores no personal data.
- *
- * @package   {$component}
- * @copyright {$this->year()}
- * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-class provider implements \\core_privacy\\local\\metadata\\null_provider {
-    /**
-     * Language string identifier explaining why no data is stored.
-     *
-     * @return string
-     */
-    public static function get_reason(): string {
-        return 'privacy:metadata';
-    }
-}
-
-PHP,
-            'classes/output/core/course_renderer.php' => $this->php_header("Course renderer of {$component}.") . <<<PHP
-namespace {$component}\\output\\core;
-
-/**
- * Course renderer: the Moon Kit course list (course cards, category bars, flat list for a chosen category).
- *
- * @package   {$component}
- * @copyright {$this->year()}
- * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-class course_renderer extends \\local_moon\\output\\course_renderer {
-}
-
-PHP,
-            'layout/default.php' => $this->php_header("Default layout proxy for {$component}.") . <<<PHP
-defined('MOODLE_INTERNAL') || die();
-
-require_once(\$CFG->dirroot . '/local/moon/layout/default.php');
-
-PHP,
-            'templates/core/user_action_menu_items.mustache' => <<<MUSTACHE
-{{!
-    This file is part of Moodle - http://moodle.org/
-
-    Moodle is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    Moodle is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
-}}
-{{!
-    @template {$component}/core/user_action_menu_items
-
-    User menu items with the Moon Kit identity card (see local_moon/usermenu_items).
-}}
-{{> local_moon/usermenu_items }}
-
-MUSTACHE,
-            'scss/_tokens.scss' => <<<SCSS
-// {$this->fullname} design tokens for the Moon Kit (see local/moon/scss/kit/_tokens.scss for the full list
-// and https://docs.moonframe.work/moon-kit/design-tokens). Plain values only: Bootstrap variables are not defined yet here.
-// Every token is optional; unset tokens use the kit defaults derived from \$moon-brand.
-
-\$moon-brand: #4f46e5;
-\$moon-brand-strong: #1e1b4b;
-\$moon-accent: #c7d2fe;
-\$moon-ink: #374151;
-\$moon-muted: #6b7280;
-\$moon-surface-alt: #f8fafc;
-\$moon-border: #e5e7eb;
-
-// Dark mode.
-\$moon-dark-bg: #111827;
-\$moon-dark-alt: #1f2937;
-\$moon-dark-card: #273244;
-\$moon-dark-footer: #0b1120;
-
-SCSS,
-            'scss/style.scss' => <<<SCSS
-// {$this->fullname} – brand styles on top of the Moon Kit.
-// Generic Moodle page styles, the course card, the user menu and the header helpers come from
-// local/moon/scss/kit; add here only what is specific to this theme.
-
-SCSS,
-        ];
+        $moon = dirname(__DIR__, 2);
+        $files = [];
+        foreach ($this->read_tree($moon . '/kit/skeleton') as $path => $content) {
+            // The PHP, SCSS and Mustache files of the skeleton end in ".txt", so that no tool takes them for code of local_moon.
+            $path = preg_replace('/\.txt$/', '', $path);
+            if (!preg_match('/\.(jpe?g|png|ico|webp)$/i', $path)) {
+                $content = $this->fill($content);
+            }
+            $files[$this->fill($path)] = $content;
+        }
+        if (is_readable($moon . '/LICENSE')) {
+            $files['LICENSE'] = file_get_contents($moon . '/LICENSE');
+        }
         return $files;
     }
 
     /**
-     * Copy a folder recursively.
+     * Put the name, the versions and the colours of the new theme in a text of the skeleton.
      *
-     * @param string $from
-     * @param string $to
-     * @return string[] Copied files, relative to $to.
+     * @param string $text
+     * @return string
      */
-    protected function copy_tree(string $from, string $to): array {
-        $copied = [];
-        $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($from, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::SELF_FIRST
-        );
-        foreach ($iterator as $item) {
-            $relative = substr($item->getPathname(), strlen($from) + 1);
-            $dest = $to . '/' . $relative;
-            if ($item->isDir()) {
-                if (!is_dir($dest)) {
-                    mkdir($dest, 0777, true);
-                }
-            } else {
-                if (!is_dir(dirname($dest))) {
-                    mkdir(dirname($dest), 0777, true);
-                }
-                copy($item->getPathname(), $dest);
-                $copied[] = str_replace('\\', '/', $relative);
-            }
+    protected function fill(string $text): string {
+        $licence = trim($this->licence());
+        $year = date('Y');
+        $map = [
+            '//__LICENSE__//' => $licence,
+            '__MUSTACHELICENSE__' => preg_replace(['~^// ?~m', '~^(?=.)~m'], ['', '    '], $licence),
+            '__DOC__' => " * @package   theme_{$this->name}\n * @copyright {$year} {$this->fullname}\n"
+                . ' * @license   https://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later',
+            '__VERSION__' => date('Ymd') . '00',
+            '__RELEASE__' => '0.1.0',
+            '__MOONVERSION__' => (string) $this->moonversion,
+            '__MOONRELEASE__' => $this->moonrelease,
+            '__theme__' => $this->name,
+            '__Theme__' => $this->fullname,
+        ];
+        foreach ($this->colours as $key => $colour) {
+            $map[self::COLOURS[$key]] = strtolower($colour);
+            // The presets of Moon write colours as rgba(r, g, b, a).
+            $map['rgba(' . implode(', ', self::rgb(self::COLOURS[$key])) . ','] = 'rgba(' . implode(', ', self::rgb($colour)) . ',';
         }
-        sort($copied);
-        return $copied;
+        return strtr($text, $map);
     }
 
     /**
-     * GPL header and file docblock of a generated PHP file.
+     * Red, green and blue of a colour.
      *
-     * @param string $summary One-line description.
+     * @param string $colour Colour as #rrggbb.
+     * @return int[]
+     */
+    protected static function rgb(string $colour): array {
+        return array_map('hexdec', str_split(substr($colour, 1), 2));
+    }
+
+    /**
+     * Contrast of a colour with white (WCAG 2); text and buttons need 4.5 or more.
+     *
+     * @param string $colour Colour as #rrggbb.
+     * @return float
+     */
+    public static function contrast_with_white(string $colour): float {
+        [$r, $g, $b] = array_map(function (int $value): float {
+            $value /= 255;
+            return $value <= 0.04045 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
+        }, self::rgb($colour));
+        return 1.05 / (0.2126 * $r + 0.7152 * $g + 0.0722 * $b + 0.05);
+    }
+
+    /**
+     * Files of a folder with their content, by path.
+     *
+     * @param string $folder
+     * @return string[]
+     */
+    protected function read_tree(string $folder): array {
+        $files = [];
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($folder, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $item) {
+            $path = str_replace('\\', '/', substr($item->getPathname(), strlen($folder) + 1));
+            $files[$path] = file_get_contents($item->getPathname());
+        }
+        ksort($files);
+        return $files;
+    }
+
+    /**
+     * Licence note at the top of the generated files.
+     *
      * @return string
      */
-    protected function php_header(string $summary): string {
-        return <<<PHP
-<?php
+    protected function licence(): string {
+        return <<<TEXT
 // This file is part of Moodle - http://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
@@ -328,44 +216,6 @@ SCSS,
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
-
-/**
- * {$summary}
- *
- * @package   theme_{$this->name}
- * @copyright {$this->year()}
- * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
- */
-
-
-PHP;
-    }
-
-    /**
-     * Escape a value for a single-quoted PHP string.
-     *
-     * @param string $value
-     * @return string
-     */
-    protected function escape(string $value): string {
-        return str_replace(['\\', "'"], ['\\\\', "\\'"], $value);
-    }
-
-    /**
-     * Today as YYYYMMDD.
-     *
-     * @return string
-     */
-    protected function today(): string {
-        return date('Ymd');
-    }
-
-    /**
-     * Current year.
-     *
-     * @return string
-     */
-    protected function year(): string {
-        return date('Y');
+TEXT;
     }
 }

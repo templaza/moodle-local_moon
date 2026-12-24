@@ -1,0 +1,14 @@
+<?php
+//__LICENSE__//
+
+/**
+ * CLI: replace the old site address after moving a site (--help lists the options).
+ *
+__DOC__
+ */
+
+define('CLI_SCRIPT', true);
+
+require(__DIR__ . '/../../../config.php');
+
+\local_moon\kit\demo\cli::replace_urls('__theme__');

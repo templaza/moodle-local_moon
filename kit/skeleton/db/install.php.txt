@@ -1,0 +1,19 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Installation of theme___theme__.
+ *
+__DOC__
+ */
+
+/**
+ * On a new site (no courses, no site events) __Theme__ becomes the site theme and its demo content is imported on the
+ * first page; other sites only get the main menu, if they had none. See {@see \local_moon\kit\demo\setup}.
+ *
+ * @return bool
+ */
+function xmldb_theme___theme___install() {
+    \local_moon\kit\demo\setup::start('__theme__');
+    return true;
+}

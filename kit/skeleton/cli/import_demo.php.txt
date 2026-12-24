@@ -1,0 +1,14 @@
+<?php
+//__LICENSE__//
+
+/**
+ * CLI: import or remove the __Theme__ demo content (--help lists the options).
+ *
+__DOC__
+ */
+
+define('CLI_SCRIPT', true);
+
+require(__DIR__ . '/../../../config.php');
+
+\local_moon\kit\demo\cli::import('__theme__');

@@ -1,0 +1,23 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Old style renderers of theme___theme__.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+// Not there while the files of a newer version wait for the upgrade.
+if (!class_exists(\local_moon\kit\blog_renderer::class)) {
+    return;
+}
+
+/**
+ * Blog renderer: the list and the entry page of the Moon Kit.
+ *
+__DOC__
+ */
+class theme___theme___core_blog_renderer extends \local_moon\kit\blog_renderer {
+}

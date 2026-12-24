@@ -1,0 +1,24 @@
+<?php
+//__LICENSE__//
+
+namespace theme___theme__\local;
+
+/**
+ * Hook callbacks of theme___theme__ (db/hooks.php).
+ *
+__DOC__
+ */
+class hook_callbacks {
+    /**
+     * Finish the setup of a new site on the first request after the installation.
+     *
+     * @param \core\hook\after_config $hook
+     * @return void
+     */
+    public static function after_config(\core\hook\after_config $hook): void {
+        // Not there while the files of a newer version wait for the upgrade: the upgrade page must still open.
+        if (class_exists(\local_moon\kit\page::class)) {
+            \local_moon\kit\page::after_config('__theme__');
+        }
+    }
+}

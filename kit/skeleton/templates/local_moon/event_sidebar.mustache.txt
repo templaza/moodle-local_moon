@@ -1,0 +1,9 @@
+{{!
+__MUSTACHELICENSE__
+}}
+{{!
+    @template theme___theme__/local_moon/event_sidebar
+
+    The version of the theme kit (local/moon/templates/kit). Copy it here to change it for this theme only.
+}}
+{{> local_moon/kit/event_sidebar }}

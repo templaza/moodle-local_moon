@@ -1,0 +1,12 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Layout of every page: the Moon layout.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->dirroot . '/local/moon/layout/default.php');

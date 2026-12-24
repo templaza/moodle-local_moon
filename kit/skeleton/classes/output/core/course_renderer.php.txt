@@ -1,0 +1,12 @@
+<?php
+//__LICENSE__//
+
+namespace theme___theme__\output\core;
+
+/**
+ * Course renderer of __Theme__: the course list of the Moon Kit.
+ *
+__DOC__
+ */
+class course_renderer extends \local_moon\output\course_renderer {
+}

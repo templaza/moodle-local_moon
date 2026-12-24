@@ -1,0 +1,23 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Settings of theme___theme__: they are in the Moon manager; the demo content has its own page.
+ *
+__DOC__
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+if (optional_param('section', '', PARAM_ALPHANUMEXT) === 'themesetting__theme__') {
+    redirect(new moodle_url('/local/moon/index.php', ['theme' => '__theme__']));
+}
+
+if ($hassiteconfig) {
+    $ADMIN->add('themes', new admin_externalpage(
+        'theme___theme___demo',
+        get_string('kit_demo_import', 'local_moon', get_string('pluginname', 'theme___theme__')),
+        new moodle_url('/theme/__theme__/demo.php'),
+        'moodle/site:config'
+    ));
+}

@@ -1,0 +1,14 @@
+<?php
+//__LICENSE__//
+
+/**
+ * Admin page: import the __Theme__ demo content in one step, or remove it.
+ *
+__DOC__
+ */
+
+require_once(__DIR__ . '/../../config.php');
+require_once($CFG->libdir . '/adminlib.php');
+
+admin_externalpage_setup('theme___theme___demo');
+\local_moon\kit\demo\admin_page::output('__theme__');
