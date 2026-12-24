@@ -556,6 +556,12 @@ html[data-bs-theme="dark"] .drawer-primary {
     }
 }
 
+// A wide logo gets smaller instead of pushing the buttons out of the window.
+@media (max-width: 399.98px) {
+    .moon-header .header-wrap:has(#usernavigation .popover-region) > .header-left-section { min-width: 0; a { min-width: 0; } img { max-width: 100%; object-fit: contain; } }
+    .moon-header .header-wrap > .header-right-section { flex-shrink: 0; }
+}
+
 // The smallest phones: menu button, logo, notifications, messages and avatar on one line.
 @media (max-width: 359.98px) {
     .moon-header .header-wrap:has(#usernavigation .popover-region) {

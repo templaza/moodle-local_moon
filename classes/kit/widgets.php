@@ -72,7 +72,14 @@ class widgets {
         if ($url[0] === '/' && strpos($url, '//') !== 0) {
             return $CFG->wwwroot . clean_param($url, PARAM_LOCALURL);
         }
-        return preg_match('~^(https?://|mailto:|tel:)~i', $url) ? clean_param($url, PARAM_URL) : '';
+        // PARAM_URL knows no phone numbers and drops them.
+        if (preg_match('~^tel:\+?[\d\s().-]+$~i', $url)) {
+            return 'tel:' . preg_replace('/[^\d+]/', '', $url);
+        }
+        if (preg_match('~^mailto:([^?\s]+)$~i', $url, $match)) {
+            return validate_email($match[1]) ? 'mailto:' . $match[1] : '';
+        }
+        return preg_match('~^https?://~i', $url) ? clean_param($url, PARAM_URL) : '';
     }
 
     /**
@@ -275,7 +282,10 @@ class widgets {
      */
     public static function course(\core_course_list_element $course): array {
         $card = course_card::export($course);
-        $summary = trim(html_to_text((string) $course->summary, 0, false));
+        // The filters choose the language of the visitor.
+        $context = \context_course::instance($course->id);
+        $summary = format_text((string) $course->summary, $course->summaryformat, ['context' => $context]);
+        $summary = trim(html_to_text($summary, 0, false));
         $card['summary'] = $summary === '' ? '' : shorten_text($summary, 110);
         $fields = self::course_fields((int) $course->id);
         $card['duration'] = $fields['duration'] ?? '';

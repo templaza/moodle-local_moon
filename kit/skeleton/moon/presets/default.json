@@ -722,7 +722,7 @@
   "social_profiles_style": "1",
   "social_icon_color": "{\"light\":\"rgba(119, 119, 119, 1)\",\"dark\":\"rgba(214, 214, 214, 1)\"}",
   "social_icon_color_hover": "{\"light\":\"rgba(0, 0, 0, 1)\",\"dark\":\"rgba(255, 255, 255, 1)\"}",
-  "social_profiles": "[{\"title\":\"Facebook\",\"link\":\"https://www.facebook.com/groups/1089655087064354\",\"icons\":[\"fab fa-facebook-f\",\"fab fa-facebook\",\"fab fa-facebook-square\"],\"color\":\"#469180\",\"enabled\":false,\"icon\":\"fab fa-facebook\",\"id\":\"64429f99584e384099434\"},{\"title\":\"GitHub\",\"link\":\"https://github.com/templaza/moon-framework\",\"icons\":[\"fab fa-github\",\"fab fa-github-square\",\"fab fa-github-alt\"],\"color\":\"#171515\",\"enabled\":false,\"icon\":\"fab fa-github\",\"id\":\"64429fa2e0231c69661733\"}]",
+  "social_profiles": "[{\"title\":\"Facebook\",\"link\":\"https://www.facebook.com/\",\"icons\":[\"fab fa-facebook-f\",\"fab fa-facebook\",\"fab fa-facebook-square\"],\"color\":\"#469180\",\"enabled\":false,\"icon\":\"fab fa-facebook\",\"id\":\"64429f99584e384099434\"},{\"title\":\"GitHub\",\"link\":\"https://github.com/\",\"icons\":[\"fab fa-github\",\"fab fa-github-square\",\"fab fa-github-alt\"],\"color\":\"#171515\",\"enabled\":false,\"icon\":\"fab fa-github\",\"id\":\"64429fa2e0231c69661733\"}]",
   "theme_colors_heading": "",
   "theme_blue": "{\"light\":\"rgba(74, 27, 184, 1)\",\"dark\":\"rgba(74, 27, 184, 1)\"}",
   "theme_indigo": "#6610f2",

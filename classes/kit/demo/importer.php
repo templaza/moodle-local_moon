@@ -58,6 +58,9 @@ class importer {
     /** @var stdClass[] Demo instructors by key. */
     protected $instructors = [];
 
+    /** @var int|null End of an import without stored states, read before the first course is deleted. */
+    protected $finished = null;
+
     /** @var stdClass|null First demo instructor, the author of the blog entries. */
     protected $instructor = null;
 
@@ -199,6 +202,10 @@ class importer {
             }
         }
         $courses = $DB->get_records_select('course', $DB->sql_like('idnumber', ':prefix'), $prefix);
+        $this->courses_finished();
+        // Compared with each other and with the demo courses, so the events are checked before anything is deleted.
+        $events = $DB->get_records_select('event', $DB->sql_like('uuid', ':prefix'), $prefix);
+        $changed = array_filter($events, fn($record) => $this->event_changed($record));
         $kept = 0;
         foreach ($courses as $course) {
             if ($this->course_in_use($course, array_column($instructors, 'id'))) {
@@ -227,9 +234,8 @@ class importer {
             }
         }
 
-        $events = $DB->get_records_select('event', $DB->sql_like('uuid', ':prefix'), $prefix);
         foreach ($events as $record) {
-            if ($this->event_changed($record)) {
+            if (isset($changed[$record->id])) {
                 $this->log(get_string('kit_demo_log_kept', 'local_moon', $this->plain($record->name)));
                 continue;
             }
@@ -267,9 +273,7 @@ class importer {
         }
 
         $this->remove_custom_fields();
-        foreach (['course', 'event', 'category', 'user'] as $type) {
-            unset_config('demo_state_' . $type, $this->component);
-        }
+        $this->forget_removed();
         // The pages keep their links to the demo categories while some of those are still in use.
         if (!$DB->record_exists_select('course_categories', $DB->sql_like('idnumber', ':prefix'), $prefix)) {
             $this->restore_layouts();
@@ -327,9 +331,10 @@ class importer {
      *
      * @param stdClass $course
      * @param int[] $instructorids Ids of the demo instructors.
+     * @param bool $finished False for a course that the import could not finish: it has fewer activities.
      * @return bool
      */
-    protected function course_in_use(stdClass $course, array $instructorids): bool {
+    protected function course_in_use(stdClass $course, array $instructorids, bool $finished = true): bool {
         global $DB;
         [$notin, $others] = $DB->get_in_or_equal($instructorids ?: [0], SQL_PARAMS_NAMED, 'teacher', false);
         $params = ['courseid' => $course->id] + $others;
@@ -363,9 +368,22 @@ class importer {
             || $DB->record_exists_select('course_modules', 'course = :course AND added > :imported', $params)
             || $DB->record_exists_select(
                 'block_instances',
-                'parentcontextid = :context AND timecreated > :imported',
-                ['context' => context_course::instance($course->id)->id, 'imported' => $imported]
+                'parentcontextid = :context AND (timecreated > :imported OR timemodified > :importedtoo)',
+                [
+                    'context' => context_course::instance($course->id)->id,
+                    'imported' => $imported,
+                    'importedtoo' => $imported,
+                ]
             )
+            // Prices, keys and methods of the enrolment. The guest access comes after the last course.
+            || $DB->record_exists_select(
+                'enrol',
+                'courseid = :course AND timemodified > :finished',
+                ['course' => $course->id, 'finished' => $this->courses_finished()]
+            )
+            // Hiding or deleting an activity leaves no time.
+            || $DB->record_exists('course_modules', ['course' => $course->id, 'visible' => 0])
+            || ($finished && $this->activities_missing($course))
         ) {
             return true;
         }
@@ -375,6 +393,75 @@ class importer {
             }
         }
         return false;
+    }
+
+    /**
+     * When an import without stored states was over at the latest: two minutes after the last demo course.
+     *
+     * @return int
+     */
+    protected function courses_finished(): int {
+        global $DB;
+        if ($this->finished === null) {
+            $like = $DB->sql_like('idnumber', ':prefix');
+            $last = (int) $DB->get_field_select('course', 'MAX(timecreated)', $like, ['prefix' => $this->prefix . '%']);
+            $this->finished = $last + 2 * MINSECS;
+        }
+        return $this->finished;
+    }
+
+    /**
+     * Whether a demo course has fewer activities than the import gives it.
+     *
+     * @param stdClass $course
+     * @return bool
+     */
+    protected function activities_missing(stdClass $course): bool {
+        global $DB;
+        foreach ($this->content['courses'] as $data) {
+            if ($course->idnumber === $this->prefix . $data['key']) {
+                $wanted = array_sum(array_map(fn($section) => count($section['activities']), $data['sections']));
+                // Moodle adds the forum for announcements by itself.
+                $there = $DB->count_records('course_modules', ['course' => $course->id, 'deletioninprogress' => 0])
+                    - $DB->count_records('forum', ['course' => $course->id, 'type' => 'news']);
+                return $there < $wanted;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Forget the states of the items that are gone. The state of a kept item stays, so that removing the demo a second
+     * time still knows that it was changed; an item of an older version gets a state that never matches.
+     *
+     * @return void
+     */
+    protected function forget_removed(): void {
+        global $DB;
+        $like = ['prefix' => $this->prefix . '%'];
+        $left = [
+            'course' => $DB->get_fieldset_select('course', 'id', $DB->sql_like('idnumber', ':prefix'), $like),
+            'category' => $DB->get_fieldset_select('course_categories', 'id', $DB->sql_like('idnumber', ':prefix'), $like),
+            'event' => $DB->get_fieldset_select('event', 'id', $DB->sql_like('uuid', ':prefix'), $like),
+            'user' => [],
+        ];
+        foreach ($this->content['instructors'] as $data) {
+            if ($user = $this->find_instructor($data)) {
+                $left['user'][] = $user->id;
+            }
+        }
+        foreach ($left as $type => $ids) {
+            $states = json_decode((string) get_config($this->component, 'demo_state_' . $type), true) ?: [];
+            $states = array_intersect_key($states, array_flip($ids));
+            if (in_array($type, ['course', 'event'])) {
+                $states += array_fill_keys($ids, 'kept');
+            }
+            if ($states) {
+                set_config('demo_state_' . $type, json_encode($states), $this->component);
+            } else {
+                unset_config('demo_state_' . $type, $this->component);
+            }
+        }
     }
 
     /**
@@ -477,10 +564,12 @@ class importer {
         if ($state !== null) {
             return $state !== $this->event_state((int) $event->id);
         }
-        // Imported before the theme kit. The import made all events in one go.
-        $like = $DB->sql_like('uuid', ':prefix');
-        $first = (int) $DB->get_field_select('event', 'MIN(timemodified)', $like, ['prefix' => $this->prefix . '%']);
-        if ($event->timemodified > $first + MINSECS) {
+        // Imported before the theme kit. The import made the events right after the last course; without the courses
+        // nobody can tell when that was, and the event is kept.
+        if ($event->timemodified > $this->courses_finished()) {
+            return true;
+        }
+        if ($this->event_moved($event)) {
             return true;
         }
         // Heading of the demo events before 1.3.9 and their phone number before 1.4.6.
@@ -496,6 +585,62 @@ class importer {
             }
         }
         return false;
+    }
+
+    /**
+     * Seconds between the first day of the demo events and the start of one of them.
+     *
+     * @param array $data One of the events of demo/content.json.
+     * @return int
+     */
+    protected function event_offset(array $data): int {
+        // "start": minutes after midnight; otherwise from 9 am, the hour of the first day.
+        return $data['offsetdays'] * DAYSECS + (isset($data['start']) ? $data['start'] * MINSECS - 9 * HOURSECS : 0);
+    }
+
+    /**
+     * Length of a demo event in seconds.
+     *
+     * @param array $data One of the events of demo/content.json.
+     * @return int
+     */
+    protected function event_length(array $data): int {
+        // "minutes": length of a short lesson; otherwise whole days from 9 am.
+        return isset($data['minutes']) ? $data['minutes'] * MINSECS : max(0, $data['days'] * DAYSECS - 15 * HOURSECS);
+    }
+
+    /**
+     * Whether a demo event without a stored state has another date or length than the import gave it.
+     *
+     * The first day depends on the day of the import, but the distance between the events does not. An event that
+     * does not fit to the others was moved; when no two events fit together, none of them counts as unchanged.
+     *
+     * @param stdClass $event
+     * @return bool
+     */
+    protected function event_moved(stdClass $event): bool {
+        global $DB;
+        $starts = [];
+        $own = null;
+        foreach ($this->content['events'] as $data) {
+            $record = $DB->get_record('event', ['uuid' => $this->prefix . $data['key']], 'id, timestart, timeduration');
+            if (!$record) {
+                continue;
+            }
+            $start = $record->timestart - $this->event_offset($data);
+            if ($record->id == $event->id) {
+                if ($record->timeduration != $this->event_length($data)) {
+                    return true;
+                }
+                $own = $start;
+            }
+            $starts[] = $start;
+        }
+        if ($own === null || count($this->content['events']) < 2) {
+            return false;
+        }
+        $votes = array_count_values($starts);
+        return $votes[$own] < 2 || $votes[$own] < max($votes);
     }
 
     /**
@@ -614,7 +759,9 @@ class importer {
      * @return void
      */
     protected function restore_settings(): void {
+        global $DB;
         $restored = false;
+        $live = $DB->record_exists_select('course', 'id <> :siteid', ['siteid' => SITEID]);
         $settings = $this->content['settings'];
         // Set on a new site by setup::open_site_home().
         $settings['core'] += ['frontpage' => 'none', 'frontpageloggedin' => 'none', 'forcelogin' => '0', 'enablemyhome' => '1'];
@@ -625,6 +772,11 @@ class importer {
                 unset_config('demo_previous_' . $name, $this->component);
                 unset_config('demo_applied_' . $name, $this->component);
                 if ($previous === false) {
+                    continue;
+                }
+                // The setup of a new site opened it to visitors. Once it has courses of its own, it stays open.
+                if (in_array($name, ['forcelogin', 'enablemyhome']) && $live) {
+                    $this->log(get_string('kit_demo_log_settings_open', 'local_moon', $name));
                     continue;
                 }
                 // Imports before 1.4.0 did not keep the demo value: compare with the one of this package.
@@ -816,7 +968,13 @@ class importer {
         // A course that an earlier import could not finish is made again.
         $unfinished = $DB->get_record('course', ['id' => (int) get_config($this->component, 'demo_unfinished')]);
         if ($unfinished && $unfinished->id != SITEID && strpos((string) $unfinished->idnumber, $this->prefix) === 0) {
-            delete_course($unfinished, false, false);
+            if ($this->course_in_use($unfinished, array_column($this->instructors, 'id'), false)) {
+                // Somebody works with it already.
+                $this->log(get_string('kit_demo_log_kept', 'local_moon', $this->plain($unfinished->fullname)));
+                unset_config('demo_unfinished', $this->component);
+            } else {
+                delete_course($unfinished, false, false);
+            }
         }
         foreach ($this->content['courses'] as $data) {
             $idnumber = $this->prefix . $data['key'];
@@ -1064,12 +1222,8 @@ class importer {
                 'instance' => 0,
                 'uuid' => $uuid,
                 'location' => $data['location'],
-                // Field "start": minutes after midnight, "minutes": length of a short lesson; otherwise whole days from 9 am.
-                'timestart' => $first + $data['offsetdays'] * DAYSECS
-                    + (isset($data['start']) ? $data['start'] * MINSECS - 9 * HOURSECS : 0),
-                'timeduration' => isset($data['minutes'])
-                    ? $data['minutes'] * MINSECS
-                    : max(0, $data['days'] * DAYSECS - 15 * HOURSECS),
+                'timestart' => $first + $this->event_offset($data),
+                'timeduration' => $this->event_length($data),
                 'visible' => 1,
             ], false);
             foreach (array_unique($data['images']) as $name) {
@@ -1256,15 +1410,17 @@ class importer {
 
     /**
      * Replace the ids in the category choices of the course lists: a value (the id) followed by a text (the name).
+     * Only the choices with the name of a demo category: the others were made on this site.
      *
      * @param string $json
      * @param array $map New id by old id.
      * @return string
      */
     protected function swap_choices(string $json, array $map): string {
+        $names = array_column($this->content['categories'], 'name');
         return preg_replace_callback(
-            '~(\\\\*"value\\\\*":)(\d+)(,\\\\*"text\\\\*":)~',
-            fn(array $m): string => $m[1] . ($map[(int) $m[2]] ?? $m[2]) . $m[3],
+            '~(\\\\*"value\\\\*":)(\d+)(,\\\\*"text\\\\*":\\\\*")([^"\\\\]*)~',
+            fn(array $m): string => $m[1] . (in_array(trim($m[4]), $names) ? ($map[(int) $m[2]] ?? $m[2]) : $m[2]) . $m[3] . $m[4],
             $json
         );
     }
