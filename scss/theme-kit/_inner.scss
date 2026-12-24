@@ -616,6 +616,9 @@ html[data-bs-theme="dark"] body.path-mod-assign {
     :is(.btn, .tk-btn, .moon-fx-btn, .tk-go, .moon-event-others) .fa-arrow-right,
     .tk-go.fa-arrow-right { scale: -1 1; }
     a[href^="tel:"] { /*rtl:ignore*/ direction: ltr; unicode-bidi: isolate; }
+    // Arrow of a course category: its borders are mirrored, so it turns the other way. Open: down, closed: in the direction of reading.
+    .course_category_tree .category.with_children > .info > .categoryname::before { transform: translateY(calc(-50% - 3px)) rotate(-45deg); }
+    .course_category_tree .category.with_children.collapsed > .info > .categoryname::before { transform: translateY(-50%) rotate(45deg); }
 }
 
 // Settings of the Moon Framework: colours and corners of the theme. The manager takes its colours from the --as-* variables.
