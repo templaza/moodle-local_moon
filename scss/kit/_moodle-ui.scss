@@ -721,6 +721,8 @@ header{
 // the start of the content; the course index button goes to the bottom LEFT (see section 12, C9).
 .editmode-switch-form.moon-in-header {
     position: static !important;
+    // A flex item keeps its z-index without a position.
+    z-index: auto !important;
     inset: auto !important;
     transform: none !important;
     margin: 0 4px 0 0 !important;

@@ -29,6 +29,8 @@ if (file_exists($autoload)) {
     require_once($autoload);
 }
 function local_moon_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    global $CFG;
+
     if ($context->contextlevel != CONTEXT_SYSTEM) {
         return false;
     }
@@ -37,6 +39,19 @@ function local_moon_pluginfile($course, $cm, $context, $filearea, $args, $forced
     $itemid = array_shift($args);
     $filename = array_pop($args);
     $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
+
+    if ($filearea === 'event_description') {
+        // Pictures of public site events, with the same access as in the calendar.
+        if (!empty($CFG->forcelogin)) {
+            require_login();
+        }
+        $file = \local_moon\output\events::category_file((int) $itemid, $filepath, $filename);
+        if (!$file) {
+            return false;
+        }
+        \core\session\manager::write_close();
+        send_stored_file($file, HOURSECS, 0, $forcedownload, $options);
+    }
 
     $file = $fs->get_file($context->id, 'local_moon', $filearea, $itemid, $filepath, $filename);
 

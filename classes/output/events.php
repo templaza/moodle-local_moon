@@ -17,6 +17,7 @@
 namespace local_moon\output;
 
 use context_course;
+use context_coursecat;
 use context_system;
 use moodle_url;
 
@@ -83,7 +84,7 @@ class events {
         $total = $DB->count_records_select('event', $where, $params);
         $order = $show === 'all' ? 'timestart DESC, id DESC' : 'timestart ASC, id ASC';
         $records = $DB->get_records_select('event', $where, $params, $order,
-            'id, name, description, format, timestart, timeduration, location', $page * $limit, $limit);
+            'id, name, description, format, timestart, timeduration, location, categoryid', $page * $limit, $limit);
 
         $buttontext = trim((string) ($options['buttontext'] ?? '')) ?: kit_strings::get('events_readmore');
         $items = [];
@@ -109,24 +110,62 @@ class events {
      * Description of a site event with working addresses of its files.
      *
      * The calendar keeps these files in the context of the front page course. Files that an import put in the system
-     * context, which Moodle serves as well, are found too.
+     * context, which Moodle serves as well, are found too. When the event form also sent a category, the files are in
+     * the context of that category. Moodle does not serve those for a site event, so Moon does.
      *
      * @param \stdClass $event
      * @return string
      */
     protected static function description(\stdClass $event): string {
+        $description = (string) $event->description;
         $context = context_course::instance(SITEID);
-        $system = context_system::instance();
-        $fs = get_file_storage();
-        if (
-            strpos((string) $event->description, '@@PLUGINFILE@@') !== false
-            && $fs->is_area_empty($context->id, 'calendar', 'event_description', $event->id)
-            && !$fs->is_area_empty($system->id, 'calendar', 'event_description', $event->id)
-        ) {
-            $context = $system;
+        $component = 'calendar';
+        if (strpos($description, '@@PLUGINFILE@@') !== false) {
+            $system = context_system::instance();
+            $fs = get_file_storage();
+            if ($fs->is_area_empty($context->id, 'calendar', 'event_description', $event->id)) {
+                if (!$fs->is_area_empty($system->id, 'calendar', 'event_description', $event->id)) {
+                    $context = $system;
+                } else if (self::category_context($event)) {
+                    $context = $system;
+                    $component = 'local_moon';
+                }
+            }
         }
-        return file_rewrite_pluginfile_urls((string) $event->description, 'pluginfile.php', $context->id, 'calendar',
+        return file_rewrite_pluginfile_urls($description, 'pluginfile.php', $context->id, $component,
             'event_description', $event->id);
+    }
+
+    /**
+     * Context of the category that a site event was saved with.
+     *
+     * @param \stdClass $event
+     * @return context_coursecat|null
+     */
+    protected static function category_context(\stdClass $event): ?context_coursecat {
+        if (empty($event->categoryid)) {
+            return null;
+        }
+        return context_coursecat::instance($event->categoryid, IGNORE_MISSING) ?: null;
+    }
+
+    /**
+     * File of a public site event that the calendar keeps in the context of a category.
+     *
+     * @param int $eventid
+     * @param string $filepath
+     * @param string $filename
+     * @return \stored_file|null
+     */
+    public static function category_file(int $eventid, string $filepath, string $filename): ?\stored_file {
+        global $DB;
+        $event = $DB->get_record('event', ['id' => $eventid, 'eventtype' => 'site', 'visible' => 1], 'id, categoryid');
+        $context = $event ? self::category_context($event) : null;
+        if (!$context) {
+            return null;
+        }
+        $file = get_file_storage()->get_file($context->id, 'calendar', 'event_description', $eventid, $filepath, $filename);
+        return $file && !$file->is_directory() ? $file : null;
     }
 
     /**
@@ -182,7 +221,7 @@ class events {
     public static function get_event(int $id): ?\stdClass {
         global $DB;
         $event = $DB->get_record('event', ['id' => $id, 'eventtype' => 'site', 'visible' => 1],
-            'id, name, description, format, timestart, timeduration, location, userid, timemodified');
+            'id, name, description, format, timestart, timeduration, location, categoryid, userid, timemodified');
         return $event ?: null;
     }
 
@@ -236,7 +275,7 @@ class events {
             [$where, $params] = self::where('upcoming');
             $params['id'] = $event->id;
             $records = $DB->get_records_select('event', $where . ' AND id <> :id', $params, 'timestart ASC, id ASC',
-                'id, name, description, format, timestart, timeduration, location', 0, $limit);
+                'id, name, description, format, timestart, timeduration, location, categoryid', 0, $limit);
             foreach ($records as $record) {
                 $related[] = self::item($record, $buttontext, $defaultimage);
             }
