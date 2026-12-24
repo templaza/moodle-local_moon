@@ -155,7 +155,7 @@ Create a new theme in one command:
 php local/moon/cli/create_theme.php --name=acme --fullname="Acme Academy"
 ```
 
-This writes `theme/acme` with brand values, a sample home page and inner pages, neutral pictures, demo content and
+This writes `theme/acme` with brand values, a sample home page and inner pages in the design of UniLearn, neutral pictures, demo content and
 `cli/pack.php`, which makes the installation zip. It needs no other theme. Set the colours with `--brand`, `--dark`,
 `--soft` and `--accent`, or copy the layouts of an installed theme with `--from=THEME`. Visit
 **Site administration › Notifications** to install it; a new site gets the demo content by itself.

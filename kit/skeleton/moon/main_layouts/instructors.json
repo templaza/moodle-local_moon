@@ -1548,18 +1548,18 @@
     ]
    },
    {
-    "id": "418319326724701611483",
+    "id": "999668321617146577384",
     "type": "section",
     "state": 1,
     "rows": [
      {
-      "id": "599875040692739211385",
+      "id": "027646584706243906950",
       "type": "row",
       "state": 1,
       "fill": true,
       "cols": [
        {
-        "id": "033125774878014081491",
+        "id": "004874335887197785375",
         "type": "column",
         "state": 1,
         "size": {
@@ -1572,7 +1572,7 @@
         },
         "elements": [
          {
-          "id": "118178256107515841019",
+          "id": "639309220470296796138",
           "type": "section_heading",
           "state": 1,
           "params": [
@@ -1590,7 +1590,7 @@
            },
            {
             "name": "fx_eyebrow",
-            "value": ""
+            "value": "Get started"
            },
            {
             "name": "fx_title",
@@ -1598,7 +1598,7 @@
            },
            {
             "name": "fx_highlight",
-            "value": ""
+            "value": "first lesson"
            },
            {
             "name": "fx_text",
@@ -1619,7 +1619,7 @@
           ]
          },
          {
-          "id": "922174819871211511998",
+          "id": "838004673786821790672",
           "type": "button",
           "state": 1,
           "params": [
@@ -1637,19 +1637,7 @@
            },
            {
             "name": "buttons",
-            "value": "[{\"id\":\"107182118928020079680\",\"params\":[{\"name\":\"title\",\"value\":\"Explore courses\"},{\"name\":\"link\",\"value\":\"/course/index.php\"},{\"name\":\"link_target\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"icon_position\",\"value\":\"last\"},{\"name\":\"button_style\",\"value\":\"primary\"},{\"name\":\"button_outline\",\"value\":0},{\"name\":\"button_size\",\"value\":\"\"}]}]"
-           },
-           {
-            "name": "button_group",
-            "value": 0
-           },
-           {
-            "name": "button_size",
-            "value": ""
-           },
-           {
-            "name": "btn_border_radius",
-            "value": ""
+            "value": "[{\"id\":\"117790896070489693975\",\"params\":[{\"name\":\"title\",\"value\":\"Explore courses\"},{\"name\":\"link\",\"value\":\"/course/index.php\"},{\"name\":\"link_target\",\"value\":\"\"},{\"name\":\"icon\",\"value\":\"\"},{\"name\":\"icon_position\",\"value\":\"last\"},{\"name\":\"button_style\",\"value\":\"primary\"},{\"name\":\"button_outline\",\"value\":0},{\"name\":\"button_size\",\"value\":\"\"}]}]"
            }
           ]
          }

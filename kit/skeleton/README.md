@@ -32,5 +32,6 @@ The newsletter form sends the address to the site support contact; nothing is st
 ## Notes for the demo site
 * Course prices use Moodle's "Enrolment on payment". To sell courses, enable that enrolment method and add a payment account.
 * "Rating" and "Duration" on the course cards are course custom fields you fill in yourself; Moodle has no course rating of its own.
-* The theme holds no photos: `pix/home` and `demo/images` are plain shapes drawn for it. Choose your own pictures in the layout builder.
+* The theme holds no photos: `pix/home` and `demo/images` are simple drawings in its colours. Choose your own pictures in the layout builder.
+* The wide picture below the hero links to the About page. To show a film there, use the Moon element "Video Button".
 * The theme uses the font of the visitor's system. Set another one in `scss/_brand.scss` (`$tk-display`, `$tk-body`).

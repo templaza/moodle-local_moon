@@ -1,26 +1,31 @@
 // Brand values of __Theme__: colours, shapes, distances and fonts used by every style of the theme.
 // The other colours, also those of the dark mode, are mixed from these. To set one yourself, copy its line from
 // local/moon/scss/theme-kit/_brand.scss to this file and change it.
-$tk-brand: #2563eb;
-$tk-dark: #172554;
-$tk-soft: #eff6ff;
-$tk-accent: #fbbf24;
-$tk-muted: #596073;
-$tk-page: #f8fafc;
-$tk-border: #e2e8f0;
+$tk-brand: #4a1bb8;
+$tk-dark: #1d0061;
+$tk-soft: #f8f6fb;
+$tk-accent: #c9b8ff;
+$tk-pop: #f59e0b;
+$tk-heading: mix($tk-dark, #4b4a47, 35%);
+$tk-muted: #575b65;
+$tk-page: $tk-soft;
+$tk-border: mix($tk-dark, #fff, 8%);
+$tk-border-strong: mix($tk-dark, #fff, 17%);
 $tk-on-brand: #ffffff;
+$tk-banner-bg: $tk-dark;
+$tk-on-banner: #ffffff;
 
-$tk-btn-radius: 12px;
-$tk-card-radius: 20px;
-$tk-panel-radius: 24px;
-$tk-panel-shape: 24px;
-$tk-field-radius: 12px;
-$tk-icon-radius: 16px;
-$tk-photo-card: 18px;
-$tk-photo-large: 24px;
-$tk-photo-large-phone: 18px;
-$tk-photo-ratio: 16 / 10;
-$tk-container: 1240px;
+$tk-btn-radius: 999px;
+$tk-card-radius: 10px;
+$tk-panel-radius: 20px;
+$tk-panel-shape: 20px;
+$tk-field-radius: 8px;
+$tk-icon-radius: 10px;
+$tk-photo-card: 10px;
+$tk-photo-large: 10px;
+$tk-photo-large-phone: 10px;
+$tk-photo-ratio: 20 / 13;
+$tk-container: 1320px;
 
 // Distances: between two blocks, heading to content, content to its button, inside the page banner.
 $tk-section: 100px;
@@ -42,15 +47,15 @@ $tk-display-weight: 700;
 $tk-display-spacing: -.02em;
 
 // Tiles and categories: background and text.
-$tk-tone-1: #dbeafe;
-$tk-tone-1-ink: #1e40af;
+$tk-tone-1: #ede9fe;
+$tk-tone-1-ink: #5b21b6;
 $tk-tone-2: #fef3c7;
 $tk-tone-2-ink: #854d0e;
 $tk-tone-3: #dcfce7;
 $tk-tone-3-ink: #166534;
 $tk-tone-4: #ffe4e6;
 $tk-tone-4-ink: #9f1239;
-$tk-tone-5: #ede9fe;
-$tk-tone-5-ink: #5b21b6;
+$tk-tone-5: #e4ddf3;
+$tk-tone-5-ink: #4c1d95;
 $tk-tone-6: #e0f2fe;
 $tk-tone-6-ink: #075985;

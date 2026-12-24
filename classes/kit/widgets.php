@@ -447,7 +447,8 @@ class widgets {
                 'lines' => $lines, 'haslines' => !empty($lines),
                 'hasprogress' => $progress !== '',
                 'progress' => max(0, min(100, (int) $progress)),
-                'hastext' => (string) $item->get('title', '') . $item->get('text', '') . $item->get('value', '') !== '',
+                'hastext' => $lines || $bars || (string) $item->get('title', '') . $item->get('text', '') . $item->get('value', '')
+                    . $item->get('link', '') . $progress !== '',
             ];
         }
         return ['tiles' => $tiles, 'hastiles' => !empty($tiles)];
