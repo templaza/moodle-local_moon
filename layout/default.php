@@ -34,6 +34,12 @@ if (in_array($PAGE->pagelayout, ['embedded', 'popup'], true)) {
     return;
 }
 
+// Upgrade, installation and maintenance pages: no menus, blocks or layout, which take too much memory without caches.
+if ($PAGE->pagelayout === 'maintenance') {
+    require(__DIR__ . '/maintenance.php');
+    return;
+}
+
 // Moon Asset Manager.
 $document = framework::get_document();
 $params = framework::get_theme()->get_params();
