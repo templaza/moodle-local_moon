@@ -561,6 +561,7 @@ body.pagelayout-login .loginform .h2 { color: var(--moon-heading); }
     &:empty { display: none; }
 }
 .tk-activity-top__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.tk-activity-top .activity-dates { padding-top: 0; } // The space above comes from the page.
 
 // Edit mode: the empty block areas of the header do not show "Add a block" between the logo and the menu.
 .moon-header .header-block-item:not(:has(.block-region > .block)) { display: none !important; }
@@ -738,6 +739,8 @@ html[data-bs-theme="dark"] {
 
 // Upgrade and maintenance pages: one background from top to bottom.
 html:not([data-bs-theme="dark"]) body.pagelayout-maintenance:not(.pagelayout-login) #page-content { background: none; }
+// Boost paints the title and the content of these pages and of a quiz in a secure window white, also in dark mode.
+html[data-bs-theme="dark"] body:is(.pagelayout-maintenance, .pagelayout-secure) :is(#region-main, .page-header-headings) { background: none; }
 
 // Secondary buttons (Blocks editing on, Repaginate, Save…) in the dark green of the primary buttons.
 // ":where()" keeps them as weak as the Bootstrap rule, so buttons drawn as outlines (Cancel, Download) stay outlines.
