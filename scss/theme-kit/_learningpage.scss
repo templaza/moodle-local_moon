@@ -279,6 +279,7 @@ body.tk-lessonspage.editing .course-content {
         hr { border-color: var(--tk-cp-rule) !important; }
         .divider-content.divider-content { background: none; }
     }
+    .editavailability.editavailability { border-color: var(--tk-cp-rule) !important; }
     .activity:first-child .divider:not(:hover, :focus-within) hr { visibility: hidden; }
     .activity.activity.activity { border-top: 0; }
     .add-content.add-content { min-height: 36px; padding: 4px 18px; border-radius: $tk-btn-radius; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink); font-size: 15px; font-weight: 700; &:hover { background: $tk-brand; color: $tk-on-brand; } }

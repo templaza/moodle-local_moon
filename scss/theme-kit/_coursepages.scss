@@ -24,6 +24,7 @@ html[data-bs-theme="dark"] {
     --tk-cp-line: #{mix($tk-dm-bg, #fff, 48%)};
     --tk-cp-field: #{$tk-dm-alt};
     --tk-cp-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+    --tk-cp-rule: color-mix(in srgb, #fff 18%, var(--moon-surface)); // The border colour is too close to the card.
 }
 @media (max-width: 1199.98px) { :root { --tk-cp-card: 340px; --tk-cp-space: 36px; } }
 @media (max-width: 991.98px) { :root { --tk-cp-header: 96px; } }
@@ -306,3 +307,4 @@ body.tk-coursepage [data-bs-target="#moon-offcanvas-courseindex"] { display: non
 // Moodle's text above the list, for example the description of a category.
 #region-main [role="main"] .generalbox.info:has(+ .tk-catalogue) { margin-bottom: 20px; padding: 0 !important; }
 html[data-bs-theme="dark"] #region-main .tk-teach a:not(:hover) { text-decoration: underline !important; }
+html[data-bs-theme="dark"] .tk-course--full .tk-course__foot { border-color: var(--tk-cp-rule); }
