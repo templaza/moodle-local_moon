@@ -154,7 +154,12 @@ div:has(> .mobilelink) {
     a { font-weight: 700; }
     &::before { left: 6px !important; }
 }
-.moon-catcount { min-width: 32px; height: 32px; margin-left: 6px; border-radius: 16px; background-color: $tk-accent; color: $tk-dark; font-size: 14px; }
+.moon-catcount { flex: none; box-sizing: border-box; min-width: 32px; height: 32px; padding-inline: 3px; margin-left: 6px; border-radius: 16px; background-color: $tk-accent; color: $tk-dark; font-size: 14px; font-variant-numeric: lining-nums; letter-spacing: 0; line-height: 1; }
+// A flex box centres the line of the text, and a font may leave more room below its digits than above. Where the browser can cut that room off, the digits themselves are centred.
+// Their baseline is a whole number of pixels below the top, so the circle and the digits are rounded to the same side wherever the heading stands.
+@supports (text-box: trim-both cap alphabetic) {
+    .moon-catcount { display: inline-block; padding-block: calc(round(16px + .5cap, 1px) - 1cap) calc(32px - round(16px + .5cap, 1px)); text-align: center; text-box: trim-both cap alphabetic; }
+}
 .course_category_tree .content .coursebox.moon-coursebox { align-self: stretch; margin-bottom: 28px; background: none; }
 .path-course-index .course_category_tree .category { margin-bottom: 28px; }
 // Search results: the frame and the grid of the course list, the heading apart from the search field.
@@ -171,6 +176,8 @@ div:has(> .mobilelink) {
 #page-course-search #region-main h2 { margin: 40px 0 28px; font-family: $tk-display; font-size: 30px; font-weight: 700; }
 .path-enrol .moon-coursebox { width: 100%; max-width: 860px; }
 .path-enrol .generalbox.info { padding-top: 0 !important; }
+// The words about a category are as far from the cards below as from the search field above.
+.generalbox.info:has(+ .course_category_tree) { padding-bottom: 0 !important; .no-overflow > :last-child { margin-bottom: 0; } }
 
 // Course page: sections as cards.
 .course-content :is(.section-list, .topics, .weeks) .course-section .section-item {
@@ -237,7 +244,9 @@ html body .tk-contact-section.moon-section { background: none !important; }
     .tk-contact-row { align-items: stretch; }
     .moon-contact-info,
     .moon-contact-block { height: 100%; max-width: none; }
-    .moon-contact-block { padding: 52px 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
+    // As high as the form beside it: the title stays at the top and the list stands at the bottom, with the same room above and below.
+    .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 52px 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
+    .moon-contact-list { margin-top: auto; }
     .moon-section-label { padding: 7px 16px; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; letter-spacing: 0; text-transform: none; }
     .moon-contact-title { color: #fff; font-family: $tk-display; font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -.02em; line-height: 1.1; }
     .moon-contact-desc,
