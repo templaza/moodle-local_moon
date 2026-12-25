@@ -193,7 +193,7 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
 @media (min-width: 992px) {
     .tk-coursehead { max-width: calc(100% - var(--tk-cp-card) - var(--tk-cp-space)); }
     // The sticky card needs the whole height of the page, so its row starts where the banner ends and the card moves up.
-    .tk-buy { position: sticky; top: 24px; align-self: start; margin-top: calc(24px - 454px - var(--tk-gap)); }
+    .tk-buy { position: sticky; top: 96px; /* Below the header that stays in view. */ align-self: start; margin-top: calc(24px - 454px - var(--tk-gap)); }
 }
 
 // Two more styles of the banner: the photo of the course behind header and title, and a large video.
@@ -216,11 +216,11 @@ html body.tk-coursepage:has(.tk-coursehead__photo) {
     .moon-section.moon-element-overlay:has(.tk-coursehead) { --tk-on-banner: #fff; --tk-banner-active: #{$tk-dm-accent}; overflow: visible; overflow-x: clip; background: none !important; > .container { position: static; } &::after { opacity: 0; } &:has(.is-empty)::after { opacity: .12; } }
     .tk-coursehead__text { position: relative; z-index: 1; }
     .moon-breadcrumb .breadcrumb.breadcrumb { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .14); }
-    .tk-buy .btn.tk-buy__watch { display: block !important; margin-top: 12px; i { margin-inline-end: 12px; font-size: 14px; } }
+    .tk-buy .btn.tk-buy__watch { display: flex !important; align-items: center; justify-content: center; margin-top: 12px; i { margin-inline-end: 12px; font-size: 14px; } }
     // The header has the white logo and white text until it sticks to the top of the screen.
     .moon-header-section.moon-header-section { background: none !important; }
     header.moon-header:not(.sticky-header-active) .header-wrap {
-        .nav-link:not(.dropdown-menu *), .navbar-toggler, .langmenu > a, .langmenu .dropdown-toggle, .popover-region-toggle, .usermenu .dropdown-toggle { color: #fff !important; }
+        .nav-link:not(.dropdown-menu *), .navbar-toggler, .langmenu > a, .langmenu .dropdown-toggle, .popover-region-toggle, .usermenu .dropdown-toggle, .editmode-switch-form label { color: #fff !important; }
         .navbar-toggler-icon { filter: brightness(0) invert(1); }
         .form-check-input:not(:checked) { border-color: #fff; background-color: transparent; filter: brightness(0) invert(1); }
         .moon-logo-image:has(> .dark) > img { &:not(.dark) { display: none !important; } &.dark { display: block; } }
