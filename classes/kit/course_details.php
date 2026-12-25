@@ -20,6 +20,7 @@ use context_course;
 use core_course_list_element;
 use local_moon\library\helper\utilities;
 use local_moon\output\course_card;
+use local_moon\output\kit_strings;
 use moodle_page;
 use moodle_url;
 use stdClass;
@@ -34,6 +35,21 @@ use stdClass;
  * @license   https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course_details {
+    /** @var string[] Headings of the blocks; a theme can write them in its own way with strings of the same names. */
+    const TITLES = [
+        'about' => 'coursepage_about',
+        'certificate' => 'coursepage_your_certificate',
+        'certificatename' => 'coursepage_certificate_name',
+        'certificatetitle' => 'coursepage_certificate_title',
+        'content' => 'coursepage_content',
+        'enrol' => 'coursepage_enrolment_options',
+        'faq' => 'coursepage_faq',
+        'includes' => 'coursepage_includes',
+        'learn' => 'coursepage_learn',
+        'need' => 'coursepage_need',
+        'related' => 'coursepage_related',
+    ];
+
     /** @var string[] Icons of the activities; other ones get the icon of a file. */
     const ICONS = [
         'assign' => 'fa-solid fa-file-arrow-up', 'bigbluebuttonbn' => 'fa-solid fa-video', 'book' => 'fa-solid fa-book-open',
@@ -143,7 +159,7 @@ class course_details {
 
         $tabs = array_values(array_filter([
             $about !== '' ? ['id' => 'tk-overview', 'name' => get_string('coursepage_overview', 'local_moon')] : null,
-            $sections ? ['id' => 'tk-content', 'name' => get_string('coursepage_content', 'local_moon')] : null,
+            $sections ? ['id' => 'tk-content', 'name' => kit_strings::get('coursepage_content')] : null,
             $teachers ? ['id' => 'tk-teacher', 'name' => get_string('coursepage_teacher', 'local_moon')] : null,
             $faq ? ['id' => 'tk-faq', 'name' => get_string('coursepage_faq_short', 'local_moon')] : null,
             !$inside ? ['id' => 'tk-enrol', 'name' => get_string('coursepage_enrolment', 'local_moon')] : null,
@@ -155,6 +171,7 @@ class course_details {
             'signature' => $teachers[0]['name'] ?? '',
         ] : null;
         return [
+            'titles' => array_map(fn($key) => kit_strings::get($key), self::TITLES),
             'image' => course_card::image_url(new core_course_list_element($course)),
             'video' => self::video(course_fields::text($id, 'introvideo')),
             'price' => $price,
@@ -181,7 +198,7 @@ class course_details {
             'hasrequirements' => (bool) $requirements,
             'teachers' => $teachers,
             'hasteachers' => (bool) $teachers,
-            'teachertitle' => get_string(count($teachers) > 1 ? 'coursepage_teachers' : 'coursepage_your_teacher', 'local_moon'),
+            'teachertitle' => kit_strings::get(count($teachers) > 1 ? 'coursepage_teachers' : 'coursepage_your_teacher'),
             'topics' => $topics,
             'hastopics' => (bool) $topics,
             'faq' => $faq,

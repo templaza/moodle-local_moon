@@ -19,6 +19,7 @@ namespace local_moon\kit;
 use core_course_category;
 use core_course_list_element;
 use local_moon\output\course_card;
+use local_moon\output\kit_strings;
 use moodle_url;
 
 /**
@@ -123,6 +124,7 @@ class catalogue {
             'clearurl' => $this->url(['q' => '', 'page' => 1] + array_fill_keys(self::FILTERS, []))->out(false),
             'cards' => $cards,
             'hascards' => (bool) $cards,
+            'emptytitle' => kit_strings::get('catalogue_empty'),
             'pages' => $this->pages($page, $pages),
             'haspages' => $pages > 1,
             'nexturl' => $page < $pages ? $this->url(['page' => $page + 1])->out(false) : '',
