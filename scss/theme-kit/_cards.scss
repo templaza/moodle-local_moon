@@ -36,7 +36,7 @@ $tk-gutter: clamp(10px, 1vw, 18px);
 .tk-course:hover .tk-course__image img { transform: scale(1.05); }
 .tk-course__body { display: flex; flex-direction: column; min-width: 0; padding: 0 8px 6px; }
 .tk-course__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
-.tk-course__cat { padding: 5px 14px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand; font-size: 13px; font-weight: 600; }
+.tk-course__cat { padding: 5px 14px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand-text; font-size: 13px; font-weight: 600; }
 .tk-course__price { margin-left: auto; color: var(--moon-heading); font-family: $tk-display; font-size: 20px; font-weight: 700; }
 .tk-course__title { margin: 0 0 14px; font-family: $tk-display; font-size: 24px; font-weight: 700; line-height: 1.2; }
 .tk-course__title a { color: var(--moon-heading); text-decoration: none; &:hover { color: $tk-brand; } }
@@ -104,7 +104,7 @@ $tk-gutter: clamp(10px, 1vw, 18px);
 }
 .tk-event:hover .tk-event__image img { transform: scale(1.05); }
 .tk-event__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px 8px 6px; }
-.tk-event__date { margin: 0 0 14px; padding: 6px 14px; border-radius: 16px; background: $tk-soft; color: $tk-brand; font-size: 13px; font-weight: 600; line-height: 1.5; i { margin-right: 8px; } }
+.tk-event__date { margin: 0 0 14px; padding: 6px 14px; border-radius: 16px; background: $tk-soft; color: $tk-brand-text; font-size: 13px; font-weight: 600; line-height: 1.5; i { margin-right: 8px; } }
 .tk-event__title { margin: 0 0 14px; font-family: $tk-display; font-size: 23px; font-weight: 700; line-height: 1.22; a { color: var(--moon-heading); text-decoration: none; &:hover { color: $tk-brand; } } }
 .tk-event__meta { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; color: var(--moon-muted); font-size: 15px; list-style: none; li { display: flex; gap: 8px; } a { color: inherit; text-decoration: none; &:hover { color: $tk-brand; } } i { flex: none; width: 20px; margin-top: 4px; color: $tk-brand; text-align: center; } }
 .tk-event__foot { display: flex; align-items: center; width: 100%; margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--moon-border); }

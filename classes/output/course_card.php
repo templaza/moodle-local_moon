@@ -191,10 +191,10 @@ class course_card {
             $value = $number >= 1000
                 ? format_float(floor($number / 100) / 10, 1, true, true) . 'k+'
                 : (floor($number / 10) * 10) . '+';
-            return get_string('coursecard_learners', 'local_moon', $value);
+            return kit_strings::get('coursecard_learners', $value);
         }
         $count = self::count_learners($courseid);
-        return get_string($count === 1 ? 'coursecard_learner' : 'coursecard_learners', 'local_moon', $count);
+        return kit_strings::get($count === 1 ? 'coursecard_learner' : 'coursecard_learners', $count);
     }
 
     /**
@@ -218,7 +218,7 @@ class course_card {
      * @return string
      */
     public static function lessons_label(int $count): string {
-        return get_string($count === 1 ? 'coursecard_lesson' : 'coursecard_lessons', 'local_moon', $count);
+        return kit_strings::get($count === 1 ? 'coursecard_lesson' : 'coursecard_lessons', $count);
     }
 
     /**

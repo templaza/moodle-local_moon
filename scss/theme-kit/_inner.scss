@@ -241,19 +241,24 @@ body.pagelayout-about {
 // 5. Contact.
 html body .tk-contact-section.moon-section { background: none !important; }
 .tk-contact-section {
-    .tk-contact-row { align-items: stretch; }
+    // The card is as high as its content, not as the form beside it.
+    .tk-contact-row { align-items: flex-start; }
     .moon-contact-info,
-    .moon-contact-block { height: 100%; max-width: none; }
-    // As high as the form beside it: the title stays at the top and the list stands at the bottom, with the same room above and below.
-    .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 52px 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
-    .moon-contact-list { margin-top: auto; }
+    .moon-contact-block { max-width: none; }
+    .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
+    // Label, title and text are one group, as close as in the headings of the home page. The list stands a little further away, its rows a little closer than that.
+    .moon-section-label { margin-bottom: 14px; }
+    .moon-contact-title { margin-bottom: 12px; @media (max-width: 767.98px) { margin-bottom: 8px; } }
+    .moon-contact-desc { margin-bottom: 0; }
+    .moon-contact-list { gap: 16px; margin-top: 24px; > li { align-items: center; } }
+    .moon-contact-text { padding-top: 0; }
     .moon-section-label { padding: 7px 16px; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; letter-spacing: 0; text-transform: none; }
     .moon-contact-title { color: #fff; font-family: $tk-display; font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -.02em; line-height: 1.1; }
     .moon-contact-desc,
     .moon-contact-label { color: rgba(255, 255, 255, .75); }
     .moon-contact-value { color: #fff !important; }
     .moon-contact-icon { flex-basis: 54px; width: 54px; height: 54px; border: 0; border-radius: $tk-icon-radius; background: $tk-accent; color: $tk-dark; }
-    .moon-contact-form { height: 100%; max-width: none; }
+    .moon-contact-form { max-width: none; }
     .moon-contact-form--card { padding: 48px; border: 1px solid var(--moon-border); border-radius: $tk-panel-radius; background: var(--moon-surface); box-shadow: none; }
 }
 html body .tk-contact-partners-section.moon-section { background: none !important; }
@@ -561,6 +566,7 @@ body.pagelayout-login .loginform .h2 { color: var(--moon-heading); }
     &:empty { display: none; }
 }
 .tk-activity-top__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.tk-activity-top .activity-dates { padding-top: 0; } // The space above comes from the page.
 
 // Edit mode: the empty block areas of the header do not show "Add a block" between the logo and the menu.
 .moon-header .header-block-item:not(:has(.block-region > .block)) { display: none !important; }
@@ -738,6 +744,11 @@ html[data-bs-theme="dark"] {
 
 // Upgrade and maintenance pages: one background from top to bottom.
 html:not([data-bs-theme="dark"]) body.pagelayout-maintenance:not(.pagelayout-login) #page-content { background: none; }
+// Boost paints the title and the content of these pages and of a quiz in a secure window white, also in dark mode.
+html[data-bs-theme="dark"] body:is(.pagelayout-maintenance, .pagelayout-secure) :is(#region-main, .page-header-headings) { background: none; }
+// Server checks before an upgrade: the link in the message and the label "OK" have enough contrast.
+html[data-bs-theme="dark"] body.pagelayout-maintenance:not(.pagelayout-login) #region-main .alert a:not(.btn) { color: inherit; text-decoration: underline !important; }
+body.pagelayout-maintenance:not(.pagelayout-login) #region-main .badge.bg-success { background: #1e7e34 !important; }
 
 // Secondary buttons (Blocks editing on, Repaginate, Save…) in the dark green of the primary buttons.
 // ":where()" keeps them as weak as the Bootstrap rule, so buttons drawn as outlines (Cancel, Download) stay outlines.
