@@ -1,0 +1,47 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/learning_progress
+
+    Theme kit: progress in the head of the learning page. Data comes from \local_moon\kit\learning_page::export_progress(); the
+    page loads it again when a lesson is marked as done. "styles" has the figures of the sections.
+
+    Example context (json):
+    {"learner": true, "tracked": true, "done": 4, "count": "4 of 8 lessons done", "percentage": 50, "complete": false,
+        "waiting": false, "certificateurl": "", "styles": "", "next": {"id": 6, "name": "Adding colour", "label": "Next lesson",
+        "url": "https://example.com/mod/page/view.php?id=6", "button": "Continue"}
+    }
+}}
+<div class="tk-study__progress" data-region="learning-progress"{{#next}} data-next="{{id}}"{{/next}}>
+    {{{styles}}}
+    {{#learner}}
+        {{#tracked}}
+        <div class="tk-study__figures"><span>{{count}}</span><span>{{percentage}}%</span></div>
+        <div class="tk-study__bar" role="progressbar" aria-label="{{#str}}learning_progress, local_moon{{/str}}" aria-valuenow="{{percentage}}" aria-valuemin="0" aria-valuemax="100"><i{{^done}} hidden{{/done}} style="width: {{percentage}}%"></i></div>
+        {{/tracked}}
+        {{#next}}
+        <div class="tk-study__next"><a class="btn btn-primary" href="{{url}}">{{button}}</a><p>{{label}}<strong>{{{name}}}</strong></p></div>
+        {{/next}}
+        {{#complete}}
+        <div class="tk-study__next">
+            {{#certificateurl}}<a class="btn btn-primary" href="{{certificateurl}}">{{#str}}learning_get_certificate, local_moon{{/str}}</a>{{/certificateurl}}
+            <p class="tk-study__complete"><i class="fa-solid fa-check" aria-hidden="true"></i>{{#str}}learning_complete, local_moon{{/str}}</p>
+        </div>
+        {{/complete}}
+        {{#waiting}}<p class="tk-study__waiting">{{#str}}learning_waiting, local_moon{{/str}}</p>{{/waiting}}
+    {{/learner}}
+</div>

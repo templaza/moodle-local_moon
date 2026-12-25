@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122501; // 2026-12-25: theme kit, Courses page with filters and detail page of a course ("coursepages" in config.json).
+$plugin->version   = 2026122502; // 2026-12-25: theme kit, learning page of a course ("learningpage" in config.json).
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;

@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/learning_part
+
+    Theme kit: one part of the course menu on the learning page. A part has one of: index, dates, about, certificate, teachers.
+
+    Example context (json):
+    {"dates": [{"day": "4", "month": "Jan", "name": "First exercise", "url": "https://example.com/mod/assign/view.php?id=7",
+        "text": "Assignment is due, 11:59 PM"}]
+    }
+}}
+{{#index}}<div class="tk-study__index">{{{index}}}</div>{{/index}}
+{{#dates.0}}
+<ul class="tk-study__dates">
+    {{#dates}}<li><span class="tk-study__day">{{day}}<small>{{month}}</small></span><div><a href="{{url}}">{{{name}}}</a><p>{{text}}</p></div></li>{{/dates}}
+</ul>
+{{/dates.0}}
+{{#about}}
+    {{#lead}}<p>{{lead}}</p>{{/lead}}
+    {{#hasspecs}}
+    <ul class="tk-study__specs">
+        {{#specs}}<li><i class="{{icon}}" aria-hidden="true"></i>{{name}}<b>{{value}}</b></li>{{/specs}}
+    </ul>
+    {{/hasspecs}}
+    <a class="tk-study__link" href="{{url}}">{{#str}}learning_details, local_moon{{/str}}</a>
+{{/about}}
+{{#certificate}}
+    {{#url}}
+    <p>{{#str}}learning_certificate_open, local_moon{{/str}}</p>
+    <a class="btn btn-primary" href="{{url}}">{{#str}}learning_get_certificate, local_moon{{/str}}</a>
+    {{/url}}
+    {{^url}}<p>{{#str}}learning_certificate_text, local_moon{{/str}}</p>{{/url}}
+{{/certificate}}
+{{#teachers}}
+<div class="tk-study__teacher">
+    <img src="{{picture}}" alt="" width="72" height="72" loading="lazy">
+    <div><h3><a href="{{config.wwwroot}}/user/profile.php?id={{id}}">{{name}}</a></h3>{{#facts}}<p>{{facts}}</p>{{/facts}}{{#bio}}<p>{{bio}}</p>{{/bio}}</div>
+    {{#messageurl}}<a class="btn btn-outline-primary" href="{{messageurl}}">{{#str}}learning_message, local_moon{{/str}}</a>{{/messageurl}}
+</div>
+{{/teachers}}

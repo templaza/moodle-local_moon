@@ -215,6 +215,18 @@ class utilities
     }
 
     /**
+     * Whether a theme with the course pages also uses the learning page of Moon for the people in a course.
+     *
+     * A theme opts in with "learningpage": true next to "coursepages" in its config.json.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return bool
+     */
+    public static function has_learning_page(?string $theme): bool {
+        return self::has_course_pages($theme) && !empty(self::get_theme_config($theme)['learningpage']);
+    }
+
+    /**
      * Style of the banner on the detail page of a course: the setting of the site, or else "coursehead" in the config.json of
      * the theme.
      *

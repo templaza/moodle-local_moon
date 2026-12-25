@@ -28,6 +28,11 @@ defined('MOODLE_INTERNAL') || die();
 
 global $CFG, $PAGE;
 
+if (\local_moon\kit\learning_page::is_page($PAGE)) {
+    // The learning page has its own head.
+    return;
+}
+
 ob_start();
 require($CFG->dirroot . '/local/moon/elements/breadcrumb/render.php');
 $banner = ob_get_clean();

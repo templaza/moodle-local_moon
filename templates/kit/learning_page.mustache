@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/learning_page
+
+    Theme kit: learning page of a course around the content of Moodle. Data comes from \local_moon\kit\learning_page::export().
+    On narrow screens the parts of the course menu are tabs in one row with the menu of Moodle (local_moon/learningpage).
+
+    Example context (json):
+    {"crumbs": [{"name": "My courses", "url": "https://example.com/my/courses.php"}, {"name": "DRW101", "url": ""}],
+        "name": "Drawing for Total Beginners", "lead": "Lines, shapes and colour, one small sketch at a time.",
+        "teacher": {"id": 3, "name": "Anna Reyes", "picture": "https://example.com/anna.jpg"},
+        "cover": "https://example.com/drawing.jpg", "progress": "", "tabs": "", "hasparttabs": true, "hasside": true,
+        "parttabs": [{"id": "about", "tab": "About"}], "types": "", "notices": "", "content": "<p>Content of Moodle</p>",
+        "parts": [{"id": "about", "icon": "fa-solid fa-circle-info", "name": "About This Course", "open": true,
+            "about": {"lead": "Lines, shapes and colour.", "hasspecs": true, "url": "https://example.com/course/info.php?id=2",
+                "specs": [{"icon": "fa-solid fa-signal", "name": "Level", "value": "Beginner"}]} }]
+    }
+}}
+<div class="tk-study{{^cover}} has-no-cover{{/cover}}{{^hasside}} has-no-side{{/hasside}}" data-tab="lessons">
+    {{{types}}}
+    <header class="tk-study__head moon-section moon-element-overlay">
+        <div class="moon-breadcrumb tk-study__grid">
+            <div class="tk-study__intro">
+                <nav aria-label="{{#str}}breadcrumb, access{{/str}}">
+                    <ol class="breadcrumb">
+                        {{#crumbs}}<li class="breadcrumb-item">{{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}<span aria-current="page">{{{name}}}</span>{{/url}}</li>{{/crumbs}}
+                    </ol>
+                </nav>
+                {{#cover}}<img class="tk-study__photo" src="{{cover}}" alt="">{{/cover}}
+                <h1 class="breadcrumb-heading">{{{name}}}</h1>
+                {{#lead}}<p class="tk-study__lead">{{lead}}</p>{{/lead}}
+                {{#teacher}}
+                <p class="tk-study__by"><img src="{{picture}}" alt="" width="44" height="44"><span>{{#str}}coursepage_teacher, local_moon{{/str}}: <a href="{{config.wwwroot}}/user/profile.php?id={{id}}">{{name}}</a></span></p>
+                {{/teacher}}
+                {{{progress}}}
+            </div>
+        </div>
+    </header>
+    <div class="tk-study__main">
+        <div class="tk-study__tabs">
+            {{#hasparttabs}}
+            <div class="tk-study__parts" role="group" aria-label="{{#str}}learning_menu, local_moon{{/str}}">
+                <button type="button" data-part="lessons" aria-pressed="true">{{#str}}learning_lessons, local_moon{{/str}}</button>
+                {{#parttabs}}<button type="button" data-part="{{id}}" aria-pressed="false">{{tab}}{{#number}}<b>{{number}}</b>{{/number}}</button>{{/parttabs}}
+            </div>
+            {{/hasparttabs}}
+            {{#tabs}}<div class="secondary-navigation">{{{tabs}}}</div>{{/tabs}}
+        </div>
+        {{{notices}}}
+        <div class="tk-study__lessons">
+            <h2 class="tk-study__title">{{#str}}coursepage_content, local_moon{{/str}}</h2>
+            {{{content}}}
+        </div>
+    </div>
+    {{#hasside}}
+    <aside class="tk-study__side" aria-label="{{#str}}learning_menu, local_moon{{/str}}">
+        {{#cover}}<div class="tk-study__cover"><img src="{{cover}}" alt=""></div>{{/cover}}
+        <div class="tk-study__menu">
+            {{#parts}}
+            <details name="tk-study-menu" data-part="{{id}}"{{#open}} open{{/open}}>
+                <summary><i class="{{icon}}" aria-hidden="true"></i><h2>{{name}}</h2>{{#note}}<span>{{note}}</span>{{/note}}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <div class="tk-study__part">{{> local_moon/kit/learning_part }}</div>
+            </details>
+            {{/parts}}
+        </div>
+    </aside>
+    {{/hasside}}
+</div>
