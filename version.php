@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122503; // 2026-12-25: theme kit, headings of the course pages in the words of the theme.
+$plugin->version   = 2026122503; // 2026-12-25: theme kit, a theme can name its own pages with strings of its own.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
