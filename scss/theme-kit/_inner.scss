@@ -246,7 +246,14 @@ html body .tk-contact-section.moon-section { background: none !important; }
     .moon-contact-block { height: 100%; max-width: none; }
     // As high as the form beside it: the title stays at the top and the list stands at the bottom, with the same room above and below.
     .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 52px 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
-    .moon-contact-list { margin-top: auto; }
+    // The rows share the height that the title leaves over, so a form that is taller leaves no hole in the card.
+    .moon-contact-list {
+        flex: 1;
+        gap: 0;
+        width: 100%;
+        margin-top: 0;
+        > li { flex: 1 0 auto; align-items: center; padding-block: 16px; + li { border-top: 1px solid rgba(255, 255, 255, .2); } }
+    }
     .moon-section-label { padding: 7px 16px; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; letter-spacing: 0; text-transform: none; }
     .moon-contact-title { color: #fff; font-family: $tk-display; font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -.02em; line-height: 1.1; }
     .moon-contact-desc,
