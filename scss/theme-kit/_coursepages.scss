@@ -265,7 +265,7 @@ html body.tk-coursepage:has(.tk-coursehead__media) {
     }
     // Section that holds the panel: above the header, which has a layer of its own.
     body.tk-filters-open .moon-section:has(.tk-filters) { z-index: 1060; }
-    .tk-details { display: flex; flex-direction: column; align-items: stretch; gap: var(--tk-gap); }
+    .tk-details { display: flex; flex-direction: column; align-items: stretch; gap: 40px; }
     .tk-buy { order: -1; display: grid; grid-template-columns: 1fr 1fr; }
     .tk-buybar:not([hidden]) { display: flex; }
     body:has(.tk-buybar:not([hidden])) #moon-backtotop { bottom: 96px; }

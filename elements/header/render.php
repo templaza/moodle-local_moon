@@ -25,11 +25,17 @@ defined('MOODLE_INTERNAL') || die;
 use local_moon\library\framework;
 use local_moon\library\helper\header;
 use local_moon\library\helper\style;
-global $OUTPUT, $PAGE, $SITE, $CFG;
+global $OUTPUT, $PAGE, $SITE, $CFG, $FULLME;
 
 $primary = new core\navigation\output\primary($PAGE);
 $renderer = $PAGE->get_renderer('core');
+$fullme = $FULLME;
+if (\local_moon\kit\course_details::is_page($PAGE)) {
+    // The detail page of a course belongs to "Courses". Moodle compares the custom menu with this address only.
+    $FULLME = (new moodle_url('/course/index.php'))->out(false);
+}
 $primarymenu = $primary->export_for_template($renderer);
+$FULLME = $fullme;
 
 $theme = framework::get_theme();
 $params = $theme->get_params();
