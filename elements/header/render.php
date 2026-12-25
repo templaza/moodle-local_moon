@@ -30,8 +30,8 @@ global $OUTPUT, $PAGE, $SITE, $CFG, $FULLME;
 $primary = new core\navigation\output\primary($PAGE);
 $renderer = $PAGE->get_renderer('core');
 $fullme = $FULLME;
-if (\local_moon\kit\course_details::is_page($PAGE)) {
-    // The detail page of a course belongs to "Courses". Moodle compares the custom menu with this address only.
+if (\local_moon\kit\course_details::is_page($PAGE) || \local_moon\kit\learning_page::is_page($PAGE)) {
+    // The detail page and the learning page of a course belong to "Courses". Moodle compares the custom menu with this address only.
     $FULLME = (new moodle_url('/course/index.php'))->out(false);
 }
 $primarymenu = $primary->export_for_template($renderer);

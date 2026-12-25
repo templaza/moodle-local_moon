@@ -94,6 +94,11 @@ if (!$hasblocks) {
 // drawer buttons is not there.
 $issecure = $PAGE->pagelayout === 'secure';
 $courseindex = $issecure ? '' : core_course_drawer();
+if ($courseindex && \local_moon\kit\learning_page::is_page($PAGE)) {
+    // The learning page shows the course index in its own column.
+    \local_moon\kit\learning_page::$courseindex = $courseindex;
+    $courseindex = '';
+}
 if (!$courseindex) {
     $courseindexopen = false;
 }

@@ -224,7 +224,7 @@ class course_details {
      * @param bool $plain As one line of text instead of HTML.
      * @return string
      */
-    protected static function summary(stdClass $course, bool $plain): string {
+    public static function summary(stdClass $course, bool $plain): string {
         global $CFG;
         // Moodle loads this class only with its course renderer.
         require_once($CFG->dirroot . '/course/renderer.php');
@@ -241,7 +241,7 @@ class course_details {
      * @param string $code
      * @return string Empty when the course follows the language of its users.
      */
-    protected static function language(string $code): string {
+    public static function language(string $code): string {
         if ($code === '') {
             return '';
         }
@@ -256,7 +256,7 @@ class course_details {
      * @param stdClass $course
      * @return array
      */
-    protected static function teachers(stdClass $course): array {
+    public static function teachers(stdClass $course): array {
         global $PAGE;
         $element = new core_course_list_element($course);
         $teachers = [];
@@ -290,6 +290,7 @@ class course_details {
                 self::degree((int) $userid), $count === 1 ? self::plural('coursepage_course', $count) : '',
             ], fn($fact) => $fact !== '');
             $teachers[] = [
+                'id' => (int) $userid,
                 'name' => $contact['username'],
                 'picture' => $picture->get_url($PAGE)->out(false),
                 'facts' => implode(' · ', $facts),

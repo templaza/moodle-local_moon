@@ -203,6 +203,23 @@ The banner of the detail page has three styles: `colour`, `photo` (the picture o
 introduction video). `"coursehead"` in `config.json` chooses the one of the theme, a setting of Moon Framework lets a site choose another.
 For `photo`, set `--tk-cp-header` to the height of the header when it is not 110 px (96 px on phones and tablets).
 
+#### Learning page of a course
+
+Add `"learningpage": true` next to `"coursepages": true`. Without it the course page stays as it is. With it `/course/view.php` has:
+
+- a head with the picture, name, summary and teacher of the course, the progress of the learner ("4 of 8 lessons done") and one button to
+  the next lesson. It counts the activities with completion tracking. A course without completion tracking shows no progress, and the button
+  leads to the activity opened last;
+- a menu beside the lessons: course index, dates of the next weeks from the calendar, the facts of the course, the certificate
+  (`mod_customcert` or `mod_coursecertificate`) and the teacher. A part without content is left out. The drawer with the course index stays on
+  the pages of the activities;
+- sections with the number of finished lessons, which open and close with a click on their title bar. On the first visit only the section with
+  the next lesson is open, later Moodle remembers what the learner opened;
+- on phones and tablets the parts of the menu as tabs, and a bar with the button when the head is out of sight.
+
+It works in edit mode, in the topics and weekly formats and in other formats that have a course index. The page of one section
+(`/course/section.php`) shows its activities in the same style.
+
 Switch on shared behaviour from your theme's `page_init`:
 
 ```php

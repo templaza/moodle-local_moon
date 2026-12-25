@@ -128,6 +128,12 @@ class page {
             $page->add_body_class('tk-coursepage');
             $page->add_body_class('tk-coursehead-' . utilities::course_head($page->theme->name));
         }
+        if (learning_page::has_lessons($page)) {
+            $page->add_body_class('tk-lessonspage');
+        }
+        if (learning_page::is_page($page)) {
+            $page->add_body_class('tk-learningpage');
+        }
     }
 
     /**

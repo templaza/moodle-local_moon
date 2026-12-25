@@ -95,3 +95,17 @@ function local_moon_render_navbar_output() {
     }
     return $html;
 }
+/**
+ * Progress of the learning page, loaded again when a learner marks a lesson as done.
+ *
+ * @param array $args Arguments of the fragment; core_get_fragment() has checked the access to the context.
+ * @return string
+ */
+function local_moon_output_fragment_learning_progress(array $args): string {
+    global $PAGE;
+    $context = $args['context'];
+    if ($context->contextlevel !== CONTEXT_COURSE || !\local_moon\library\helper\utilities::has_learning_page($PAGE->theme->name)) {
+        return '';
+    }
+    return \local_moon\kit\learning_page::render_progress(get_course($context->instanceid));
+}

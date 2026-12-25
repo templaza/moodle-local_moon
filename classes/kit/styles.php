@@ -46,6 +46,9 @@ class styles {
         if (utilities::has_course_pages($name)) {
             $out .= scss::get_file('theme-kit/coursepages');
         }
+        if (utilities::has_learning_page($name)) {
+            $out .= scss::get_file('theme-kit/learningpage');
+        }
         return $out . $read('style.scss') . scss::get_file('theme-kit/spacing');
     }
 }
