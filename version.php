@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122417; // 2026-12-25: buttons of the hero as wide as their words on phones.
+$plugin->version   = 2026122500; // 2026-12-25: theme kit, digits in the middle of the course count, contact card with equal room above and below.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
