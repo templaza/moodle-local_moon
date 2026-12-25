@@ -19,6 +19,7 @@ namespace local_moon\output;
 use context_course;
 use core_course_category;
 use core_course_list_element;
+use local_moon\library\helper\utilities;
 use moodle_url;
 use stdClass;
 
@@ -125,7 +126,7 @@ class course_card {
     public static function learners_label(int $courseid): string {
         global $PAGE;
 
-        if (get_config('theme_' . $PAGE->theme->name, 'demolearners')) {
+        if (get_config('theme_' . $PAGE->theme->name, 'demolearners') && self::is_symbolic($courseid)) {
             $number = 150 + (($courseid * 7919) % 2850);
             $value = $number >= 1000
                 ? format_float(floor($number / 100) / 10, 1, true, true) . 'k+'
@@ -134,6 +135,20 @@ class course_card {
         }
         $count = self::count_learners($courseid);
         return get_string($count === 1 ? 'coursecard_learner' : 'coursecard_learners', 'local_moon', $count);
+    }
+
+    /**
+     * Whether a course may show a symbolic number of learners: every course in the themes that set "demolearners"
+     * themselves, only the demo courses in the themes of the kit.
+     *
+     * @param int $courseid
+     * @return bool
+     */
+    protected static function is_symbolic(int $courseid): bool {
+        global $PAGE;
+        $theme = $PAGE->theme->name;
+        return utilities::get_kit_elements_path($theme) === null
+            || strpos((string) get_course($courseid)->idnumber, $theme . '-demo-') === 0;
     }
 
     /**

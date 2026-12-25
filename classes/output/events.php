@@ -193,7 +193,11 @@ class events {
             'hasimage' => $image !== '',
             'location' => trim(format_string((string) $event->location, true, $options)),
             'date' => self::date_range((int) $event->timestart, (int) $event->timeduration),
+            'dateshort' => self::date_range((int) $event->timestart, (int) $event->timeduration, 'events_strftimedateshort'),
             'datetime' => date('c', (int) $event->timestart),
+            'day' => userdate((int) $event->timestart, '%d'),
+            'month' => userdate((int) $event->timestart, '%B'),
+            'timeshort' => userdate((int) $event->timestart, get_string('strftimedaytime', 'langconfig')),
             'seats' => $meta['seats'] !== '' ? kit_strings::get('events_seats', $meta['seats']) : '',
             'phone' => $meta['phone'],
             'phonehref' => preg_replace('/[^0-9+]/', '', $meta['phone']),
@@ -316,7 +320,8 @@ class events {
         $card['joinurl'] = (new moodle_url('/local/moon/page.php', ['id' => 'contact']))->out(false);
         $card['seatstext'] = $card['seatsnumber'] !== ''
             ? kit_strings::get('events_seats', $card['seatsnumber']) : '';
-        $card['daterange'] = self::date_range((int) $event->timestart, (int) $event->timeduration);
+        $card['daterange'] = $card['date'];
+        $card['daterangeshort'] = $card['dateshort'];
         foreach (['share', 'countdown', 'countdown_value', 'ongoing', 'ended', 'join', 'map', 'days', 'hours',
                 'minutes', 'seconds'] as $key) {
             $card['strings'][$key] = kit_strings::get('events_detail_' . $key);
@@ -385,10 +390,11 @@ class events {
      *
      * @param int $start
      * @param int $duration
+     * @param string $formatstring Name of the string with the date format; the theme kit has a shorter one.
      * @return string
      */
-    public static function date_range(int $start, int $duration): string {
-        $format = kit_strings::get('events_strftimedatetime');
+    public static function date_range(int $start, int $duration, string $formatstring = 'events_strftimedatetime'): string {
+        $format = kit_strings::get($formatstring);
         $text = userdate($start, $format);
         if ($duration <= 0) {
             return $text;

@@ -4,8 +4,9 @@
 $tk-gutter: clamp(10px, 1vw, 18px);
 
 // One gap between the cards of every grid, columns and rows alike.
+// On phones it is the space between the cards and the edge of the screen (the padding of Moon's container).
 :root { --tk-gap: 30px; }
-
+@media (max-width: 767.98px) { :root { --tk-gap: 20px; } }
 
 // Course card (templates/local_moon/course_card.mustache).
 .tk-course-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--tk-gap); }

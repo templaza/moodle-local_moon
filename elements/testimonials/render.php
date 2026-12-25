@@ -61,7 +61,7 @@ foreach ($responsive_key as $key => $min_width) {
     if ($enable_slider && !empty($column)) {
         if (!count($slide_settings)) {
             $slide_settings[]       =   'slidesPerView: ' . $column;
-            if ($slidesPerGroup == '') {
+            if ($slidesPerGroup != '') {
                 $slide_settings[]       =   'slidesPerGroup: ' . $slidesPerGroup;
             }
             $slide_settings[]       =   'spaceBetween: ' . $gutter;

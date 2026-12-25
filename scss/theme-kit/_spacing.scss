@@ -79,6 +79,7 @@ html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content
 #tk-team .moon-member__role { margin-bottom: 0; }
 .moon-section .moon-event-others { margin-top: var(--tk-section); }
 #page-tag-index #region-main { padding-bottom: 6px; }
+:is(#page-tag-index, #page-tag-search) .tag_cloud { margin-top: 24px; li { display: inline-block; line-height: 1.2; } }
 
 // Page banner: one height for all pages, a lower one for activities. --tk-banner-wave: room for a wavy lower edge.
 html body[class] #page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.moon-breadcrumb) { padding-block: var(--tk-banner) calc(var(--tk-banner) + var(--tk-banner-wave, 0px)) !important; }
@@ -89,6 +90,22 @@ html body[class] #page-content .moon-section.moon-element-overlay.moon-element-o
     .tk-section > .container > .moon-row > .moon-column:has(> .tk-heading:last-child) + .moon-column { margin-top: 0 !important; }
     .tk-section .tk-faq__intro { margin-bottom: 0 !important; }
 }
+
+// Phones and tablets: cards stand as far from each other as from the edges of the screen, on every page.
+// Lines of a list (questions, activities, live lessons) may stand closer. tools/theme/check.js measures it.
+@media (max-width: 991.98px) {
+    .moon-section :is(.tk-cats, .moon-fx-features, .moon-team__grid, .moon-logos-grid) { gap: var(--tk-gap); }
+    .moon-section :is(.moon-grid.row, .tk-event-detail-row.row, .tk-contact-row.row) { --bs-gutter-x: var(--tk-gap); --bs-gutter-y: var(--tk-gap); }
+    :is(#region-main, .moon-section) div:has(> [class*="col-"] > .moon-post-card) { --bs-gutter-x: var(--tk-gap); --bs-gutter-y: var(--tk-gap); }
+    .course-content :is(.section-list, .topics, .weeks) .course-section.course-section + .course-section { margin-top: var(--tk-gap); }
+    #block-region-content > .block.block:has(~ .block) { margin-bottom: var(--tk-gap) !important; }
+    .path-mod .moon-activity-header .activity-header.activity-header { margin-bottom: var(--tk-gap) !important; }
+    #page-user-preferences #region-main .row:has(> div > .card.mb-3) { --bs-gutter-x: var(--tk-gap); margin-bottom: calc(var(--tk-gap) * -1); .card.mb-3.mb-3 { margin-bottom: var(--tk-gap) !important; } }
+    #page-course-management #course-category-listings { margin-bottom: calc(var(--tk-gap) * -1); > .mb-3.mb-3 { margin-bottom: var(--tk-gap) !important; } }
+}
+// A blog entry without a picture is as wide as the others.
+@media (max-width: 575.98px) { .moon-section [class*="col-"]:has(> .moon-post-card) { width: 100%; } }
+.moon-section [class*="col-"] > .moon-post-card { width: 100%; }
 
 // Search results: the same three columns as the course list.
 #page-course-search #region-main h2 { margin-block: var(--tk-head); }

@@ -61,7 +61,8 @@ $context = \context_system::instance();
 $posts = [];
 foreach ($entries as $entry) {
     $tags = \core_tag_tag::get_item_tags_array('core', 'post', $entry->id, \core_tag_tag::BOTH_STANDARD_AND_NOT, 0, false);
-    $text = preg_split('/\s+/', trim(html_to_text($entry->summary, 0, false)), -1, PREG_SPLIT_NO_EMPTY);
+    $summary = format_text($entry->summary, $entry->summaryformat, ['context' => $context]);
+    $text = preg_split('/\s+/', trim(html_to_text($summary, 0, false)), -1, PREG_SPLIT_NO_EMPTY);
     $posts[] = [
         'url' => (new \moodle_url('/blog/index.php', ['entryid' => $entry->id]))->out(false),
         'title' => format_string($entry->subject, true, ['context' => $context]),
