@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/course_media
+
+    Theme kit: picture of a course, or its introduction video behind that picture. In the card with the price and in the banner
+    with the large video. The part "kit/course_details" also shows a button for the video when the card has no picture.
+
+    Example context (json):
+    {"image": "https://example.com/course.jpg", "video": {"url": "https://example.com/intro.mp4", "here": true, "player": "",
+        "file": "https://example.com/intro.mp4"}
+    }
+}}
+{{#video}}
+<a class="tk-buy__media tk-buy__media--video" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}>
+    {{#image}}<img src="{{image}}" alt="">{{/image}}{{^image}}<span class="tk-buy__blank"></span>{{/image}}
+    <span class="tk-buy__play"><i class="fa-solid fa-play" aria-hidden="true"></i><b>{{#str}}coursepage_video, local_moon{{/str}}</b></span>
+</a>
+{{/video}}
+{{^video}}
+<div class="tk-buy__media">
+    {{#image}}<img src="{{image}}" alt="">{{/image}}
+    {{^image}}<span class="tk-buy__blank"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>{{/image}}
+</div>
+{{/video}}

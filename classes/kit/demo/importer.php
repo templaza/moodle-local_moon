@@ -20,6 +20,7 @@ use context_course;
 use context_system;
 use context_user;
 use core_tag_tag;
+use local_moon\library\helper\utilities;
 use stdClass;
 
 /**
@@ -36,6 +37,13 @@ use stdClass;
 class importer {
     /** @var string Theme name, for example "acme". */
     protected $theme;
+
+    /** @var array Custom fields of the demo courses: type by short name. Which ones a site gets depends on the demo data. */
+    const FIELDS = [
+        'duration' => 'text', 'rating' => 'text', 'level' => 'select', 'label' => 'text', 'about' => 'textarea',
+        'outcomes' => 'textarea', 'requirements' => 'textarea', 'introvideo' => 'text', 'certificate' => 'checkbox',
+        'language' => 'text', 'faq' => 'textarea', 'effort' => 'text',
+    ];
 
     /** @var string Component of the theme, where the import keeps its records. */
     protected $component;
@@ -273,6 +281,7 @@ class importer {
         }
 
         $this->remove_custom_fields();
+        $this->remove_degree_field();
         $this->forget_removed();
         // The pages keep their links to the demo categories while some of those are still in use.
         if (!$DB->record_exists_select('course_categories', $DB->sql_like('idnumber', ':prefix'), $prefix)) {
@@ -306,15 +315,21 @@ class importer {
         if (!$categoryid || !$DB->record_exists('customfield_category', ['id' => $categoryid])) {
             return;
         }
-        // Only the two fields of the import, and only when no course that stays has a value in them. The category goes with
+        // Only the fields of the import, and only when no course that stays has a value in them. The category goes with
         // them unless the site added fields of its own.
         $handler = \core_course\customfield\course_handler::create();
+        // Where each type keeps its value; a list and a checkbox also save "nothing chosen".
+        $values = ['text' => "d.charvalue <> ''", 'textarea' => $DB->sql_isnotempty('customfield_data', 'd.value', false, true),
+            'select' => 'd.intvalue > 0', 'checkbox' => 'd.intvalue > 0'];
         foreach ($DB->get_records('customfield_field', ['categoryid' => $categoryid]) as $record) {
+            if ((self::FIELDS[$record->shortname] ?? '') !== $record->type) {
+                continue;
+            }
             $used = $DB->record_exists_sql("SELECT 1
                   FROM {customfield_data} d
                   JOIN {course} c ON c.id = d.instanceid
-                 WHERE d.fieldid = :fieldid AND d.charvalue <> ''", ['fieldid' => $record->id]);
-            if (!$used && $record->type === 'text' && in_array($record->shortname, ['duration', 'rating'], true)) {
+                 WHERE d.fieldid = :fieldid AND " . $values[$record->type], ['fieldid' => $record->id]);
+            if (!$used) {
                 $handler->delete_field_configuration(\core_customfield\field_controller::create($record->id));
             }
         }
@@ -765,6 +780,10 @@ class importer {
         $settings = $this->content['settings'];
         // Set on a new site by setup::open_site_home().
         $settings['core'] += ['frontpage' => 'none', 'frontpageloggedin' => 'none', 'forcelogin' => '0', 'enablemyhome' => '1'];
+        // Set by settings() for the prices of the demo courses. Courses of the site that use the method keep it.
+        if (!$DB->record_exists('enrol', ['enrol' => 'fee', 'status' => ENROL_INSTANCE_ENABLED])) {
+            $settings['core'] += ['enrol_plugins_enabled' => ''];
+        }
         foreach ($settings as $plugin => $values) {
             foreach ($values as $name => $value) {
                 $previous = get_config($this->component, 'demo_previous_' . $name);
@@ -869,6 +888,11 @@ class importer {
                 $DB->set_field('user', 'picture', $iconid, ['id' => $user->id]);
             }
         }
+        if (!empty($data['degree'])) {
+            $DB->insert_record('user_info_data', (object) [
+                'userid' => $user->id, 'fieldid' => $this->degree_field(), 'data' => $data['degree'], 'dataformat' => 0,
+            ]);
+        }
         $user = $DB->get_record('user', ['id' => $user->id]);
         $this->remember('user', $user->id, (string) $user->timemodified);
         $this->log(get_string('kit_demo_log_user', 'local_moon', fullname($user)));
@@ -876,34 +900,117 @@ class importer {
     }
 
     /**
-     * Create the course custom fields "duration" and "rating" shown on the course cards of the home page.
+     * The profile field "degree" of the teachers, made when the site has none.
+     *
+     * @return int
+     */
+    protected function degree_field(): int {
+        global $DB;
+        $id = (int) $DB->get_field('user_info_field', 'id', ['shortname' => 'degree'], IGNORE_MULTIPLE);
+        if (!$id) {
+            $order = (int) $DB->get_field_sql('SELECT MAX(sortorder) FROM {user_info_category}');
+            $category = $DB->insert_record('user_info_category', (object) [
+                'name' => get_string('kit_demo_field_category', 'local_moon'), 'sortorder' => $order + 1,
+            ]);
+            // Visible to everybody, and locked: the site decides who has a degree.
+            $id = $DB->insert_record('user_info_field', (object) [
+                'shortname' => 'degree', 'name' => get_string('kit_demo_field_degree', 'local_moon'), 'datatype' => 'text',
+                'description' => '', 'descriptionformat' => FORMAT_HTML, 'categoryid' => $category, 'sortorder' => 1,
+                'required' => 0, 'locked' => 1, 'visible' => 2, 'forceunique' => 0, 'signup' => 0,
+                'defaultdata' => '', 'defaultdataformat' => 0, 'param1' => 30, 'param2' => 120, 'param3' => 0,
+            ]);
+            set_config('demo_degreefield', $id, $this->component);
+        }
+        return $id;
+    }
+
+    /**
+     * Remove the profile field of the import, unless somebody who stays has a degree.
+     *
+     * @return void
+     */
+    protected function remove_degree_field(): void {
+        global $DB;
+        $id = (int) get_config($this->component, 'demo_degreefield');
+        if (!$id || !$field = $DB->get_record('user_info_field', ['id' => $id])) {
+            unset_config('demo_degreefield', $this->component);
+            return;
+        }
+        $filled = $DB->sql_isnotempty('user_info_data', 'data', false, true);
+        if ($DB->record_exists_select('user_info_data', "fieldid = ? AND $filled", [$id])) {
+            return;
+        }
+        $DB->delete_records('user_info_data', ['fieldid' => $id]);
+        $DB->delete_records('user_info_field', ['id' => $id]);
+        if (!$DB->record_exists('user_info_field', ['categoryid' => $field->categoryid])) {
+            $DB->delete_records('user_info_category', ['id' => $field->categoryid]);
+        }
+        unset_config('demo_degreefield', $this->component);
+    }
+
+    /**
+     * Create the course custom fields that the demo courses use, see {@see self::FIELDS}.
      *
      * @return void
      */
     protected function custom_fields(): void {
+        global $DB;
         $handler = \core_course\customfield\course_handler::create();
         $existing = [];
         foreach ($handler->get_fields() as $field) {
             $existing[] = $field->get('shortname');
         }
-        $missing = array_diff(['duration', 'rating'], $existing);
+        // The cards of the home page know "duration" and "rating"; the other fields belong to the course pages.
+        $used = ['duration' => true, 'rating' => true];
+        foreach ($this->content['courses'] as $data) {
+            $used += array_filter($data);
+        }
+        $missing = array_diff(array_keys(array_intersect_key(self::FIELDS, $used)), $existing);
         if (!$missing) {
             return;
         }
-        $categoryid = $handler->create_category(get_string('kit_demo_field_category', 'local_moon'));
+        // An earlier version of the demo may have made the category already.
+        $categoryid = (int) get_config($this->component, 'demo_fieldcategory');
+        if (!$categoryid || !$DB->record_exists('customfield_category', ['id' => $categoryid])) {
+            $categoryid = $handler->create_category(get_string('kit_demo_field_category', 'local_moon'));
+        }
         $category = \core_customfield\category_controller::create($categoryid, null, $handler);
         foreach ($missing as $shortname) {
-            $field = \core_customfield\field_controller::create(0, (object) ['type' => 'text'], $category);
+            $config = ['required' => 0, 'uniquevalues' => 0, 'locked' => 0,
+                // Shown on the theme's course cards and pages only, not repeated in Moodle's own course lists.
+                'visibility' => \core_course\customfield\course_handler::NOTVISIBLE];
+            $config += match (self::FIELDS[$shortname]) {
+                'select' => ['options' => implode("\n", $this->options($shortname)), 'defaultvalue' => ''],
+                'checkbox' => ['checkbydefault' => 0],
+                'textarea' => ['defaultvalue' => '', 'defaultvalueformat' => FORMAT_HTML],
+                default => ['defaultvalue' => '', 'displaysize' => $shortname === 'introvideo' ? 60 : 20,
+                    'maxlength' => $shortname === 'introvideo' ? 255 : 40, 'ispassword' => 0, 'link' => ''],
+            };
+            $field = \core_customfield\field_controller::create(0, (object) ['type' => self::FIELDS[$shortname]], $category);
             $handler->save_field_configuration($field, (object) [
                 'name' => get_string('kit_demo_field_' . $shortname, 'local_moon'),
                 'shortname' => $shortname,
-                'configdata' => ['required' => 0, 'uniquevalues' => 0, 'defaultvalue' => '', 'displaysize' => 20,
-                    'maxlength' => 40, 'ispassword' => 0, 'link' => '', 'locked' => 0,
-                    // Shown on the theme's course cards only, not repeated in Moodle's own course lists.
-                    'visibility' => \core_course\customfield\course_handler::NOTVISIBLE],
+                'description' => match ($shortname) {
+                    'outcomes', 'requirements' => get_string('kit_demo_field_lines', 'local_moon'),
+                    'faq' => get_string('kit_demo_field_faq_help', 'local_moon'),
+                    default => '',
+                },
+                'descriptionformat' => FORMAT_HTML,
+                'configdata' => $config,
             ]);
         }
         set_config('demo_fieldcategory', $categoryid, $this->component);
+    }
+
+    /**
+     * Options of a dropdown field: the list "options" of the demo data, or the values of the courses.
+     *
+     * @param string $shortname
+     * @return string[]
+     */
+    protected function options(string $shortname): array {
+        return $this->content['options'][$shortname]
+            ?? array_values(array_unique(array_filter(array_column($this->content['courses'], $shortname))));
     }
 
     /**
@@ -916,15 +1023,26 @@ class importer {
     protected function custom_field_values(int $courseid, array $data): void {
         $handler = \core_course\customfield\course_handler::create();
         $context = context_course::instance($courseid);
-        foreach ($handler->get_instance_data($courseid, true) as $value) {
-            $shortname = $value->get_field()->get('shortname');
-            if (empty($data[$shortname]) || !in_array($shortname, ['duration', 'rating'], true)) {
+        foreach ($handler->get_instance_data($courseid, true) as $field) {
+            $shortname = $field->get_field()->get('shortname');
+            $type = $field->get_field()->get('type');
+            // A field of the site with the same name and another type is not ours.
+            if (empty($data[$shortname]) || (self::FIELDS[$shortname] ?? '') !== $type) {
                 continue;
             }
-            $value->set($value->datafield(), $data[$shortname]);
-            $value->set('value', $data[$shortname]);
-            $value->set('contextid', $context->id);
-            $value->save();
+            $value = $data[$shortname];
+            if ($type === 'select') {
+                $value = (int) array_search($value, $field->get_field()->get_options(), true);
+            } else if ($type === 'checkbox') {
+                $value = 1;
+            } else if ($type === 'textarea') {
+                $value = '<p>' . implode('</p><p>', array_map('s', (array) $value)) . '</p>';
+                $field->set('valueformat', FORMAT_HTML);
+            }
+            $field->set($field->datafield(), $value);
+            $field->set('value', $value);
+            $field->set('contextid', $context->id);
+            $field->save();
         }
     }
 
@@ -995,9 +1113,11 @@ class importer {
                 'summaryformat' => FORMAT_HTML,
                 'format' => 'topics',
                 'numsections' => count($data['sections']),
-                'startdate' => $start,
+                // A course can open later: the detail page shows the day.
+                'startdate' => empty($data['opensindays']) ? $start : $start + (30 + $data['opensindays']) * DAYSECS,
                 'enddate' => 0,
                 'enablecompletion' => 1,
+                'tags' => $data['tags'] ?? [],
             ]);
             set_config('demo_unfinished', $course->id, $this->component);
             $context = context_course::instance($course->id);
@@ -1012,6 +1132,11 @@ class importer {
             foreach ($data['sections'] as $index => $section) {
                 $number = $index + 1;
                 $DB->set_field('course_sections', 'name', $section['name'], ['course' => $course->id, 'section' => $number]);
+                if (!empty($section['summary'])) {
+                    $DB->set_field('course_sections', 'summary', $section['summary'], [
+                        'course' => $course->id, 'section' => $number,
+                    ]);
+                }
                 foreach ($section['activities'] as $activity) {
                     $this->activity($course, $number, $activity);
                 }
@@ -1029,6 +1154,11 @@ class importer {
             $teacher = $this->instructors[$data['teacher']] ?? $this->instructor;
             if ($instance && $teacher && $teacherrole) {
                 $manual->enrol_user($instance, $teacher->id, $teacherrole);
+                foreach ($data['otherteachers'] ?? [] as $key) {
+                    if (!empty($this->instructors[$key])) {
+                        $manual->enrol_user($instance, $this->instructors[$key]->id, $teacherrole);
+                    }
+                }
             }
             // A price is shown through Moodle's "Enrolment on payment"; the other courses are free to join.
             $fee = enrol_get_plugin('fee');
@@ -1046,6 +1176,12 @@ class importer {
                 } else if ($instance->status != ENROL_INSTANCE_ENABLED) {
                     $self->update_status($instance, ENROL_INSTANCE_ENABLED);
                 }
+            }
+            // Demo courses that were not all changed on the same day.
+            if (!empty($data['updateddays'])) {
+                $changed = time() - $data['updateddays'] * DAYSECS;
+                $DB->set_field('course', 'timemodified', $changed, ['id' => $course->id]);
+                $DB->set_field('course_sections', 'timemodified', $changed, ['course' => $course->id]);
             }
             $this->remember('course', $course->id, $this->course_state((int) $course->id));
             unset_config('demo_unfinished', $this->component);
@@ -1507,6 +1643,11 @@ class importer {
                 }
                 self::apply_setting($this->theme, $plugin, $name, (string) $value);
             }
+        }
+        // The detail page of a course lists the methods to enrol: the demo prices need "Enrolment on payment".
+        $enabled = array_filter(explode(',', (string) get_config('core', 'enrol_plugins_enabled')));
+        if (utilities::has_course_pages($this->theme) && !in_array('fee', $enabled) && enrol_get_plugin('fee')) {
+            self::apply_setting($this->theme, 'core', 'enrol_plugins_enabled', implode(',', array_merge($enabled, ['fee'])));
         }
         if (!$closed) {
             $this->guest_access();

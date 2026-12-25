@@ -1,0 +1,93 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/catalogue
+
+    Theme kit: the Courses page as one list with filters. Data comes from \local_moon\kit\catalogue::export(). It is one form
+    sent with GET, so the page works without JavaScript.
+
+    Example context (json):
+    {"action": "https://example.com/course/index.php", "search": "", "found": "1 course", "show": "Show 1 course",
+        "groups": [{"key": "level", "title": "Level", "all": "", "values": [
+            {"value": 1, "name": "Beginner", "count": 1, "checked": true}, {"value": 2, "name": "Advanced", "count": 0, "checked": false}]}],
+        "sorts": [{"value": "new", "name": "Recently updated", "selected": true}],
+        "haschips": true, "chipcount": 1, "chips": [{"name": "Beginner", "url": "https://example.com/course/index.php"}],
+        "clearurl": "https://example.com/course/index.php", "hascards": false, "cards": [], "haspages": false, "pages": [], "nexturl": ""}
+}}
+<div class="tk-catalogue">
+    <form class="tk-filters" id="tk-filters" method="get" action="{{action}}" aria-label="{{#str}}catalogue_filters, local_moon{{/str}}">
+        <div class="tk-filters__head">
+            <h2>{{#str}}catalogue_filters, local_moon{{/str}}</h2>
+            <button type="button" class="tk-round" data-action="close-filters" aria-label="{{#str}}closebuttontitle{{/str}}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        {{#groups}}
+        <details class="tk-filter" data-filter="{{key}}" open>
+            <summary>{{title}}<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+            <ul>
+                {{#values}}
+                <li><label><input type="checkbox" name="{{key}}[]" value="{{value}}"{{#checked}} checked{{/checked}}><span>{{{name}}}</span> <span class="tk-filter__count">{{count}}</span></label></li>
+                {{/values}}
+            </ul>
+            {{#all}}<button type="button" class="tk-textbutton" data-action="all-values">{{all}}</button>{{/all}}
+        </details>
+        {{/groups}}
+        <div class="tk-filters__foot">
+            <a class="btn btn-outline-primary" href="{{clearurl}}" data-action="clear">{{#str}}catalogue_clear, local_moon{{/str}}</a>
+            <button type="button" class="btn btn-primary" data-action="close-filters" data-show>{{show}}</button>
+        </div>
+        <button type="submit" class="btn btn-primary tk-filters__submit">{{#str}}catalogue_apply, local_moon{{/str}}</button>
+    </form>
+    <div class="tk-catalogue__main">
+        <div class="tk-toolbar">
+            <div class="tk-toolbar__search">
+                <label class="visually-hidden" for="tk-search">{{#str}}catalogue_search, local_moon{{/str}}</label>
+                <input type="search" id="tk-search" name="q" form="tk-filters" value="{{search}}" maxlength="100" placeholder="{{#str}}catalogue_search, local_moon{{/str}}">
+                <button type="submit" form="tk-filters" aria-label="{{#str}}search{{/str}}"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+            </div>
+            <button type="button" class="btn btn-outline-primary tk-toolbar__filters" data-action="open-filters" aria-controls="tk-filters" aria-expanded="false"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>{{#str}}catalogue_filters, local_moon{{/str}}<span data-chipcount>{{#haschips}} ({{chipcount}}){{/haschips}}</span></span></button>
+            <div class="tk-toolbar__sort">
+                <label class="visually-hidden" for="tk-sort">{{#str}}catalogue_sort, local_moon{{/str}}</label>
+                <select id="tk-sort" name="sort" form="tk-filters">
+                    {{#sorts}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{name}}</option>{{/sorts}}
+                </select>
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </div>
+        </div>
+        <div class="tk-results" data-region="results">
+            <div class="tk-found">
+                <p role="status">{{found}}</p>
+                {{#chips}}<a class="tk-chip" href="{{url}}" data-action="go"><span class="visually-hidden">{{#str}}catalogue_remove, local_moon{{/str}} </span>{{{name}}}<i class="fa-solid fa-xmark" aria-hidden="true"></i></a>{{/chips}}
+                {{#haschips}}<a class="tk-textbutton" href="{{clearurl}}" data-action="clear">{{#str}}catalogue_clear, local_moon{{/str}}</a>{{/haschips}}
+            </div>
+            {{#hascards}}<h2 class="visually-hidden">{{#str}}courses{{/str}}</h2><div class="tk-cards">{{#cards}}{{> local_moon/kit/course_card}}{{/cards}}</div>{{/hascards}}
+            {{^hascards}}
+            <div class="tk-none">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <h2>{{#str}}catalogue_empty, local_moon{{/str}}</h2>
+                <p>{{#str}}catalogue_empty_text, local_moon{{/str}}</p>
+                {{#haschips}}<a class="btn btn-primary" href="{{clearurl}}" data-action="clear">{{#str}}catalogue_clear_filters, local_moon{{/str}}</a>{{/haschips}}
+            </div>
+            {{/hascards}}
+            {{#haspages}}
+            <nav class="tk-pages" aria-label="{{#str}}page{{/str}}">
+                {{#pages}}{{#gap}}<span aria-hidden="true">…</span>{{/gap}}<a href="{{url}}" data-action="go"{{#current}} aria-current="page"{{/current}}>{{number}}</a>{{/pages}}
+                {{#nexturl}}<a href="{{nexturl}}" data-action="go" aria-label="{{#str}}nextpage{{/str}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{{/nexturl}}
+            </nav>
+            {{/haspages}}
+        </div>
+    </div>
+</div>

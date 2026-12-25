@@ -23,9 +23,14 @@
 
 defined('MOODLE_INTERNAL') || die;
 use local_moon\library\helper\style;
-global $PAGE;
+global $OUTPUT, $PAGE;
 $show_admin = (int) $this->params->get('show_admin', 0);
 if (is_siteadmin() && $show_admin==0) {
+    return;
+}
+if (\local_moon\kit\course_details::is_page($PAGE)) {
+    // Themes with the course pages of the kit: the banner introduces the course.
+    echo $OUTPUT->render_from_template('local_moon/kit/course_head', \local_moon\kit\course_details::export_head($PAGE->course));
     return;
 }
 $heading = '';

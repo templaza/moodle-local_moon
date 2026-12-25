@@ -18,6 +18,7 @@ namespace local_moon\library;
 
 use context_system;
 use html_writer;
+use local_moon\library\helper\utilities;
 use moodle_page;
 use moodle_url;
 
@@ -131,6 +132,9 @@ class features {
             '/course/section.php',  // Single section page of a course (part of the Course tab).
             '/enrol/index.php',     // Enrolment page for users not yet enrolled.
         ];
+        if (utilities::has_course_pages($page->theme->name)) {
+            $excludedpaths[] = '/course/info.php'; // Public detail page of a course.
+        }
         // Management pages without a secondary menu.
         $managementpaths = [
             '/question/banks.php',

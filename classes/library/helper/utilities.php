@@ -31,6 +31,9 @@ use ScssPhp\ScssPhp\Exception\SassException;
 
 class utilities
 {
+    /** @var string[] Styles of the banner on the detail page of a course. */
+    const COURSE_HEADS = ['colour', 'photo', 'video'];
+
     public static function get_theme_configs($theme = ''): array|null
     {
         global $CFG;
@@ -195,15 +198,51 @@ class utilities
      */
     public static function get_kit_elements_path(?string $theme): ?string {
         global $CFG;
-        static $uses = [];
+        return (self::get_theme_config($theme)['kit'] ?? '') === 'theme' ? $CFG->dirroot . '/local/moon/kit/elements' : null;
+    }
+
+    /**
+     * Whether a theme of the kit uses the filterable Courses page and the course detail page of Moon.
+     *
+     * A theme opts in with "coursepages": true in its config.json; the other themes see no difference.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return bool
+     */
+    public static function has_course_pages(?string $theme): bool {
+        $config = self::get_theme_config($theme);
+        return ($config['kit'] ?? '') === 'theme' && !empty($config['coursepages']);
+    }
+
+    /**
+     * Style of the banner on the detail page of a course: the setting of the site, or else "coursehead" in the config.json of
+     * the theme.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return string One of COURSE_HEADS; an unknown value gives the first one.
+     */
+    public static function course_head(?string $theme): string {
+        $style = get_config('local_moon', 'coursehead') ?: (self::get_theme_config($theme)['coursehead'] ?? '');
+        return in_array($style, self::COURSE_HEADS, true) ? $style : self::COURSE_HEADS[0];
+    }
+
+    /**
+     * The config.json of a theme.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return array Empty without a readable file.
+     */
+    protected static function get_theme_config(?string $theme): array {
+        global $CFG;
+        static $configs = [];
         // Moon names a theme "acme" in some places and "theme_acme" in others.
         $theme = preg_replace('/^theme_/', '', (string) $theme);
-        if (!isset($uses[$theme])) {
+        if (!isset($configs[$theme])) {
             $file = $CFG->dirroot . '/theme/' . $theme . '/config.json';
             $config = $theme !== '' && is_readable($file) ? json_decode(file_get_contents($file), true) : null;
-            $uses[$theme] = is_array($config) && ($config['kit'] ?? '') === 'theme';
+            $configs[$theme] = is_array($config) ? $config : [];
         }
-        return $uses[$theme] ? $CFG->dirroot . '/local/moon/kit/elements' : null;
+        return $configs[$theme];
     }
 
     public static function get_all_moon_elements(string $mode = ''): array
