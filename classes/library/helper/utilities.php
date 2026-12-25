@@ -244,7 +244,7 @@ class utilities
      * @param string|null $theme Theme name, with or without "theme_".
      * @return array Empty without a readable file.
      */
-    protected static function get_theme_config(?string $theme): array {
+    public static function get_theme_config(?string $theme): array {
         global $CFG;
         static $configs = [];
         // Moon names a theme "acme" in some places and "theme_acme" in others.
