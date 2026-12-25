@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122503; // 2026-12-25: theme kit, a theme can name its own pages with strings of its own.
+$plugin->version   = 2026122503; // 2026-12-25: theme kit, learning page of a course ("learningpage" in config.json).
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
