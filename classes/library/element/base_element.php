@@ -690,6 +690,10 @@ class base_element
             return;
         }
         $document->load_widget_asset('animation_background', ['animation_background/style.css'], ['animation_background/perlin.js']);
+        if ($type !== 'hawking') {
+            // Physics, Quantum and Heuristics are animated with GSAP.
+            $document->load_gsap();
+        }
         $width = json_decode((string) $this->params->get('animation_background_width', ''), true);
         if (is_array($width)) {
             $this->style->child('.as-animation-background')->add_responsive_css('width', $width, $width['postfix'] ?? 'px');
