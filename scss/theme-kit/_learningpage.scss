@@ -339,7 +339,7 @@ body.tk-lessonspage.editing .course-content {
         .content.course-content-item-content, .course-section > .section-item > .content { margin-inline: 16px; }
         .activity-grid:not(.noname-grid) { grid-template-columns: 58px fit-content(50%) minmax(0, 1fr) auto auto auto; }
         .activity-name-area .activityname { font-size: 17px; }
-        .activity.tk-next { margin-inline: -6px; .activity-item.activity-item { padding: 12px 4px; } }
+        .activity.activity.tk-next.tk-next { margin-inline: -10px; .activity-item.activity-item { padding: 12px 8px; } }
     }
 }
 @media (max-width: 575.98px) {
