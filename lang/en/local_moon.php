@@ -1564,6 +1564,7 @@ $string['contactform_success'] = 'Thank you! Your message has been sent. We will
 $string['contactform_invalid'] = 'Please check the highlighted fields and try again.';
 $string['contactform_toosoon'] = 'You have just sent a message. Please wait a minute before sending another one.';
 $string['contactform_failed'] = 'Sorry, your message could not be sent. Please try again later or email us directly.';
+$string['contactform_needsjs'] = 'Please turn on JavaScript in your browser to send this form.';
 $string['contactform_emailsubject'] = '[{$a->site}] Contact form: {$a->name}';
 $string['contactform_emailbody'] = 'New message from the contact form on {$a->site}.
 

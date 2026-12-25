@@ -16,8 +16,10 @@
     @template local_moon/kit/newsletter
 
     Newsletter sign-up form.
+    Until kit_widgets.js is ready the form only remembers that the button was pressed; the script then sends it.
+    The method keeps the address out of the URL without JavaScript.
 }}
-<form class="tk-newsletter" id="{{id}}" novalidate data-token="{{token}}" data-success="{{success}}" data-firstname="{{#str}}kit_newsletter_firstname, local_moon{{/str}}" data-lastname="{{#str}}kit_newsletter_lastname, local_moon{{/str}}" data-message="{{#str}}kit_newsletter_message, local_moon{{/str}}">
+<form class="tk-newsletter" id="{{id}}" method="post" novalidate onsubmit="this.dataset.pending = '1'; return false;" data-token="{{token}}" data-success="{{success}}" data-firstname="{{#str}}kit_newsletter_firstname, local_moon{{/str}}" data-lastname="{{#str}}kit_newsletter_lastname, local_moon{{/str}}" data-message="{{#str}}kit_newsletter_message, local_moon{{/str}}">
     <div class="tk-newsletter__row">
         <label class="visually-hidden" for="{{id}}-email">{{#str}}email{{/str}}</label>
         <input type="email" id="{{id}}-email" name="email" required autocomplete="email" placeholder="{{hint}}">
@@ -25,5 +27,6 @@
     </div>
     <div class="tk-newsletter__trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <p class="tk-newsletter__status" role="status"></p>
+    <noscript><p class="tk-newsletter__note">{{#str}}contactform_needsjs, local_moon{{/str}}</p></noscript>
     {{#note}}<p class="tk-newsletter__note">{{note}}</p>{{/note}}
 </form>
