@@ -101,7 +101,10 @@ class page {
         if (!isset(self::PAGES[$id])) {
             return;
         }
-        $page->navbar->add(get_string(self::PAGES[$id], 'local_moon'));
+        // A string of the theme with the same name goes first, like in the elements.
+        $component = 'theme_' . $page->theme->name;
+        $own = get_string_manager()->string_exists(self::PAGES[$id], $component);
+        $page->navbar->add(get_string(self::PAGES[$id], $own ? $component : 'local_moon'));
         $page->set_primary_active_tab($id);
         if ($id === 'about') {
             motion::init($page, ['groups' => self::MOTION['about']]);
