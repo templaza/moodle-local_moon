@@ -272,6 +272,14 @@ body.tk-lessonspage .course-content {
 
 // Editing: Moodle's lines with the button "Add content" stand between the lessons.
 body.tk-lessonspage.editing .course-content {
+    // The place for a new section lies in the space between two sections, which stays as wide as without edit mode.
+    .course-section > .changenumsections { position: relative; z-index: 2; height: 0; > .divider.divider { position: absolute; top: 0; left: 0; right: 0; height: 14px; margin: 0 !important; } }
+    > .changenumsections, :not(.course-section) > .changenumsections { margin-top: 14px !important; }
+    .divider {
+        hr { border-color: var(--tk-cp-rule) !important; }
+        .divider-content.divider-content { background: none; }
+    }
+    .activity:first-child .divider:not(:hover, :focus-within) hr { visibility: hidden; }
     .activity.activity.activity { border-top: 0; }
     .add-content.add-content { min-height: 36px; padding: 4px 18px; border-radius: $tk-btn-radius; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink); font-size: 15px; font-weight: 700; &:hover { background: $tk-brand; color: $tk-on-brand; } }
     .quickeditlink .icon { color: var(--tk-cp-link); }
@@ -331,7 +339,7 @@ body.tk-lessonspage.editing .course-content {
         .content.course-content-item-content, .course-section > .section-item > .content { margin-inline: 16px; }
         .activity-grid:not(.noname-grid) { grid-template-columns: 58px fit-content(50%) minmax(0, 1fr) auto auto auto; }
         .activity-name-area .activityname { font-size: 17px; }
-        .activity.tk-next { margin-inline: -10px; .activity-item.activity-item { padding: 12px 8px; } }
+        .activity.tk-next { margin-inline: -6px; .activity-item.activity-item { padding: 12px 4px; } }
     }
 }
 @media (max-width: 575.98px) {
