@@ -748,6 +748,9 @@ html[data-bs-theme="dark"] {
 html:not([data-bs-theme="dark"]) body.pagelayout-maintenance:not(.pagelayout-login) #page-content { background: none; }
 // Boost paints the title and the content of these pages and of a quiz in a secure window white, also in dark mode.
 html[data-bs-theme="dark"] body:is(.pagelayout-maintenance, .pagelayout-secure) :is(#region-main, .page-header-headings) { background: none; }
+// Server checks before an upgrade: the link in the message and the label "OK" have enough contrast.
+html[data-bs-theme="dark"] body.pagelayout-maintenance:not(.pagelayout-login) #region-main .alert a:not(.btn) { color: inherit; text-decoration: underline !important; }
+body.pagelayout-maintenance:not(.pagelayout-login) #region-main .badge.bg-success { background: #1e7e34 !important; }
 
 // Secondary buttons (Blocks editing on, Repaginate, Save…) in the dark green of the primary buttons.
 // ":where()" keeps them as weak as the Bootstrap rule, so buttons drawn as outlines (Cancel, Download) stay outlines.
