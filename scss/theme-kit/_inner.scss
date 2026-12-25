@@ -176,6 +176,8 @@ div:has(> .mobilelink) {
 #page-course-search #region-main h2 { margin: 40px 0 28px; font-family: $tk-display; font-size: 30px; font-weight: 700; }
 .path-enrol .moon-coursebox { width: 100%; max-width: 860px; }
 .path-enrol .generalbox.info { padding-top: 0 !important; }
+// The words about a category are as far from the cards below as from the search field above.
+.generalbox.info:has(+ .course_category_tree) { padding-bottom: 0 !important; .no-overflow > :last-child { margin-bottom: 0; } }
 
 // Course page: sections as cards.
 .course-content :is(.section-list, .topics, .weeks) .course-section .section-item {
