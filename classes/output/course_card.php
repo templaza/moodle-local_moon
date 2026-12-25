@@ -176,7 +176,7 @@ class course_card {
     /**
      * Learners label. On a demo site (config "demolearners" = 1 of the current theme, e.g.
      * theme_unilearn | demolearners) a symbolic number is shown instead of the real count; it is derived
-     * from the course id, so the same course shows the same number on every page.
+     * from the course, so the same course shows the same number on every page. Every other course shows its real number.
      *
      * @param int $courseid
      * @return string
@@ -185,7 +185,9 @@ class course_card {
         global $PAGE;
 
         if (get_config('theme_' . $PAGE->theme->name, 'demolearners') && self::is_symbolic($courseid)) {
-            $number = 150 + (($courseid * 7919) % 2850);
+            // A demo course gets another id with every import. With the course pages its number stays the same.
+            $seed = utilities::has_course_pages($PAGE->theme->name) ? crc32(get_course($courseid)->idnumber) : $courseid * 7919;
+            $number = 150 + ($seed % 2850);
             $value = $number >= 1000
                 ? format_float(floor($number / 100) / 10, 1, true, true) . 'k+'
                 : (floor($number / 10) * 10) . '+';

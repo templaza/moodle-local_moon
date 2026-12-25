@@ -21,6 +21,7 @@ use context_system;
 use context_user;
 use core_tag_tag;
 use local_moon\library\helper\utilities;
+use local_moon\output\course_card;
 use stdClass;
 
 /**
@@ -1684,6 +1685,13 @@ class importer {
         foreach ($this->content['courses'] as $data) {
             $course = $DB->get_record('course', ['idnumber' => $this->prefix . $data['key']]);
             if (!$course) {
+                continue;
+            }
+            // With a public detail page visitors need no way into a course that costs money.
+            if (
+                utilities::has_course_pages($this->theme)
+                && array_filter(course_card::enrolment_instances((int) $course->id), [course_card::class, 'is_paid'])
+            ) {
                 continue;
             }
             // Guest access is part of the import: a course that nobody changed stays "unchanged" for remove().

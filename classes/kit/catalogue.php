@@ -71,7 +71,10 @@ class catalogue {
         $this->rows = course_index::visible();
         foreach (self::FILTERS as $filter) {
             $this->options[$filter] = $this->{$filter . '_options'}();
-            $values = optional_param_array($filter, [], $filter === 'price' ? PARAM_ALPHA : PARAM_INT);
+            $type = $filter === 'price' ? PARAM_ALPHA : PARAM_INT;
+            // People also write addresses by hand: "?level=1" means the same as "?level[]=1".
+            $values = is_array($_GET[$filter] ?? null) ? optional_param_array($filter, [], $type)
+                : (array) optional_param($filter, null, $type);
             // Only values that exist: a hidden category or an unknown teacher gives nothing away.
             $this->chosen[$filter] = array_values(array_intersect(array_unique($values), array_keys($this->options[$filter])));
         }

@@ -225,6 +225,9 @@ class course_details {
      * @return string
      */
     protected static function summary(stdClass $course, bool $plain): string {
+        global $CFG;
+        // Moodle loads this class only with its course renderer.
+        require_once($CFG->dirroot . '/course/renderer.php');
         $html = (new \coursecat_helper())->get_course_formatted_summary(
             new core_course_list_element($course),
             ['noclean' => false, 'para' => false]
