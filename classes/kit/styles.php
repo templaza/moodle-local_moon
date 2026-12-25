@@ -17,6 +17,7 @@
 namespace local_moon\kit;
 
 use local_moon\library\helper\scss;
+use local_moon\library\helper\utilities;
 
 /**
  * Styles of the themes that use the theme kit.
@@ -42,6 +43,9 @@ class styles {
         $tokens = $read('_brand.scss') . scss::get_file('theme-kit/brand');
         $tokens .= $read('_tokens.scss') . scss::get_file('theme-kit/tokens');
         $out = scss::get_main_scss($theme, $tokens) . scss::get_file('theme-kit/kit');
+        if (utilities::has_course_pages($name)) {
+            $out .= scss::get_file('theme-kit/coursepages');
+        }
         return $out . $read('style.scss') . scss::get_file('theme-kit/spacing');
     }
 }

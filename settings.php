@@ -30,5 +30,14 @@ if ($hassiteconfig) {
         0 => get_string('visible', 'local_moon'),
         1 => get_string('hidden', 'local_moon')
     )));
+    $settings->add(new admin_setting_configselect('local_moon/coursehead', get_string('coursehead', 'local_moon'),
+        get_string('coursehead_desc', 'local_moon'), '', [
+            '' => get_string('coursehead_theme', 'local_moon'),
+            'colour' => get_string('coursehead_colour', 'local_moon'),
+            'photo' => get_string('coursehead_photo', 'local_moon'),
+            'video' => get_string('coursehead_video', 'local_moon'),
+        ]));
+    $settings->add(new admin_setting_configcheckbox('local_moon/teacherbio', get_string('teacherbio', 'local_moon'),
+        get_string('teacherbio_desc', 'local_moon'), 0));
     $ADMIN->add('localplugins', $settings);
 }

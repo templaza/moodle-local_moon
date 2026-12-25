@@ -24,9 +24,12 @@
     {"url": "https://example.com/course/view.php?id=2", "name": "AI Strategy for Business Leaders",
         "imageurl": "https://example.com/course.jpg", "category": "Business", "teacher": "Jenny Vu", "teacheravatar": "",
         "by": "by", "lessons": "7 Lessons", "learners": "1.2k+ Learners", "price": "Free", "free": true, "cta": "Enroll now"}
+
+    With "full" (themes with the course pages of the kit) the card also has "label", "level", "duration" and "updated".
 }}
-<article class="tk-course{{#dimmed}} tk-course--dimmed{{/dimmed}}">
+<article class="tk-course{{#full}} tk-course--full{{/full}}{{#dimmed}} tk-course--dimmed{{/dimmed}}">
     <a class="tk-course__image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{imageurl}}" alt="" loading="lazy"></a>
+    {{#full}}{{#label}}<span class="tk-label">{{label}}</span>{{/label}}{{/full}}
     <div class="tk-course__body">
         <p class="tk-course__top">
             {{#category}}<span class="tk-course__cat">{{{category}}}</span>{{/category}}
@@ -34,13 +37,18 @@
         </p>
         <h3 class="tk-course__title"><a href="{{url}}">{{{name}}}</a></h3>
         <ul class="tk-course__meta">
+            {{#full}}
+            {{#level}}<li><i class="fa-solid fa-signal" aria-hidden="true"></i>{{level}}</li>{{/level}}
+            {{#duration}}<li><i class="fa-regular fa-clock" aria-hidden="true"></i>{{duration}}</li>{{/duration}}
+            {{/full}}
             <li><i class="fa-regular fa-file-lines" aria-hidden="true"></i>{{lessons}}</li>
             <li><i class="fa-solid fa-users" aria-hidden="true"></i>{{learners}}</li>
         </ul>
         <div class="tk-course__foot">
             {{#teacher}}
-            <span class="tk-course__by">{{#teacheravatar}}<img src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}{{teacher}}</span>
+            <span class="tk-course__by">{{#teacheravatar}}<img src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}{{#full}}<span><strong>{{teacher}}</strong>{{updated}}</span>{{/full}}{{^full}}{{teacher}}{{/full}}</span>
             {{/teacher}}
+            {{#full}}{{^teacher}}<span class="tk-course__by"><span>{{updated}}</span></span>{{/teacher}}{{/full}}
             <a class="tk-go" href="{{url}}" title="{{cta}}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span class="visually-hidden">{{cta}}: {{{name}}}</span></a>
         </div>
     </div>

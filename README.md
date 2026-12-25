@@ -172,6 +172,37 @@ A theme with `"kit": "theme"` in its `config.json` also uses the parts that fini
 | Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
 | Files of a new theme | `kit/skeleton/` |
 
+#### Courses page with filters and a detail page for every course
+
+Add `"coursepages": true` to `config.json`, next to `"kit": "theme"`. Without it nothing changes. With it:
+
+- `/course/index.php` and every category page show one list of cards with a search field, sorting and filters for subject, level,
+  price, teacher and topic (course tags). Only courses and categories that the person may see are listed and counted.
+- `/course/info.php?id=…`, open to everybody, and the enrolment page `/enrol/index.php` for people who are not in the course yet, show the
+  course in full: price, facts, content, teachers, questions and the ways to enrol.
+
+Create the fields you want in **Site administration › Courses › Course custom fields**; what a course leaves empty is not shown.
+
+| Short name | Type | Shown as |
+| --- | --- | --- |
+| `level` | Dropdown menu | Filter, card and facts |
+| `label` | Short text | Small label such as "New" |
+| `duration`, `effort`, `language` | Short text | Facts: length (also on the card), study time such as "2 hours a week", language |
+| `certificate` | Checkbox | Facts, and a drawn sample of the certificate with the names of the course and the site |
+| `about` | Text area | "About This Course" |
+| `outcomes`, `requirements` | Text area | "What You Will Learn", "What You Need", one item per line |
+| `faq` | Text area | "Questions and Answers": a heading, a bold line or a line that ends with "?" is a question, the text below it the answer |
+| `introvideo` | Short text | Address of a video on YouTube or Vimeo, or of a video file |
+
+A course that starts later shows the day it opens (Moodle's course start date). The profile text of the teachers appears after you switch on
+**Site administration › Plugins › Local plugins › Moon Framework › Teacher profile on course pages**; a user profile field with the short name
+`degree` that everybody may see is shown with it. The summary of a section is its introduction in the course content. Site administrators keep
+Moodle's own menus.
+
+The banner of the detail page has three styles: `colour`, `photo` (the picture of the course behind header and title) and `video` (a large
+introduction video). `"coursehead"` in `config.json` chooses the one of the theme, a setting of Moon Framework lets a site choose another.
+For `photo`, set `--tk-cp-header` to the height of the header when it is not 110 px (96 px on phones and tablets).
+
 Switch on shared behaviour from your theme's `page_init`:
 
 ```php

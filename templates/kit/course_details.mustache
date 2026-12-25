@@ -1,0 +1,184 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_moon/kit/course_details
+
+    Theme kit: detail page of a course below its banner. Data comes from \local_moon\kit\course_details::export(); a block
+    without data is left out.
+
+    Example context (json):
+    {"image": "https://example.com/course.jpg", "video": null, "price": "Free", "insideurl": "", "insidetext": "Continue",
+        "hasspecs": true, "specs": [{"icon": "fa-solid fa-clock", "name": "Length", "value": "6 weeks"}],
+        "hasincludes": true, "includes": [{"icon": "fa-regular fa-comments", "text": "1 Forum"}],
+        "share": {"link": "https://example.com/course/info.php?id=2", "mail": "mailto:?body=x", "facebook": "https://example.com/f",
+            "linkedin": "https://example.com/l"},
+        "hastabs": true, "tabs": [{"id": "tk-content", "name": "Course Content"}, {"id": "tk-enrol", "name": "Enrolment"}],
+        "about": "<p>Every lesson ends with one small sketch.</p>", "hasoutcomes": true, "outcomes": ["Hold a pencil"],
+        "hassections": true, "sectioncount": "1 section", "lessoncount": "1 Lesson", "length": "6 weeks",
+        "sections": [{"name": "Getting Started", "count": "1 Lesson", "open": true,
+            "items": [{"name": "Say hello", "type": "Forum", "icon": "fa-regular fa-comments"}]}],
+        "hasrequirements": true, "requirements": ["A pencil"],
+        "hasteachers": true, "teachertitle": "Your Teacher", "teachers": [{"name": "Anna Reyes", "bio": "Designer.",
+            "picture": "https://example.com/anna.jpg", "more": "See 3 courses by Anna", "moreurl": "https://example.com/course/"}],
+        "hastopics": true, "topics": [{"name": "Drawing", "url": "https://example.com/course/"}],
+        "manysections": true, "certificate": {"course": "Drawing for Total Beginners", "site": "Acme", "signature": "Anna Reyes"},
+        "hasfaq": true, "faq": [{"question": "How much time do I need?", "answer": "<p>One hour a week.</p>"}],
+        "enrol": true, "widgets": [], "notice": "", "methods": [{"name": "Self enrolment (Student)", "text": "No enrolment key required.",
+            "url": "https://example.com/enrol/", "button": "Log in to enrol"}],
+        "hasrelated": false, "related": []}
+}}
+<div class="tk-details">
+    <aside class="tk-buy" aria-label="{{#str}}courseinfo{{/str}}">
+        {{> local_moon/kit/course_media }}
+        <div class="tk-buy__body">
+            <p class="tk-buy__price">{{price}}</p>
+            {{#insideurl}}<a class="btn btn-primary" href="{{insideurl}}">{{insidetext}}</a>{{/insideurl}}
+            {{^insideurl}}<a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a>{{/insideurl}}
+            {{#video}}<a class="btn btn-outline-primary tk-buy__watch" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}><i class="fa-solid fa-play" aria-hidden="true"></i>{{#str}}coursepage_video, local_moon{{/str}}</a>{{/video}}
+            {{#hasspecs}}
+            <ul class="tk-buy__specs">
+                {{#specs}}<li><i class="{{icon}}" aria-hidden="true"></i>{{name}} <b>{{value}}</b></li>{{/specs}}
+            </ul>
+            {{/hasspecs}}
+            {{#hasincludes}}
+            <h2>{{#str}}coursepage_includes, local_moon{{/str}}</h2>
+            <ul class="tk-buy__includes">
+                {{#includes}}<li><i class="{{icon}}" aria-hidden="true"></i>{{text}}</li>{{/includes}}
+            </ul>
+            {{/hasincludes}}
+            {{#share}}
+            <div class="tk-buy__share">
+                <span>{{#str}}coursepage_share, local_moon{{/str}}</span>
+                <button type="button" class="tk-round" data-copy="{{link}}" data-copied="{{#str}}coursepage_copied, local_moon{{/str}}" title="{{#str}}coursepage_copy, local_moon{{/str}}" aria-label="{{#str}}coursepage_copy, local_moon{{/str}}"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+                <a class="tk-round" href="{{mail}}" title="{{#str}}coursepage_mail, local_moon{{/str}}" aria-label="{{#str}}coursepage_mail, local_moon{{/str}}"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+                <a class="tk-round" href="{{facebook}}" target="_blank" rel="noopener" title="{{#str}}coursepage_facebook, local_moon{{/str}}" aria-label="{{#str}}coursepage_facebook, local_moon{{/str}}"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a class="tk-round" href="{{linkedin}}" target="_blank" rel="noopener" title="{{#str}}coursepage_linkedin, local_moon{{/str}}" aria-label="{{#str}}coursepage_linkedin, local_moon{{/str}}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                <span class="visually-hidden" role="status"></span>
+            </div>
+            {{/share}}
+        </div>
+    </aside>
+    <div class="tk-details__main">
+        {{#hastabs}}
+        <nav class="tk-anchors" aria-label="{{#str}}coursepage_onpage, local_moon{{/str}}">
+            {{#tabs}}<a href="#{{id}}">{{name}}</a>{{/tabs}}
+        </nav>
+        {{/hastabs}}
+        {{#about}}
+        <section class="tk-block" id="tk-overview">
+            <h2>{{#str}}coursepage_about, local_moon{{/str}}</h2>
+            <div class="tk-block__text" data-region="about">{{{about}}}</div>
+            <button type="button" class="tk-textbutton" data-action="more" data-more="{{#str}}coursepage_showmore, local_moon{{/str}}" data-less="{{#str}}coursepage_showless, local_moon{{/str}}" hidden>{{#str}}coursepage_showmore, local_moon{{/str}}</button>
+        </section>
+        {{/about}}
+        {{#hasoutcomes}}
+        <section class="tk-block tk-learn">
+            <h2>{{#str}}coursepage_learn, local_moon{{/str}}</h2>
+            <ul>{{#outcomes}}<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{.}}</span></li>{{/outcomes}}</ul>
+        </section>
+        {{/hasoutcomes}}
+        {{#hassections}}
+        <section class="tk-block" id="tk-content">
+            <h2>{{#str}}coursepage_content, local_moon{{/str}}</h2>
+            <p class="tk-sum"><span>{{sectioncount}}</span><span>{{lessoncount}}</span>{{#length}}<span>{{length}}</span>{{/length}}{{#manysections}}<button type="button" class="tk-textbutton" data-action="all-sections" data-open="{{#str}}expandall{{/str}}" data-close="{{#str}}collapseall{{/str}}" hidden>{{#str}}expandall{{/str}}</button>{{/manysections}}</p>
+            {{#sections}}
+            <details class="tk-sec"{{#open}} open{{/open}}>
+                <summary><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><h3><span class="tk-sec__number">{{index}}.</span> {{{name}}}</h3><span>{{count}}</span></summary>
+                {{#intro}}<p>{{intro}}</p>{{/intro}}
+                <ul>{{#items}}<li><i class="{{icon}}" aria-hidden="true"></i><b>{{{name}}}</b><span>{{type}}</span></li>{{/items}}</ul>
+            </details>
+            {{/sections}}
+        </section>
+        {{/hassections}}
+        {{#hasrequirements}}
+        <section class="tk-block">
+            <h2>{{#str}}coursepage_need, local_moon{{/str}}</h2>
+            <ul class="tk-need">{{#requirements}}<li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>{{.}}</span></li>{{/requirements}}</ul>
+        </section>
+        {{/hasrequirements}}
+        {{#certificate}}
+        <section class="tk-block tk-certificate">
+            <div>
+                <h2>{{#str}}coursepage_your_certificate, local_moon{{/str}}</h2>
+                <p>{{#str}}coursepage_certificate_text, local_moon{{/str}}</p>
+            </div>
+            <div class="tk-cert" aria-hidden="true">
+                <i class="fa-solid fa-award"></i>
+                <small>{{#str}}coursepage_certificate_title, local_moon{{/str}}</small>
+                <b>{{#str}}coursepage_certificate_name, local_moon{{/str}}</b>
+                <span>{{course}}</span>
+                <p><span>{{signature}}</span><span>{{site}}</span></p>
+            </div>
+        </section>
+        {{/certificate}}
+        {{#hasteachers}}
+        <section class="tk-block" id="tk-teacher">
+            <h2>{{teachertitle}}</h2>
+            {{#teachers}}
+            <div class="tk-teach">
+                <span class="tk-teach__photo"><img src="{{picture}}" alt="" loading="lazy"></span>
+                <div>
+                    <h3>{{name}}</h3>
+                    {{#facts}}<p class="tk-teach__facts">{{facts}}</p>{{/facts}}
+                    {{#bio}}<p>{{bio}}</p>{{/bio}}
+                    {{#more}}<a href="{{moreurl}}">{{more}}</a>{{/more}}
+                </div>
+            </div>
+            {{/teachers}}
+        </section>
+        {{/hasteachers}}
+        {{#hastopics}}
+        <section class="tk-block">
+            <h2>{{#str}}coursepage_topics, local_moon{{/str}}</h2>
+            <div class="tk-topics">{{#topics}}<a href="{{url}}">{{{name}}}</a>{{/topics}}</div>
+        </section>
+        {{/hastopics}}
+        {{#hasfaq}}
+        <section class="tk-block" id="tk-faq">
+            <h2>{{#str}}coursepage_faq, local_moon{{/str}}</h2>
+            {{#faq}}
+            <details class="tk-sec tk-ask">
+                <summary><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><h3>{{question}}</h3></summary>
+                <div class="tk-block__text">{{{answer}}}</div>
+            </details>
+            {{/faq}}
+        </section>
+        {{/hasfaq}}
+        {{#enrol}}
+        <section class="tk-block tk-enrol" id="tk-enrol">
+            <h2>{{#str}}coursepage_enrolment_options, local_moon{{/str}}</h2>
+            {{#widgets}}<div class="tk-enrol__widget">{{{.}}}</div>{{/widgets}}
+            {{#methods}}
+            <div class="tk-enrol__method">
+                <div><h3>{{name}}</h3>{{#text}}<p>{{text}}</p>{{/text}}</div>
+                <a class="btn btn-primary" href="{{url}}">{{button}}</a>
+            </div>
+            {{/methods}}
+            {{#notice}}<div class="tk-enrol__notice">{{{notice}}}</div>{{/notice}}
+        </section>
+        {{/enrol}}
+    </div>
+</div>
+{{#hasrelated}}
+<section class="tk-related">
+    <h2>{{#str}}coursepage_related, local_moon{{/str}}</h2>
+    <div class="tk-cards">{{#related}}{{> local_moon/kit/course_card}}{{/related}}</div>
+</section>
+{{/hasrelated}}
+{{#enrol}}
+<div class="tk-buybar" hidden><span class="tk-buy__price">{{price}}</span><a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a></div>
+{{/enrol}}

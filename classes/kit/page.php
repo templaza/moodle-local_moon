@@ -17,6 +17,7 @@
 namespace local_moon\kit;
 
 use local_moon\library\features;
+use local_moon\library\helper\utilities;
 use local_moon\library\motion;
 use moodle_page;
 
@@ -62,6 +63,10 @@ class page {
         }
         // Guests keep Moodle's "Log in" label, the same words as on the login page.
         features::page_init($page, array_diff(features::ALL, [features::SIGNIN_LABEL]));
+        if (course_details::is_page($page)) {
+            // Like Moodle's enrolment page: the menu of the course belongs to the pages inside the course.
+            $page->set_secondary_navigation(false);
+        }
         self::pages($page);
         self::meta_description($page);
         self::mobile_menu($page);
@@ -119,6 +124,10 @@ class page {
         if (isloggedin() && !isguestuser()) {
             $page->add_body_class('tk-member');
         }
+        if (course_details::is_page($page)) {
+            $page->add_body_class('tk-coursepage');
+            $page->add_body_class('tk-coursehead-' . utilities::course_head($page->theme->name));
+        }
     }
 
     /**
@@ -133,7 +142,7 @@ class page {
             $summary = get_site()->summary;
             $format = get_site()->summaryformat;
             $context = \context_course::instance(SITEID);
-        } else if ($page->pagelayout === 'course' && $page->course->id != SITEID) {
+        } else if (($page->pagelayout === 'course' && $page->course->id != SITEID) || course_details::is_page($page)) {
             $summary = $page->course->summary ?? '';
             $format = $page->course->summaryformat ?? FORMAT_HTML;
             $context = \context_course::instance($page->course->id);

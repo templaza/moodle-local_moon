@@ -19,6 +19,8 @@ namespace local_moon\output;
 use context_course;
 use core_course_category;
 use core_course_list_element;
+use local_moon\kit\course_fields;
+use local_moon\kit\course_index;
 use local_moon\library\helper\utilities;
 use moodle_url;
 use stdClass;
@@ -37,22 +39,26 @@ class course_card {
     protected static $categorynames = [];
 
     /**
-     * Template context for one course card.
+     * Template context for one course card. In a theme with the course pages of the kit ("coursepages" in its config.json)
+     * the card also has the level, the length, a label and the last change, and it leads to the detail page of the course.
      *
      * @param stdClass|core_course_list_element $course The course.
      * @return array
      */
     public static function export($course): array {
+        global $PAGE;
+
         if (!$course instanceof core_course_list_element) {
             $course = new core_course_list_element($course);
         }
         $context = context_course::instance($course->id);
-        $url = new moodle_url('/course/view.php', ['id' => $course->id]);
+        $haspages = utilities::has_course_pages($PAGE->theme->name);
+        $url = $haspages ? self::page_url($context) : new moodle_url('/course/view.php', ['id' => $course->id]);
         $enrolments = self::enrolment_instances($course->id);
         [$price, $isfree] = self::price($enrolments);
         [$teacher, $teacheravatar] = self::teacher($course);
 
-        return [
+        $card = [
             'id' => $course->id,
             'url' => $url->out(false),
             // The format_string() result is already escaped, so the template prints it with {{{name}}}.
@@ -63,29 +69,81 @@ class course_card {
             'teacher' => $teacher,
             'teacheravatar' => $teacheravatar,
             'by' => get_string('coursecard_by', 'local_moon'),
-            'lessons' => self::lessons_label(self::count_lessons($course->id)),
+            'lessons' => self::lessons_label(self::count_lessons($course->id, !$haspages)),
             'learners' => self::learners_label($course->id),
             'price' => $price,
             'free' => $isfree,
             'cta' => self::call_to_action($context, $enrolments),
         ];
+        if ($haspages) {
+            $card['full'] = true;
+            $card['level'] = course_fields::text($course->id, 'level');
+            $card['duration'] = course_fields::text($course->id, 'duration');
+            $card['label'] = course_fields::text($course->id, 'label');
+            $card['updated'] = self::updated_label($course->id);
+            if ($url->get_path() !== (new moodle_url('/course/view.php'))->get_path()) {
+                $card['cta'] = get_string('coursecard_view', 'local_moon');
+            }
+        }
+        return $card;
+    }
+
+    /**
+     * Where a card leads in a theme with the course pages: into the course for the people who take part in it, to the
+     * enrolment page for the others who are logged in, to the public page of the course for visitors.
+     *
+     * @param context_course $context
+     * @return moodle_url
+     */
+    public static function page_url(context_course $context): moodle_url {
+        $path = '/course/info.php';
+        if (isloggedin() && !isguestuser()) {
+            $inside = is_enrolled($context, null, '', true) || is_viewing($context);
+            $path = $inside ? '/course/view.php' : '/enrol/index.php';
+        }
+        return new moodle_url($path, ['id' => $context->instanceid]);
+    }
+
+    /**
+     * Last change of a course, for example "Updated 18 Dec 2026".
+     *
+     * @param int $courseid
+     * @return string
+     */
+    public static function updated_label(int $courseid): string {
+        $time = course_index::updated($courseid);
+        $date = $time ? userdate($time, get_string('strftimedatemonthabbr', 'langconfig')) : '';
+        return $date === '' ? '' : get_string('coursecard_updated', 'local_moon', $date);
+    }
+
+    /**
+     * Whether an enrolment method asks for money.
+     *
+     * @param stdClass $instance Record of the table enrol.
+     * @return bool
+     */
+    public static function is_paid(stdClass $instance): bool {
+        return in_array($instance->enrol, ['fee', 'paypal', 'stripepayment'], true) && (float) $instance->cost > 0;
     }
 
     /**
      * Number of lessons = visible activities of the course (labels and subsections are not lessons).
      *
      * @param int $courseid
+     * @param bool $announcements Also count the forum "Announcements" that Moodle adds to every course.
      * @return int
      */
-    public static function count_lessons(int $courseid): int {
+    public static function count_lessons(int $courseid, bool $announcements = true): int {
         global $DB;
 
+        $news = $announcements ? '' : " AND NOT EXISTS (SELECT 1 FROM {forum} f WHERE f.id = cm.instance
+                    AND f.type = 'news' AND m.name = 'forum')";
         return (int) $DB->count_records_sql(
             "SELECT COUNT(cm.id)
                FROM {course_modules} cm
                JOIN {modules} m ON m.id = cm.module
               WHERE cm.course = :courseid AND cm.visible = 1 AND cm.deletioninprogress = 0
-                    AND m.name NOT IN ('label', 'subsection')",
+                    AND m.name NOT IN ('label', 'subsection')" . $news,
             ['courseid' => $courseid]
         );
     }
@@ -118,7 +176,7 @@ class course_card {
     /**
      * Learners label. On a demo site (config "demolearners" = 1 of the current theme, e.g.
      * theme_unilearn | demolearners) a symbolic number is shown instead of the real count; it is derived
-     * from the course id, so the same course shows the same number on every page.
+     * from the course, so the same course shows the same number on every page. Every other course shows its real number.
      *
      * @param int $courseid
      * @return string
@@ -127,7 +185,9 @@ class course_card {
         global $PAGE;
 
         if (get_config('theme_' . $PAGE->theme->name, 'demolearners') && self::is_symbolic($courseid)) {
-            $number = 150 + (($courseid * 7919) % 2850);
+            // A demo course gets another id with every import. With the course pages its number stays the same.
+            $seed = utilities::has_course_pages($PAGE->theme->name) ? crc32(get_course($courseid)->idnumber) : $courseid * 7919;
+            $number = 150 + ($seed % 2850);
             $value = $number >= 1000
                 ? format_float(floor($number / 100) / 10, 1, true, true) . 'k+'
                 : (floor($number / 10) * 10) . '+';
@@ -157,7 +217,7 @@ class course_card {
      * @param int $count
      * @return string
      */
-    protected static function lessons_label(int $count): string {
+    public static function lessons_label(int $count): string {
         return get_string($count === 1 ? 'coursecard_lesson' : 'coursecard_lessons', 'local_moon', $count);
     }
 
@@ -167,7 +227,7 @@ class course_card {
      * @param int $courseid
      * @return stdClass[]
      */
-    protected static function enrolment_instances(int $courseid): array {
+    public static function enrolment_instances(int $courseid): array {
         global $DB;
 
         return $DB->get_records('enrol', ['courseid' => $courseid, 'status' => ENROL_INSTANCE_ENABLED],
@@ -180,15 +240,12 @@ class course_card {
      * @param stdClass[] $enrolments
      * @return array [label, is free]
      */
-    protected static function price(array $enrolments): array {
+    public static function price(array $enrolments): array {
         foreach ($enrolments as $instance) {
-            if (!in_array($instance->enrol, ['fee', 'paypal', 'stripepayment'], true)) {
+            if (!self::is_paid($instance)) {
                 continue;
             }
             $cost = (float) $instance->cost;
-            if ($cost <= 0) {
-                continue;
-            }
             $currency = (string) $instance->currency;
             if (class_exists(\core_payment\helper::class) && $currency !== '') {
                 return [\core_payment\helper::get_cost_as_string($cost, $currency), false];
@@ -253,16 +310,26 @@ class course_card {
      * @param core_course_list_element $course
      * @return string
      */
-    protected static function image_url(core_course_list_element $course): string {
+    public static function image_url(core_course_list_element $course): string {
         global $OUTPUT;
 
+        return self::overview_image($course) ?: $OUTPUT->get_generated_image_for_id($course->id);
+    }
+
+    /**
+     * Image that the course has itself.
+     *
+     * @param core_course_list_element $course
+     * @return string Address, empty without an image.
+     */
+    public static function overview_image(core_course_list_element $course): string {
         foreach ($course->get_course_overviewfiles() as $file) {
             if ($file->is_valid_image()) {
                 return moodle_url::make_pluginfile_url($file->get_contextid(), $file->get_component(),
                     $file->get_filearea(), null, $file->get_filepath(), $file->get_filename())->out(false);
             }
         }
-        return $OUTPUT->get_generated_image_for_id($course->id);
+        return '';
     }
 
     /**
@@ -271,7 +338,7 @@ class course_card {
      * @param int $categoryid
      * @return string
      */
-    protected static function category_name(int $categoryid): string {
+    public static function category_name(int $categoryid): string {
         if (!array_key_exists($categoryid, self::$categorynames)) {
             $category = $categoryid ? core_course_category::get($categoryid, IGNORE_MISSING, true) : null;
             self::$categorynames[$categoryid] = $category ? $category->get_formatted_name() : '';

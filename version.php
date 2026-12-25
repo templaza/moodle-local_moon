@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122500; // 2026-12-25: theme kit, digits in the middle of the course count, contact card with equal room above and below.
+$plugin->version   = 2026122501; // 2026-12-25: theme kit, Courses page with filters and detail page of a course ("coursepages" in config.json).
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
