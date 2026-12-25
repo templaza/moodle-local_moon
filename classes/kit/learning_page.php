@@ -20,6 +20,7 @@ use core_course_list_element;
 use html_writer;
 use local_moon\library\helper\utilities;
 use local_moon\output\course_card;
+use local_moon\output\kit_strings;
 use moodle_page;
 use moodle_url;
 use stdClass;
@@ -166,6 +167,7 @@ class learning_page {
             'hasside' => (bool) $parts,
             'types' => self::type_styles(),
             'notices' => $OUTPUT->course_content_header(),
+            'contenttitle' => kit_strings::get('coursepage_content'),
             'content' => $content,
         ];
     }
@@ -244,11 +246,11 @@ class learning_page {
         $parts = [];
         if (self::$courseindex !== '') {
             $parts[] = ['id' => 'index', 'icon' => 'fa-solid fa-list-check',
-                'name' => get_string('learning_index', 'local_moon'), 'index' => self::$courseindex];
+                'name' => kit_strings::get('learning_index'), 'index' => self::$courseindex];
         }
         if ($dates = self::dates($course)) {
-            $parts[] = ['id' => 'dates', 'icon' => 'fa-solid fa-calendar-day', 'name' => get_string('learning_dates', 'local_moon'),
-                'tab' => get_string('learning_dates', 'local_moon'), 'number' => count($dates), 'dates' => $dates,
+            $parts[] = ['id' => 'dates', 'icon' => 'fa-solid fa-calendar-day', 'name' => kit_strings::get('learning_dates'),
+                'tab' => kit_strings::get('learning_dates'), 'number' => count($dates), 'dates' => $dates,
                 'note' => $dates[0]['short']];
         }
         $specs = array_values(array_filter([
@@ -259,7 +261,7 @@ class learning_page {
             ['icon' => 'fa-solid fa-globe', 'name' => get_string('language'),
                 'value' => course_fields::text($id, 'language') ?: course_details::language((string) $course->lang)],
         ], fn($spec) => $spec['value'] !== ''));
-        $parts[] = ['id' => 'about', 'icon' => 'fa-solid fa-circle-info', 'name' => get_string('coursepage_about', 'local_moon'),
+        $parts[] = ['id' => 'about', 'icon' => 'fa-solid fa-circle-info', 'name' => kit_strings::get('coursepage_about'),
             'tab' => get_string('learning_about', 'local_moon'), 'about' => [
                 'lead' => $lead, 'specs' => $specs, 'hasspecs' => (bool) $specs,
                 'url' => (new moodle_url('/course/info.php', ['id' => $id]))->out(false),
@@ -280,7 +282,7 @@ class learning_page {
                     ? (new moodle_url('/message/index.php', ['id' => $teacher['id']]))->out(false) : '';
             }
             $parts[] = ['id' => 'teacher', 'icon' => 'fa-solid fa-chalkboard-user',
-                'name' => get_string(count($teachers) > 1 ? 'coursepage_teachers' : 'coursepage_your_teacher', 'local_moon'),
+                'name' => kit_strings::get(count($teachers) > 1 ? 'coursepage_teachers' : 'coursepage_your_teacher'),
                 'tab' => get_string('coursepage_teacher', 'local_moon'), 'teachers' => $teachers];
         }
         return $parts;

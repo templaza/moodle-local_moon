@@ -39,7 +39,12 @@
         "hasfaq": true, "faq": [{"question": "How much time do I need?", "answer": "<p>One hour a week.</p>"}],
         "enrol": true, "widgets": [], "notice": "", "methods": [{"name": "Self enrolment (Student)", "text": "No enrolment key required.",
             "url": "https://example.com/enrol/", "button": "Log in to enrol"}],
-        "hasrelated": false, "related": []}
+        "hasrelated": false, "related": [],
+        "titles": {"about": "About This Course", "certificate": "Your Certificate", "certificatename": "Your Name",
+            "certificatetitle": "Certificate of Completion", "content": "Course Content", "enrol": "Enrolment Options",
+            "faq": "Questions and Answers", "includes": "This Course Includes", "learn": "What You Will Learn",
+            "need": "What You Need", "related": "You Might Also Like"}
+    }
 }}
 <div class="tk-details">
     <aside class="tk-buy" aria-label="{{#str}}courseinfo{{/str}}">
@@ -55,7 +60,7 @@
             </ul>
             {{/hasspecs}}
             {{#hasincludes}}
-            <h2>{{#str}}coursepage_includes, local_moon{{/str}}</h2>
+            <h2>{{titles.includes}}</h2>
             <ul class="tk-buy__includes">
                 {{#includes}}<li><i class="{{icon}}" aria-hidden="true"></i>{{text}}</li>{{/includes}}
             </ul>
@@ -80,20 +85,20 @@
         {{/hastabs}}
         {{#about}}
         <section class="tk-block" id="tk-overview">
-            <h2>{{#str}}coursepage_about, local_moon{{/str}}</h2>
+            <h2>{{titles.about}}</h2>
             <div class="tk-block__text" data-region="about">{{{about}}}</div>
             <button type="button" class="tk-textbutton" data-action="more" data-more="{{#str}}coursepage_showmore, local_moon{{/str}}" data-less="{{#str}}coursepage_showless, local_moon{{/str}}" hidden>{{#str}}coursepage_showmore, local_moon{{/str}}</button>
         </section>
         {{/about}}
         {{#hasoutcomes}}
         <section class="tk-block tk-learn">
-            <h2>{{#str}}coursepage_learn, local_moon{{/str}}</h2>
+            <h2>{{titles.learn}}</h2>
             <ul>{{#outcomes}}<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{.}}</span></li>{{/outcomes}}</ul>
         </section>
         {{/hasoutcomes}}
         {{#hassections}}
         <section class="tk-block" id="tk-content">
-            <h2>{{#str}}coursepage_content, local_moon{{/str}}</h2>
+            <h2>{{titles.content}}</h2>
             <p class="tk-sum"><span>{{sectioncount}}</span><span>{{lessoncount}}</span>{{#length}}<span>{{length}}</span>{{/length}}{{#manysections}}<button type="button" class="tk-textbutton" data-action="all-sections" data-open="{{#str}}expandall{{/str}}" data-close="{{#str}}collapseall{{/str}}" hidden>{{#str}}expandall{{/str}}</button>{{/manysections}}</p>
             {{#sections}}
             <details class="tk-sec"{{#open}} open{{/open}}>
@@ -106,20 +111,20 @@
         {{/hassections}}
         {{#hasrequirements}}
         <section class="tk-block">
-            <h2>{{#str}}coursepage_need, local_moon{{/str}}</h2>
+            <h2>{{titles.need}}</h2>
             <ul class="tk-need">{{#requirements}}<li><i class="fa-solid fa-circle" aria-hidden="true"></i><span>{{.}}</span></li>{{/requirements}}</ul>
         </section>
         {{/hasrequirements}}
         {{#certificate}}
         <section class="tk-block tk-certificate">
             <div>
-                <h2>{{#str}}coursepage_your_certificate, local_moon{{/str}}</h2>
+                <h2>{{titles.certificate}}</h2>
                 <p>{{#str}}coursepage_certificate_text, local_moon{{/str}}</p>
             </div>
             <div class="tk-cert" aria-hidden="true">
                 <i class="fa-solid fa-award"></i>
-                <small>{{#str}}coursepage_certificate_title, local_moon{{/str}}</small>
-                <b>{{#str}}coursepage_certificate_name, local_moon{{/str}}</b>
+                <small>{{titles.certificatetitle}}</small>
+                <b>{{titles.certificatename}}</b>
                 <span>{{course}}</span>
                 <p><span>{{signature}}</span><span>{{site}}</span></p>
             </div>
@@ -149,7 +154,7 @@
         {{/hastopics}}
         {{#hasfaq}}
         <section class="tk-block" id="tk-faq">
-            <h2>{{#str}}coursepage_faq, local_moon{{/str}}</h2>
+            <h2>{{titles.faq}}</h2>
             {{#faq}}
             <details class="tk-sec tk-ask">
                 <summary><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><h3>{{question}}</h3></summary>
@@ -160,7 +165,7 @@
         {{/hasfaq}}
         {{#enrol}}
         <section class="tk-block tk-enrol" id="tk-enrol">
-            <h2>{{#str}}coursepage_enrolment_options, local_moon{{/str}}</h2>
+            <h2>{{titles.enrol}}</h2>
             {{#widgets}}<div class="tk-enrol__widget">{{{.}}}</div>{{/widgets}}
             {{#methods}}
             <div class="tk-enrol__method">
@@ -175,7 +180,7 @@
 </div>
 {{#hasrelated}}
 <section class="tk-related">
-    <h2>{{#str}}coursepage_related, local_moon{{/str}}</h2>
+    <h2>{{titles.related}}</h2>
     <div class="tk-cards">{{#related}}{{> local_moon/kit/course_card}}{{/related}}</div>
 </section>
 {{/hasrelated}}

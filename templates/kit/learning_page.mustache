@@ -24,7 +24,7 @@
     {"crumbs": [{"name": "My courses", "url": "https://example.com/my/courses.php"}, {"name": "DRW101", "url": ""}],
         "name": "Drawing for Total Beginners", "lead": "Lines, shapes and colour, one small sketch at a time.",
         "teacher": {"id": 3, "name": "Anna Reyes", "picture": "https://example.com/anna.jpg"},
-        "cover": "https://example.com/drawing.jpg", "progress": "", "tabs": "", "hasparttabs": true, "hasside": true,
+        "cover": "https://example.com/drawing.jpg", "contenttitle": "Course Content", "progress": "", "tabs": "", "hasparttabs": true, "hasside": true,
         "parttabs": [{"id": "about", "tab": "About"}], "types": "", "notices": "", "content": "<p>Content of Moodle</p>",
         "parts": [{"id": "about", "icon": "fa-solid fa-circle-info", "name": "About This Course", "open": true,
             "about": {"lead": "Lines, shapes and colour.", "hasspecs": true, "url": "https://example.com/course/info.php?id=2",
@@ -63,7 +63,7 @@
         </div>
         {{{notices}}}
         <div class="tk-study__lessons">
-            <h2 class="tk-study__title">{{#str}}coursepage_content, local_moon{{/str}}</h2>
+            <h2 class="tk-study__title">{{contenttitle}}</h2>
             {{{content}}}
         </div>
     </div>
