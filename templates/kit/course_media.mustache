@@ -26,7 +26,7 @@
     }
 }}
 {{#video}}
-<a class="tk-buy__media tk-buy__media--video" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}>
+<a class="tk-buy__media tk-buy__media--video" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}" data-close="{{#str}}coursepage_closevideo, local_moon{{/str}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}>
     {{#image}}<img src="{{image}}" alt="">{{/image}}{{^image}}<span class="tk-buy__blank"></span>{{/image}}
     <span class="tk-buy__play"><i class="fa-solid fa-play" aria-hidden="true"></i><b>{{#str}}coursepage_video, local_moon{{/str}}</b></span>
 </a>

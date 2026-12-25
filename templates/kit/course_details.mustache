@@ -53,7 +53,7 @@
             <p class="tk-buy__price">{{price}}</p>
             {{#insideurl}}<a class="btn btn-primary" href="{{insideurl}}">{{insidetext}}</a>{{/insideurl}}
             {{^insideurl}}<a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a>{{/insideurl}}
-            {{#video}}<a class="btn btn-outline-primary tk-buy__watch" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}><i class="fa-solid fa-play" aria-hidden="true"></i>{{#str}}coursepage_video, local_moon{{/str}}</a>{{/video}}
+            {{#video}}<a class="btn btn-outline-primary tk-buy__watch" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}" data-close="{{#str}}coursepage_closevideo, local_moon{{/str}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}><i class="fa-solid fa-play" aria-hidden="true"></i>{{#str}}coursepage_video, local_moon{{/str}}</a>{{/video}}
             {{#hasspecs}}
             <ul class="tk-buy__specs">
                 {{#specs}}<li><i class="{{icon}}" aria-hidden="true"></i>{{name}} <b>{{value}}</b></li>{{/specs}}
