@@ -14,6 +14,7 @@
     --tk-cp-card: 380px;
     --tk-cp-space: 60px;
     --tk-cp-header: 110px; // Height of the header of the theme.
+    --tk-cp-top: var(--tk-head); // Banner to content: Courses page, detail page and learning page.
     --tk-cp-rule: color-mix(in srgb, var(--moon-border) 60%, var(--moon-surface)); // Thin lines between the rows of a card.
 }
 html[data-bs-theme="dark"] {
@@ -46,8 +47,8 @@ html[data-bs-theme="dark"] {
 // The first and the last block decide the space, not the empty lines of Moodle around them.
 #region-main:has(.tk-details) [role="main"] > br, #region-main:has(.tk-details) .generalbox.icons { display: none; }
 #region-main:has(.tk-details, .tk-catalogue) { padding: 0; border: 0; background: none; }
-// The space below the banner is the gap of the page, not that between two sections.
-#page-content#page-content .moon-section:has(.tk-details, .tk-catalogue) { --tk-after: calc(var(--tk-section) - var(--tk-gap)); }
+// The space below the banner is smaller than that between two sections.
+#page-content#page-content .moon-section:has(.tk-details, .tk-catalogue) { --tk-after: calc(var(--tk-section) - var(--tk-cp-top)); }
 
 // Cards. The whole card is the link.
 .tk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -187,6 +188,16 @@ body:not(.jsenabled) [data-copy] { display: none; }
 .tk-enrol__method { display: flex; align-items: center; gap: 24px; + .tk-enrol__method { margin-top: 14px; } h3 { font-size: 22px; } p { margin-top: 4px; color: var(--moon-muted); } .btn { flex: none; margin-left: auto; } }
 .tk-enrol__notice > * + * { margin-top: 18px; }
 .tk-enrol__widget + .tk-enrol__widget { margin-top: 14px; }
+// Form of an enrolment method, such as the payment: a card like the others.
+.path-enrol .enrol-instance.enrol-instance > .card {
+    overflow: hidden;
+    border: 1px solid var(--moon-border);
+    border-radius: $tk-card-radius;
+    background: var(--moon-surface);
+    box-shadow: none;
+    :is(.card-header, .card-body, .card-footer) { padding: 18px 24px; background: none; }
+    :is(.card-header, .card-footer) { border-color: var(--tk-cp-rule); }
+}
 .tk-related { margin-top: 70px; > h2 { margin-bottom: var(--tk-head); font-size: clamp(32px, 3.4vw, 46px); } }
 .tk-buybar { position: fixed; z-index: 1020; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--moon-border); background: var(--moon-surface); box-shadow: 0 -10px 30px rgba($tk-dark, .12); .tk-buy__price { font-size: 26px; } }
 
@@ -194,7 +205,7 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
 @media (min-width: 992px) {
     .tk-coursehead { max-width: calc(100% - var(--tk-cp-card) - var(--tk-cp-space)); }
     // The sticky card needs the whole height of the page, so its row starts where the banner ends and the card moves up.
-    .tk-buy { position: sticky; top: 96px; /* Below the header that stays in view. */ align-self: start; margin-top: calc(24px - 454px - var(--tk-gap)); }
+    .tk-buy { position: sticky; top: 96px; /* Below the header that stays in view. */ align-self: start; margin-top: calc(24px - 454px - var(--tk-cp-top)); }
 }
 
 // Two more styles of the banner: the photo of the course behind header and title, and a large video.

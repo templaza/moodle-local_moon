@@ -202,6 +202,8 @@ Moodle's own menus.
 The banner of the detail page has three styles: `colour`, `photo` (the picture of the course behind header and title) and `video` (a large
 introduction video). `"coursehead"` in `config.json` chooses the one of the theme, a setting of Moon Framework lets a site choose another.
 For `photo`, set `--tk-cp-header` to the height of the header when it is not 110 px (96 px on phones and tablets).
+`--tk-cp-top` is the distance from the banner to the content of the Courses page, the detail page and the learning page. It is
+`$tk-head` of the theme (40, 32 and 28 px) unless the theme sets it.
 
 #### Learning page of a course
 
