@@ -596,7 +596,9 @@ class importer {
         ));
         foreach ($this->content['events'] as $data) {
             if ($event->uuid === $this->prefix . $data['key']) {
-                return $event->name !== $data['name'] || $event->location !== $data['location']
+                // A theme may write its titles with other capitals than before, that is no edit of the site.
+                return \core_text::strtolower($event->name) !== \core_text::strtolower($data['name'])
+                    || $event->location !== $data['location']
                     || $text((string) $event->description) !== $text($data['description']);
             }
         }
@@ -691,7 +693,7 @@ class importer {
         foreach ($this->content['categories'] as $data) {
             if ($category->idnumber === $this->prefix . $data['key']) {
                 $before = trim(html_to_text('<p>' . s($data['description']) . '</p>', 0));
-                return $category->name !== $data['name'] || $category->parent != 0
+                return \core_text::strtolower($category->name) !== \core_text::strtolower($data['name']) || $category->parent != 0
                     || trim(html_to_text((string) $category->description, 0)) !== $before;
             }
         }
