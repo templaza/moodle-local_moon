@@ -241,26 +241,21 @@ body.pagelayout-about {
 // 5. Contact.
 html body .tk-contact-section.moon-section { background: none !important; }
 .tk-contact-section {
-    .tk-contact-row { align-items: stretch; }
+    // The card is as high as its content, not as the form beside it. One distance between all its parts.
+    .tk-contact-row { align-items: flex-start; }
     .moon-contact-info,
-    .moon-contact-block { height: 100%; max-width: none; }
-    // As high as the form beside it: the title stays at the top and the list stands at the bottom, with the same room above and below.
-    .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 52px 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
-    // The rows share the height that the title leaves over, so a form that is taller leaves no hole in the card.
-    .moon-contact-list {
-        flex: 1;
-        gap: 0;
-        width: 100%;
-        margin-top: 0;
-        > li { flex: 1 0 auto; align-items: center; padding-block: 16px; + li { border-top: 1px solid rgba(255, 255, 255, .2); } }
-    }
+    .moon-contact-block { max-width: none; }
+    .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; gap: var(--tk-gap); padding: 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
+    .moon-contact-block > * { margin-block: 0; }
+    .moon-contact-list { gap: var(--tk-gap); > li { align-items: center; } }
+    .moon-contact-text { padding-top: 0; }
     .moon-section-label { padding: 7px 16px; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; letter-spacing: 0; text-transform: none; }
     .moon-contact-title { color: #fff; font-family: $tk-display; font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -.02em; line-height: 1.1; }
     .moon-contact-desc,
     .moon-contact-label { color: rgba(255, 255, 255, .75); }
     .moon-contact-value { color: #fff !important; }
     .moon-contact-icon { flex-basis: 54px; width: 54px; height: 54px; border: 0; border-radius: $tk-icon-radius; background: $tk-accent; color: $tk-dark; }
-    .moon-contact-form { height: 100%; max-width: none; }
+    .moon-contact-form { max-width: none; }
     .moon-contact-form--card { padding: 48px; border: 1px solid var(--moon-border); border-radius: $tk-panel-radius; background: var(--moon-surface); box-shadow: none; }
 }
 html body .tk-contact-partners-section.moon-section { background: none !important; }
