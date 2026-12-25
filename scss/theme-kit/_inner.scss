@@ -246,11 +246,11 @@ html body .tk-contact-section.moon-section { background: none !important; }
     .moon-contact-info,
     .moon-contact-block { max-width: none; }
     .moon-contact-block { display: flex; flex-direction: column; align-items: flex-start; padding: 48px; border-radius: $tk-panel-shape; background: $tk-dark; }
-    // Label, title and text are one group, as close as in the headings of the home page. The list stands further away.
+    // Label, title and text are one group, as close as in the headings of the home page. The list stands a little further away, its rows a little closer than that.
     .moon-section-label { margin-bottom: 14px; }
     .moon-contact-title { margin-bottom: 12px; @media (max-width: 767.98px) { margin-bottom: 8px; } }
     .moon-contact-desc { margin-bottom: 0; }
-    .moon-contact-list { gap: var(--tk-gap); margin-top: var(--tk-head); > li { align-items: center; } }
+    .moon-contact-list { gap: 16px; margin-top: 24px; > li { align-items: center; } }
     .moon-contact-text { padding-top: 0; }
     .moon-section-label { padding: 7px 16px; border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; letter-spacing: 0; text-transform: none; }
     .moon-contact-title { color: #fff; font-family: $tk-display; font-size: clamp(32px, 3.2vw, 46px); letter-spacing: -.02em; line-height: 1.1; }
