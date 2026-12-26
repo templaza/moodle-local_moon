@@ -107,6 +107,78 @@ class features {
     }
 
     /**
+     * Moodle 4.x ships Bootstrap 4, which has no offcanvas: open and close the drawers of the course index and the
+     * blocks. The default layout calls this on every page, a theme does not have to list it as a feature. The styles
+     * are in scss/utility/_bs5compat4x.scss.
+     *
+     * @param moodle_page $page
+     */
+    public static function offcanvas_4x(moodle_page $page): void {
+        $page->requires->js_amd_inline(<<<'JS'
+    (function() {
+        var current = null;
+        var opener = null;
+        var backdrop = null;
+        var hide = function() {
+            if (!current) {
+                return;
+            }
+            current.classList.remove('show');
+            current.removeAttribute('aria-modal');
+            current.removeAttribute('role');
+            backdrop.remove();
+            document.body.style.overflow = '';
+            current = null;
+            if (opener) {
+                opener.focus();
+            }
+        };
+        var show = function(drawer, button) {
+            hide();
+            current = drawer;
+            opener = button;
+            backdrop = document.createElement('div');
+            backdrop.className = 'offcanvas-backdrop';
+            backdrop.addEventListener('click', hide);
+            drawer.parentNode.insertBefore(backdrop, drawer);
+            document.body.style.overflow = 'hidden';
+            drawer.classList.add('show');
+            drawer.setAttribute('aria-modal', 'true');
+            drawer.setAttribute('role', 'dialog');
+            drawer.focus();
+        };
+        document.addEventListener('click', function(e) {
+            // The Moon manager loads its own copy of Bootstrap 5, which answers these clicks itself.
+            if (window.bootstrap && window.bootstrap.Offcanvas) {
+                return;
+            }
+            var button = e.target.closest('[data-bs-toggle="offcanvas"]');
+            if (button) {
+                var drawer = document.querySelector(button.getAttribute('data-bs-target'));
+                if (drawer) {
+                    e.preventDefault();
+                    show(drawer, button);
+                }
+            } else if (e.target.closest('[data-bs-dismiss="offcanvas"]')) {
+                hide();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hide();
+            }
+        });
+        // Keep the keyboard focus in the open drawer.
+        document.addEventListener('focusin', function(e) {
+            if (current && !current.contains(e.target) && !e.target.closest('.modal')) {
+                current.focus();
+            }
+        });
+    })();
+JS);
+    }
+
+    /**
      * Switch management pages to the "admin" layout (no banner/breadcrumb, secondary menu at the top).
      *
      * - Courses: every page of the course secondary menu (Settings, Participants, Grades, Activities, More...);

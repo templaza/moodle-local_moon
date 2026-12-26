@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122601; // 2026-12-26: theme kit, room below the banner of inner pages and above the footer.
+$plugin->version   = 2026122602; // 2026-12-26: Bootstrap 5 classes and drawers on Moodle 4.x (Bootstrap 4).
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;
