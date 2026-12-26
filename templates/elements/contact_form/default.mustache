@@ -20,6 +20,7 @@
     @template local_moon/elements/contact_form/default
 
     Contact form: first/last name, email, optional phone, message.
+    Until contact_form.js is ready the form only remembers that the button was pressed; the script then sends it.
 
     Example context (json):
     {
@@ -35,6 +36,7 @@
 }}
 <div class="moon-contact-form{{#card}} moon-contact-form--card{{/card}}">
     <form id="{{formid}}" class="moon-contact-form__form" method="post" novalidate
+          onsubmit="this.dataset.pending = '1'; return false;"
           data-success="{{successmessage}}" data-phonemode="{{phonemode}}" data-phonetoken="{{phonetoken}}">
         <div class="row g-3">
             <div class="col-12 col-sm-6">
@@ -77,6 +79,7 @@
                 <button type="submit" class="btn btn-primary moon-contact-form__submit">{{buttontext}}</button>
             </div>
         </div>
+        <noscript><p class="mt-3 mb-0">{{#str}}contactform_needsjs, local_moon{{/str}}</p></noscript>
         <div class="moon-contact-form__status mt-3" role="status" aria-live="polite"></div>
     </form>
 </div>

@@ -135,6 +135,13 @@ define('local_moon/contact_form', ['core/ajax', 'core/str'], function(Ajax, Str)
                         return null;
                     });
             });
+
+            // Until now the attribute of the form kept the browser from leaving the page. Send what was asked for meanwhile.
+            form.onsubmit = null;
+            if (form.dataset.pending) {
+                delete form.dataset.pending;
+                button.click();
+            }
         }
     };
 });
