@@ -253,8 +253,7 @@ class importer {
         }
 
         foreach ($instructors as $key => $instructor) {
-            // A theme may write its titles with other capitals than before.
-            $subjects = array_map([\core_text::class, 'strtolower'], array_column($this->content['blog'], 'subject'));
+            $subjects = array_merge([], ...array_map(fn($data) => $this->titles($data), $this->content['blog']));
             $posts = $DB->get_records('post', ['module' => 'blog', 'userid' => $instructor->id]);
             foreach ($posts as $post) {
                 // Moodle sets a new "last modified" when somebody edits the entry.
@@ -586,24 +585,56 @@ class importer {
         if ($event->timemodified > $this->courses_finished()) {
             return true;
         }
-        if ($this->event_moved($event)) {
-            return true;
+        foreach ($this->content['events'] as $data) {
+            if ($event->uuid === $this->prefix . $data['key']) {
+                return $this->event_version($event, $data) === null
+                    || $event->location !== $data['location']
+                    || $this->event_moved($event);
+            }
         }
+        return $this->event_moved($event);
+    }
+
+    /**
+     * The version of the demo that an event without a stored state came from.
+     *
+     * @param stdClass $event
+     * @param array $data One of the events of demo/content.json.
+     * @return array|null The event with the name, start and length of that version; null when its name or text was edited.
+     */
+    protected function event_version(stdClass $event, array $data): ?array {
         // Heading of the demo events before 1.3.9 and their phone number before 1.4.6.
         $text = fn(string $html): string => trim(str_replace(
             ['Where The Event?', '+1 555 0100 200'],
             ['Where Is The Event?', '1-700-345-6789'],
             $html
         ));
-        foreach ($this->content['events'] as $data) {
-            if ($event->uuid === $this->prefix . $data['key']) {
-                // A theme may write its titles with other capitals than before, that is no edit of the site.
-                return \core_text::strtolower($event->name) !== \core_text::strtolower($data['name'])
-                    || $event->location !== $data['location']
-                    || $text((string) $event->description) !== $text($data['description']);
+        // A theme may write its titles with other capitals than before, that is no edit of the site.
+        $name = \core_text::strtolower($event->name);
+        $description = (string) $event->description;
+        if ($name === \core_text::strtolower($data['name']) && $text($description) === $text($data['description'])) {
+            return $data;
+        }
+        foreach ($data['earlier'] ?? [] as $earlier) {
+            if ($name === \core_text::strtolower($earlier['name']) && sha1($description) === $earlier['description']) {
+                unset($data['start'], $data['minutes']);
+                return $earlier + $data;
             }
         }
-        return false;
+        return null;
+    }
+
+    /**
+     * Titles of a demo blog entry in lower case: the one it has now and those of earlier versions of the theme.
+     *
+     * Field "earlier" of demo/content.json. For a blog entry it is a list of titles, for an event a list of objects with
+     * "name" and "description", the sha1 of the text, and with "start" and "minutes" when it had them.
+     *
+     * @param array $data One of the blog entries of demo/content.json.
+     * @return string[]
+     */
+    protected function titles(array $data): array {
+        return array_map([\core_text::class, 'strtolower'], [$data['subject'], ...($data['earlier'] ?? [])]);
     }
 
     /**
@@ -642,10 +673,12 @@ class importer {
         $starts = [];
         $own = null;
         foreach ($this->content['events'] as $data) {
-            $record = $DB->get_record('event', ['uuid' => $this->prefix . $data['key']], 'id, timestart, timeduration');
+            $record = $DB->get_record('event', ['uuid' => $this->prefix . $data['key']]);
             if (!$record) {
                 continue;
             }
+            // An earlier version of the theme may have given the event another time of the day.
+            $data = $this->event_version($record, $data) ?? $data;
             $start = $record->timestart - $this->event_offset($data);
             if ($record->id == $event->id) {
                 if ($record->timeduration != $this->event_length($data)) {
@@ -1287,11 +1320,11 @@ class importer {
         $fs = get_file_storage();
         $syscontext = context_system::instance();
         $count = count($this->content['blog']);
+        // Compared here and not in the database: PostgreSQL tells capitals apart.
+        $there = $DB->get_fieldset_select('post', 'subject', 'module = ? AND userid = ?', ['blog', $this->instructor->id]);
+        $there = array_map([\core_text::class, 'strtolower'], $there);
         foreach ($this->content['blog'] as $index => $data) {
-            // A theme may write its titles with other capitals than before; PostgreSQL tells them apart.
-            $there = 'module = :module AND userid = :userid AND ' . $DB->sql_equal('subject', ':subject', false);
-            $params = ['module' => 'blog', 'userid' => $this->instructor->id, 'subject' => $data['subject']];
-            if ($DB->record_exists_select('post', $there, $params)) {
+            if (array_intersect($this->titles($data), $there)) {
                 $this->log(get_string('kit_demo_log_skip', 'local_moon', $data['subject']));
                 continue;
             }
@@ -1414,8 +1447,10 @@ class importer {
             if (!$user) {
                 continue;
             }
+            $entries = $DB->get_records('post', ['module' => 'blog', 'userid' => $user->id], '', 'id, subject');
             foreach ($this->content['blog'] as $data) {
-                $posts = $DB->get_records('post', ['module' => 'blog', 'userid' => $user->id, 'subject' => $data['subject']]);
+                $titles = $this->titles($data);
+                $posts = array_filter($entries, fn($post) => in_array(\core_text::strtolower($post->subject), $titles));
                 foreach ($posts as $post) {
                     $count += $this->replace_image($syscontext->id, 'blog', 'attachment', $post->id, $data['image']);
                 }
