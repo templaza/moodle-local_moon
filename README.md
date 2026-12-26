@@ -204,7 +204,8 @@ The banner of the detail page has three styles: `colour`, `photo` (the picture o
 introduction video). `"coursehead"` in `config.json` chooses the one of the theme, a setting of Moon Framework lets a site choose another.
 For `photo`, set `--tk-cp-header` to the height of the header when it is not 110 px (96 px on phones and tablets).
 `--tk-cp-top` is the distance from the banner to the content of the Courses page, the detail page and the learning page. It is
-`$tk-head` of the theme (40, 32 and 28 px) unless the theme sets it.
+the same as on every other inner page: `$tk-top`, `$tk-top-tablet` and `$tk-top-phone` (80, 64 and 48 px). A theme whose banner has a wavy
+edge sets these three SCSS variables, minus the height of the wave.
 
 #### Learning page of a course
 

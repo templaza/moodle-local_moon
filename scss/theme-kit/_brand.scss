@@ -50,20 +50,23 @@ $tk-photo-large-phone: 18px !default;
 $tk-photo-ratio: 16 / 10 !default;
 $tk-container: 1240px !default;
 
-// Distances: between two blocks, heading to content, content to its button, inside the page banner. Tablet: up to 1199 px,
-// phone: up to 767 px.
+// Distances: between two blocks, heading to content, content to its button, inside the page banner, and from the banner of
+// an inner page to its content. Tablet: up to 1199 px, phone: up to 767 px.
 $tk-section: 100px !default;
 $tk-head: 40px !default;
 $tk-action: 40px !default;
 $tk-banner-space: 64px !default;
+$tk-top: 80px !default;
 $tk-section-tablet: 80px !default;
 $tk-head-tablet: 32px !default;
 $tk-action-tablet: 32px !default;
 $tk-banner-space-tablet: 48px !default;
+$tk-top-tablet: 64px !default;
 $tk-section-phone: 60px !default;
 $tk-head-phone: 28px !default;
 $tk-action-phone: 28px !default;
 $tk-banner-space-phone: 36px !default;
+$tk-top-phone: 48px !default;
 
 // Type.
 $tk-display: system-ui, sans-serif !default;
