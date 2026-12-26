@@ -111,11 +111,21 @@ class document {
         $css = $this->render_css();
         // page css();
         $page_css_hash = md5($css);
-        if (!media::exists($page_css_hash. '.css', '/', 'css')) {
-            $css_file = media::create_from_string($css, $page_css_hash. '.css', '/', 'css');
-        } else {
-            $css_file = media::file($page_css_hash. '.css', '/', 'css');
+        $css_name = $page_css_hash . '.css';
+        if (!media::exists($css_name, '/', 'css')) {
+            // Visitors who arrive together after the caches are purged need the same file: one writes it, the others wait.
+            $lock = \core\lock\lock_config::get_lock_factory('local_moon_css')->get_lock($page_css_hash, 10);
+            try {
+                if (!media::exists($css_name, '/', 'css')) {
+                    media::create_from_string($css, $css_name, '/', 'css');
+                }
+            } finally {
+                if ($lock) {
+                    $lock->release();
+                }
+            }
         }
+        $css_file = media::file($css_name, '/', 'css');
         $this->add_style_sheet(media::url($css_file));
     }
 
