@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122603; // 2026-12-26: release 2.0.5.
+$plugin->version   = 2026122604; // 2026-12-26: fields of 16px on phones.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.5';
 $plugin->maturity  = MATURITY_STABLE;
