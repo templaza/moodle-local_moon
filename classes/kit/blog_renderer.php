@@ -30,6 +30,30 @@ require_once($CFG->dirroot . '/blog/renderer.php');
  */
 class blog_renderer extends \local_moon\output\blog_renderer {
     /**
+     * The entry page has a sidebar beside the entry and its comments.
+     *
+     * @param blog_entry $entry
+     * @return string
+     */
+    public function render_blog_entry(\blog_entry $entry) {
+        $html = parent::render_blog_entry($entry);
+        if (optional_param('entryid', 0, PARAM_INT) != $entry->id) {
+            return $html;
+        }
+        return $html . $this->render_from_template('local_moon/kit/blog_sidebar', blog_sidebar::context($entry));
+    }
+
+    /**
+     * Entries that the sidebar shows, so the "Other posts" below do not repeat them.
+     *
+     * @param int $entryid The entry of the page.
+     * @return int[]
+     */
+    public function sidebar_entries(int $entryid): array {
+        return array_keys(blog_sidebar::latest($entryid));
+    }
+
+    /**
      * Card of the blog list. Moon removes the HTML tags of the text for the excerpt; a space after each paragraph keeps
      * the last word of one and the first word of the next apart.
      *

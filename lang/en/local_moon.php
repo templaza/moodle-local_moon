@@ -1935,7 +1935,12 @@ $string['xxl_column_image_width'] = 'Media Width 2X-Large Screen';
 $string['youtube_aspect_ratio'] = 'Aspect Ratio';
 
 // Theme kit (kit/elements, classes/kit): names and options of the elements, demo import, pages.
+$string['kit_blog_author'] = 'Written by';
+$string['kit_blog_byauthor'] = 'All posts by {$a}';
+$string['kit_blog_latest'] = 'Latest posts';
 $string['kit_blog_readmore'] = 'Read more';
+$string['kit_blog_sidebar'] = 'More from the blog';
+$string['kit_blog_topics'] = 'Topics';
 $string['kit_backtologin'] = 'Back to log in';
 $string['kit_bars'] = 'Chart: name:height pairs, for example Mon:40, Tue:75';
 $string['kit_button'] = 'Button text';
