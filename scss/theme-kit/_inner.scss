@@ -646,6 +646,11 @@ body:not(.pagelayout-frontpage, .pagelayout-login) #page #topofscroll #page-cont
 // Course index: the button that opens it does not lie over the open list.
 body:has(#moon-offcanvas-courseindex:is(.show, .showing)) .course-index-trigger { visibility: hidden; }
 
+// Phones and tablets: Safari on an iPhone zooms into the page when a field has letters under 16px, and stays zoomed.
+@media (max-width: 991.98px), (pointer: coarse) {
+    body :is(.form-control, .form-select, .custom-select):not(.form-control-lg, .form-select-lg) { font-size: 16px; }
+}
+
 // Contact form: clear focus and errors.
 .moon-contact-form .form-control {
     &:focus { border-color: $tk-brand; box-shadow: 0 0 0 3px rgba($tk-brand, .28); }
