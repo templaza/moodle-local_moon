@@ -64,7 +64,7 @@ $moon-line-soft: $tk-border !default;
 $moon-chip-border: $tk-border-strong !default;
 $moon-media-bg: $tk-soft !default;
 $moon-map-bg: $tk-page !default;
-$moon-placeholder: mix($tk-muted, #fff, 72%) !default;
+$moon-placeholder: $tk-muted !default;
 $moon-member-shadow-ink: $tk-dark !default;
 $moon-plan-popular-border: $tk-brand !default;
 $moon-team-gradient-mid: mix($tk-dark, $tk-brand, 80%) !default;
