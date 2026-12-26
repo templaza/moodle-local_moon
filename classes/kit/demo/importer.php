@@ -253,8 +253,7 @@ class importer {
         }
 
         foreach ($instructors as $key => $instructor) {
-            // A theme may write its titles with other capitals than before.
-            $subjects = array_map([\core_text::class, 'strtolower'], array_column($this->content['blog'], 'subject'));
+            $subjects = array_merge([], ...array_map(fn($data) => $this->titles($data), $this->content['blog']));
             $posts = $DB->get_records('post', ['module' => 'blog', 'userid' => $instructor->id]);
             foreach ($posts as $post) {
                 // Moodle sets a new "last modified" when somebody edits the entry.
@@ -598,12 +597,31 @@ class importer {
         foreach ($this->content['events'] as $data) {
             if ($event->uuid === $this->prefix . $data['key']) {
                 // A theme may write its titles with other capitals than before, that is no edit of the site.
-                return \core_text::strtolower($event->name) !== \core_text::strtolower($data['name'])
-                    || $event->location !== $data['location']
-                    || $text((string) $event->description) !== $text($data['description']);
+                $name = \core_text::strtolower($event->name);
+                $description = (string) $event->description;
+                $same = $name === \core_text::strtolower($data['name']) && $text($description) === $text($data['description']);
+                // Nor is the name and text of an earlier version of the theme.
+                foreach ($data['earlier'] ?? [] as $earlier) {
+                    $same = $same || ($name === \core_text::strtolower($earlier['name'])
+                        && sha1($description) === $earlier['description']);
+                }
+                return !$same || $event->location !== $data['location'];
             }
         }
         return false;
+    }
+
+    /**
+     * Titles of a demo blog entry in lower case: the one it has now and those of earlier versions of the theme.
+     *
+     * Field "earlier" of demo/content.json. For a blog entry it is a list of titles, for an event a list of objects with
+     * "name" and "description", the sha1 of the text.
+     *
+     * @param array $data One of the blog entries of demo/content.json.
+     * @return string[]
+     */
+    protected function titles(array $data): array {
+        return array_map([\core_text::class, 'strtolower'], [$data['subject'], ...($data['earlier'] ?? [])]);
     }
 
     /**
@@ -1287,11 +1305,11 @@ class importer {
         $fs = get_file_storage();
         $syscontext = context_system::instance();
         $count = count($this->content['blog']);
+        // Compared here and not in the database: PostgreSQL tells capitals apart.
+        $there = $DB->get_fieldset_select('post', 'subject', 'module = ? AND userid = ?', ['blog', $this->instructor->id]);
+        $there = array_map([\core_text::class, 'strtolower'], $there);
         foreach ($this->content['blog'] as $index => $data) {
-            if (
-                $DB->record_exists('post', ['module' => 'blog', 'userid' => $this->instructor->id,
-                    'subject' => $data['subject']])
-            ) {
+            if (array_intersect($this->titles($data), $there)) {
                 $this->log(get_string('kit_demo_log_skip', 'local_moon', $data['subject']));
                 continue;
             }
@@ -1414,8 +1432,10 @@ class importer {
             if (!$user) {
                 continue;
             }
+            $entries = $DB->get_records('post', ['module' => 'blog', 'userid' => $user->id], '', 'id, subject');
             foreach ($this->content['blog'] as $data) {
-                $posts = $DB->get_records('post', ['module' => 'blog', 'userid' => $user->id, 'subject' => $data['subject']]);
+                $titles = $this->titles($data);
+                $posts = array_filter($entries, fn($post) => in_array(\core_text::strtolower($post->subject), $titles));
                 foreach ($posts as $post) {
                     $count += $this->replace_image($syscontext->id, 'blog', 'attachment', $post->id, $data['image']);
                 }
