@@ -275,6 +275,9 @@ html body .tk-events-section.moon-section { background: none !important; }
 .moon-event-detail-body { padding: 14px 22px 18px; }
 :is(.moon-event-detail-title, .moon-related-title) { font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; }
 .moon-event-detail-text { :is(h2, h3) { font-family: $tk-display; font-size: 25px; font-weight: 700; } img { border-radius: 20px; } }
+// Long texts of an event, a blog entry and its comments: never more than 90 characters in a line, in the middle of the card. The picture keeps the full width.
+:is(.moon-event-detail-body, .moon-blog-entry__body) { box-sizing: border-box; max-width: calc(#{$tk-text-line} + 44px); margin-inline: auto; }
+.moon-blog-comments > * { max-width: $tk-text-line; margin-inline: auto; }
 .moon-event-side { padding: 0; border: 0; border-radius: $tk-panel-shape; background: $tk-dark; box-shadow: none; overflow: hidden; }
 .moon-event-map { border-radius: 0; }
 .moon-event-side-body { padding: 28px 30px 52px; color: rgba(255, 255, 255, .8); }
