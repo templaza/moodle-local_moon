@@ -1288,10 +1288,10 @@ class importer {
         $syscontext = context_system::instance();
         $count = count($this->content['blog']);
         foreach ($this->content['blog'] as $index => $data) {
-            if (
-                $DB->record_exists('post', ['module' => 'blog', 'userid' => $this->instructor->id,
-                    'subject' => $data['subject']])
-            ) {
+            // A theme may write its titles with other capitals than before; PostgreSQL tells them apart.
+            $there = 'module = :module AND userid = :userid AND ' . $DB->sql_equal('subject', ':subject', false);
+            $params = ['module' => 'blog', 'userid' => $this->instructor->id, 'subject' => $data['subject']];
+            if ($DB->record_exists_select('post', $there, $params)) {
                 $this->log(get_string('kit_demo_log_skip', 'local_moon', $data['subject']));
                 continue;
             }

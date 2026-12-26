@@ -316,6 +316,24 @@ class font
         return $value;
     }
 
+    /**
+     * Whether a font from Google needs "sans-serif" behind it: without it the browser shows its own font with serifs while the
+     * font is not there. Only for themes of the theme kit, and not for fonts with serifs, handwriting or fixed width.
+     *
+     * @param string $value Value of the font field, such as "Baloo+2:500,600".
+     * @return bool
+     */
+    public static function falls_back_to_sans(string $value): bool {
+        static $others = null;
+        $config = utilities::get_theme_config(framework::get_theme()->name);
+        if (($config['kit'] ?? '') !== 'theme' || self::get_font_type($value) !== 'google') {
+            return false;
+        }
+        // The families of webfonts.json in the categories serif, handwriting and monospace. The full list takes too long to read.
+        $others ??= array_flip(utilities::get_json_data('webfonts-not-sans') ?: []);
+        return !isset($others[str_replace('+', ' ', explode(':', $value)[0])]);
+    }
+
     public static function load_google_font($value): array|string
     {
         $value = str_replace(',', ';', $value);

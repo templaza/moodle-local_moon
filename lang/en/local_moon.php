@@ -176,6 +176,7 @@ $string['coursepage_showmore'] = 'Show more';
 $string['coursepage_teacher'] = 'Teacher';
 $string['coursepage_teachers'] = 'Your Teachers';
 $string['coursepage_topics'] = 'Topics';
+$string['coursepage_closevideo'] = 'Close video';
 $string['coursepage_video'] = 'Watch the introduction';
 $string['coursepage_your_certificate'] = 'Your Certificate';
 $string['coursepage_your_teacher'] = 'Your Teacher';
