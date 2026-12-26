@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122600; // 2026-12-26: theme kit, picture and words on the login page.
+$plugin->version   = 2026122601; // 2026-12-26: theme kit, room below the banner of inner pages and above the footer.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.4';
 $plugin->maturity  = MATURITY_STABLE;

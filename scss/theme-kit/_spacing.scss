@@ -4,13 +4,14 @@
 //                 above and below the content of a coloured block
 //   --tk-head     heading to content
 //   --tk-action   content to the button below it
+//   --tk-top      banner of an inner page to its content
 // A plain block brings only the space above it. A coloured block brings the space
 // inside its own edges, and the plain block in front of it adds the space below.
 // The values are tokens: see "Distances" in _brand.scss. $tk-fills, $tk-bare and $tk-edge are set in style.scss of the theme.
 // =============================================================================
-:root { --tk-section: #{$tk-section}; --tk-head: #{$tk-head}; --tk-action: #{$tk-action}; --tk-banner: #{$tk-banner-space}; }
-@media (max-width: 1199.98px) { :root { --tk-section: #{$tk-section-tablet}; --tk-head: #{$tk-head-tablet}; --tk-action: #{$tk-action-tablet}; --tk-banner: #{$tk-banner-space-tablet}; } }
-@media (max-width: 767.98px) { :root { --tk-section: #{$tk-section-phone}; --tk-head: #{$tk-head-phone}; --tk-action: #{$tk-action-phone}; --tk-banner: #{$tk-banner-space-phone}; } }
+:root { --tk-section: #{$tk-section}; --tk-head: #{$tk-head}; --tk-action: #{$tk-action}; --tk-banner: #{$tk-banner-space}; --tk-top: #{$tk-top}; }
+@media (max-width: 1199.98px) { :root { --tk-section: #{$tk-section-tablet}; --tk-head: #{$tk-head-tablet}; --tk-action: #{$tk-action-tablet}; --tk-banner: #{$tk-banner-space-tablet}; --tk-top: #{$tk-top-tablet}; } }
+@media (max-width: 767.98px) { :root { --tk-section: #{$tk-section-phone}; --tk-head: #{$tk-head-phone}; --tk-action: #{$tk-action-phone}; --tk-banner: #{$tk-banner-space-phone}; --tk-top: #{$tk-top-phone}; } }
 body.pagelayout-incourse { --tk-banner: 44px; @media (max-width: 767.98px) { --tk-banner: 36px; } }
 
 // Blocks with a background colour of their own.
@@ -41,6 +42,9 @@ html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content
     // The pages made of Moon blocks end with an empty main region: it takes no room.
     > #tk-main:not(:has(#region-main .tk-page-actions, #region-main [role="main"] > :not(#maincontent), #region-main > :not([role="main"], #user-notifications:empty), .block, .moon-menu, .tertiary-navigation)) { display: none; }
 }
+// Below the banner of an inner page every page starts at the same distance. The course pages use --tk-cp-top, which is the same.
+// A theme whose banner has a wavy edge sets $tk-top, $tk-top-tablet and $tk-top-phone in its own SCSS: this file is read after it.
+html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content > #{$tk-banner} + .moon-section:not(#tk-none):not(#tk-none-either, .moon-element-overlay, #{$tk-bare}, #{$tk-all-fills}, :has(.tk-catalogue, .tk-details, .tk-study)) { padding-top: var(--tk-top) !important; }
 .tk-promo.tk-promo.tk-promo { margin-top: 0; margin-bottom: calc(var(--tk-lap, 0px) * -1); }
 // --tk-lap: how far the call above the footer reaches into the footer.
 .moon-section.moon-section > .container #tk-footer.moon-section { padding-top: var(--tk-section); }
@@ -75,6 +79,10 @@ html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content
 #page-admin-user #region-main form:last-of-type { margin-bottom: -16px; }
 .path-calendar .maincalendar .header.p-1 { padding-top: 0 !important; }
 .path-calendar .maincalendar { margin-bottom: -4px; }
+// Participants without "Enrol users" (a student): the empty row of that button is not pulled up as far as the button.
+#region-main#region-main [role="main"]:has(.userlist #formactionid) > .d-flex.justify-content-end[data-table-uniqueid]:not(:has(*)) { margin-top: -16px; }
+.path-grade-report #region-main .zero-state:last-child { margin-bottom: 0 !important; > :last-child { margin-bottom: 0; } }
+#page-user-files #region-main { .box:has(> #userfilesform) { padding-bottom: 0 !important; } #userfilesform .fitem:last-child { margin-bottom: 0 !important; } }
 #page-grade-report-grader-index .gradereport-grader-table { margin-bottom: 0; }
 #tk-team .moon-member__role { margin-bottom: 0; }
 .moon-section .moon-event-others { margin-top: var(--tk-section); }
@@ -105,6 +113,8 @@ html body[class] #page-content .moon-section.moon-element-overlay.moon-element-o
 }
 // A blog entry without a picture is as wide as the others.
 @media (max-width: 575.98px) { .moon-section [class*="col-"]:has(> .moon-post-card) { width: 100%; } }
+// On a phone "Add a new entry" is the first item of the list and starts where the list starts.
+@media (max-width: 767.98px) { #page-blog-index .moon-section div[role="main"] > nav.pagination:first-of-type + .addbloglink { margin-top: var(--bs-gutter-y); } }
 .moon-section [class*="col-"] > .moon-post-card { width: 100%; }
 
 // Search results: the same three columns as the course list.

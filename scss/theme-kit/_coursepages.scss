@@ -14,7 +14,7 @@
     --tk-cp-card: 380px;
     --tk-cp-space: 60px;
     --tk-cp-header: 110px; // Height of the header of the theme.
-    --tk-cp-top: var(--tk-head); // Banner to content: Courses page, detail page and learning page.
+    --tk-cp-top: var(--tk-top); // Banner to content: Courses page, detail page and learning page.
     --tk-cp-rule: color-mix(in srgb, var(--moon-border) 60%, var(--moon-surface)); // Thin lines between the rows of a card.
 }
 html[data-bs-theme="dark"] {

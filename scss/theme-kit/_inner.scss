@@ -450,6 +450,8 @@ body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-he
 .maincalendar .calendarwrapper,
 .message-app.main { border: 1px solid var(--moon-border) !important; border-radius: $tk-card-radius; background: var(--moon-surface) !important; overflow: hidden; }
 .maincalendar .calendarwrapper { padding: 24px; }
+// My courses: number of courses and page buttons, away from the last row of cards.
+.block_myoverview [data-region="paging-control-container"] > * { margin-top: 20px; }
 .message-app.main { padding-top: 10px !important; }
 .card-grid:has(.theme-card) { row-gap: var(--tk-gap); margin-inline: calc(var(--tk-gap) / -2) !important; > .col { margin: 0 !important; padding-inline: calc(var(--tk-gap) / 2) !important; } }
 .theme-card.card { margin: 0; border-color: var(--moon-border); border-radius: $tk-card-radius; overflow: hidden; .card-img-top { background-position: center top; } }
