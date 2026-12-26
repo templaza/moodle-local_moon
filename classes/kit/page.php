@@ -70,6 +70,7 @@ class page {
         self::pages($page);
         self::meta_description($page);
         self::mobile_menu($page);
+        self::mobile_language($page);
         self::body_classes($page);
     }
 
@@ -199,6 +200,51 @@ class page {
             }
         }
     });
+    JS);
+    }
+
+    /**
+     * Languages in the menu on phones and tablets, where the header has no room for them. Only visitors have this menu in the
+     * header; people who are logged in find the languages in their user menu.
+     *
+     * @param moodle_page $page
+     */
+    protected static function mobile_language(moodle_page $page): void {
+        $page->requires->js_amd_inline(<<<'JS'
+    (() => {
+        const toggle = document.querySelector('#usernavigation .langmenu [data-bs-toggle="dropdown"]');
+        const list = document.querySelector('.drawer-primary .drawercontent > .list-group');
+        const links = toggle ? toggle.closest('.langmenu').querySelectorAll('.dropdown-menu a') : [];
+        if (!links.length || !list) {
+            return;
+        }
+        // The same markup as an item of the menu with children.
+        const item = document.createElement('a');
+        item.href = '#';
+        item.setAttribute('role', 'button');
+        item.className = 'list-group-item list-group-item-action icons-collapse-expand collapsed d-flex moon-drawer-language';
+        const icon = (name, place) => `<span class="ms-auto ${place}-icon icon-no-margin mx-2">` +
+            `<i class="icon fa fa-chevron-${name} fa-fw" aria-hidden="true"></i></span>`;
+        item.innerHTML = '<span><i class="icon fa fa-language fa-fw me-1" aria-hidden="true"></i>' +
+            '<span class="visually-hidden"></span><span></span></span>' + icon('down', 'expanded') + icon('right', 'collapsed');
+        item.querySelector('.visually-hidden').textContent = toggle.getAttribute('aria-label') + ' ';
+        item.querySelector('.visually-hidden + span').textContent = toggle.textContent.trim();
+        const box = document.createElement('div');
+        box.id = 'moon-drawer-languages';
+        box.className = 'collapse list-group-item p-0 border-0';
+        links.forEach((link) => {
+            const copy = link.cloneNode(true);
+            copy.removeAttribute('role');
+            copy.className = 'ps-5 list-group-item list-group-item-action' +
+                (link.getAttribute('aria-current') === 'true' ? ' active' : ' bg-light');
+            box.append(copy);
+        });
+        item.dataset.bsToggle = 'collapse';
+        item.dataset.bsTarget = '#' + box.id;
+        item.setAttribute('aria-expanded', 'false');
+        item.setAttribute('aria-controls', box.id);
+        list.append(item, box);
+    })();
     JS);
     }
 

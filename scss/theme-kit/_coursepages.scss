@@ -14,7 +14,7 @@
     --tk-cp-card: 380px;
     --tk-cp-space: 60px;
     --tk-cp-header: 110px; // Height of the header of the theme.
-    --tk-cp-top: var(--tk-head); // Banner to content: Courses page, detail page and learning page.
+    --tk-cp-top: var(--tk-top); // Banner to content: Courses page, detail page and learning page.
     --tk-cp-rule: color-mix(in srgb, var(--moon-border) 60%, var(--moon-surface)); // Thin lines between the rows of a card.
 }
 html[data-bs-theme="dark"] {
@@ -132,7 +132,8 @@ body.tk-coursepage .moon-breadcrumb { max-width: none; }
 .tk-details { display: grid; grid-template-columns: minmax(0, 1fr) var(--tk-cp-card); column-gap: var(--tk-cp-space); align-items: start; }
 .tk-details__main { grid-row: 1; grid-column: 1; min-width: 0; }
 .tk-buy { position: relative; z-index: 2; grid-row: 1; grid-column: 2; padding: 14px; border: 1px solid var(--moon-border); border-radius: $tk-panel-radius; background: var(--moon-surface); box-shadow: 0 18px 40px rgba($tk-dark, .08); }
-.tk-buy__media { position: relative; display: block; border-radius: $tk-photo-card; overflow: hidden; > :is(img, .tk-buy__player) { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; object-fit: cover; } .tk-buy__player { background: #000; object-fit: contain; } }
+.tk-buy__media { position: relative; display: block; border-radius: $tk-photo-card; overflow: hidden; > :is(img, .tk-buy__player) { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; object-fit: cover; } .tk-buy__player { border-radius: $tk-photo-card; background: #000; object-fit: contain; } }
+.tk-buy__close { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-inline-start: auto; padding: 0 12px; border: 0; background: none; color: var(--tk-cp-link); font-size: 16px; font-weight: 600; &:hover { text-decoration: underline; } &:focus-visible { outline: 3px solid var(--tk-focus, #{$tk-brand}); outline-offset: -3px; } }
 .tk-buy__blank { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink); font-size: 72px; }
 body.tk-coursepage .tk-buy .btn.tk-buy__watch { display: none !important; }
 .tk-buy__play { position: absolute; inset: 0; display: grid; place-items: center;

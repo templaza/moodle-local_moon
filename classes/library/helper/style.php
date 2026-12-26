@@ -516,6 +516,8 @@ class style
         $alt_font = font::get_font_family($alt_font);
         if (!empty($alt_font)) {
             $return[] = $alt_font;
+        } else if (!empty($font) && font::falls_back_to_sans((string) $value)) {
+            $return[] = 'sans-serif';
         }
         return implode(', ', $return);
     }

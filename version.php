@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122601; // 2026-12-26: demo removal knows the texts of earlier versions of a theme; shorter lines in long texts.
+$plugin->version   = 2026122604; // 2026-12-26: demo removal knows the texts of earlier versions of a theme; shorter lines in long texts.
 $plugin->requires  = 2024100700;
-$plugin->release   = '2.0.4';
+$plugin->release   = '2.0.5';
 $plugin->maturity  = MATURITY_STABLE;

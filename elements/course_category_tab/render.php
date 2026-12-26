@@ -94,6 +94,7 @@ foreach ($categories as $cat) {
                                     id="'.$catkey.'-tab"
                                     data-toggle="tab"
                                     data-bs-toggle="tab"
+                                    data-target="#'.$catkey.'"
                                     data-bs-target="#'.$catkey.'"
                                     role="tab"
                                     aria-controls="'.$catkey.'"

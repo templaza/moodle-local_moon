@@ -170,6 +170,7 @@ A theme with `"kit": "theme"` in its `config.json` also uses the parts that fini
 | Widgets such as hero, course cards, pricing, newsletter | `kit/elements/`; a theme replaces one with `elements/NAME` |
 | Templates and renderers of the inner pages | `templates/kit/`, `classes/kit/` |
 | Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
+| Left side of the login page | elements of the layout `login` with these classes: `tk-login__art` (picture over the full width at the foot), `tk-login__small` (small picture beside the logo on phones), `tk-login__forgot` (heading for the page "Forgotten password") |
 | Files of a new theme | `kit/skeleton/` |
 
 #### Courses page with filters and a detail page for every course
@@ -203,7 +204,8 @@ The banner of the detail page has three styles: `colour`, `photo` (the picture o
 introduction video). `"coursehead"` in `config.json` chooses the one of the theme, a setting of Moon Framework lets a site choose another.
 For `photo`, set `--tk-cp-header` to the height of the header when it is not 110 px (96 px on phones and tablets).
 `--tk-cp-top` is the distance from the banner to the content of the Courses page, the detail page and the learning page. It is
-`$tk-head` of the theme (40, 32 and 28 px) unless the theme sets it.
+the same as on every other inner page: `$tk-top`, `$tk-top-tablet` and `$tk-top-phone` (80, 64 and 48 px). A theme whose banner has a wavy
+edge sets these three SCSS variables, minus the height of the wave.
 
 #### Learning page of a course
 

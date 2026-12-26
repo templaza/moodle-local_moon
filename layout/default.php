@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->libdir . '/behat/lib.php');
 require_once($CFG->dirroot . '/course/lib.php');
 use local_moon\library\element\layout;
+use local_moon\library\features;
 use local_moon\library\framework;
 
 // Pages that need the whole window (the assignment grader) and pop-up windows: no header, banner or footer.
@@ -121,6 +122,9 @@ $courseurl = $PAGE->course ? new \core\url('/course/view.php', ['id' => $PAGE->c
 // Render the layout first: elements and theme-wide scripts must request their <head> assets before the header is printed.
 $layoutbuilder = layout::render('root');
 $document->get_scripts();
+if ((int) $CFG->branch < 500) {
+    features::offcanvas_4x($PAGE);
+}
 
 $templatecontext = [
     'output' => $OUTPUT,

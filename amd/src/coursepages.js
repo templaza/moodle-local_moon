@@ -234,14 +234,35 @@ define([], function() {
             player.src = link.dataset.player || link.dataset.file;
             const box = document.createElement('div');
             box.className = 'tk-buy__media is-playing';
-            box.append(player);
+            // Below the video, so it never covers the controls of the player.
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'tk-buy__close';
+            close.textContent = link.dataset.close;
+            close.insertAdjacentHTML('afterbegin', '<i class="fa-solid fa-xmark" aria-hidden="true"></i>');
+            box.append(player, close);
+            const place = document.createComment('');
+            link.replaceWith(place);
             if (link.classList.contains('tk-buy__watch')) {
                 // The banner has the picture: the player opens on top of the card.
-                link.closest('.tk-buy').prepend(box);
-                link.remove();
+                place.parentElement.closest('.tk-buy').prepend(box);
             } else {
-                link.replaceWith(box);
+                place.before(box);
             }
+            const stop = () => {
+                document.removeEventListener('keydown', escape);
+                box.remove();
+                place.replaceWith(link);
+                link.focus();
+            };
+            // Keys pressed inside the player of another site do not reach this page; there the button closes it.
+            const escape = (e) => {
+                if (e.key === 'Escape' && !document.fullscreenElement) {
+                    stop();
+                }
+            };
+            close.addEventListener('click', stop);
+            document.addEventListener('keydown', escape);
             player.focus();
         }));
 
