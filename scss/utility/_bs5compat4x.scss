@@ -52,3 +52,429 @@
         }
     }
 }
+
+// Colours that Bootstrap 5 publishes as CSS variables. :where() adds no weight, so the values that Moon writes
+// from the theme settings, and those of a theme, win.
+:where(:root) {
+    --bs-primary: #{$primary};
+    --bs-primary-rgb: #{red($primary)}, #{green($primary)}, #{blue($primary)};
+    --bs-primary-bg-subtle: #{mix($white, $primary, 80%)};
+    --bs-link-color: #{$link-color};
+    --bs-link-color-rgb: #{red($link-color)}, #{green($link-color)}, #{blue($link-color)};
+    --bs-link-hover-color: #{$link-hover-color};
+    --bs-border-color: #{$border-color};
+    --bs-secondary-color: rgba(33, 37, 41, .75);
+    --bs-emphasis-color: #{$black};
+    --bs-tertiary-bg: #{$gray-100};
+    --bs-tertiary-bg-rgb: #{red($gray-100)}, #{green($gray-100)}, #{blue($gray-100)};
+    --bs-body-font-family: #{inspect($font-family-base)};
+    --bs-box-shadow: #{$box-shadow};
+    --bs-box-shadow-sm: #{$box-shadow-sm};
+    --bs-box-shadow-lg: #{$box-shadow-lg};
+}
+:where([data-bs-theme="dark"]) {
+    --bs-border-color: #495057;
+    --bs-secondary-color: rgba(222, 226, 230, .75);
+    --bs-emphasis-color: #{$white};
+    --bs-tertiary-bg: #2b3035;
+    --bs-tertiary-bg-rgb: 43, 48, 53;
+}
+
+// Grid: Bootstrap 4 has no xxl breakpoint and no gutter classes.
+$moon-bs5-breakpoints: map-merge($grid-breakpoints, (xxl: 1400px));
+$moon-bs5-gutters: map-merge((0: 0, 1: $spacer * .25, 2: $spacer * .5, 3: $spacer, 4: $spacer * 1.5, 5: $spacer * 2), $spacers);
+
+@mixin moon-bs5-gutter-x($value) {
+    --bs-gutter-x: #{$value};
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+
+    > * {
+        padding-right: calc(var(--bs-gutter-x) * .5);
+        padding-left: calc(var(--bs-gutter-x) * .5);
+    }
+}
+
+@mixin moon-bs5-gutter-y($value) {
+    --bs-gutter-y: #{$value};
+    margin-top: calc(-1 * var(--bs-gutter-y));
+
+    > * {
+        margin-top: var(--bs-gutter-y);
+    }
+}
+
+// In Bootstrap 5 the row gives its items their padding, in Bootstrap 4 only .col-* has it.
+:where(.row[class*="row-cols-"] > *) {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+@each $breakpoint, $width in $moon-bs5-breakpoints {
+    $infix: if($width == 0, "", "-#{$breakpoint}");
+
+    @media (min-width: $width) {
+        @each $key, $value in $moon-bs5-gutters {
+            // calc() needs a unit: 0px, not 0.
+            $gutter: if($value == 0, 0px, $value);
+
+            :where(.row).g#{$infix}-#{$key},
+            :where(.row).gx#{$infix}-#{$key} {
+                @include moon-bs5-gutter-x($gutter);
+            }
+            :where(.row).g#{$infix}-#{$key},
+            :where(.row).gy#{$infix}-#{$key} {
+                @include moon-bs5-gutter-y($gutter);
+            }
+        }
+        .row-cols#{$infix}-auto > * {
+            flex: 0 0 auto;
+            width: auto;
+            max-width: 100%;
+        }
+        // Bootstrap 5 sets a width and not a flex basis, which the UIkit sliders of Moon override.
+        @for $i from 1 through 6 {
+            .row-cols#{$infix}-#{$i} > * {
+                flex: 0 0 auto;
+                width: percentage(1 / $i);
+                max-width: percentage(1 / $i);
+            }
+        }
+    }
+}
+
+@media (min-width: 1400px) {
+    .container,
+    .container-sm,
+    .container-md,
+    .container-lg,
+    .container-xl {
+        max-width: 1320px;
+    }
+    .col-xxl {
+        flex: 1 0 0%;
+        max-width: 100%;
+    }
+    .col-xxl-auto {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 100%;
+    }
+    @for $i from 1 through 12 {
+        .col-xxl-#{$i} {
+            flex: 0 0 percentage($i / 12);
+            max-width: percentage($i / 12);
+        }
+    }
+    @for $i from 0 through 5 {
+        .order-xxl-#{$i} {
+            order: $i;
+        }
+    }
+    @each $display in none, inline, inline-block, block, flex, inline-flex {
+        .d-xxl-#{$display} {
+            display: $display !important;
+        }
+    }
+}
+
+// Accordion: the markup of Bootstrap 5 has no card, so Bootstrap 4 draws browser buttons.
+.accordion-header {
+    margin-bottom: 0;
+}
+.accordion-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    color: inherit;
+    text-align: left;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow-anchor: none;
+}
+.accordion-button::after {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: auto;
+    content: "";
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23212529' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    transition: transform .2s ease-in-out;
+}
+.accordion-button:not(.collapsed)::after {
+    transform: rotate(-180deg);
+}
+.accordion-item {
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+}
+.accordion-item:not(:first-of-type) {
+    border-top: 0;
+}
+.accordion-body {
+    padding: 1rem 1.25rem;
+}
+.accordion-flush > .accordion-item {
+    border-right: 0;
+    border-left: 0;
+}
+.accordion-flush > .accordion-item:first-child {
+    border-top: 0;
+}
+.accordion-flush > .accordion-item:last-child {
+    border-bottom: 0;
+}
+
+// Drawers of the course index and the blocks, opened by features::offcanvas_4x(), and the menu of the Moon manager,
+// which is a drawer (.offcanvas-lg) on small screens only.
+@mixin moon-bs5-offcanvas($class) {
+    :where(#{$class}) {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        z-index: 1045;
+        display: flex;
+        flex-direction: column;
+        width: 400px;
+        max-width: 100%;
+        color: var(--bs-body-color);
+        visibility: hidden;
+        background-color: var(--bs-body-bg);
+        outline: 0;
+        transition: transform .3s ease-in-out, visibility .3s;
+    }
+    :where(#{$class}.offcanvas-start) {
+        left: 0;
+        transform: translateX(-100%);
+    }
+    :where(#{$class}.offcanvas-end) {
+        right: 0;
+        transform: translateX(100%);
+    }
+    :where(#{$class}.show, #{$class}.showing, #{$class}.hiding) {
+        visibility: visible;
+        // Visible at once, or the open drawer cannot take the keyboard focus.
+        transition: transform .3s ease-in-out;
+    }
+    :where(#{$class}.show:not(.hiding), #{$class}.showing) {
+        transform: none;
+    }
+}
+:where(.offcanvas-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+}
+:where(.offcanvas-title) {
+    margin-bottom: 0;
+}
+:where(.offcanvas-body) {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+@include moon-bs5-offcanvas(".offcanvas");
+
+@media (max-width: 991.98px) {
+    @include moon-bs5-offcanvas(".offcanvas-lg");
+}
+@media (min-width: 992px) {
+    :where(.offcanvas-lg .offcanvas-header) {
+        display: none;
+    }
+    :where(.offcanvas-lg .offcanvas-body) {
+        display: flex;
+        flex-grow: 0;
+        padding: 0;
+        overflow-y: visible;
+    }
+}
+.offcanvas-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    background-color: $black;
+    opacity: .5;
+}
+
+// Dialogs: the activity chooser of Moodle 4.x has no .modal-dialog-scrollable, and some Moon themes only give
+// that variant a background.
+.modal .modal-content {
+    background-color: var(--bs-body-bg);
+}
+
+// Button groups made of radio buttons and checkboxes.
+.btn-check {
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+    pointer-events: none;
+}
+.btn-check:checked + .btn-outline-primary {
+    color: color-yiq($primary);
+    background-color: $primary;
+    border-color: $primary;
+}
+.btn-check:focus-visible + .btn {
+    box-shadow: 0 0 0 .2rem rgba($primary, .5);
+}
+
+// Position, stacking and other small utilities.
+@each $position in (0, 50, 100) {
+    $value: if($position == 0, 0, percentage($position / 100));
+
+    .top-#{$position} {
+        top: $value !important;
+    }
+    .bottom-#{$position} {
+        bottom: $value !important;
+    }
+    .start-#{$position} {
+        left: $value !important;
+    }
+    .end-#{$position} {
+        right: $value !important;
+    }
+}
+.translate-middle {
+    transform: translate(-50%, -50%) !important;
+}
+.translate-middle-x {
+    transform: translateX(-50%) !important;
+}
+.translate-middle-y {
+    transform: translateY(-50%) !important;
+}
+@for $i from 0 through 3 {
+    .z-#{$i} {
+        z-index: $i !important;
+    }
+}
+.pe-none {
+    pointer-events: none !important;
+}
+.object-fit-cover {
+    object-fit: cover !important;
+}
+.fw-bold {
+    font-weight: 700 !important;
+}
+.bg-body {
+    background-color: var(--bs-body-bg) !important;
+}
+@each $name, $color in $theme-colors {
+    .bg-#{$name}.bg-opacity-75 {
+        background-color: rgba($color, .75) !important;
+    }
+}
+.bg-gradient {
+    background-image: linear-gradient(180deg, rgba($white, .15), rgba($white, 0)) !important;
+}
+@each $key, $radius in (0: 0, 1: .25rem, 2: .375rem, 3: .5rem, 4: 1rem, 5: 2rem) {
+    .rounded-#{$key} {
+        border-radius: $radius !important;
+    }
+}
+.rounded-start-pill {
+    border-top-left-radius: 50rem !important;
+    border-bottom-left-radius: 50rem !important;
+}
+.rounded-end-pill {
+    border-top-right-radius: 50rem !important;
+    border-bottom-right-radius: 50rem !important;
+}
+@each $name, $color in $theme-colors {
+    .text-bg-#{$name} {
+        color: color-yiq($color) !important;
+        background-color: $color !important;
+    }
+}
+// The toast widget of Moon. Moodle's own notifications keep the dark box of Moodle 4.x.
+.toast[id^="astroid-toast-"] {
+    width: var(--bs-toast-max-width, 350px);
+    max-width: 100%;
+    color: inherit;
+    background-color: rgba(var(--bs-body-bg-rgb, 255, 255, 255), .95);
+
+    .toast-header {
+        padding: .5rem var(--bs-toast-padding-x, .75rem);
+        color: var(--bs-secondary-color);
+        background-color: transparent;
+        border-bottom-color: var(--bs-border-color);
+    }
+    .btn-close {
+        margin-left: .75rem;
+        font-size: 1rem;
+    }
+    .toast-body {
+        padding: var(--bs-toast-padding-x, .75rem);
+    }
+}
+.btn-close {
+    box-sizing: content-box;
+    width: 1em;
+    height: 1em;
+    padding: .25em;
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+    border: 0;
+    opacity: .5;
+
+    &:hover {
+        opacity: .75;
+    }
+}
+[data-bs-theme="dark"] .btn-close {
+    filter: invert(1);
+}
+.toast-container {
+    position: absolute;
+    z-index: 1090;
+    width: max-content;
+    max-width: 100%;
+    pointer-events: none;
+
+    > * {
+        pointer-events: auto;
+    }
+}
+.list-group-numbered {
+    list-style-type: none;
+    counter-reset: section;
+
+    > .list-group-item::before {
+        content: counters(section, ".") ". ";
+        counter-increment: section;
+    }
+}
+.ratio {
+    position: relative;
+    width: 100%;
+
+    &::before {
+        display: block;
+        padding-top: var(--bs-aspect-ratio);
+        content: "";
+    }
+
+    > * {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+@each $name, $ratio in ("1x1": 100%, "4x3": 75%, "16x9": 56.25%, "21x9": 42.857143%) {
+    .ratio-#{$name} {
+        --bs-aspect-ratio: #{$ratio};
+    }
+}
