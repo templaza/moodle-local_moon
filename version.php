@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122608; // 2026-12-26: course index closes on phones, long words in titles, bold words of summaries, events without a place.
+$plugin->version   = 2026122609; // 2026-12-26: phones: facts of an event first, edit mode in the menu; page numbers; no wrong "Home" in the menu.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.5';
 $plugin->maturity  = MATURITY_STABLE;
