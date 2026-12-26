@@ -249,7 +249,7 @@ class course_details {
             new core_course_list_element($course),
             ['noclean' => false, 'para' => false]
         );
-        return $plain ? trim(preg_replace('/\s+/u', ' ', html_to_text($html, 0, false))) : $html;
+        return $plain ? plain_text::from_html($html) : $html;
     }
 
     /**
@@ -299,7 +299,7 @@ class course_details {
                     'profile',
                     null
                 );
-                $bio = shorten_text(trim(html_to_text(format_text($bio, $user->descriptionformat), 0, false)), 400);
+                $bio = shorten_text(plain_text::from_html(format_text($bio, $user->descriptionformat)), 400);
             }
             $count = count(array_filter($rows, fn($row) => in_array((int) $userid, $row['teachers'], true)));
             // With one course there is nothing more to see, so the number is only a fact.
@@ -400,9 +400,9 @@ class course_details {
                 continue;
             }
             if ($items = $collect($section)) {
-                $intro = trim(html_to_text(format_text((string) $section->summary, $section->summaryformat, [
+                $intro = plain_text::from_html(format_text((string) $section->summary, $section->summaryformat, [
                     'context' => context_course::instance($course->id),
-                ]), 0, false));
+                ]));
                 $sections[] = [
                     'index' => count($sections) + 1,
                     'intro' => shorten_text($intro, 300),

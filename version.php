@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122607; // 2026-12-26: easier to read hints in fields, blog page numbers in dark mode, Filters button.
+$plugin->version   = 2026122608; // 2026-12-26: course index closes on phones, long words in titles, bold words of summaries, events without a place.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.5';
 $plugin->maturity  = MATURITY_STABLE;

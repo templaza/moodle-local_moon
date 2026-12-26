@@ -644,7 +644,15 @@ body:not(.pagelayout-frontpage, .pagelayout-login) #page #topofscroll #page-cont
 @media (max-width: 767.98px) { .tk-admin-header #page-header .d-flex.align-items-center:has(> .header-actions-container) { flex-direction: column; align-items: stretch !important; gap: 12px; .header-action { margin: 0 !important; } .header-actions-container { margin: 0 !important; } .simplesearchform { justify-content: flex-start !important; width: 100%; margin: 0; padding: 0; } } }
 
 // Course index: the button that opens it does not lie over the open list.
-body:has(#moon-offcanvas-courseindex:is(.show, .showing)) .course-index-trigger { visibility: hidden; }
+body:has(#moon-offcanvas-courseindex:is(.show, .showing), .drawer-primary.show) .course-index-trigger { visibility: hidden; }
+// The name of the course leaves room for the button that closes the drawer.
+#moon-offcanvas-courseindex .offcanvas-header { gap: 12px;
+    .offcanvas-title { flex: 1; min-width: 0; }
+    .courseindex-link { display: block; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+    .close-offcanvas { flex: none; }
+}
+// A long word in a name goes on in the next line instead of making the page wider. No :is() here: Bootstrap extends h1 to h3, and the compiler breaks such a selector.
+.breadcrumb-heading, #page-content h1, #page-content h2, #page-content h3 { overflow-wrap: anywhere; }
 
 // Phones and tablets: Safari on an iPhone zooms into the page when a field has letters under 16px, and stays zoomed.
 @media (max-width: 991.98px), (pointer: coarse) {
@@ -899,8 +907,8 @@ html[data-bs-theme="dark"] body[id^="page-report-outline"] #page-content .genera
 html:not([data-bs-theme="dark"]) .course-content :is(.section-content-inner, .activity-item:not(.bg-light)) { background-color: transparent; }
 // The white logo on the dark login page.
 html[data-bs-theme="dark"] .tk-login__logo img { content: url([[pix:theme|logo-white]]); }
-// The map fills the upper corners of the panel, without a dark line around it.
-.moon-event-side { background: linear-gradient($tk-soft 0 60px, $tk-dark 60px); }
+// The map fills the upper corners of the panel, without a dark line around it. An event without a place has no map.
+.moon-event-side:has(.moon-event-map) { background: linear-gradient($tk-soft 0 60px, $tk-dark 60px); }
 html[data-bs-theme="dark"] .moon-event-side { background: $tk-dm-alt; }
 #page-message-index .simplesearchform .form-control { border-start-start-radius: $tk-field-radius; border-end-start-radius: $tk-field-radius; }
 html[data-bs-theme="dark"] #page-content .fp-navbar .icon, html[data-bs-theme="dark"] #page-content .fp-pathbar a { color: $tk-dm-text; }

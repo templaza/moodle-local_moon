@@ -163,6 +163,6 @@ class blog_sidebar {
             return '';
         }
         $text = format_text($user->description, $user->descriptionformat, ['context' => \context_system::instance()]);
-        return shorten_text(trim(html_to_text($text, 0, false)), 160);
+        return shorten_text(plain_text::from_html($text), 160);
     }
 }

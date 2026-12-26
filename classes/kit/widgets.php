@@ -285,7 +285,7 @@ class widgets {
         // The filters choose the language of the visitor.
         $context = \context_course::instance($course->id);
         $summary = format_text((string) $course->summary, $course->summaryformat, ['context' => $context]);
-        $summary = trim(html_to_text($summary, 0, false));
+        $summary = plain_text::from_html($summary);
         $card['summary'] = $summary === '' ? '' : shorten_text($summary, 110);
         $fields = self::course_fields((int) $course->id);
         $card['duration'] = $fields['duration'] ?? '';
