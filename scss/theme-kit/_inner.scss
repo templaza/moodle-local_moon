@@ -374,7 +374,28 @@ body.pagelayout-login {
 .course_category_tree > .content > .subcategories > .category:last-child { margin-bottom: 0 !important; }
 #tk-team .moon-member { padding-bottom: 0; }
 // "Log in to pick up where you left off" does not fit the pages for a forgotten password and a new account.
-body:is(#page-login-forgot_password, #page-login-signup) .tk-login__brand .moon-fx-heading__text { display: none; }
+body:is(#page-login-forgot_password, #page-login-signup) .tk-login__brand .tk-heading:not(.tk-login__forgot) .moon-fx-heading__text { display: none; }
+
+// 9b. Log in: a picture over the full width at the foot of the left side (tk-login__art), a small one beside the logo on phones
+// (tk-login__small) and own words for the forgotten password (tk-login__forgot). All three are elements of the layout, none is required.
+body.pagelayout-login {
+    .tk-login__logo { position: relative; z-index: 2; }
+    .tk-login__art { position: absolute; right: 0; bottom: 0; left: 0; height: calc(100% - 310px); max-height: 38.9vw; } // 38.9vw: half the page, 720 x 560.
+    .tk-login__small { display: none; }
+    :is(.tk-login__art, .tk-login__small) {
+        .as-image-wrapper { width: 100%; height: 100%; }
+        img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+    }
+}
+.tk-login__forgot { display: none; }
+#page-login-forgot_password .tk-login__brand:has(.tk-login__forgot) .tk-heading:not(.tk-login__forgot) { display: none; }
+#page-login-forgot_password .tk-login__forgot { display: block; }
+@media (max-width: 991.98px) {
+    body.pagelayout-login {
+        .tk-login__art { display: none; }
+        .tk-login__small { position: absolute; top: 0; right: 0; width: 150px; height: 92px; @media (min-width: 360px) { display: block; } }
+    }
+}
 
 // 10. Column gaps: the grids of Moon and Moodle take the gap of the other cards (--tk-gap in _cards.scss).
 .course_category_tree .content :is(.courses, .card-deck) { gap: var(--tk-gap) !important; }
