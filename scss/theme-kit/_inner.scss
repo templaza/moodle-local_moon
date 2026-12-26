@@ -661,6 +661,12 @@ html[data-bs-theme="dark"] .moon-contact-form .form-control {
     &.is-invalid { border-color: #ff8a7a !important; &:focus { box-shadow: 0 0 0 3px rgba(255, 138, 122, .35); } }
 }
 
+// Hints in fields: the pale grey of the Moon Kit is hard to read on the dark grounds of the themes.
+[data-bs-theme="dark"] .form-control.form-control::placeholder { color: rgba(255, 255, 255, .72); }
+
+// Blog: the current page number takes the button colours of the theme in dark mode, where --bs-primary can be pale.
+html[data-bs-theme="dark"] #page-blog-index div[role="main"] > nav.pagination .page-item.active .page-link { border-color: $tk-dm-brand; background-color: $tk-dm-brand; color: $tk-dm-on-brand; }
+
 // Grading status: Moodle gives these cells a light or no background and black text.
 html[data-bs-theme="dark"] body.path-mod-assign :is(td, div):is(.submissionnotgraded, .submissiongraded, .submissionstatus, .submissionstatussubmitted, .earlysubmission, .latesubmission, .overdue) { background-color: rgba(255, 255, 255, .08); color: #fff; }
 

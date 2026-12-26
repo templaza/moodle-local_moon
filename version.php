@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122606; // 2026-12-26: sidebar on the blog entry page of the theme kit, long texts as wide as their picture.
+$plugin->version   = 2026122607; // 2026-12-26: easier to read hints in fields, blog page numbers in dark mode, Filters button.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.5';
 $plugin->maturity  = MATURITY_STABLE;

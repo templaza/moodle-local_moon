@@ -169,7 +169,7 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
     img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 }
 .tk-lesson__when strong { display: block; font-family: $tk-display; font-size: 34px; line-height: 1; }
-.tk-lesson__what { min-width: 0; strong { display: block; font-size: 21px; line-height: 1.25; } span { opacity: .85; } }
+.tk-lesson__what { min-width: 0; strong { display: block; font-size: 21px; line-height: 1.25; } }
 .tk-lessons__empty { margin: 0; font-size: 18px; }
 
 // Prices.
