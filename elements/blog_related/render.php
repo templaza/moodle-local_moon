@@ -37,8 +37,11 @@ if ($entryid && $limit && !empty($CFG->enableblogs)) {
     $blogrenderer = $PAGE->get_renderer('blog');
     $cards = '';
     $count = 0;
-    foreach ($listing->get_entries(0, $limit + 1) as $record) {
-        if ((int) $record->id === $entryid || $count >= $limit) {
+    // A theme with a sidebar already shows some of the entries there.
+    $skip = method_exists($blogrenderer, 'sidebar_entries') ? $blogrenderer->sidebar_entries($entryid) : [];
+    $skip[] = $entryid;
+    foreach ($listing->get_entries(0, $limit + count($skip)) as $record) {
+        if (in_array((int) $record->id, $skip, true) || $count >= $limit) {
             continue;
         }
         $entry = new blog_entry(null, $record);

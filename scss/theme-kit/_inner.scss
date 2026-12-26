@@ -275,9 +275,8 @@ html body .tk-events-section.moon-section { background: none !important; }
 .moon-event-detail-body { padding: 14px 22px 18px; }
 :is(.moon-event-detail-title, .moon-related-title) { font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; }
 .moon-event-detail-text { :is(h2, h3) { font-family: $tk-display; font-size: 25px; font-weight: 700; } img { border-radius: 20px; } }
-// Long texts of an event, a blog entry and its comments: never more than 90 characters in a line, in the middle of the card. The picture keeps the full width.
-:is(.moon-event-detail-body, .moon-blog-entry__body) { box-sizing: border-box; max-width: calc(#{$tk-text-line} + 44px); margin-inline: auto; }
-.moon-blog-comments > * { max-width: $tk-text-line; margin-inline: auto; }
+// The text of an event or a blog entry fills its card: only the small padding of the card, never a narrower column.
+:is(.moon-event-detail-text, .moon-blog-entry__content) { font-size: $tk-text-size; p > img:only-child { display: block; width: 100%; } }
 .moon-event-side { padding: 0; border: 0; border-radius: $tk-panel-shape; background: $tk-dark; box-shadow: none; overflow: hidden; }
 .moon-event-map { border-radius: 0; }
 .moon-event-side-body { padding: 28px 30px 52px; color: rgba(255, 255, 255, .8); }
@@ -327,6 +326,40 @@ html body :is(.moon-map-embed, .moon-event-map):has(.tk-map-ask) { background: $
 .moon-blog-entry__title { font-family: $tk-display; font-weight: 700; letter-spacing: -.02em; }
 .moon-blog-entry__meta .moon-post-card-date { border: 0; background: $tk-soft; color: $tk-brand-text; font-weight: 600; }
 html body .tk-blog-related-section.moon-section { background: none !important; }
+// Blog entry with its sidebar: author, latest posts, topics. One column up to 991 px, the sidebar below the comments.
+.pagelayout-blogentry div[role="main"]:has(> .tk-blogside) {
+    @media (min-width: 992px) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-rows: auto;
+        column-gap: var(--tk-gap);
+        align-items: start;
+        > * { grid-column: 1; min-width: 0; }
+        > .tk-blogside { grid-column: 2; grid-row: 1 / span 9; }
+    }
+}
+#page-blog-index.pagelayout-blogentry div[role="main"] > .tk-blogside { margin-top: 0; padding: 0; @media (max-width: 991.98px) { margin-top: var(--tk-gap); } }
+.tk-blogside { display: grid; gap: var(--tk-gap); }
+.tk-blogside__box { padding: 26px; border: 1px solid var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); color: var(--moon-muted); }
+.tk-blogside__title { margin: 0 0 18px; color: var(--moon-heading); font-family: $tk-display; font-size: 21px; font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; line-height: 1.25; }
+.tk-blogside__person { display: flex; align-items: center; gap: 14px; }
+.tk-blogside__avatar { width: 60px; height: 60px; margin: 0; border-radius: 50%; object-fit: cover; }
+.tk-blogside__name { color: var(--moon-heading); font-size: 18px; line-height: 1.3; }
+.tk-blogside__bio { margin: 14px 0 0; font-size: 16px; line-height: 1.6; }
+.tk-blogside__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: $tk-brand-text; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } i { font-size: .85em; } }
+.tk-blogside__posts { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none;
+    li { position: relative; display: flex; align-items: center; gap: 14px; margin: 0; }
+    img { flex: none; width: 84px; height: 68px; border-radius: min(#{$tk-photo-card}, 14px); object-fit: cover; }
+    a { display: block; color: var(--moon-heading); font-size: 16px; font-weight: 600; line-height: 1.35; text-decoration: none; &::after { content: ""; position: absolute; inset: 0; } &:hover { text-decoration: underline; } }
+    time { display: block; margin-top: 4px; font-size: 14px; }
+}
+.tk-blogside__topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none;
+    a { display: block; padding: 7px 14px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand-text; font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; &:hover { background: $tk-brand; color: $tk-on-brand; } }
+}
+html[data-bs-theme="dark"] {
+    .tk-blogside__more { color: $tk-dm-accent; }
+    .tk-blogside__topics a { background: rgba(255, 255, 255, .1); color: #fff; &:hover { background: $tk-dm-brand; color: $tk-dm-on-brand; } }
+}
 
 // 8. Log in, forgotten password, new account.
 body.pagelayout-login {

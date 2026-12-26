@@ -73,9 +73,8 @@ $tk-display: system-ui, sans-serif !default;
 $tk-body: $tk-display !default;
 $tk-display-weight: 700 !default;
 $tk-display-spacing: -.02em !default;
-// Width of long texts: 37em (592 px at 16 px) hold up to 90 characters in every font measured. Not in "ch", the width of
-// the 0 differs too much between fonts.
-$tk-text-line: 37em !default;
+// Text of an event and a blog entry. It is as wide as the picture above it, the size keeps the lines readable.
+$tk-text-size: 17px !default;
 
 // Soft tones of the categories and tiles.
 $tk-tone-1: #ffe3d3 !default;
