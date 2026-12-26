@@ -253,13 +253,14 @@ class importer {
         }
 
         foreach ($instructors as $key => $instructor) {
-            $subjects = array_column($this->content['blog'], 'subject');
+            // A theme may write its titles with other capitals than before.
+            $subjects = array_map([\core_text::class, 'strtolower'], array_column($this->content['blog'], 'subject'));
             $posts = $DB->get_records('post', ['module' => 'blog', 'userid' => $instructor->id]);
             foreach ($posts as $post) {
                 // Moodle sets a new "last modified" when somebody edits the entry.
                 if ($post->lastmodified != $post->created) {
                     $this->log(get_string('kit_demo_log_kept', 'local_moon', $this->plain($post->subject)));
-                } else if (in_array($post->subject, $subjects)) {
+                } else if (in_array(\core_text::strtolower($post->subject), $subjects)) {
                     (new \blog_entry($post->id))->delete();
                     $this->log(get_string('kit_demo_log_removed', 'local_moon', $this->plain($post->subject)));
                 }
@@ -596,7 +597,9 @@ class importer {
         ));
         foreach ($this->content['events'] as $data) {
             if ($event->uuid === $this->prefix . $data['key']) {
-                return $event->name !== $data['name'] || $event->location !== $data['location']
+                // A theme may write its titles with other capitals than before, that is no edit of the site.
+                return \core_text::strtolower($event->name) !== \core_text::strtolower($data['name'])
+                    || $event->location !== $data['location']
                     || $text((string) $event->description) !== $text($data['description']);
             }
         }
@@ -691,7 +694,10 @@ class importer {
         foreach ($this->content['categories'] as $data) {
             if ($category->idnumber === $this->prefix . $data['key']) {
                 $before = trim(html_to_text('<p>' . s($data['description']) . '</p>', 0));
-                return $category->name !== $data['name'] || $category->parent != 0
+                // Other capitals only: from an older version of the theme, or from the site when that was after the import.
+                $renamed = \core_text::strtolower($category->name) !== \core_text::strtolower($data['name'])
+                    || ($category->name !== $data['name'] && $category->timemodified > $this->courses_finished());
+                return $renamed || $category->parent != 0
                     || trim(html_to_text((string) $category->description, 0)) !== $before;
             }
         }
