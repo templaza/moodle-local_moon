@@ -174,7 +174,8 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
 .tk-study__tabs { margin-bottom: var(--tk-study-tabs); &:not(:has(button, li:not(.dropdownmoremenu))) { display: none; } .secondary-navigation.secondary-navigation { padding: 0; } .moremenu { height: auto; min-height: 0; opacity: 1; } }
 .tk-study__parts { display: none; }
 .tk-study__title { margin-bottom: 16px !important; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.22; }
-// "Expand all" stands in the line of the title.
+// "Expand all" stands in the line of the title, which leaves room for it on phones.
+@media (max-width: 767.98px) { .tk-study__title { padding-right: 104px; } }
 .tk-study__lessons { position: relative; #region-main { padding: 0; } }
 .tk-study .section-collapsemenu.section-collapsemenu { position: absolute; z-index: 2; top: 0; right: 0; display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 4px; border: 0; background: none; color: var(--tk-cp-link); font-size: 16px; font-weight: 700; text-decoration: none; .icon { display: none; } &:hover { text-decoration: underline; } }
 .tk-study .d-flex:has(> .section-collapsemenu) { margin: 0 !important; }

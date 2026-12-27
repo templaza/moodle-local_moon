@@ -148,7 +148,7 @@ body.tk-coursepage .tk-buy .btn.tk-buy__watch { display: none !important; }
 .tk-buy__specs i { position: relative; top: -1px; } // Level with the middle of the letters, not of the line.
 :is(.tk-buy__specs, .tk-buy__includes) i { flex: none; width: 20px; color: var(--tk-cp-link); text-align: center; }
 .tk-buy__includes { display: grid; gap: 7px; font-size: 16px; i { margin-right: 12px; } }
-.tk-buy__share { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--tk-cp-rule); > span:first-child { margin-right: auto; color: var(--moon-heading); font-weight: 700; } }
+.tk-buy__share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; @media (max-width: 359.98px) { column-gap: 4px; } margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--tk-cp-rule); > span:first-child { margin-right: auto; color: var(--moon-heading); font-weight: 700; } }
 body:not(.jsenabled) [data-copy] { display: none; }
 
 .tk-anchors { display: flex; gap: 8px; margin-bottom: var(--tk-head); overflow-x: auto; scrollbar-width: none;

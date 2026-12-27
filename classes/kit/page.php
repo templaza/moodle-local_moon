@@ -71,6 +71,8 @@ class page {
         self::meta_description($page);
         self::mobile_menu($page);
         self::mobile_language($page);
+        self::mobile_editmode($page);
+        self::home_highlight($page);
         self::body_classes($page);
     }
 
@@ -246,6 +248,82 @@ class page {
         list.append(item, box);
     })();
     JS);
+    }
+
+    /**
+     * Below 992px the edit mode switch stands in the menu, above the light/dark switch, so it does not lie over the page.
+     *
+     * The element itself is moved, not a copy, so its events stay. On wide screens features::editmode_in_header()
+     * takes it into the header.
+     *
+     * @param moodle_page $page
+     */
+    protected static function mobile_editmode(moodle_page $page): void {
+        $label = json_encode(get_string('editmode'));
+        $page->requires->js_init_code(<<<JS
+(function() {
+    var form = document.querySelector('.editmode-switch-form');
+    var drawer = document.querySelector('.drawer-primary .drawercontent');
+    if (!form || !drawer || !window.matchMedia) {
+        return;
+    }
+    var row = document.createElement('div');
+    row.className = 'moon-drawer-colormode moon-drawer-editmode';
+    var text = document.createElement('span');
+    text.setAttribute('aria-hidden', 'true');
+    text.textContent = {$label};
+    row.appendChild(text);
+    row.addEventListener('click', function(e) {
+        var input = form.querySelector('input:not([type="hidden"]), button');
+        if (input && !form.contains(e.target)) {
+            input.click();
+        }
+    });
+    drawer.insertBefore(row, drawer.querySelector('.moon-drawer-colormode'));
+    var mq = window.matchMedia('(max-width: 991.98px)');
+    var place = function() {
+        if (mq.matches) {
+            form.classList.remove('moon-in-header');
+            row.appendChild(form);
+        }
+    };
+    place();
+    mq.addEventListener('change', place);
+})();
+JS
+        , true);
+    }
+
+    /**
+     * Moodle marks "Home" as the current page wherever no item of the main menu fits, such as the profile or the calendar.
+     *
+     * @param moodle_page $page
+     */
+    protected static function home_highlight(moodle_page $page): void {
+        if ($page->pagetype === 'site-index') {
+            return;
+        }
+        $page->requires->js_init_code(<<<'JS'
+(function() {
+    var home = new URL(M.cfg.wwwroot + '/').pathname;
+    document.querySelectorAll('nav.moremenu .nav-link.active, .drawer-primary .list-group-item.active').forEach(function(a) {
+        var url = a.href && new URL(a.href);
+        if (!url || url.hash || url.origin !== location.origin || url.pathname !== home) {
+            return;
+        }
+        // The script of the menu marks its first item again when it finds no current one.
+        var clear = function() {
+            if (a.hasAttribute('aria-current')) {
+                a.removeAttribute('aria-current');
+            }
+        };
+        a.classList.remove('active');
+        clear();
+        new MutationObserver(clear).observe(a, {attributes: true, attributeFilter: ['aria-current']});
+    });
+})();
+JS
+        , true);
     }
 
     /**

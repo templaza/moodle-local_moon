@@ -644,7 +644,15 @@ body:not(.pagelayout-frontpage, .pagelayout-login) #page #topofscroll #page-cont
 @media (max-width: 767.98px) { .tk-admin-header #page-header .d-flex.align-items-center:has(> .header-actions-container) { flex-direction: column; align-items: stretch !important; gap: 12px; .header-action { margin: 0 !important; } .header-actions-container { margin: 0 !important; } .simplesearchform { justify-content: flex-start !important; width: 100%; margin: 0; padding: 0; } } }
 
 // Course index: the button that opens it does not lie over the open list.
-body:has(#moon-offcanvas-courseindex:is(.show, .showing)) .course-index-trigger { visibility: hidden; }
+body:has(#moon-offcanvas-courseindex:is(.show, .showing), .drawer-primary.show) .course-index-trigger { visibility: hidden; }
+// The name of the course leaves room for the button that closes the drawer.
+#moon-offcanvas-courseindex .offcanvas-header { gap: 12px;
+    .offcanvas-title { flex: 1; min-width: 0; }
+    .courseindex-link { display: block; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+    .close-offcanvas { flex: none; }
+}
+// A long word in a name goes on in the next line instead of making the page wider. No :is() here: Bootstrap extends h1 to h3, and the compiler breaks such a selector.
+.breadcrumb-heading, #page-content h1, #page-content h2, #page-content h3 { overflow-wrap: anywhere; }
 
 // Phones and tablets: Safari on an iPhone zooms into the page when a field has letters under 16px, and stays zoomed.
 @media (max-width: 991.98px), (pointer: coarse) {
@@ -666,6 +674,28 @@ html[data-bs-theme="dark"] .moon-contact-form .form-control {
 
 // Blog: the current page number takes the button colours of the theme in dark mode, where --bs-primary can be pale.
 html[data-bs-theme="dark"] #page-blog-index div[role="main"] > nav.pagination .page-item.active .page-link { border-color: $tk-dm-brand; background-color: $tk-dm-brand; color: $tk-dm-on-brand; }
+
+// Page numbers of events, blog entries and course lists look like those of the Courses page (.tk-pages).
+// No :is() with attributes or with .active here: Moodle extends those classes and the compiler then writes warnings.
+#page-blog-index, #page-course-index-category, #page-content .moon-events-list {
+    nav.pagination.pagination-centered {
+        ul { gap: 10px; }
+        .page-item .page-link { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 6px; border: 1px solid var(--moon-border); border-radius: 24px !important; background: var(--moon-surface); color: var(--moon-heading); font-size: 16px; font-weight: 700; }
+        .page-item.active .page-link, .page-item a.page-link:hover, .page-item a.page-link:focus-visible { border-color: $tk-brand; background: $tk-brand; color: $tk-on-brand; }
+        .page-item.disabled .page-link { border-color: transparent; background: none; opacity: 1; }
+        // The last item is the arrow to the next page unless it is the current page, the first item likewise.
+        .page-item:first-child:not(.active) .page-link, .page-item:last-child:not(.active) .page-link {
+            > span:first-child:not(:only-child) { font-size: 0; &::before { content: "\f061"; font: 900 16px / 1 "Font Awesome 7 Free", "Font Awesome 6 Free"; } > i { display: none; } }
+        }
+        .page-item:first-child:not(.active) .page-link > span:first-child { transform: scaleX(-1); }
+    }
+}
+[dir="rtl"] nav.pagination.pagination-centered.pagination-centered {
+    .page-item:first-child:not(.active) .page-link > span:first-child { transform: none !important; }
+    .page-item:last-child:not(.active) .page-link > span:first-child:not(:only-child) { transform: scaleX(-1); }
+}
+html[data-bs-theme="dark"] :is(#page-blog-index, .moon-events-list) nav.pagination.pagination-centered .page-item.active .page-link { border-color: $tk-dm-brand; background: $tk-dm-brand; color: $tk-dm-on-brand; }
+#page-blog-index #page-content .addbloglink a { height: 48px; }
 
 // Grading status: Moodle gives these cells a light or no background and black text.
 html[data-bs-theme="dark"] body.path-mod-assign :is(td, div):is(.submissionnotgraded, .submissiongraded, .submissionstatus, .submissionstatussubmitted, .earlysubmission, .latesubmission, .overdue) { background-color: rgba(255, 255, 255, .08); color: #fff; }
@@ -899,8 +929,8 @@ html[data-bs-theme="dark"] body[id^="page-report-outline"] #page-content .genera
 html:not([data-bs-theme="dark"]) .course-content :is(.section-content-inner, .activity-item:not(.bg-light)) { background-color: transparent; }
 // The white logo on the dark login page.
 html[data-bs-theme="dark"] .tk-login__logo img { content: url([[pix:theme|logo-white]]); }
-// The map fills the upper corners of the panel, without a dark line around it.
-.moon-event-side { background: linear-gradient($tk-soft 0 60px, $tk-dark 60px); }
+// The map fills the upper corners of the panel, without a dark line around it. An event without a place has no map.
+.moon-event-side:has(.moon-event-map) { background: linear-gradient($tk-soft 0 60px, $tk-dark 60px); }
 html[data-bs-theme="dark"] .moon-event-side { background: $tk-dm-alt; }
 #page-message-index .simplesearchform .form-control { border-start-start-radius: $tk-field-radius; border-end-start-radius: $tk-field-radius; }
 html[data-bs-theme="dark"] #page-content .fp-navbar .icon, html[data-bs-theme="dark"] #page-content .fp-pathbar a { color: $tk-dm-text; }

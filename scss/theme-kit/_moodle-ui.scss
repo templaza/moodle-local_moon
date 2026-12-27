@@ -59,6 +59,9 @@ body.pagelayout-about .moon-section:not(.moon-header-section) {
     }
 }
 
+// Phones and tablets: date, place and the button to join come before the long text.
+@media (max-width: 991.98px) { .tk-event-detail-section .tk-event-detail-row > :has(> .moon-event-side, .moon-event-side) { order: -1; } }
+
 // =====================================================================
 // 29. MN1: Primary menu following the design (Home | Pages ▾ | Courses ▾ | Event ▾ | Blog | Contact)
 //     16px padding per item (design ~21px, previously 25px) so it fits in the ~650px menu column
@@ -689,13 +692,29 @@ body.pagelayout-frontpage #page-content .moon-section:not(.moon-header-section) 
 // SI-a: guest "Log in" button: see section 35 (HP8).
 // LX2: below 992px the Edit mode switch floats at the bottom right; lift the back-to-top button above it.
 @media (max-width: 991.98px) {
-    body:has(.editmode-switch-form:not(.moon-in-header)) #moon-backtotop {
+    body:has(.editmode-switch-form:not(.moon-in-header, .moon-drawer-editmode *)) #moon-backtotop {
         bottom: 76px;
     }
 
-    body:has(#page.hasstickyfooter .editmode-switch-form:not(.moon-in-header)) #moon-backtotop {
+    body:has(#page.hasstickyfooter .editmode-switch-form:not(.moon-in-header, .moon-drawer-editmode *)) #moon-backtotop {
         bottom: 136px;
     }
+}
+
+// The switch stands in the menu of phones and tablets (kit\page::mobile_editmode()). While somebody edits, the menus of the
+// activities are at the right edge, where the back-to-top button would lie over them.
+@media (max-width: 991.98px) {
+    .moon-drawer-editmode .editmode-switch-form.editmode-switch-form {
+        position: static !important;
+        margin: 0 !important;
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        transform: none;
+        .mds-switch-label, label.form-check-label { @include visually-hidden; }
+    }
+    body.editing #moon-backtotop { display: none !important; }
 }
 
 // LX5: "My courses" is in the user menu (scripts/usermenu_setup.php); hide the item core adds to the
