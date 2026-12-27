@@ -132,15 +132,11 @@ $text = '';
 //$bloglisting = new blog_listing($filter);
 //$entries = $bloglisting->get_entries(0, 5);
 
-global $DB;
-$since = time() - $blog_since;
-
-$entries = $DB->get_records_sql("
-    SELECT *
-    FROM {post}
-    WHERE created >= ?
-    ORDER BY created DESC
-", [$since], 0, $limit);
+// Follow the blog settings of the site, like Moodle's own "Recent blog entries" block.
+if (!blog_handler::can_view_blogs()) {
+    return;
+}
+$entries = blog_handler::recent_entries(time() - (int) $blog_since, (int) $limit);
 
 if (!empty($entries)) {
     $viewblogurl = new moodle_url('/blog/index.php');
