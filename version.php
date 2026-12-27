@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122609; // 2026-12-26: phones: facts of an event first, edit mode in the menu; page numbers; no wrong "Home" in the menu.
+$plugin->version   = 2026122700; // 2026-12-27: release 2.0.6.
 $plugin->requires  = 2024100700;
-$plugin->release   = '2.0.5';
+$plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
