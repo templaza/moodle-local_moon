@@ -18,6 +18,7 @@ namespace local_moon\library;
 
 use context_system;
 use html_writer;
+use local_moon\library\blocks\blog_handler;
 use local_moon\library\helper\utilities;
 use moodle_page;
 use moodle_url;
@@ -604,14 +605,14 @@ JS
      * BF8. Open Graph / X card tags for the blog entry page, so a shared link shows the title, an excerpt and the picture.
      *
      * page_init runs before the page head is printed, so the tags are added to $CFG->additionalhtmlhead for this request
-     * only (nothing is saved). The page itself is only shown to users who may read the entry.
+     * only (nothing is saved). They follow the publish state of the entry and the blog settings of the site.
      *
      * @param int $entryid
      */
     protected static function blog_entry_share_tags(int $entryid): void {
         global $CFG, $DB;
-        $entry = $DB->get_record('post', ['id' => $entryid, 'module' => 'blog'], 'id, subject, summary');
-        if (!$entry) {
+        $entry = $DB->get_record('post', ['id' => $entryid, 'module' => 'blog'], 'id, subject, summary, publishstate');
+        if (!$entry || !blog_handler::can_view_blogs() || !in_array($entry->publishstate, blog_handler::visible_states(), true)) {
             return;
         }
         $context = context_system::instance();

@@ -33,6 +33,61 @@ use moodle_url;
 
 class blog_handler {
 
+    /**
+     * Whether the current user may read the blog entries of other users.
+     *
+     * The same rules as Moodle's blog page: blogs are enabled, the "Blog visibility" setting and the
+     * permission to view blogs.
+     *
+     * @return bool
+     */
+    public static function can_view_blogs(): bool {
+        global $CFG;
+        if (empty($CFG->enableblogs) || $CFG->bloglevel < BLOG_SITE_LEVEL) {
+            return false;
+        }
+        if ($CFG->bloglevel < BLOG_GLOBAL_LEVEL && (!isloggedin() || isguestuser())) {
+            return false;
+        }
+        return has_capability('moodle/blog:view', \context_system::instance());
+    }
+
+    /**
+     * Publish states of the blog entries that the current user may see.
+     *
+     * @return string[]
+     */
+    public static function visible_states(): array {
+        return isloggedin() && !isguestuser() ? ['site', 'public'] : ['public'];
+    }
+
+    /**
+     * Newest published blog entries that the current user may see.
+     *
+     * @param int $since Only the entries created after this time.
+     * @param int $limit Number of entries, 0 for all of them.
+     * @return \stdClass[] By id, newest first.
+     */
+    public static function recent_entries(int $since, int $limit): array {
+        global $DB;
+        if (!self::can_view_blogs()) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal(self::visible_states(), SQL_PARAMS_NAMED);
+        return $DB->get_records_sql(
+            "SELECT p.id, p.userid, p.subject, p.summary, p.created
+               FROM {post} p
+               JOIN {user} u ON u.id = p.userid AND u.deleted = 0
+              WHERE p.module IN ('blog', 'blog_external')
+                    AND p.created >= :since
+                    AND p.publishstate $insql
+           ORDER BY p.created DESC, p.id DESC",
+            $params + ['since' => $since],
+            0,
+            max(0, $limit)
+        );
+    }
+
     function moon_get_blog_image_url(int $blogid): ?string {
         global $DB;
         $context = \context_system::instance();
