@@ -486,6 +486,8 @@ body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-he
 .maincalendar .calendarwrapper,
 .message-app.main { border: 1px solid var(--moon-border) !important; border-radius: $tk-card-radius; background: var(--moon-surface) !important; overflow: hidden; }
 .maincalendar .calendarwrapper { padding: 24px; }
+// The calendar in the main column of the dashboard (Moodle 5.1) already stands on the card of its block.
+#block-region-content .maincalendar .calendarwrapper { padding: 0; border: 0 !important; border-radius: 0; background: none !important; }
 // My courses: number of courses and page buttons, away from the last row of cards.
 .block_myoverview [data-region="paging-control-container"] > * { margin-top: 20px; }
 .message-app.main { padding-top: 10px !important; }
@@ -589,7 +591,6 @@ body.pagelayout-login :is(select, .custom-select, .form-select) { width: 100%; m
 
 // Titles of the inner pages look like those of the home page.
 :is(.moon-event-others, .moon-post-others, .moon-event-detail, .moon-blog-entry) :is(h2, h3) { color: var(--moon-heading); font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; }
-.moon-event-detail-media img { object-position: 50% 22%; }
 // Course cards and search field of the dashboard and My courses.
 .block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses, .block_timeline { .course-card.card { border-color: var(--moon-border); border-radius: calc(#{$tk-card-radius} * .7) !important; overflow: hidden; } .form-control.rounded { border-radius: $tk-field-radius !important; } }
 .block_myoverview .card-grid:has(.course-card) { row-gap: 20px; margin: 12px -10px 0 !important; > .col { margin: 0 !important; padding-inline: 10px !important; } }
@@ -597,7 +598,9 @@ body.pagelayout-login :is(select, .custom-select, .form-select) { width: 100%; m
 // Actions that Moodle puts in its page header: administration search, forum search, bulk editing, reset page.
 .tk-page-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; margin-bottom: 20px; }
 .moon-block-head { max-width: 900px; .moon-block-title.moon-block-title { max-width: none; font-size: clamp(32px, 3.7vw, 52px); text-wrap: balance; } }
-.moon-event-detail-media { aspect-ratio: 16 / 9; img { height: 100%; object-fit: cover; object-position: 50% 42%; } }
+.moon-event-detail-media { aspect-ratio: 16 / 9; img { height: 100%; object-fit: cover; } }
+// The large photo of a detail page keeps its upper part, where faces are: event, blog entry, course and its teacher, learning page, list of entries.
+:is(.moon-event-detail-media, .tk-teach__photo, .tk-study__cover, .tk-blogside__posts) img, .tk-buy__media > img, :is(.moon-blog-entry__image, .tk-study__photo) { object-position: 50% 20%; }
 :is(.moon-event-detail-title, .moon-related-title, .moon-blog-title) { color: var(--moon-heading) !important; }
 body.pagelayout-login { background: $tk-page; .login-form-forgotpassword a { display: inline-block; padding-block: 4px; } }
 html[data-bs-theme="dark"] body.pagelayout-login { background: $tk-dm-bg; }
@@ -888,6 +891,7 @@ html[data-bs-theme="dark"] #page-content :is(.text-danger, #plugins-control-pane
 
 .form-autocomplete-selection .badge.badge.bg-secondary { background-color: $tk-muted !important; color: #fff !important; }
 html:not([data-bs-theme="dark"]) #page-content .text-success { color: $moon-success !important; }
+html[data-bs-theme="dark"] #page-content .text-success { color: #{mix($moon-success, #fff, 55%)} !important; }
 // Grades of a learner: the table of Moodle has white cells of its own.
 html[data-bs-theme="dark"] #page-content .user-grade {
     tbody tr { background-color: transparent; }

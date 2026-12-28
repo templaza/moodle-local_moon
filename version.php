@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122805; // 2026-12-28: portrait photos in cards and in the picture block.
+$plugin->version   = 2026122806; // 2026-12-28: portrait photos on the detail pages, calendar block, green text in dark mode.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
