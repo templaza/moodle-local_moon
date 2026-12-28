@@ -33,5 +33,6 @@ html[data-bs-theme="dark"] .moon-header .navbar-toggler-icon {
 // Menu on phones, opened further down a page. Boost sets "overflow: hidden" on #page while the menu is open; as a flex item it
 // then shrinks to the height of the window, and the visitor is back at the top. It keeps its height, and the window is locked instead.
 // Moodle takes the space out of "overflow: hidden" in the styles, so the selector looks for one word.
+// The double ":not()" means the same as the attribute alone, which makes the SCSS compiler of Moodle write a PHP warning here.
 .moon-layout #page.drawers { flex-shrink: 0; }
-html:has(.moon-layout > #page-wrapper > #page.drawers[style*="hidden"]) { overflow: hidden; }
+html:has(.moon-layout > #page-wrapper > #page.drawers:not(:not([style*="hidden"]))) { overflow: hidden; }
