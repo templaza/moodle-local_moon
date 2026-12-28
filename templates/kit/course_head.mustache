@@ -55,10 +55,13 @@
 (function(section) {
     var words = section && section.querySelector('.tk-coursehead__text');
     if (words && window.ResizeObserver) {
-        new ResizeObserver(function() {
+        var observer = new ResizeObserver(function() {
             var rise = section.getBoundingClientRect().bottom - words.getBoundingClientRect().top;
             document.body.style.setProperty('--tk-head-rise', rise + 'px');
-        }).observe(section, {box: 'border-box'});
+        });
+        // The words move in a banner that keeps its height, for example when the font arrives.
+        observer.observe(section, {box: 'border-box'});
+        observer.observe(words);
     }
 })(document.currentScript.closest('.moon-section'));
 </script>

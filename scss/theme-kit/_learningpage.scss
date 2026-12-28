@@ -80,6 +80,8 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
     img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
     a { font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
 }
+// A course with nothing but its name: the banner ends with the name.
+html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.breadcrumb-heading:not(:has(~ p, ~ .tk-study__progress > *)) { margin-bottom: 0 !important; }
 // Visitors have no progress: no room for it.
 .tk-study__progress { max-width: 620px; margin-top: 26px; &:not(:has(> *)) { display: none; } }
 .tk-study__figures { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
