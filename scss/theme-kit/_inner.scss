@@ -430,7 +430,8 @@ body.pagelayout-login {
         .as-image-wrapper { width: 100%; height: 100%; }
         img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
         // The drawings of the theme stand on the lower edge. A photo of the buyer keeps its upper part, where faces are.
-        img:is([src*=".jpg" i], [src*=".jpeg" i], [src*=".png" i], [src*=".webp" i], [src*=".avif" i]) { object-position: 50% 25%; }
+        // "img" stands before every file name: an attribute alone in ":is()" makes the SCSS compiler of Moodle write PHP warnings.
+        img:is(img[src*=".jpg" i], img[src*=".jpeg" i], img[src*=".png" i], img[src*=".webp" i], img[src*=".avif" i]) { object-position: 50% 25%; }
     }
 }
 .tk-login__forgot { display: none; }
