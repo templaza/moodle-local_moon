@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122800; // 2026-12-28: header fits phones of 400 to 417 px, label of Filters.
+$plugin->version   = 2026122801; // 2026-12-28: labels of focused outlined buttons in dark mode.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
