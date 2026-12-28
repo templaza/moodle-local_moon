@@ -150,4 +150,4 @@ $templatecontext = [
     'sidebar_content' => $sidebar_content,
 ];
 
-echo $OUTPUT->render_from_template('local_moon/default', $templatecontext);
+echo \local_moon\kit\footer_links::place($OUTPUT->render_from_template('local_moon/default', $templatecontext), $PAGE);

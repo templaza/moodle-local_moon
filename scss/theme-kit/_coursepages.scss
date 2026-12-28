@@ -15,6 +15,7 @@
     --tk-cp-space: 60px;
     --tk-cp-header: 110px; // Height of the header of the theme.
     --tk-cp-top: var(--tk-top); // Banner to content: Courses page, detail page and learning page.
+    --tk-head-space: 48px; // Banner of the detail page and of the learning page: above and below its words, and from there to the content.
     --tk-cp-rule: color-mix(in srgb, var(--moon-border) 60%, var(--moon-surface)); // Thin lines between the rows of a card.
 }
 html[data-bs-theme="dark"] {
@@ -27,9 +28,11 @@ html[data-bs-theme="dark"] {
     --tk-cp-shadow: 0 18px 40px rgba(0, 0, 0, .35);
     --tk-cp-rule: color-mix(in srgb, #fff 18%, var(--moon-surface)); // The border colour is too close to the card.
 }
-@media (max-width: 1199.98px) { :root { --tk-cp-card: 340px; --tk-cp-space: 36px; } }
+@media (max-width: 1199.98px) { :root { --tk-cp-card: 340px; --tk-cp-space: 36px; --tk-head-space: 40px; } }
 @media (max-width: 991.98px) { :root { --tk-cp-header: 96px; } }
-@media (max-width: 767.98px) { :root { --tk-cp-block: 32px; } }
+@media (max-width: 767.98px) { :root { --tk-cp-block: 32px; --tk-head-space: 32px; } }
+// These two banners are tall: the content starts closer below them than on other pages. A theme with another distance sets --tk-cp-near.
+body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-space)); }
 
 // Shared parts.
 .tk-label { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: $tk-btn-radius; background: $tk-brand; color: $tk-on-brand; font-size: 14px; font-weight: 700; line-height: 1.4; }
@@ -125,8 +128,10 @@ body.jsenabled .tk-filter ul:not(.is-all) > li:nth-child(n+9):not(:has(:checked)
 }
 .tk-coursehead__lead { max-width: 620px; margin-top: 16px; color: var(--tk-on-banner); font-size: 20px; line-height: 1.5; }
 .tk-coursehead__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; color: var(--tk-on-banner); font-size: 16px; font-weight: 600; i { margin-right: 8px; color: var(--tk-banner-active); } }
-.tk-coursehead__by { display: flex; align-items: center; gap: 14px; margin-top: 24px; color: var(--tk-on-banner); img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; } p { font-size: 15px; line-height: 1.35; } a { display: block; color: inherit; font-size: 17px; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } } }
+.tk-coursehead__by { display: flex; align-items: center; gap: 14px; margin-top: 24px; color: var(--tk-on-banner); img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; } p { font-size: 15px; line-height: 1.35; } a { display: block; font-size: 17px; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } } }
 body.tk-coursepage .moon-breadcrumb { max-width: none; }
+// Links in the banner keep the colour of its words, also under the pointer: the line below them shows it.
+html body[class] .moon-section.moon-element-overlay :is(.tk-study__by, .tk-coursehead__by) a { &, &:hover, &:focus, &:active, &:visited { color: var(--tk-on-banner); } }
 
 // Detail page.
 .tk-details { display: grid; grid-template-columns: minmax(0, 1fr) var(--tk-cp-card); column-gap: var(--tk-cp-space); align-items: start; }
@@ -173,6 +178,14 @@ body:not(.jsenabled) [data-copy] { display: none; }
     li { display: flex; align-items: center; gap: 14px; min-height: 50px; + li { border-top: 1px dashed var(--tk-cp-rule); } i { flex: none; width: 22px; color: var(--tk-cp-link); font-size: 18px; text-align: center; } b { font-weight: 400; } span { margin-left: auto; color: var(--moon-muted); font-size: 14.5px; text-align: right; } }
 }
 .tk-ask { h3 { font-size: 19px; line-height: 1.3; } > div { margin: 0 24px; padding: 16px 0 20px; border-top: 1px solid var(--tk-cp-rule); } }
+// An answer ends with its last line. A list in it is a list of the text, not one of lessons.
+.tk-ask > div > :last-child, .tk-ask .tk-block__text > :last-child { margin-bottom: 0 !important; }
+.tk-sec.tk-ask .tk-block__text {
+    :is(ul, ol) { margin: 10px 0 0; padding: 0 0 0 22px; border: 0; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+    li { display: list-item; min-height: 0; padding: 0 0 4px; border: 0; }
+}
 .tk-sec__number { color: var(--tk-cp-link); }
 // The certificate is a drawing: no picture has to be made for it.
 .tk-certificate { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: center; gap: 36px; padding: 30px 34px; border: 1px solid var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); h2 { margin-bottom: 14px; font-size: clamp(26px, 2.4vw, 32px); } }
@@ -202,11 +215,21 @@ body:not(.jsenabled) [data-copy] { display: none; }
 .tk-related { margin-top: 70px; > h2 { margin-bottom: var(--tk-head); font-size: clamp(32px, 3.4vw, 46px); } }
 .tk-buybar { position: fixed; z-index: 1020; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--moon-border); background: var(--moon-surface); box-shadow: 0 -10px 30px rgba($tk-dark, .12); .tk-buy__price { font-size: 26px; } }
 
-html body[class] #page-content#page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.tk-coursehead) { padding-top: 24px !important; @media (max-width: 767.98px) { padding-top: 14px !important; } @media (min-width: 992px) { min-height: 454px; } }
+// The words stand as far from the upper edge as from the lower one, in the middle of a banner that is taller than they are.
+html body[class] #page-content#page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.tk-coursehead) {
+    padding-block: var(--tk-head-space) calc(var(--tk-head-space) + var(--tk-banner-wave, 0px)) !important;
+    @media (min-width: 992px) {
+        display: flex; flex-direction: column; justify-content: center; min-height: 454px;
+        > * { flex: none; width: 100%; }
+        // The photo behind the words stays behind them: a flex item with a z-index would lift it.
+        &:has(.tk-coursehead__photo) > * { z-index: auto; }
+    }
+}
 @media (min-width: 992px) {
     .tk-coursehead { max-width: calc(100% - var(--tk-cp-card) - var(--tk-cp-space)); }
-    // The sticky card needs the whole height of the page, so its row starts where the banner ends and the card moves up.
-    .tk-buy { position: sticky; top: 96px; /* Below the header that stays in view. */ align-self: start; margin-top: calc(24px - 454px - var(--tk-cp-top)); }
+    // The sticky card needs the whole height of the page, so its row starts where the banner ends and the card moves up to the first line
+    // of the banner. --tk-head-rise is the way from there to the end of the banner, set by templates/kit/course_head.mustache: a long title makes it longer.
+    .tk-buy { position: sticky; top: 96px; /* Below the header that stays in view. */ align-self: start; margin-top: calc(0px - var(--tk-head-rise, 406px) - var(--tk-cp-top)); }
 }
 
 // Two more styles of the banner: the photo of the course behind header and title, and a large video.
@@ -245,9 +268,7 @@ html body.tk-coursepage:has(.tk-coursehead__media) {
     .tk-coursehead__media .tk-buy__media { border: 10px solid var(--moon-surface); border-radius: $tk-panel-radius; background: var(--moon-surface); box-shadow: var(--tk-cp-shadow); > * { border-radius: max(0px, $tk-panel-radius - 10px); } }
     .tk-coursehead__media .tk-buy__play b { bottom: 18px; left: 18px; }
     @media (min-width: 992px) {
-        #page-content#page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.tk-coursehead) { padding-bottom: 14px !important; }
         .tk-coursehead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 60px; }
-        .tk-coursehead__text { padding-bottom: 80px; }
         .tk-buy { margin-top: 0; }
     }
     // Phones and tablets: the video reaches below the banner.

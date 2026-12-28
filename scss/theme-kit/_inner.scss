@@ -134,9 +134,12 @@ body.pagelayout-admin .moon-section:has(> .container .moon-menu) { background: n
 // "Switch to the standard theme": Moodle prints it below the footer on phones. The theme is responsive, so it has no use.
 #theme_switch_link { display: none; }
 
-// Data retention and mobile app links that Moodle prints after the footer.
+// Data retention and mobile app links that Moodle prints after the footer. In a theme with the copyright line of the kit they stand in
+// that line, on the login pages below the form (classes/kit/footer_links.php).
+html body a.mobilelink { display: inline-block; margin: 0; padding-block: 3px; border: 0; background: none; font-size: inherit; color: inherit; }
+.tk-login__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 24px; color: var(--moon-muted); font-size: 14px; a { color: inherit; } }
 .tool_dataprivacy,
-div:has(> .mobilelink) {
+div:has(> .mobilelink):not(.tk-login__links) {
     padding: 0 16px 24px;
     background: $tk-soft;
     font-size: 14px;
@@ -277,6 +280,8 @@ html body .tk-events-section.moon-section { background: none !important; }
 .moon-event-detail-text { :is(h2, h3) { font-family: $tk-display; font-size: 25px; font-weight: 700; } img { border-radius: 20px; } }
 // The text of an event or a blog entry fills its card: only the small padding of the card, never a narrower column.
 :is(.moon-event-detail-text, .moon-blog-entry__content) { font-size: $tk-text-size; p > img:only-child { display: block; width: 100%; } }
+// A picture in the text stands as far from what is above it (often a list) as from what is below it (often a heading).
+:is(.moon-event-detail-text, .moon-blog-entry__content) :is(p, figure):has(> img:only-child, > img + figcaption) { margin-block: 32px; img { margin-block: 0; } &:first-child { margin-top: 0; } &:last-child { margin-bottom: 0; } }
 .moon-event-side { padding: 0; border: 0; border-radius: $tk-panel-shape; background: $tk-dark; box-shadow: none; overflow: hidden; }
 .moon-event-map { border-radius: 0; }
 .moon-event-side-body { padding: 28px 30px 52px; color: rgba(255, 255, 255, .8); }
@@ -405,6 +410,8 @@ body.pagelayout-login {
 }
 
 // 9. The last item of a block does not add its own margin to the space below the block (_spacing.scss).
+// An answer ends with its last line: the margin of its last paragraph adds nothing to the room below it.
+.moon-layout-content .accordion-body { > :last-child, > div:last-child > :last-child { margin-bottom: 0 !important; } }
 #tk-faq .accordion-item:last-child,
 #block-region-content > .block:not(:has(~ .block)),
 .course_category_tree > .content > .subcategories > .category:last-child { margin-bottom: 0 !important; }
@@ -593,6 +600,9 @@ body.pagelayout-login :is(select, .custom-select, .form-select) { width: 100%; m
 :is(.moon-event-others, .moon-post-others, .moon-event-detail, .moon-blog-entry) :is(h2, h3) { color: var(--moon-heading); font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; }
 // Course cards and search field of the dashboard and My courses.
 .block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses, .block_timeline { .course-card.card { border-color: var(--moon-border); border-radius: calc(#{$tk-card-radius} * .7) !important; overflow: hidden; } .form-control.rounded { border-radius: $tk-field-radius !important; } }
+// The search field is as high as the buttons beside it.
+#region-main :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control { height: 46px !important; min-height: 46px; }
+.block_timeline .d-flex.flex-wrap:has(> .nav-search) { gap: 8px !important; }
 .block_myoverview .card-grid:has(.course-card) { row-gap: 20px; margin: 12px -10px 0 !important; > .col { margin: 0 !important; padding-inline: 10px !important; } }
 .block_myoverview .course-card { .course-info-container { padding: 22px 22px 14px !important; } .card-footer { padding-inline: 22px !important; } }
 // Actions that Moodle puts in its page header: administration search, forum search, bulk editing, reset page.

@@ -54,14 +54,13 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
     grid-row: 1;
     grid-column: 1 / -1;
     overflow: hidden;
-    padding-top: 24px !important;
-    @media (max-width: 767.98px) { padding-top: 14px !important; }
+    padding-block: var(--tk-head-space) calc(var(--tk-head-space) + var(--tk-banner-wave, 0px)) !important;
     > .moon-breadcrumb { max-width: none; width: 100%; margin: 0; padding: 0; text-align: start; }
 }
 .moon-row:has(> .moon-column > .moon-blocks .block) .tk-study__head.tk-study__head { padding-inline: 24px; border-radius: $tk-card-radius; }
 .tk-study__intro { position: relative; z-index: 1; grid-column: 2; min-width: 0; }
 .tk-study__main { position: relative; grid-row: 2; grid-column: 2; min-width: 0; padding-top: var(--tk-cp-top); }
-.tk-study__side { position: relative; z-index: 2; grid-row: 1 / span 2; grid-column: 4 / 5; min-width: 0; padding-top: 24px; }
+.tk-study__side { position: relative; z-index: 2; grid-row: 1 / span 2; grid-column: 4 / 5; min-width: 0; padding-top: var(--tk-head-space); }
 .has-no-side :is(.tk-study__intro, .tk-study__main), .tk-study.has-no-side > .tk-study__main { grid-column: 2 / 5; }
 .tk-study {
     :where(h1, h2, h3) { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; }
@@ -79,9 +78,12 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
 .tk-study__lead { max-width: 620px; margin-top: 14px !important; font-size: 20px; line-height: 1.5; }
 .tk-study__by { display: flex; align-items: center; gap: 12px; margin-top: 18px !important; font-size: 16px;
     img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
-    a { color: inherit; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
+    a { font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
 }
-.tk-study__progress { max-width: 620px; margin-top: 26px; &:empty { display: none; } }
+// A course with nothing but its name: the banner ends with the name.
+html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.breadcrumb-heading:not(:has(~ p, ~ .tk-study__progress > *)) { margin-bottom: 0 !important; }
+// Visitors have no progress: no room for it.
+.tk-study__progress { max-width: 620px; margin-top: 26px; &:not(:has(> *)) { display: none; } }
 .tk-study__figures { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
 .tk-study__bar { height: 14px; margin-top: 10px; padding: 2px; border: 1px solid var(--moon-border); border-radius: 99px; background: var(--tk-bar);
     i { display: block; min-width: 8px; height: 100%; border-radius: 99px; background: var(--tk-bar-fill); &[hidden] { display: none; } }
@@ -133,11 +135,12 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
     p { color: var(--moon-muted); font-size: 14.5px; line-height: 1.4; }
 }
 .tk-study__day { display: grid; place-content: center; flex: none; width: 52px; height: 56px; border-radius: 16px; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink); font: 700 21px / 1 $tk-display; text-align: center; small { font: 700 12px / 1.2 $tk-body; } }
-.tk-study__teacher { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 0 16px;
+.tk-study__teacher { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 0 18px; // The photo starts level with the name.
     + .tk-study__teacher { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--tk-cp-rule); }
     img { width: 72px; height: 72px; border-radius: $tk-icon-radius; object-fit: cover; }
     h3 { font-size: 20px; line-height: 1.2; a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
     p { font-size: 15px; line-height: 1.45; }
+    :is(h3, p) + p { margin-top: 6px; }
     .btn { grid-column: 1 / 3; }
 }
 
@@ -173,6 +176,8 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
 // Tabs --------------------------------------------------------------------------------------------------------------------------
 .tk-study__tabs { margin-bottom: var(--tk-study-tabs); &:not(:has(button, li:not(.dropdownmoremenu))) { display: none; } .secondary-navigation.secondary-navigation { padding: 0; } .moremenu { height: auto; min-height: 0; opacity: 1; } }
 .tk-study__parts { display: none; }
+// On computers only the menu of Moodle stands there: without entries it takes no room.
+@media (min-width: 992px) { .tk-study__tabs:not(:has(li:not(.dropdownmoremenu))) { display: none; } }
 .tk-study__title { margin-bottom: 16px !important; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.22; }
 // "Expand all" stands in the line of the title, which leaves room for it on phones.
 @media (max-width: 767.98px) { .tk-study__title { padding-right: 104px; } }
@@ -254,6 +259,8 @@ body.tk-lessonspage .course-content {
     .activitytitle.position-relative { position: static !important; }
     :is(.activity-completion, .activity-actions, .activity-groupmode-info, .activity-altcontent a, .activity-afterlink a, .activity-availability a, .activitybadge) { position: relative; z-index: 1; }
     :is(.activity-dates, .activity-availability, .activity-afterlink) { color: var(--moon-muted); font-size: 15px; line-height: 1.45; }
+    // A list that is open (completion, menu of the lesson, availability) lies over the next rows, not in the layer of its own row.
+    .activity :is(.activity-completion, .activity-actions, .activity-groupmode-info, .activity-availability, .activity-afterlink, .activity-altcontent, .activitybadge):has(.show) { position: relative; z-index: 1000; }
     .activity-dates { gap: 2px 14px; .date-item-label, strong { color: var(--moon-heading); font-weight: 700; } }
     .activity-availability { padding: 0; border: 0; background: none; .availabilityinfo, .description-inner { padding: 0; } .icon { width: auto; margin: 0 6px 0 0; color: var(--tk-cp-link); font-size: 13px; } }
     .activity-altcontent { padding: 6px 0 0; border: 0; color: var(--moon-text, inherit); font-size: 15.5px; line-height: 1.45; :last-child { margin-bottom: 0; } }
@@ -269,6 +276,14 @@ body.tk-lessonspage .course-content {
     .completion-dialog { width: 250px; max-width: 100%; font-size: 15px; line-height: 1.45; }
     // The lesson to go on with.
     .activity.activity.tk-next { margin: 8px -16px; border: 2px solid var(--tk-next); border-radius: 20px; .activity-item.activity-item { padding: 14px; } + .activity.activity { border-top: 0; } }
+}
+
+// No frame of Moodle around the whole row: the control that has the keyboard shows it, in the colour of the theme.
+// A button that was clicked, or whose list is open, has a thin edge only.
+.course-content {
+    .activity-item.activity-item.activity-item:focus-within:not(:has(.delegated-section)) { outline: 0; }
+    .activity-item :focus-visible { outline: 2px solid var(--tk-cp-link) !important; outline-offset: 2px; box-shadow: none !important; }
+    .activity-item .btn.btn:is(:focus, .show):not(:focus-visible) { outline: 0; border-color: var(--tk-cp-link); box-shadow: 0 0 0 1px var(--tk-cp-link); }
 }
 
 // Editing: Moodle's lines with the button "Add content" stand between the lessons.

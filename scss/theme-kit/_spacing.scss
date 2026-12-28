@@ -92,6 +92,9 @@ html body:not(.pagelayout-login) #page-content#page-content .moon-layout-content
 // Page banner: one height for all pages, a lower one for activities. --tk-banner-wave: room for a wavy lower edge.
 html body[class] #page-content .moon-section.moon-element-overlay.moon-element-overlay:has(.moon-breadcrumb) { padding-block: var(--tk-banner) calc(var(--tk-banner) + var(--tk-banner-wave, 0px)) !important; }
 
+// A banner with a title alone (calendar): no room for the path that is not there.
+.moon-breadcrumb.moon-breadcrumb:has(.breadcrumb:empty) { nav { display: none; } .breadcrumb-heading.breadcrumb-heading { margin-bottom: 0 !important; } }
+
 // Columns that stand below each other keep the distance between heading and content.
 @media (max-width: 991.98px) {
     .tk-section > .container > .moon-row:not(:has(.tk-more, .tk-blog__all, .tk-aside)) > .moon-column + .moon-column { margin-top: var(--tk-head); }
