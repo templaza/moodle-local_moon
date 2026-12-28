@@ -507,7 +507,8 @@ html[data-bs-theme="dark"] .drawer-primary {
 // HR7: light/dark switch in the mobile menu – Moon Kit (local/moon/scss/kit/_header.scss).
 @media (max-width: 991.98px) {
     // HR6: logo centred on screen, menu button on the left.
-    .moon-header .header-wrap {
+    // The header that stays on screen is fixed (scss/component/_heading.scss) and holds the logo just as well.
+    .moon-header:not(.sticky-header-active) > .header-wrap {
         position: relative;
     }
     .moon-header .header-wrap > .header-left-section {
