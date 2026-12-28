@@ -22,6 +22,7 @@
  */
 
 defined('MOODLE_INTERNAL') || die;
+use local_moon\kit\photo;
 use local_moon\library\framework;
 use local_moon\library\helper\style;
 
@@ -87,6 +88,8 @@ $transition     = $params->get('hover_transition', '');
 $transition     = $transition !== '' ? ' as-transition-' . $transition : '';
 $display        = $params->get('display', '');
 $display        = $display !== '' ? ' ' . $display : '';
+$frame          = photo::classes($params);
+$frame          = $frame !== '' ? ' ' . $frame : '';
 if (!empty($image)) {
     if ($use_link) {
         echo '<a class="uk-inline" href="'.$link.'" title="'.$title.'"'.$target.'>';
@@ -95,7 +98,7 @@ if (!empty($image)) {
     if (!empty($figure_caption)) {
         echo '<figure class="m-0">';
     }
-    echo '<div class="as-image-wrapper uk-overflow-hidden moon-image-element position-relative overflow-hidden'. $display .$cus_cl. $border_radius . $box_shadow . $hover_effect . $transition . '">';
+    echo '<div class="as-image-wrapper uk-overflow-hidden moon-image-element position-relative overflow-hidden'. $display .$cus_cl. $border_radius . $box_shadow . $hover_effect . $transition . $frame . '">';
     echo '<img class="as-image" src="'. $image .'" alt="'.$title.'">';
     if (!empty($image_dark)) {
         echo '<img class="as-image-dark d-none" src="'. $image_dark.'" alt="'.$title.'">';

@@ -24,6 +24,9 @@
 defined('MOODLE_INTERNAL') || die;
 use local_moon\library\helper\moon_element;
 use local_moon\library\helper\constants;
+use local_moon\library\helper\utilities;
+use local_moon\library\framework;
+use local_moon\kit\photo;
 class moon_element_image extends moon_element {
     public function __construct()
     {
@@ -76,6 +79,13 @@ class moon_element_image extends moon_element {
             "dynamic"    => true,
             "conditions" => "[image_color_mode]=='dark'",
         ]);
+
+        // Themes of the theme kit can put any normal photo in a frame of their own.
+        if (utilities::get_kit_elements_path(framework::get_theme()->get_name()) !== null) {
+            foreach (photo::fields() as $name => $field) {
+                $this->add_field($name, $field + ['group' => 'general']);
+            }
+        }
 
         $this->add_field('figure_caption', [
             "group"   => "general",
