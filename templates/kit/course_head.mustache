@@ -50,3 +50,15 @@
     </div>
     {{#media}}<div class="tk-coursehead__media">{{> local_moon/kit/course_media }}</div>{{/media}}
 </div>
+{{! Here and not in a module: the card beside the banner starts level with its first line, however tall the banner is. A module would come after the page is painted. }}
+<script>
+(function(section) {
+    var words = section && section.querySelector('.tk-coursehead__text');
+    if (words && window.ResizeObserver) {
+        new ResizeObserver(function() {
+            var rise = section.getBoundingClientRect().bottom - words.getBoundingClientRect().top;
+            document.body.style.setProperty('--tk-head-rise', rise + 'px');
+        }).observe(section, {box: 'border-box'});
+    }
+})(document.currentScript.closest('.moon-section'));
+</script>

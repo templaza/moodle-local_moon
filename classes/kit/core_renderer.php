@@ -65,7 +65,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Page footer. Below the forms of "Forgotten password": a link back to the login page.
+     * Page footer. Below the forms of "Forgotten password": a link back to the login page. The login pages have no footer,
+     * so the links that Moodle prints below the page stand here.
      *
      * @return string
      */
@@ -77,6 +78,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
                 'tk-login__back'
             );
         }
-        return $back . parent::footer();
+        return $back . footer_links::login() . parent::footer();
     }
 }
