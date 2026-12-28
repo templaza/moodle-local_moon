@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122800; // 2026-12-28: header of signed-in users fits phones of 400 to 417 px.
+$plugin->version   = 2026122800; // 2026-12-28: header fits phones of 400 to 417 px, label of Filters.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
