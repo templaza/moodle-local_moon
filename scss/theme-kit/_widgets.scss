@@ -91,13 +91,13 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 .tk-hero__media { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 560px; }
 .tk-hero__image { position: relative; z-index: 1; display: block; max-width: 100%; height: auto; }
 // A normal photo in a frame (option "Kind of picture"): it fills the box and the theme gives the shape. Without a choice the upper part stays, where faces are. A theme writes its own shape after this one.
-.tk-framed :is(.tk-hero__image, .as-image, .as-image-dark) { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--tk-focus, 50% 25%); border-radius: $tk-photo-large; }
+.tk-framed :is(.tk-hero__image, .as-image, .as-image-dark) { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: var(--tk-photo-at, 50% 25%); border-radius: $tk-photo-large; }
 .tk-hero__media.tk-framed .tk-hero__image { position: absolute; inset: 0; }
 .as-image-wrapper.tk-framed { border-radius: $tk-photo-large; }
-.tk-framed--top { --tk-focus: 50% 0; }
-.tk-framed--bottom { --tk-focus: 50% 100%; }
-.tk-framed--left { --tk-focus: 0 50%; }
-.tk-framed--right { --tk-focus: 100% 50%; }
+.tk-framed--top { --tk-photo-at: 50% 0; }
+.tk-framed--bottom { --tk-photo-at: 50% 100%; }
+.tk-framed--left { --tk-photo-at: 0 50%; }
+.tk-framed--right { --tk-photo-at: 100% 50%; }
 .tk-hero__shape,
 .tk-hero__shape span { position: absolute; display: block; pointer-events: none; }
 .tk-hero__shape { inset: 0; }

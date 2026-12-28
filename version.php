@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122802; // 2026-12-28: a normal photo in a frame of the theme instead of a cut-out.
+$plugin->version   = 2026122803; // 2026-12-28: position of a framed photo in dark mode.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
