@@ -29,3 +29,9 @@ html[data-bs-theme="dark"] .moon-header .navbar-toggler-icon {
 :where(.moon-offcanvas .offcanvas-header) { display: flex; align-items: center; justify-content: space-between; padding: 16px; }
 :where(.moon-offcanvas .offcanvas-body) { flex-grow: 1; padding: 16px; overflow-y: auto; }
 :where(.moon-section .accordion-button) { width: 100%; border: 0; background: none; text-align: left; }
+
+// Menu on phones, opened further down a page. Boost sets "overflow: hidden" on #page while the menu is open; as a flex item it
+// then shrinks to the height of the window, and the visitor is back at the top. It keeps its height, and the window is locked instead.
+// Moodle takes the space out of "overflow: hidden" in the styles, so the selector looks for one word.
+.moon-layout #page.drawers { flex-shrink: 0; }
+html:has(.moon-layout > #page-wrapper > #page.drawers[style*="hidden"]) { overflow: hidden; }

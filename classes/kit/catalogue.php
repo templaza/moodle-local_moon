@@ -360,7 +360,7 @@ class catalogue {
     }
 
     /**
-     * Free and paid courses.
+     * Free and paid courses; a course that nobody can join by themselves is neither.
      *
      * @return array
      */

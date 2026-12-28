@@ -34,7 +34,8 @@ class course_index {
     /**
      * The courses that the current user may see in the course list.
      *
-     * @return array Rows by course id: category, level (number of the option), free, teachers and topics (ids), updated.
+     * @return array Rows by course id: category, level (number of the option), free (null when nobody can join
+     *               by themselves), teachers and topics (ids), updated.
      */
     public static function visible(): array {
         if (self::$visible === null) {
@@ -80,14 +81,24 @@ class course_index {
         $rows = [];
         $courses = $DB->get_records_select('course', 'id <> :site', ['site' => SITEID], 'id', 'id, category, timemodified');
         foreach ($courses as $id => $course) {
-            $rows[$id] = ['category' => (int) $course->category, 'level' => 0, 'free' => true, 'teachers' => [], 'topics' => [],
+            $rows[$id] = ['category' => (int) $course->category, 'level' => 0, 'free' => null, 'teachers' => [], 'topics' => [],
                 'updated' => (int) $course->timemodified];
         }
         $sections = $DB->get_records_sql_menu('SELECT course, MAX(timemodified) FROM {course_sections} GROUP BY course');
-        $prices = $DB->get_recordset('enrol', ['status' => ENROL_INSTANCE_ENABLED], 'courseid, sortorder', 'courseid, enrol, cost');
+        $prices = $DB->get_recordset(
+            'enrol',
+            ['status' => ENROL_INSTANCE_ENABLED],
+            'courseid, sortorder',
+            'courseid, enrol, cost, enrolenddate, customint6'
+        );
         foreach ($prices as $instance) {
-            if (isset($rows[$instance->courseid]) && course_card::is_paid($instance)) {
+            if (!isset($rows[$instance->courseid]) || !course_card::is_joinable($instance)) {
+                continue;
+            }
+            if (course_card::is_paid($instance)) {
                 $rows[$instance->courseid]['free'] = false;
+            } else {
+                $rows[$instance->courseid]['free'] ??= true;
             }
         }
         $prices->close();

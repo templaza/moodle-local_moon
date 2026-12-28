@@ -154,6 +154,8 @@ body.tk-coursepage .tk-buy .btn.tk-buy__watch { display: none !important; }
 :is(.tk-buy__specs, .tk-buy__includes) i { flex: none; width: 20px; color: var(--tk-cp-link); text-align: center; }
 .tk-buy__includes { display: grid; gap: 7px; font-size: 16px; i { margin-right: 12px; } }
 .tk-buy__share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; @media (max-width: 359.98px) { column-gap: 4px; } margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--tk-cp-rule); > span:first-child { margin-right: auto; color: var(--moon-heading); font-weight: 700; } }
+// A course that nobody can join and that has no facts: the links to share it are all there is, without a line above them.
+.tk-buy__share:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 body:not(.jsenabled) [data-copy] { display: none; }
 
 .tk-anchors { display: flex; gap: 8px; margin-bottom: var(--tk-head); overflow-x: auto; scrollbar-width: none;

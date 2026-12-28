@@ -18,7 +18,7 @@
     @template local_moon/kit/course_details
 
     Theme kit: detail page of a course below its banner. Data comes from \local_moon\kit\course_details::export(); a block
-    without data is left out.
+    without data is left out. A course that nobody can join has no price and no button to enrol ("canenrol").
 
     Example context (json):
     {"image": "https://example.com/course.jpg", "video": null, "price": "Free", "insideurl": "", "insidetext": "Continue",
@@ -37,7 +37,7 @@
         "hastopics": true, "topics": [{"name": "Drawing", "url": "https://example.com/course/"}],
         "manysections": true, "certificate": {"course": "Drawing for Total Beginners", "site": "Acme", "signature": "Anna Reyes"},
         "hasfaq": true, "faq": [{"question": "How much time do I need?", "answer": "<p>One hour a week.</p>"}],
-        "enrol": true, "widgets": [], "notice": "", "methods": [{"name": "Self enrolment (Student)", "text": "No enrolment key required.",
+        "enrol": true, "canenrol": true, "widgets": [], "notice": "", "methods": [{"name": "Self enrolment (Student)", "text": "No enrolment key required.",
             "url": "https://example.com/enrol/", "button": "Log in to enrol"}],
         "hasrelated": false, "related": [],
         "titles": {"about": "About This Course", "certificate": "Your Certificate", "certificatename": "Your Name",
@@ -50,9 +50,9 @@
     <aside class="tk-buy" aria-label="{{#str}}courseinfo{{/str}}">
         {{> local_moon/kit/course_media }}
         <div class="tk-buy__body">
-            <p class="tk-buy__price">{{price}}</p>
+            {{#price}}<p class="tk-buy__price">{{price}}</p>{{/price}}
             {{#insideurl}}<a class="btn btn-primary" href="{{insideurl}}">{{insidetext}}</a>{{/insideurl}}
-            {{^insideurl}}<a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a>{{/insideurl}}
+            {{#canenrol}}<a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a>{{/canenrol}}
             {{#video}}<a class="btn btn-outline-primary tk-buy__watch" href="{{url}}"{{#here}} data-player="{{player}}" data-file="{{file}}" data-close="{{#str}}coursepage_closevideo, local_moon{{/str}}"{{/here}}{{^here}} target="_blank" rel="noopener"{{/here}}><i class="fa-solid fa-play" aria-hidden="true"></i>{{#str}}coursepage_video, local_moon{{/str}}</a>{{/video}}
             {{#hasspecs}}
             <ul class="tk-buy__specs">
@@ -184,6 +184,6 @@
     <div class="tk-cards">{{#related}}{{> local_moon/kit/course_card}}{{/related}}</div>
 </section>
 {{/hasrelated}}
-{{#enrol}}
+{{#canenrol}}
 <div class="tk-buybar" hidden><span class="tk-buy__price">{{price}}</span><a class="btn btn-primary" href="#tk-enrol">{{#str}}coursepage_enrol, local_moon{{/str}}</a></div>
-{{/enrol}}
+{{/canenrol}}

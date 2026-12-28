@@ -35,6 +35,11 @@ use stdClass;
  * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU GPL v3 or later
  */
 class course_card {
+    /** @var string[] Methods of Moodle by which other people or systems add somebody to a course. */
+    const CLOSED_METHODS = [
+        'category', 'cohort', 'database', 'flatfile', 'imsenterprise', 'ldap', 'lti', 'manual', 'meta',
+    ];
+
     /** @var array Category names by id, for this request. */
     protected static $categorynames = [];
 
@@ -55,7 +60,13 @@ class course_card {
         $haspages = utilities::has_course_pages($PAGE->theme->name);
         $url = $haspages ? self::page_url($context) : new moodle_url('/course/view.php', ['id' => $course->id]);
         $enrolments = self::enrolment_instances($course->id);
-        [$price, $isfree] = self::price($enrolments);
+        $closed = false;
+        if (utilities::get_kit_elements_path($PAGE->theme->name) !== null) {
+            // The kit says nothing about money when nobody can join by themselves; the other themes keep their "Free".
+            $enrolments = array_filter($enrolments, [self::class, 'is_joinable']);
+            $closed = !$enrolments;
+        }
+        [$price, $isfree] = $closed ? ['', false] : self::price($enrolments);
         [$teacher, $teacheravatar] = self::teacher($course);
 
         $card = [
@@ -73,7 +84,7 @@ class course_card {
             'learners' => self::learners_label($course->id),
             'price' => $price,
             'free' => $isfree,
-            'cta' => self::call_to_action($context, $enrolments),
+            'cta' => self::call_to_action($context, $enrolments, $closed),
         ];
         if ($haspages) {
             $card['full'] = true;
@@ -92,16 +103,21 @@ class course_card {
      * Where a card leads in a theme with the course pages: into the course for the people who take part in it, to the
      * enrolment page for the others who are logged in, to the public page of the course for visitors.
      *
+     * The enrolment page opens at its forms (amd/src/coursepages.js). Somebody who comes from a card wants to read about the
+     * course first: the anchor, which no element has, leaves the page at its top.
+     *
      * @param context_course $context
      * @return moodle_url
      */
     public static function page_url(context_course $context): moodle_url {
         $path = '/course/info.php';
+        $anchor = null;
         if (isloggedin() && !isguestuser()) {
             $inside = is_enrolled($context, null, '', true) || is_viewing($context);
             $path = $inside ? '/course/view.php' : '/enrol/index.php';
+            $anchor = $inside ? null : 'tk-course';
         }
-        return new moodle_url($path, ['id' => $context->instanceid]);
+        return new moodle_url($path, ['id' => $context->instanceid], $anchor);
     }
 
     /**
@@ -124,6 +140,24 @@ class course_card {
      */
     public static function is_paid(stdClass $instance): bool {
         return in_array($instance->enrol, ['fee', 'paypal', 'stripepayment'], true) && (float) $instance->cost > 0;
+    }
+
+    /**
+     * Whether people can join a course by themselves with this method, now or later. It does not depend on who asks, so a list
+     * and its filters always agree. A method that Moodle does not bring counts, because only its plugin knows.
+     *
+     * @param stdClass $instance Enabled record of the table enrol.
+     * @return bool
+     */
+    public static function is_joinable(stdClass $instance): bool {
+        if (in_array($instance->enrol, self::CLOSED_METHODS, true) || !enrol_is_enabled($instance->enrol)) {
+            return false;
+        }
+        if ($instance->enrolenddate && $instance->enrolenddate < time()) {
+            return false;
+        }
+        // The setting "Allow new self enrolments".
+        return $instance->enrol !== 'self' || (bool) $instance->customint6;
     }
 
     /**
@@ -231,7 +265,7 @@ class course_card {
         global $DB;
 
         return $DB->get_records('enrol', ['courseid' => $courseid, 'status' => ENROL_INSTANCE_ENABLED],
-            'sortorder', 'id, enrol, cost, currency');
+            'sortorder', 'id, enrol, cost, currency, enrolenddate, customint6');
     }
 
     /**
@@ -257,18 +291,22 @@ class course_card {
 
     /**
      * Button label – "Continue" for enrolled users, "View course" for visitors of a course with
-     * guest access, otherwise "Enroll now".
+     * guest access and of a closed one, otherwise "Enroll now".
      *
      * @param context_course $context
      * @param stdClass[] $enrolments
+     * @param bool $closed Nobody can join by themselves.
      * @return string
      */
-    protected static function call_to_action(context_course $context, array $enrolments): string {
+    protected static function call_to_action(context_course $context, array $enrolments, bool $closed = false): string {
         global $USER;
 
         $loggedin = isloggedin() && !isguestuser();
         if ($loggedin && is_enrolled($context, $USER, '', true)) {
             return get_string('coursecard_continue', 'local_moon');
+        }
+        if ($closed) {
+            return get_string('coursecard_view', 'local_moon');
         }
         if (!$loggedin) {
             foreach ($enrolments as $instance) {

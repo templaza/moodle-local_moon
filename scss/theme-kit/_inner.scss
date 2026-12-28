@@ -393,7 +393,8 @@ body.pagelayout-login {
         justify-content: center;
         align-self: stretch;
         &::before { content: ""; position: absolute; bottom: 0; left: 50%; width: 340px; height: 88%; max-height: 400px; border-radius: 170px 170px 0 0; background: $tk-accent; transform: translateX(-50%); }
-        img { position: relative; display: block; width: auto; max-height: 44vh; }
+        .as-image-wrapper { max-width: 100%; }
+        img { position: relative; display: block; width: auto; max-width: 100%; max-height: 44vh; }
     }
     .tk-login__form { display: grid; align-content: center; padding: 48px 24px; }
     .tk-login__form #region-main > div { width: 100%; max-width: 480px; margin-inline: auto; }
@@ -428,6 +429,8 @@ body.pagelayout-login {
     :is(.tk-login__art, .tk-login__small) {
         .as-image-wrapper { width: 100%; height: 100%; }
         img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+        // The drawings of the theme stand on the lower edge. A photo of the buyer keeps its upper part, where faces are.
+        img:is([src*=".jpg" i], [src*=".jpeg" i], [src*=".png" i], [src*=".webp" i], [src*=".avif" i]) { object-position: 50% 25%; }
     }
 }
 .tk-login__forgot { display: none; }
@@ -599,7 +602,7 @@ body.pagelayout-login :is(select, .custom-select, .form-select) { width: 100%; m
 // Titles of the inner pages look like those of the home page.
 :is(.moon-event-others, .moon-post-others, .moon-event-detail, .moon-blog-entry) :is(h2, h3) { color: var(--moon-heading); font-weight: $tk-display-weight; letter-spacing: $tk-display-spacing; }
 // Course cards and search field of the dashboard and My courses.
-.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses, .block_timeline { .course-card.card { border-color: var(--moon-border); border-radius: calc(#{$tk-card-radius} * .7) !important; overflow: hidden; } .form-control.rounded { border-radius: $tk-field-radius !important; } }
+.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses, .block_timeline { :is(.course-card .card-img-top, .list-image, .summary-image) { background-position: 50% 18%; } .course-card.card { border-color: var(--moon-border); border-radius: calc(#{$tk-card-radius} * .7) !important; overflow: hidden; } .form-control.rounded { border-radius: $tk-field-radius !important; } }
 // The search field is as high as the buttons beside it.
 #region-main :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control { height: 46px !important; min-height: 46px; }
 .block_timeline .d-flex.flex-wrap:has(> .nav-search) { gap: 8px !important; }
