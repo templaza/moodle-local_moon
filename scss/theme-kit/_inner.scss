@@ -412,7 +412,6 @@ body.pagelayout-login {
 // 9. The last item of a block does not add its own margin to the space below the block (_spacing.scss).
 // An answer ends with its last line: the margin of its last paragraph adds nothing to the room below it.
 .moon-layout-content .accordion-body { > :last-child, > div:last-child > :last-child { margin-bottom: 0 !important; } }
-.moon-fx-faq .moon-fx-faq__answer { padding-bottom: 14px; }
 #tk-faq .accordion-item:last-child,
 #block-region-content > .block:not(:has(~ .block)),
 .course_category_tree > .content > .subcategories > .category:last-child { margin-bottom: 0 !important; }
