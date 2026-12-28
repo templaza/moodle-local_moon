@@ -49,6 +49,7 @@ class moon_element_tk_hero extends \local_moon\kit\widget {
             'tk_search_hint' => self::text('kit_search_hint'),
             'tk_image' => ['type' => 'media', 'label' => 'kit_image'],
             'tk_image_alt' => self::text('kit_image_alt'),
+            ...\local_moon\kit\photo::fields(),
             'tk_faces' => ['label' => 'kit_faces', 'items' => ['image' => ['type' => 'media', 'label' => 'kit_image']]],
             'tk_stars' => self::text('kit_stars'),
             'tk_proof' => self::text('kit_proof'),

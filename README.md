@@ -171,6 +171,7 @@ A theme with `"kit": "theme"` in its `config.json` also uses the parts that fini
 | Templates and renderers of the inner pages | `templates/kit/`, `classes/kit/` |
 | Styles from the brand values, dark mode, spacing | `scss/theme-kit/`; the values of a theme are in `scss/_brand.scss` |
 | Left side of the login page | elements of the layout `login` with these classes: `tk-login__art` (picture over the full width at the foot), `tk-login__small` (small picture beside the logo on phones), `tk-login__forgot` (heading for the page "Forgotten password") |
+| Any normal photo in a frame of the theme, instead of a cut-out | option "Kind of picture" of the hero and of the image widget; the class `tk-framed`, the shape is in the styles of the theme |
 | Files of a new theme | `kit/skeleton/` |
 
 #### Courses page with filters and a detail page for every course
