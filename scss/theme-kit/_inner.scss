@@ -907,8 +907,8 @@ html[data-bs-theme="dark"] .calendarwrapper .card-header[class*="calendar_event_
 // Moodle 5.0 has no dark mode of its own: these parts keep the colours of the light mode there.
 html[data-bs-theme="dark"] {
     .moon-header .form-check-label, .editmode-switch-form label { color: $tk-dm-text !important; }
-    #page .btn-outline-secondary:not(:hover, :active, .active, .show) { color: $tk-dm-text; }
-    #page .btn-outline-primary:not(:hover, :active, .active, .show) { color: $tk-dm-accent; }
+    #page .btn-outline-secondary:not(:hover, :active, .active, .show, :focus-visible) { color: $tk-dm-text; }
+    #page .btn-outline-primary:not(:hover, :active, .active, .show, :focus-visible) { color: $tk-dm-accent; }
     #page-content .progress-text, #page-content .form-autocomplete-downarrow { color: $tk-dm-text !important; }
     #page-content .fp-filename-field .fp-filename, .fp-content .fp-filename-field .fp-filename { background-color: transparent; }
     #page-content :is(.generaltable, .table) { --bs-table-bg: transparent; --bs-table-color: #{$tk-dm-text}; }
