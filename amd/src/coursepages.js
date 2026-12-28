@@ -352,6 +352,13 @@ define([], function() {
         window.addEventListener('scroll', later, {passive: true});
         window.addEventListener('resize', later);
         update();
+
+        // The enrolment page opens at its forms. An address with an anchor keeps its own place: the cards of the course list
+        // have one (course_card::page_url()). After "back" and "reload" the browser finds the old place by itself.
+        const [visit] = performance.getEntriesByType('navigation');
+        if (enrol && enrol.querySelector('.tk-enrol__widget') && !window.location.hash && (!visit || visit.type === 'navigate')) {
+            enrol.scrollIntoView({behavior: 'instant'});
+        }
     };
 
     return {catalogue, details};

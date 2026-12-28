@@ -33,7 +33,7 @@
     <div class="tk-course__body">
         <p class="tk-course__top">
             {{#category}}<span class="tk-course__cat">{{{category}}}</span>{{/category}}
-            <span class="tk-course__price">{{price}}</span>
+            {{#price}}<span class="tk-course__price">{{price}}</span>{{/price}}
         </p>
         <h3 class="tk-course__title"><a href="{{url}}">{{{name}}}</a></h3>
         <ul class="tk-course__meta">

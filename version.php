@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122808; // 2026-12-28: even banners, open lists over the rows, links of Moodle in the footer.
+$plugin->version   = 2026122809; // 2026-12-28: courses nobody can join, enrolment page at its forms, portrait photos, phone menu.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

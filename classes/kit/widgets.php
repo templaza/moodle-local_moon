@@ -290,7 +290,7 @@ class widgets {
         $fields = self::course_fields((int) $course->id);
         $card['duration'] = $fields['duration'] ?? '';
         $card['rating'] = $fields['rating'] ?? '';
-        $card['hascourseprice'] = !$card['free'];
+        $card['hascourseprice'] = $card['price'] !== '' && !$card['free'];
         return $card;
     }
 

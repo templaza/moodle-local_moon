@@ -29,7 +29,7 @@
         </ul>
         <div class="tk-card__foot">
             {{#teacher}}<span class="tk-card__by">{{#teacheravatar}}<img src="{{teacheravatar}}" alt="" loading="lazy">{{/teacheravatar}}<span>{{teacher}}</span></span>{{/teacher}}
-            <strong class="tk-card__price">{{price}}</strong>
+            {{#price}}<strong class="tk-card__price">{{price}}</strong>{{/price}}
             <a class="tk-card__cta" href="{{url}}"><span>{{cta}}</span><span class="visually-hidden">: {{{name}}}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </div>

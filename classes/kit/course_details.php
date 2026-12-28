@@ -123,13 +123,15 @@ class course_details {
     public static function export(stdClass $course, ?array $widgets = null, string $notice = ''): array {
         $id = (int) $course->id;
         $context = context_course::instance($id);
-        $enrolments = course_card::enrolment_instances($id);
-        [$price] = course_card::price($enrolments);
+        $joinable = array_filter(course_card::enrolment_instances($id), [course_card::class, 'is_joinable']);
+        $price = $joinable ? course_card::price($joinable)[0] : '';
         $level = course_fields::text($id, 'level');
         $duration = course_fields::text($id, 'duration');
         $inside = course_card::page_url($context);
         $inside = $inside->compare(new moodle_url('/course/view.php'), URL_MATCH_BASE) ? $inside->out(false) : '';
         $methods = $widgets === null && !$inside ? self::methods($course) : [];
+        // A method that is closed can still have a box on the enrolment page, which says why: no button leads there.
+        $canenrol = $methods || array_intersect_key($joinable, $widgets ?? []);
 
         $about = course_fields::html($id, 'about');
         if ($about === '' && \core_text::strlen(self::summary($course, true)) > self::LEAD) {
@@ -204,6 +206,7 @@ class course_details {
             'faq' => $faq,
             'hasfaq' => (bool) $faq,
             'enrol' => !$inside,
+            'canenrol' => !$inside && $canenrol,
             'widgets' => array_values($widgets ?? []),
             'methods' => $methods,
             'notice' => $notice !== '' || $widgets || $methods ? $notice : s(get_string('notenrollable', 'enrol')),
