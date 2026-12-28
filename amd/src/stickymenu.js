@@ -109,7 +109,9 @@ define([], function() {
                 wrap.classList.remove(container);
             }
         }
-        if (wasActive !== stickyActive) {
+        // Below the desktop widths the menu is in a drawer: nothing has to be measured there, and the resize event
+        // would make Moodle close the drawer that the visitor has just opened from the sticky header.
+        if (wasActive !== stickyActive && ['lg', 'xl'].includes(deviceBreakpoint())) {
             relayoutMenus();
         }
     };
