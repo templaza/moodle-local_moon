@@ -151,7 +151,7 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 
 // Photo group.
 .tk-photos { position: relative; }
-.tk-photos__img { display: block; width: 100%; object-fit: cover; }
+.tk-photos__img { display: block; width: 100%; object-fit: cover; object-position: 50% 25%; }
 .tk-photos__badge { position: absolute; z-index: 2; border-radius: 20px; background: $tk-accent; color: $tk-on-accent; strong { display: block; font-family: $tk-display; font-size: 34px; line-height: 1; } }
 
 // Check lists.
