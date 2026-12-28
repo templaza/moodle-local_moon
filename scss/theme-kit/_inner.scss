@@ -491,6 +491,7 @@ body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-he
 .message-app.main { padding-top: 10px !important; }
 .card-grid:has(.theme-card) { row-gap: var(--tk-gap); margin-inline: calc(var(--tk-gap) / -2) !important; > .col { margin: 0 !important; padding-inline: calc(var(--tk-gap) / 2) !important; } }
 .theme-card.card { margin: 0; border-color: var(--moon-border); border-radius: $tk-card-radius; overflow: hidden; .card-img-top { background-position: center top; } }
+html[data-bs-theme="dark"] .theme-card.card { background-color: var(--moon-surface); }
 #coursecat-management :is(.category-listing, .course-listing).card { border-color: var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); overflow: clip; .listing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; } .card-body { padding: 20px 24px; } .card-header { padding: 18px 24px; border-color: var(--moon-border); background: none; font-weight: 700; } }
 #page-admin-search #region-main .tab-content { padding: 16px 32px 32px; border: 1px solid var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); }
 .profile_tree { column-gap: var(--tk-gap); .card { margin-bottom: var(--tk-gap) !important; } }
