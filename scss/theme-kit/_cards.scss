@@ -34,6 +34,8 @@ $tk-gutter: clamp(10px, 1vw, 18px);
     img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 }
 .tk-course:hover .tk-course__image img { transform: scale(1.05); }
+// A portrait photo in a wide card keeps its upper part, where faces are; a landscape photo hardly moves. The same position as a photo in a frame.
+:is(.tk-course__image, .tk-event__image, .tk-card__image, .tk-post__image, .moon-post-card-image) img { object-position: 50% 25%; }
 .tk-course__body { display: flex; flex-direction: column; min-width: 0; padding: 0 8px 6px; }
 .tk-course__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
 .tk-course__cat { padding: 5px 14px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand-text; font-size: 13px; font-weight: 600; }
