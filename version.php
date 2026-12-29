@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122901; // 2026-12-29: grader report on small screens, dark windows, one group of course fields.
+$plugin->version   = 2026122902; // 2026-12-29: online events without a map, row above the calendar, forms and discussions on phones.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
