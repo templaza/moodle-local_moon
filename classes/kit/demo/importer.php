@@ -989,6 +989,33 @@ class importer {
     }
 
     /**
+     * The category of course fields that an earlier import made: of this theme, or one that stayed because the site uses
+     * its fields, or of another theme of the kit. Without it a second import would add a second category of the same name.
+     *
+     * @return int 0 when there is none.
+     */
+    protected function field_category(): int {
+        global $DB;
+        $categoryid = (int) get_config($this->component, 'demo_fieldcategory');
+        if ($categoryid && $DB->record_exists('customfield_category', ['id' => $categoryid])) {
+            return $categoryid;
+        }
+        $categories = $DB->get_records(
+            'customfield_category',
+            ['component' => 'core_course', 'area' => 'course', 'name' => get_string('kit_demo_field_category', 'local_moon')],
+            'id'
+        );
+        foreach ($categories as $category) {
+            foreach ($DB->get_records('customfield_field', ['categoryid' => $category->id]) as $field) {
+                if ((self::FIELDS[$field->shortname] ?? '') === $field->type) {
+                    return (int) $category->id;
+                }
+            }
+        }
+        return 0;
+    }
+
+    /**
      * Create the course custom fields that the demo courses use, see {@see self::FIELDS}.
      *
      * @return void
@@ -1009,11 +1036,7 @@ class importer {
         if (!$missing) {
             return;
         }
-        // An earlier version of the demo may have made the category already.
-        $categoryid = (int) get_config($this->component, 'demo_fieldcategory');
-        if (!$categoryid || !$DB->record_exists('customfield_category', ['id' => $categoryid])) {
-            $categoryid = $handler->create_category(get_string('kit_demo_field_category', 'local_moon'));
-        }
+        $categoryid = $this->field_category() ?: $handler->create_category(get_string('kit_demo_field_category', 'local_moon'));
         $category = \core_customfield\category_controller::create($categoryid, null, $handler);
         foreach ($missing as $shortname) {
             $config = ['required' => 0, 'uniquevalues' => 0, 'locked' => 0,
