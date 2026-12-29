@@ -594,7 +594,7 @@ html[data-bs-theme="dark"] body.pagelayout-admin .secondary-navigation .nav-tabs
 @media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent :is(thead, .heading, .heading th) { top: 0 !important; } }
 
 // User tours sit outside the page content.
-[data-flexitour="container"] .btn-primary { border-color: $tk-brand; background: $tk-brand; color: #fff; }
+[data-flexitour="container"] .btn-primary { border-color: $tk-brand; background: $tk-brand; color: $tk-on-brand; }
 
 // Sign-up form: long lists (countries) must not make the form wider than the screen.
 body.pagelayout-login :is(.moon-main-content, .moon-column, .signupform, form, fieldset, .fcontainer, .fitem, .felement) { min-width: 0; max-width: 100%; }

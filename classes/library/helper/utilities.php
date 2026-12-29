@@ -507,9 +507,20 @@ class utilities
         }
     }
 
+    /**
+     * Settings of the theme; in a theme of the theme kit, colours that nobody changed follow the main colour of the site.
+     *
+     * @return registry
+     */
+    private static function get_colour_params(): registry {
+        $theme = framework::get_theme();
+        $palette = \local_moon\kit\palette::of($theme->name);
+        return $palette ? $palette->follow($theme->get_params()) : $theme->get_params();
+    }
+
     public static function colors(): void
     {
-        $params = framework::get_theme()->get_params();
+        $params = self::get_colour_params();
         $root = new style(':root, [data-bs-theme="light"]', '', true);
         $root_dark = new style('[data-bs-theme="dark"]', '', true);
         // Body
@@ -744,7 +755,7 @@ class utilities
     }
 
     public static function back_to_top() : bool {
-        $params = framework::get_theme()->get_params();
+        $params = self::get_colour_params();
         $enable_backtotop = $params->get('backtotop', 1);
         if (!$enable_backtotop) {
             return false;
@@ -897,7 +908,7 @@ class utilities
 
     public static function preloader(): void
     {
-        $params = framework::get_theme()->get_params();
+        $params = self::get_colour_params();
         $document = framework::get_document();
 
         $enable_preloader = $params->get('preloader', 1);

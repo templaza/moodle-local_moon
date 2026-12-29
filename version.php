@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122902; // 2026-12-29: online events without a map, row above the calendar, forms and discussions on phones.
+$plugin->version   = 2026122903; // 2026-12-29: uploads without web services, main colour and heading font of the settings reach the whole theme.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

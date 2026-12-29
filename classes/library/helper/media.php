@@ -165,6 +165,54 @@ class media {
     }
 
     /**
+     * Put an uploaded file into a new draft area of the current user.
+     *
+     * @param array $upload Entry of $_FILES.
+     * @return array itemid and filename of the draft file
+     * @throws \moodle_exception
+     */
+    public static function upload_draft(array $upload): array {
+        global $CFG, $USER;
+
+        $errors = [
+            UPLOAD_ERR_INI_SIZE => 'upload_error_ini_size',
+            UPLOAD_ERR_FORM_SIZE => 'upload_error_form_size',
+            UPLOAD_ERR_PARTIAL => 'upload_error_partial',
+            UPLOAD_ERR_NO_FILE => 'upload_error_no_file',
+            UPLOAD_ERR_NO_TMP_DIR => 'upload_error_no_tmp_dir',
+            UPLOAD_ERR_CANT_WRITE => 'upload_error_cant_write',
+            UPLOAD_ERR_EXTENSION => 'upload_error_extension',
+        ];
+        $error = $upload['error'] ?? UPLOAD_ERR_NO_FILE;
+        if ($error !== UPLOAD_ERR_OK) {
+            throw new \moodle_exception($errors[$error] ?? 'nofile', isset($errors[$error]) ? 'repository_upload' : 'error');
+        }
+        $filename = clean_param($upload['name'], PARAM_FILE);
+        if ($filename === '' || !is_uploaded_file($upload['tmp_name'])) {
+            throw new \moodle_exception('nofile');
+        }
+        \core\antivirus\manager::scan_file($upload['tmp_name'], $filename, true);
+
+        $context = \context_user::instance($USER->id);
+        $limit = get_user_max_upload_file_size($context, $CFG->maxbytes);
+        if ($limit !== USER_CAN_IGNORE_FILE_SIZE_LIMITS && $upload['size'] > $limit) {
+            throw new \moodle_exception('maxbytes', 'error');
+        }
+
+        $file = get_file_storage()->create_file_from_pathname([
+            'contextid' => $context->id,
+            'component' => 'user',
+            'filearea'  => 'draft',
+            'itemid'    => file_get_unused_draft_itemid(),
+            'filepath'  => '/',
+            'filename'  => $filename,
+            'userid'    => $USER->id,
+        ], $upload['tmp_name']);
+
+        return ['itemid' => (int) $file->get_itemid(), 'filename' => $file->get_filename()];
+    }
+
+    /**
      * @param string $folderpath
      * @param string $filearea
      * @param int $itemid

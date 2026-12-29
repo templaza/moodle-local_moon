@@ -94,10 +94,21 @@ class save_api extends api {
             $theme = framework::get_theme();
             settings::load_options($CFG->dirroot . '/local/moon/options');
             $theme->load_settings();
+            $component = 'theme_' . $value['theme'];
+            $compiled = fn() => array_filter(
+                (array) get_config($component),
+                fn($name) => preg_match('/^theme_|^sass|scss|_typography(_options)?$/', $name),
+                ARRAY_FILTER_USE_KEY
+            );
+            $before = $compiled();
             foreach ($data as $field => $val) {
                 if ($theme->is_valid_field($field)) {
-                    utilities::save_config($field, $val, 'theme_' . $value['theme']);
+                    utilities::save_config($field, $val, $component);
                 }
+            }
+            if ($before != $compiled()) {
+                // Colours and fonts are part of the compiled styles.
+                theme_reset_all_caches();
             }
             return self::response('Theme Saved');
         }

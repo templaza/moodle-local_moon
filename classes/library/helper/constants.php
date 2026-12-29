@@ -24,7 +24,6 @@
 namespace local_moon\library\helper;
 defined('MOODLE_INTERNAL') || die;
 use local_moon\library\framework;
-Use \core_external\util;
 
 class constants
 {
@@ -50,33 +49,10 @@ class constants
      */
     public static function manager_configs($mode = '') : array
     {
-        global $DB, $USER, $CFG;
+        global $CFG;
         $theme = framework::get_theme();
         $enable_widget  =   1;
         $tiny_mce_license =   '';
-        $cache = \cache::make('local_moon', 'upload_token');
-        $upload_token = $cache->get('local_moon_upload_token');
-
-        if (empty($upload_token)) {
-            $service = $DB->get_record(
-                'external_services',
-                ['shortname' => 'local_moon'],
-                '*',
-                MUST_EXIST
-            );
-
-            $validuntil = time() + $CFG->sessiontimeout;
-
-            $upload_token = util::generate_token(
-                EXTERNAL_TOKEN_PERMANENT,
-                $service,
-                $USER->id,
-                \context_system::instance(),
-                $validuntil
-            );
-            $cache->set('local_moon_upload_token', $upload_token);
-        }
-
         $plugininfo = \core_plugin_manager::instance()
             ->get_plugin_info('local_moon');
 
@@ -100,7 +76,6 @@ class constants
             'jed_link'              => self::$jed_link,
             'jtemplate_link'        => parse_url($CFG->wwwroot, PHP_URL_PATH) .'/admin/themeselector.php',
             'astroid_admin_token'   => sesskey(),
-            'upload_token'          => $upload_token,
             'astroid_action'        => $CFG->wwwroot . '/lib/ajax/service.php',
             'form_template'         => utilities::get_form_template($mode),
             'typography'            => font::get_all_fonts(),
