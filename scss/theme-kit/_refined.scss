@@ -29,4 +29,18 @@
     // Small texts that were too faint: the number on the bell, and how much of a course is done.
     .count-container.count-container { background: #c9361e !important; }
     html:not([data-bs-theme="dark"]) #page-content .progress-text { color: var(--moon-muted) !important; }
+
+    // Grader report: below 1200 px it scrolls in a box of its own (_inner.scss). There the row of averages, which Moodle keeps above the bar at the end of
+    // the window, would lie on the last learner. It stays at the end of the table.
+    @media (max-width: 1199.98px) { .path-grade-report-grader .gradeparent tr.lastrow.lastrow:not(.userrow) { position: static; } }
+    // Dark mode, windows and bars outside the content of the page: the words of the main button have the colour that belongs to its ground.
+    html[data-bs-theme="dark"] :is(.modal, .moodle-dialogue, .drawer, .popover, .dropdown-menu, .stickyfooter) .btn-primary { --bs-btn-color: #{$tk-dm-on-brand}; }
+    // The cross that closes the course index and the blocks.
+    html[data-bs-theme="dark"] .moon-offcanvas .close-offcanvas .inner { &, &::before, &::after { background-color: $tk-dm-text; } }
+    // A long word in the search or in a filter goes on in the next line of its label.
+    .tk-chip { max-width: 100%; min-width: 0; overflow-wrap: anywhere; i { flex: none; } }
+    @media (max-width: 767.98px) {
+        // Notification preferences: the hint of the last column ends with its column, so the page does not become wider than the window.
+        .preference-table th:last-child .hover-tooltip { right: 0; left: auto; transform: translateY(-50%); &::before { right: 12px; left: auto; } &::after { right: 13px; left: auto; } }
+    }
 }
