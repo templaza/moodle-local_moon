@@ -73,3 +73,6 @@ $moon-dark-team-gradient-start: $tk-dm-card !default;
 $moon-dark-team-gradient-mid: $tk-dm-alt !default;
 $moon-dark-team-gradient-end: $tk-dm-bg !default;
 $moon-deco-lilac: $tk-accent !default;
+
+// Height of a line: the token of the brand values for a theme with $tk-refined, the earlier number for all others.
+@function tk-line($token, $before) { @return if($tk-refined, $token, $before); }
