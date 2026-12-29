@@ -18,6 +18,7 @@ namespace local_moon\output;
 
 use context_system;
 use local_moon\library\helper\sub_form;
+use local_moon\library\helper\utilities;
 use moodle_url;
 use user_picture;
 
@@ -38,12 +39,7 @@ class content_blocks {
      * @return string
      */
     public static function media_url(string $value): string {
-        global $CFG;
-        $value = trim($value);
-        if ($value !== '' && $value[0] === '/' && strpos($value, '//') !== 0) {
-            return $CFG->wwwroot . $value;
-        }
-        return $value;
+        return utilities::site_url($value);
     }
 
     /**

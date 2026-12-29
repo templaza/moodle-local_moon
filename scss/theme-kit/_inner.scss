@@ -1050,7 +1050,35 @@ html[data-bs-theme="dark"] {
     #page-content img.icon[src*="/qtype_"] { filter: brightness(0) invert(1); }
     #page-content .input-group-text { border-color: var(--moon-border); background-color: $tk-dm-hover; color: $tk-dm-text; }
     #page-tag-index .tagarea h3 { color: $tk-dm-text; }
-    #page-content :is(.generalbox, .alert) code { background-color: rgba(255, 255, 255, .1); color: inherit; }
+    // Words of the teacher: quotes, code, links in a coloured box.
+    #page-content pre { border-color: $moon-dark-border; background-color: rgba(255, 255, 255, .06); color: inherit; }
+    #page-content :is(code, kbd):not(pre code) { background-color: rgba(255, 255, 255, .1); color: inherit; }
+    #page-content blockquote { &, p { color: inherit; } .blockquote-footer { color: $tk-dm-muted; } }
+    #page-content .alert a:not(.btn) { color: inherit; text-decoration: underline !important; }
+    // Course management of Moodle 5.1 with a chosen course.
+    #course-category-listings.columns-3 { background-color: transparent; > :is(#category-listing, #course-listing, #course-detail) > div { background-color: var(--moon-surface); } }
+    // Workshop: the plan of the phases, submissions and messages.
+    body.path-mod-workshop {
+        .userplan {
+            &, dt, dd, dl { border-color: $moon-dark-border !important; }
+            :is(dt, dd) { background-color: $tk-dm-hover; &.active { background-color: #{mix($tk-dm-accent, $tk-dm-card, 14%)}; } }
+            :is(dt, dd):is(.active, .nonactive) { &, a:is(:link, :visited, :hover, :active), .icon { color: $tk-dm-text; } a { text-decoration: underline !important; } }
+            // The picture of an open task is black, in the background of the line: turned round together with its words.
+            dd.phasetasks li:not(.completed, .fail, .info) { filter: invert(1); &, a:is(:link, :visited, :hover, :active) { color: invert($tk-dm-text); } }
+        }
+        :is(.submission-full, .submission-summary, .assessment-full, .assessment-summary, .example-full, .example-summary) { &, .header, .attachments .images div { border-color: $moon-dark-border; } .header { background-color: $tk-dm-hover; } .userdate { color: $tk-dm-muted; border-color: $moon-dark-border; } }
+    }
+}
+// Front page with the list of courses (as after the demo is gone): the grid of the search results, one frame around a card.
+body.pagelayout-frontpage #region-main .courses[class*="frontpage-course-list"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--tk-gap);
+    margin-inline: 0;
+    > .coursebox.coursebox { display: flex; width: auto; max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; > .moon-course-card { flex: 1 1 auto; width: 100%; } }
+    > :not(.coursebox) { grid-column: 1 / -1; margin: 0; }
+    @media (max-width: 1199.98px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 767.98px) { grid-template-columns: minmax(0, 1fr); }
 }
 // Course management: a long name of a category does not push the button "Move" out of the card.
 #coursecat-management .bulk-actions .d-flex { > :is(select, :has(> select)) { flex: 0 1 auto; width: auto; min-width: 0; } > :not(select, :has(> select)) { flex: none; } }
