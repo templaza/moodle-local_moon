@@ -17,6 +17,7 @@
 namespace local_moon\output;
 
 use local_moon\library\helper\sub_form;
+use local_moon\library\helper\utilities;
 use moodle_url;
 
 /**
@@ -93,13 +94,12 @@ class fx_widgets {
      * @return string
      */
     public static function url(string $value): string {
-        global $CFG;
         $value = trim($value);
         if ($value === '') {
             return '';
         }
         if ($value[0] === '/' && strpos($value, '//') !== 0) {
-            return $CFG->wwwroot . $value;
+            return utilities::site_url($value);
         }
         if ($value[0] === '#') {
             return $value;

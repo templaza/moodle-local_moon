@@ -824,7 +824,7 @@ class utilities
             if ( (strpos( $site_webmanifest, 'http://' ) !== false) || (strpos( $site_webmanifest, 'https://' ) !== false) ) {
                 $site_webmanifest = $params->get('site_webmanifest', '');
             } else {
-                $site_webmanifest = $CFG->wwwroot . $params->get('site_webmanifest', '');
+                $site_webmanifest = self::site_url('/' . ltrim((string) $params->get('site_webmanifest', ''), '/'));
             }
             $document->add_link($site_webmanifest, 'manifest', ['type' => 'application/json', 'crossorigin' => 'use-credentials']);
         }
@@ -1110,12 +1110,38 @@ class utilities
         if ($path === '' || $text === '') {
             return $text;
         }
-        $roots = 'pluginfile\.php|course|blog|local|admin|calendar|user|login|my|mod|theme|tag|message|grade|blocks';
+        $roots = 'pluginfile\.php|draftfile\.php|tokenpluginfile\.php|index\.php|help\.php|course|blog|local|admin|calendar|user|login|my|mod|theme'
+            . '|tag|message|grade|blocks|enrol|question|badges|search|contentbank|cohort|report|notes|payment|lib|pix';
+        // Write the folder with the same slash escaping as the address itself.
+        $folder = fn(string $slash): string => $slash . str_replace('/', $slash, $path) . $slash;
         $pattern = '~(?<=["\'(=\s])((?:\\\\)*\\\\?/)(?!' . preg_quote($path, '~') . '(?:\\\\)*\\\\?/)(?=(?:' . $roots . ')\b)~';
-        return preg_replace_callback($pattern, function (array $m) use ($path): string {
-            // Write the folder with the same slash escaping as the address itself.
-            return $m[1] . str_replace('/', $m[1], $path) . $m[1];
-        }, $text);
+        $text = preg_replace_callback($pattern, fn(array $m): string => $folder($m[1]), $text) ?? $text;
+        // The front page is a single slash, which can be anything but an address: only in an option or attribute for addresses.
+        $names = '[a-z0-9_]*(?:link|url|href)[a-z0-9_]*';
+        $pattern = '~((?:\\\\*"name\\\\*"\s*:\s*\\\\*"' . $names . '\\\\*"\s*,\s*\\\\*"value|"' . $names . ')\\\\*"\s*:\s*\\\\*"|\bhref=\\\\*["\'])'
+            . '((?:\\\\)*\\\\?/)(?=\\\\*["\'#?])~i';
+        return preg_replace_callback($pattern, fn(array $m): string => $m[1] . $folder($m[2]), $text) ?? $text;
+    }
+
+    /**
+     * Full address of a site-relative address ("/course/index.php"); any other value comes back as it is.
+     *
+     * The value may already start with the folder of the site, because site_urls() went over the layout or the settings.
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function site_url(string $value): string {
+        global $CFG;
+        $value = trim($value);
+        if ($value === '' || $value[0] !== '/' || strpos($value, '//') === 0) {
+            return $value;
+        }
+        $path = rtrim((string) parse_url($CFG->wwwroot, PHP_URL_PATH), '/');
+        if ($path !== '' && ($value === $path || strpos($value, $path . '/') === 0)) {
+            return substr($CFG->wwwroot, 0, -strlen($path)) . $value;
+        }
+        return $CFG->wwwroot . $value;
     }
 
     /**

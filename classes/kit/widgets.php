@@ -17,6 +17,7 @@
 namespace local_moon\kit;
 
 use local_moon\library\helper\sub_form;
+use local_moon\library\helper\utilities;
 use local_moon\output\content_blocks;
 use local_moon\output\course_card;
 
@@ -64,13 +65,12 @@ class widgets {
      * @return string
      */
     public static function url($params, string $name): string {
-        global $CFG;
         $url = trim((string) $params->get($name, ''));
         if ($url === '' || $url[0] === '#') {
             return clean_param($url, PARAM_URL) ?: preg_replace('/[^#\w-]/', '', $url);
         }
         if ($url[0] === '/' && strpos($url, '//') !== 0) {
-            return $CFG->wwwroot . clean_param($url, PARAM_LOCALURL);
+            return utilities::site_url(clean_param($url, PARAM_LOCALURL) ?: '/');
         }
         // PARAM_URL knows no phone numbers and drops them.
         if (preg_match('~^tel:\+?[\d\s().-]+$~i', $url)) {

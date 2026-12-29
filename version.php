@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122905; // 2026-12-29: icons of question types in dark mode.
+$plugin->version   = 2026122906; // 2026-12-29: sites in a subfolder, dark pages of teachers and administrators.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

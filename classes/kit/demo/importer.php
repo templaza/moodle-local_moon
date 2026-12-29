@@ -284,8 +284,10 @@ class importer {
         $this->remove_custom_fields();
         $this->remove_degree_field();
         $this->forget_removed();
-        // The pages keep their links to the demo categories while some of those are still in use.
-        if (!$DB->record_exists_select('course_categories', $DB->sql_like('idnumber', ':prefix'), $prefix)) {
+        // The pages keep their links to the demo categories that are still in use.
+        if ($DB->record_exists_select('course_categories', $DB->sql_like('idnumber', ':prefix'), $prefix)) {
+            $this->release_links();
+        } else {
             $this->restore_layouts();
         }
         $this->restore_settings();
@@ -803,6 +805,38 @@ class importer {
             }
         }
         unset_config('demo_categorymap', $this->component);
+    }
+
+    /**
+     * Some demo categories stay because the site uses them: links to those that are gone open the list of all courses.
+     *
+     * The map stays complete, so that a later import or removal still knows every id that the saved layouts hold.
+     *
+     * @return void
+     */
+    protected function release_links(): void {
+        global $DB;
+        $map = json_decode((string) get_config($this->component, 'demo_categorymap'), true) ?: [];
+        $gone = array_filter($map, fn($id) => !$DB->record_exists('course_categories', ['id' => (int) $id]));
+        if (!$gone) {
+            return;
+        }
+        $fs = get_file_storage();
+        $contextid = context_system::instance()->id;
+        foreach (['main_layouts', 'layouts'] as $area) {
+            foreach ($fs->get_area_files($contextid, $this->component, $area, 0, 'filename', false) as $stored) {
+                $json = $stored->get_content();
+                $new = $this->unmap_links($json, $gone);
+                if ($new === $json || $stored->get_filepath() !== '/') {
+                    continue;
+                }
+                $name = $stored->get_filename();
+                $stored->delete();
+                $fs->create_file_from_string(['contextid' => $contextid, 'component' => $this->component,
+                    'filearea' => $area, 'itemid' => 0, 'filepath' => '/', 'filename' => $name], $new);
+                $this->log(get_string('kit_demo_log_layout', 'local_moon', $name));
+            }
+        }
     }
 
     /**
@@ -1601,12 +1635,23 @@ class importer {
      * @return string
      */
     protected function unmap_categories(string $json, array $map): string {
+        return $this->swap_choices($this->unmap_links($json, $map), array_flip($map));
+    }
+
+    /**
+     * Links to categories of this site name the demo category again.
+     *
+     * @param string $json
+     * @param array $map Category id of the site by category number of the theme files.
+     * @return string
+     */
+    protected function unmap_links(string $json, array $map): string {
         foreach ($this->layout_keys() as $number => $key) {
             if (isset($map[$number])) {
                 $json = preg_replace('~(course/index\.php\?)categoryid=' . $map[$number] . '(?!\d)~', '${1}demo=' . $key, $json);
             }
         }
-        return $this->swap_choices($json, array_flip($map));
+        return $json;
     }
 
     /**
