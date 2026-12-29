@@ -17,7 +17,7 @@ body #page-content .tk-buttons.tk-buttons .btn.btn.btn { min-height: 54px; paddi
 // Small label above a heading, and highlighted words with a pen stroke below them.
 .tk-eyebrow,
 .moon-section .tk-heading .moon-fx-eyebrow { display: inline-block; margin: 0 0 18px; padding: 7px 16px; border: 1px solid $tk-border-strong; border-radius: $tk-btn-radius; background: var(--moon-surface); color: var(--moon-heading); font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; text-transform: uppercase; > span { display: none; } }
-.moon-section .tk-heading .moon-fx-heading__title { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.2; }
+.moon-section .tk-heading .moon-fx-heading__title { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; }
 .moon-section .tk-heading .moon-fx-heading__title .moon-fx-gradient-text,
 .tk-mark { position: relative; color: $tk-brand-text;
     &::after { content: ""; position: absolute; left: 0; bottom: -.14em; width: min(100%, 2em); height: .2em; background: tk-stroke($tk-brand) center / 100% 100% no-repeat; }
@@ -34,7 +34,7 @@ html[data-bs-theme="dark"] :is(.moon-section .tk-heading .moon-fx-heading__title
 #tk-hero .tk-hero::after { content: ""; position: absolute; background: $tk-pop; pointer-events: none; }
 #tk-hero .tk-hero::before { top: 84px; left: 5%; width: 58px; height: 58px; clip-path: polygon(50% 0, 60% 14%, 75% 7%, 77% 23%, 93% 25%, 86% 40%, 100% 50%, 86% 60%, 93% 75%, 77% 77%, 75% 93%, 60% 86%, 50% 100%, 40% 86%, 25% 93%, 23% 77%, 7% 75%, 14% 60%, 0 50%, 14% 40%, 7% 25%, 23% 23%, 25% 7%, 40% 14%); }
 #tk-hero .tk-hero::after { right: 6%; bottom: 150px; width: 72px; height: 72px; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); transform: rotate(14deg); }
-.tk-hero__title { font-size: clamp(38px, 5.6vw, 78px); line-height: 1.2; }
+.tk-hero__title { font-size: clamp(38px, 5.6vw, 78px); line-height: 1.1; }
 .tk-hero__text { max-width: 720px; margin: 22px auto 0; font-size: 18px; }
 .tk-hero__actions { justify-content: center; }
 html[data-bs-theme="dark"] { #tk-hero, body.pagelayout-frontpage .moon-header-section { background-color: $tk-dm-banner; } #tk-hero { background-image: tk-waves($tk-accent, .12); } }

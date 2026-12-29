@@ -1,0 +1,32 @@
+// Theme kit: corrections of 29 December 2026 that change how a page looks. Only for a theme with "$tk-refined: true" in its _brand.scss, so a
+// theme that is already sold stays as it is. New themes and the builder of the theme family set it. The heights of lines follow the same switch,
+// see tk-line() in _tokens.scss.
+@if $tk-refined {
+    // Icons stand level with the first line of their words, and all have the same width, so the words start below each other.
+    .moon-event-facts li { align-items: baseline; i { flex: 0 0 20px; width: 20px; margin-top: 0; } }
+    :is(.tk-event__meta, .tk-checks) li { align-items: baseline; i { margin-top: 0; } }
+    .moon-event-detail-meta i { flex: none; width: 20px; text-align: center; }
+    // The arrow of a section stands beside the middle of the letters, not of the line.
+    .tk-study .courseindex.courseindex .courseindex-chevron .icon { position: relative; top: -1px; }
+    // The weight of a triangle lies on its left: the button looks centred when the centroid is in its middle. It points to the right in every language.
+    .video-button i.fa-play { display: grid; place-items: center; transform: translateX(.09em); }
+    // A padding would change its side in a right-to-left language.
+    .tk-buy .tk-buy__play.tk-buy__play i, .tk-coursehead__media .tk-buy__play.tk-buy__play i { padding: 0; &::before { transform: translateX(.1em); } }
+    // Small titles that have other values in the styles for every theme.
+    :is(.moon-event-detail-text, .moon-blog-entry__content) :is(h2, h3, h4, h5, h6), :is(.moon-event-side, .moon-event-side-body) .moon-event-countdown-title, #page-wrapper :is(.moon-member__name, .moon-content-heading, .moon-fx-card__title, .moon-fx-step__title, .as-list-title) { line-height: $tk-line-title; }
+    // The same course looks the same on the dashboard, on My courses (cards, list, summary) and on the Courses page: shape of the picture, name, category.
+    :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) {
+        :is(.course-card .card-img-top, .list-image, .summary-image) { width: 100%; height: auto; aspect-ratio: $tk-photo-ratio; }
+        .coursename.coursename { order: 1; margin: 0 !important; color: var(--moon-heading); font-family: $tk-display; font-size: $tk-course-name; font-weight: 700; line-height: $tk-line-title; letter-spacing: -.01em; text-decoration: none; text-wrap: balance; white-space: normal; overflow-wrap: anywhere; &:is(:hover, :focus-visible) { color: $tk-brand; } }
+        span.categoryname.categoryname.categoryname { max-width: 100%; margin: 0 0 12px; padding: 4px 13px; border-radius: $tk-btn-radius; background: $tk-soft; color: $tk-brand-text; font-size: $tk-course-label; font-weight: 600; line-height: 1.6; }
+        // Category above the name, as on the Courses page. What follows the name keeps its place.
+        :is(.course-info-container .w-100, .course-listitem .flex-column) { display: flex; flex-direction: column; > * { order: 2; } > :is(.categoryname, :has(> .categoryname)) { order: 0; align-self: flex-start; max-width: 100%; } > .coursename + .text-muted:not(:has(> .categoryname)) { margin-top: 8px; } }
+        .course-listitem.course-listitem { padding-block: 20px; border-color: var(--moon-border); background: none; .summary { margin-top: 8px; } .progress-text { margin-top: 8px; } }
+        .course-card.course-card .card-footer { padding-inline: 28px !important; }
+    }
+    html[data-bs-theme="dark"] :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) { .coursename.coursename:is(:hover, :focus-visible) { color: $tk-accent; } span.categoryname.categoryname.categoryname { background: rgba(255, 255, 255, .1); color: #fff; } }
+    @media (max-width: 767.98px) { :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) .course-listitem .list-image, .block_myoverview .summary-image { margin-bottom: 16px; } }
+    // Small texts that were too faint: the number on the bell, and how much of a course is done.
+    .count-container.count-container { background: #c9361e !important; }
+    html:not([data-bs-theme="dark"]) #page-content .progress-text { color: var(--moon-muted) !important; }
+}

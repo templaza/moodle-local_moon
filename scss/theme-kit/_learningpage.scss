@@ -39,7 +39,7 @@ html[data-bs-theme="dark"] {
     display: grid;
     grid-template-columns: minmax(var(--tk-study-edge), 1fr) minmax(0, calc(#{$tk-container} - var(--tk-cp-card) - var(--tk-cp-space))) var(--tk-cp-space) var(--tk-cp-card) minmax(var(--tk-study-edge), 1fr);
 }
-.tk-study { --tk-study-edge: 0px; grid-template-rows: auto 1fr; font-size: 17px; line-height: 1.6; }
+.tk-study { --tk-study-edge: 0px; grid-template-rows: auto 1fr; font-size: 17px; line-height: tk-line($tk-line-text, 1.6); }
 // The head brings its own space, so the section adds none above it.
 #page-content#page-content .moon-section:has(> .container > .moon-row > .moon-column .tk-study) { --tk-after: var(--tk-section); }
 // Without blocks beside it, the page takes the whole width of the window.
@@ -75,7 +75,7 @@ html body[class] #page-content#page-content .moon-section.moon-element-overlay.m
     :is(p, strong, span) { color: var(--tk-on-banner); }
 }
 .tk-study__photo { display: none; }
-.tk-study__lead { max-width: 620px; margin-top: 14px !important; font-size: 20px; line-height: 1.5; }
+.tk-study__lead { max-width: 620px; margin-top: 14px !important; font-size: 20px; line-height: tk-line($tk-line-short, 1.5); }
 .tk-study__by { display: flex; align-items: center; gap: 12px; margin-top: 18px !important; font-size: 16px;
     img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
     a { font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } }
@@ -92,7 +92,7 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
     .btn { flex: none; min-width: 170px; min-height: 52px; font-size: 18px; }
     p { min-width: 0; font-size: 15px; line-height: 1.35; }
     strong { display: block; font-size: 17px; overflow-wrap: anywhere; }
-    .tk-study__complete { display: flex; align-items: center; gap: 12px; font: 700 22px / 1.2 $tk-display; }
+    .tk-study__complete { display: flex; align-items: center; gap: 12px; font: 700 22px / #{tk-line($tk-line-title, 1.2)} $tk-display; }
 }
 .tk-study__complete i { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: $tk-brand; color: $tk-on-brand; font-size: 15px; }
 .tk-study__waiting { margin-top: 18px !important; font-weight: 600; }
@@ -111,7 +111,7 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
     > details > summary {
         display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; list-style: none;
         &::-webkit-details-marker { display: none; }
-        h2 { font-size: 19px; line-height: 1.2; }
+        h2 { font-size: 19px; line-height: tk-line($tk-line-title, 1.2); }
         // The capitals stand a little above the middle of their line: the icons follow the letters.
         > i { position: relative; top: -1px; color: var(--tk-cp-link); }
         > i:first-child { flex: none; width: 22px; font-size: 17px; text-align: center; }
@@ -138,8 +138,8 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
 .tk-study__teacher { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: start; gap: 0 18px; // The photo starts level with the name.
     + .tk-study__teacher { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--tk-cp-rule); }
     img { width: 72px; height: 72px; border-radius: $tk-icon-radius; object-fit: cover; }
-    h3 { font-size: 20px; line-height: 1.2; a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
-    p { font-size: 15px; line-height: 1.45; }
+    h3 { font-size: 20px; line-height: tk-line($tk-line-title, 1.2); a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } } }
+    p { font-size: 15px; line-height: tk-line($tk-line-short, 1.45); }
     :is(h3, p) + p { margin-top: 6px; }
     .btn { grid-column: 1 / 3; }
 }
@@ -178,7 +178,7 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
 .tk-study__parts { display: none; }
 // On computers only the menu of Moodle stands there: without entries it takes no room.
 @media (min-width: 992px) { .tk-study__tabs:not(:has(li:not(.dropdownmoremenu))) { display: none; } }
-.tk-study__title { margin-bottom: 16px !important; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.22; }
+.tk-study__title { margin-bottom: 16px !important; font-size: clamp(28px, 2.6vw, 36px); line-height: tk-line($tk-line-block, 1.22); }
 // "Expand all" stands in the line of the title, which leaves room for it on phones.
 @media (max-width: 767.98px) { .tk-study__title { padding-right: 104px; } }
 .tk-study__lessons { position: relative; #region-main { padding: 0; } }
@@ -192,7 +192,7 @@ body.tk-lessonspage .course-content {
     .course-section.course-section { margin: 0; padding: 0; border: 0; + .course-section.course-section { margin-top: 14px; } }
     .course-section > .section-item.section-item { padding: 0; border: 1px solid var(--moon-border); border-radius: $tk-row-radius; background: var(--moon-surface); box-shadow: none; overflow: visible; }
     .course-section-header { position: relative; align-items: center; gap: 0 14px; min-height: 72px; padding: 12px 24px; > * { margin-block: 0 !important; align-self: center !important; } }
-    .sectionname.sectionname { font-size: 22px; line-height: 1.25; a { position: relative; z-index: 1; color: inherit; text-decoration: none; &:hover { color: var(--tk-cp-link); } } }
+    .sectionname.sectionname { font-size: 22px; line-height: tk-line($tk-line-title, 1.25); a { position: relative; z-index: 1; color: inherit; text-decoration: none; &:hover { color: var(--tk-cp-link); } } }
     .course-section-header .icons-collapse-expand.icons-collapse-expand {
         display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin: 0 14px 0 0 !important; padding: 0; border: 0; border-radius: 10px; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink);
         > span { margin: 0; padding: 0 !important; } .icon { display: block; width: auto; height: auto; margin: 0; font-size: 13px; line-height: 1; }
@@ -263,7 +263,7 @@ body.tk-lessonspage .course-content {
     .activity :is(.activity-completion, .activity-actions, .activity-groupmode-info, .activity-availability, .activity-afterlink, .activity-altcontent, .activitybadge):has(.show) { position: relative; z-index: 1000; }
     .activity-dates { gap: 2px 14px; .date-item-label, strong { color: var(--moon-heading); font-weight: 700; } }
     .activity-availability { padding: 0; border: 0; background: none; .availabilityinfo, .description-inner { padding: 0; } .icon { width: auto; margin: 0 6px 0 0; color: var(--tk-cp-link); font-size: 13px; } }
-    .activity-altcontent { padding: 6px 0 0; border: 0; color: var(--moon-text, inherit); font-size: 15.5px; line-height: 1.45; :last-child { margin-bottom: 0; } }
+    .activity-altcontent { padding: 6px 0 0; border: 0; color: var(--moon-text, inherit); font-size: 15.5px; line-height: tk-line($tk-line-short, 1.45); :last-child { margin-bottom: 0; } }
     .activity-completion .btn.btn {
         display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--moon-surface); color: var(--moon-heading); font-size: 15px; font-weight: 700; line-height: 1.2;
         &:hover { border-color: $tk-brand; }

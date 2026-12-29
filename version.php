@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122810; // 2026-12-28: no PHP warnings while the styles are compiled.
+$plugin->version   = 2026122900; // 2026-12-29: course cards of the dashboard, icons beside words, play button.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

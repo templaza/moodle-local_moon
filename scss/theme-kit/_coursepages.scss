@@ -40,9 +40,9 @@ body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-
 .tk-textbutton { min-height: 36px; padding: 6px 0; border: 0; background: none; color: var(--tk-cp-link); font-size: 15px; font-weight: 700; text-decoration: underline; &:hover { text-decoration: none; } }
 :is(.tk-catalogue, .tk-details, .tk-related, .tk-buybar, .tk-coursehead) {
     font-size: 17px;
-    line-height: 1.6;
+    line-height: tk-line($tk-line-text, 1.6);
     // :where() adds no weight, so the rules of the parts below win.
-    :where(h1, h2, h3) { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; line-height: 1.12; text-wrap: balance; }
+    :where(h1, h2, h3) { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; line-height: tk-line($tk-line-block, 1.12); text-wrap: balance; }
     :where(ul) { margin: 0; padding: 0; list-style: none; }
     :where(p) { margin: 0; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--tk-cp-link); outline-offset: 3px; box-shadow: none; }
@@ -65,9 +65,9 @@ body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-
     .tk-course__image { aspect-ratio: 16 / 10; }
     .tk-course__body { padding: 16px 8px 4px; }
     .tk-course__top { gap: 8px; margin-bottom: 12px; }
-    .tk-course__cat { padding: 4px 13px; font-size: 14px; }
+    .tk-course__cat { padding: 4px 13px; font-size: $tk-course-label; }
     .tk-course__price { font-size: 19px; line-height: 1.2; white-space: nowrap; }
-    .tk-course__title { margin-bottom: 12px; font-size: 22px; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; a::after { content: ""; position: absolute; inset: 0; border-radius: $tk-card-radius; } }
+    .tk-course__title { margin-bottom: 12px; font-size: $tk-course-name; line-height: tk-line($tk-line-title, 1.12); letter-spacing: -.01em; text-wrap: balance; a::after { content: ""; position: absolute; inset: 0; border-radius: $tk-card-radius; } }
     .tk-course__meta { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 6px 16px; margin-bottom: 16px; font-size: 14.5px; li { white-space: nowrap; } i { width: 18px; margin-right: 6px; color: var(--tk-cp-link); text-align: center; } }
     .tk-course__foot { gap: 10px; padding-top: 12px; }
     .tk-course__by { min-width: 0; color: var(--moon-muted); font-size: 13.5px; font-weight: 400; line-height: 1.35; img { width: 38px; height: 38px; } strong { display: block; color: var(--moon-heading); font-size: 15px; font-weight: 700; } }
@@ -84,7 +84,7 @@ body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-
 .tk-filter {
     border-bottom: 1px solid var(--tk-cp-rule);
     &:last-of-type { border-bottom: 0; }
-    summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px; color: var(--moon-heading); font: 700 20px / 1.2 $tk-display; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } i { color: var(--tk-cp-link); font-size: 13px; transition: transform .2s; } }
+    summary { display: flex; align-items: center; justify-content: space-between; min-height: 58px; color: var(--moon-heading); font: 700 20px / #{tk-line($tk-line-title, 1.2)} $tk-display; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } i { color: var(--tk-cp-link); font-size: 13px; transition: transform .2s; } }
     &[open] summary i { transform: rotate(180deg); }
     &[open] { padding-bottom: 18px; }
     label { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: 0; font-size: 16px; line-height: 1.3; cursor: pointer; &:hover { color: var(--tk-cp-link); } }
@@ -126,7 +126,7 @@ body.jsenabled .tk-filter ul:not(.is-all) > li:nth-child(n+9):not(:has(:checked)
     .moon-breadcrumb & .breadcrumb.breadcrumb { margin: 0 0 26px; }
     .breadcrumb-heading.breadcrumb-heading { margin: 0 !important; }
 }
-.tk-coursehead__lead { max-width: 620px; margin-top: 16px; color: var(--tk-on-banner); font-size: 20px; line-height: 1.5; }
+.tk-coursehead__lead { max-width: 620px; margin-top: 16px; color: var(--tk-on-banner); font-size: 20px; line-height: tk-line($tk-line-short, 1.5); }
 .tk-coursehead__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 22px; color: var(--tk-on-banner); font-size: 16px; font-weight: 600; i { margin-right: 8px; color: var(--tk-banner-active); } }
 .tk-coursehead__by { display: flex; align-items: center; gap: 14px; margin-top: 24px; color: var(--tk-on-banner); img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; } p { font-size: 15px; line-height: 1.35; } a { display: block; font-size: 17px; font-weight: 700; text-decoration: none; &:hover { text-decoration: underline; } } }
 body.tk-coursepage .moon-breadcrumb { max-width: none; }
@@ -166,7 +166,7 @@ body:not(.jsenabled) [data-copy] { display: none; }
 .tk-block__text { overflow-wrap: anywhere; p + p { margin-top: 14px; } > :last-child { margin-bottom: 0; } &.is-short { max-height: 236px; overflow: hidden; mask-image: linear-gradient(#000 65%, transparent); } + .tk-textbutton { margin-top: 10px; } }
 .tk-learn { padding: 34px 36px 36px; border-radius: $tk-card-radius; background: var(--tk-cp-soft);
     ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; }
-    li { display: flex; gap: 12px; line-height: 1.45; }
+    li { display: flex; gap: 12px; line-height: tk-line($tk-line-short, 1.45); }
     i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: $tk-brand; color: $tk-on-brand; font-size: 11px; }
 }
 .tk-sum { display: flex; flex-wrap: wrap; align-items: center; .tk-textbutton { margin-left: auto; } gap: 6px 20px; margin: -8px 0 20px; color: var(--moon-muted); }
@@ -179,7 +179,7 @@ body:not(.jsenabled) [data-copy] { display: none; }
     ul { margin: 0 24px; padding: 4px 0 14px; border-top: 1px solid var(--tk-cp-rule); }
     li { display: flex; align-items: center; gap: 14px; min-height: 50px; + li { border-top: 1px dashed var(--tk-cp-rule); } i { flex: none; width: 22px; color: var(--tk-cp-link); font-size: 18px; text-align: center; } b { font-weight: 400; } span { margin-left: auto; color: var(--moon-muted); font-size: 14.5px; text-align: right; } }
 }
-.tk-ask { h3 { font-size: 19px; line-height: 1.3; } > div { margin: 0 24px; padding: 16px 0 20px; border-top: 1px solid var(--tk-cp-rule); } }
+.tk-ask { h3 { font-size: 19px; line-height: tk-line($tk-line-title, 1.3); } > div { margin: 0 24px; padding: 16px 0 20px; border-top: 1px solid var(--tk-cp-rule); } }
 // An answer ends with its last line. A list in it is a list of the text, not one of lessons.
 .tk-ask > div > :last-child, .tk-ask .tk-block__text > :last-child { margin-bottom: 0 !important; }
 .tk-sec.tk-ask .tk-block__text {
@@ -196,7 +196,7 @@ body:not(.jsenabled) [data-copy] { display: none; }
     p { display: flex; justify-content: space-between; gap: 14px; width: 100%; margin-top: auto; font-size: 11px; span { flex: 1; min-width: 0; padding-top: 4px; border-top: 1px solid $tk-dark; } }
 }
 .tk-teach .tk-teach__facts { margin: 4px 0 0; color: var(--moon-muted); font-weight: 600; + p { margin-top: 6px; } }
-.tk-need { display: grid; gap: 12px; li { display: flex; gap: 12px; line-height: 1.45; } i { margin-top: 9px; color: var(--tk-cp-link); font-size: 8px; } }
+.tk-need { display: grid; gap: 12px; li { display: flex; gap: 12px; line-height: tk-line($tk-line-short, 1.45); } i { margin-top: 9px; color: var(--tk-cp-link); font-size: 8px; } }
 .tk-teach { display: flex; align-items: center; gap: 28px; + .tk-teach { margin-top: 28px; } h3 { font-size: 26px; } p { margin: 6px 0 12px; } a { color: var(--tk-cp-link); text-decoration: underline; &:hover { text-decoration: none; } } }
 .tk-teach__photo { flex: none; padding: 8px; border-radius: $tk-icon-radius; background: var(--tk-cp-tone); img { display: block; width: 150px; height: 150px; border-radius: $tk-icon-radius; object-fit: cover; } }
 .tk-topics { display: flex; flex-wrap: wrap; gap: 10px; a { display: flex; align-items: center; min-height: 44px; padding: 4px 20px; border-radius: $tk-btn-radius; background: var(--tk-cp-tone); color: var(--tk-cp-tone-ink); font-weight: 600; text-decoration: none; &:hover { background: $tk-brand; color: $tk-on-brand; } } }
