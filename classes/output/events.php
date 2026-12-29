@@ -207,6 +207,26 @@ class events {
     }
 
     /**
+     * Whether the location of an event is no place on a map: a web address, or words like "Online" or "Zoom" at its start.
+     *
+     * An address that starts with such a word ("Online Learning Centre, 5 Main Street") is a place.
+     *
+     * @param string $location Location as plain text.
+     * @return bool
+     */
+    protected static function is_online(string $location): bool {
+        if (preg_match('~^https?://\S+$~i', $location)) {
+            return true;
+        }
+        $words = array_filter(array_map('trim', explode(',', kit_strings::get('events_online_words'))));
+        if (!$words || preg_match('~,.*\d|\d.*,~u', $location)) {
+            return false;
+        }
+        $words = implode('|', array_map(fn(string $word): string => preg_quote($word, '~'), $words));
+        return (bool) preg_match('~^(?:' . $words . ')(?![\p{L}\p{N}])~iu', $location);
+    }
+
+    /**
      * "Read more" link: the theme's event detail page.
      *
      * @param \stdClass $event
@@ -312,6 +332,7 @@ class events {
         // ED7: map, countdown, Join button.
         $location = $card['location'];
         $card['hasmap'] = $location !== '';
+        $card['online'] = self::is_online($location);
         $card['mapembed'] = 'https://maps.google.com/maps?q=' . rawurlencode($location) . '&z=15&hl='
             . rawurlencode(str_replace('_', '-', current_language())) . '&output=embed';
         $card['maplink'] = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($location);

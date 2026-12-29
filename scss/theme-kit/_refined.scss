@@ -37,10 +37,27 @@
     html[data-bs-theme="dark"] :is(.modal, .moodle-dialogue, .drawer, .popover, .dropdown-menu, .stickyfooter) .btn-primary { --bs-btn-color: #{$tk-dm-on-brand}; }
     // The cross that closes the course index and the blocks.
     html[data-bs-theme="dark"] .moon-offcanvas .close-offcanvas .inner { &, &::before, &::after { background-color: $tk-dm-text; } }
+    // An event that takes place online has no map. Its panel, and that of an event without a place, starts without the strip in the colour of the map.
+    .moon-event-side.is-online .moon-event-map { display: none; }
+    .moon-event-side.moon-event-side.moon-event-side:is(.is-online, :not(:has(.moon-event-map))) { background-position: 0 100%; background-size: 100% calc(100% + 60px); .moon-event-side-body { padding-top: 44px; } }
+    // Calendar: the list of courses is as high as the buttons beside it, and the row starts and ends with the calendar below it.
+    @media (min-width: 576px) { .maincalendar .header.d-flex { padding-inline: 0 !important; > select.form-select { height: 46px !important; } #calendarviewdropdown { margin-inline-start: 0 !important; } } }
     // A long word in the search or in a filter goes on in the next line of its label.
     .tk-chip { max-width: 100%; min-width: 0; overflow-wrap: anywhere; i { flex: none; } }
     @media (max-width: 767.98px) {
         // Notification preferences: the hint of the last column ends with its column, so the page does not become wider than the window.
         .preference-table th:last-child .hover-tooltip { right: 0; left: auto; transform: translateY(-50%); &::before { right: 12px; left: auto; } &::after { right: 13px; left: auto; } }
+        // Forgotten password: the form starts below its title.
+        html body#page-login-forgot_password .mform { padding-inline: 0; }
+    }
+    // Discussion on a phone: its controls stand below each other with room between them.
+    @media (max-width: 575.98px) {
+        .path-mod-forum .d-flex.flex-column:has(> [data-container="discussion-tools"]) {
+            gap: 12px;
+            > div:empty { display: none; }
+            > .ms-2 { margin-inline-start: 0 !important; }
+            .singleselect { width: 100%; }
+            .urlselect form { gap: 12px; .btn { margin: 0 !important; } }
+        }
     }
 }

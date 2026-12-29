@@ -23,7 +23,7 @@
 
     Example context (json):
     {
-        "id": 1, "hasmap": true, "mapembed": "https://maps.google.com/maps?q=Berlin&output=embed", "maplink": "#",
+        "id": 1, "hasmap": true, "online": false, "mapembed": "https://maps.google.com/maps?q=Berlin&output=embed", "maplink": "#",
         "location": "93047 Regensburg, Germany", "timestart": 1830000000, "timeend": 1830010000,
         "joinurl": "#", "daterangeshort": "Tue, 18 Jul 2028, 16:58 - Thu, 21 Dec 2028, 16:58",
         "seatstext": "We arrange 850 seats", "phone": "1-700-345-6789", "phonehref": "17003456789",
@@ -32,7 +32,7 @@
             "minutes": "Minutes", "seconds": "Seconds"}
     }
 }}
-<aside class="moon-event-side" id="moon-event-side-{{id}}">
+<aside class="moon-event-side{{#online}} is-online{{/online}}" id="moon-event-side-{{id}}">
     {{#hasmap}}
     <div class="moon-event-map">
         <iframe data-src="{{mapembed}}" hidden title="{{strings.map}}: {{location}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>

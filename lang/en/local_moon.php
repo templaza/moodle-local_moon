@@ -424,6 +424,7 @@ $string['events_detail_ongoing'] = 'This event is happening now';
 $string['events_detail_ended'] = 'This event has ended';
 $string['events_detail_join'] = 'Join event';
 $string['events_detail_map'] = 'Open map';
+$string['events_online_words'] = 'online, webinar, livestream, live stream, zoom, google meet, microsoft teams, virtual';
 $string['events_detail_days'] = 'Days';
 $string['events_detail_hours'] = 'Hours';
 $string['events_detail_minutes'] = 'Minutes';
