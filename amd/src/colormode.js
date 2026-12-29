@@ -83,7 +83,7 @@ define([], function() {
                     });
                     const mode = checked ? 'dark' : 'light';
                     document.documentElement.setAttribute('data-bs-theme', mode);
-                    setCookie('moon-color-mode-' + templatehash, mode, 3);
+                    setCookie('moon-color-mode-' + templatehash, mode, 365);
                 });
             });
         }

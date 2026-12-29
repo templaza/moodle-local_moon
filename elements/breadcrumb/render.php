@@ -53,6 +53,10 @@ foreach ($breadcrumbs as $item) {
     $previoustext = $text;
 }
 $breadcrumbs = $uniquebreadcrumbs;
+if (isset($bannertrail)) {
+    // The theme kit starts the path at the course.
+    $breadcrumbs = $bannertrail($breadcrumbs);
+}
 $show_heading = (int) $this->params->get('show_heading', 1);
 $show_page_button = (int) $this->params->get('show_page_button', 1);
 // Error pages (core_renderer::fatal_error()) point the page at the site home, so the navbar only
@@ -66,6 +70,10 @@ if (count($breadcrumbs) <= 1 && $PAGE->has_set_url() && $PAGE->url->compare(new 
 $lastitem = end($breadcrumbs);
 if($lastitem){
     $heading = $lastitem->text;
+}
+
+if (!empty($bannertitle)) {
+    $heading = $bannertitle;
 }
 
 if($heading==''){

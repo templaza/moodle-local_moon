@@ -20,6 +20,7 @@ use local_moon\library\features;
 use local_moon\library\helper\utilities;
 use local_moon\library\motion;
 use moodle_page;
+use stdClass;
 
 /**
  * Page set-up of the themes that use the theme kit; a theme calls {@see self::init()} from its page_init function.
@@ -49,6 +50,48 @@ class page {
             ['.moon-pricing .moon-block-head', 0, 0], ['.moon-plan', 100, 0], ['#tk-testimonials .testimonial-item', 100, 3, true],
         ],
     ];
+
+    /** @var string[] Pages of an activity whose last breadcrumb is the name of something: a discussion, a chapter. */
+    const NAMED = ['mod-forum-discuss', 'mod-forum-post', 'mod-book-view'];
+
+    /**
+     * Title of the banner on pages whose last breadcrumb says what one does there ("View", "Edit") and not where one is.
+     *
+     * @param moodle_page $page
+     * @return string empty: the last breadcrumb is the title
+     */
+    public static function banner_title(moodle_page $page): string {
+        if ($page->pagetype === 'user-files') {
+            return get_string('privatefiles');
+        }
+        return $page->cm && !in_array($page->pagetype, self::NAMED, true)
+            ? format_string($page->cm->name, true, ['context' => $page->context]) : '';
+    }
+
+    /**
+     * Breadcrumb of the banner: inside an activity, and wherever the path is so long that its middle is left out, it starts at the course
+     * like in Boost. The menu of the site leads to the dashboard.
+     *
+     * @param moodle_page $page
+     * @param stdClass[] $items text and action of each level
+     * @return stdClass[]
+     */
+    public static function banner_trail(moodle_page $page, array $items): array {
+        if ($page->pagetype === 'user-files' && $items) {
+            // Moodle ends this path with the heading of its menu.
+            $items[array_key_last($items)] = (object) ['text' => self::banner_title($page), 'action' => null];
+        }
+        if ($page->course->id == SITEID || (!$page->cm && count($items) <= 4)) {
+            return $items;
+        }
+        $course = new \moodle_url('/course/view.php', ['id' => $page->course->id]);
+        foreach ($items as $index => $item) {
+            if ($index < count($items) - 1 && $item->action instanceof \moodle_url && $item->action->compare($course, URL_MATCH_EXACT)) {
+                return array_slice($items, $index);
+            }
+        }
+        return $items;
+    }
 
     /**
      * Everything the kit does for a page.
