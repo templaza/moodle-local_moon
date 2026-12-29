@@ -13,7 +13,7 @@
     // A padding would change its side in a right-to-left language.
     .tk-buy .tk-buy__play.tk-buy__play i, .tk-coursehead__media .tk-buy__play.tk-buy__play i { padding: 0; &::before { transform: translateX(.1em); } }
     // Small titles that have other values in the styles for every theme.
-    :is(.moon-event-detail-text, .moon-blog-entry__content) :is(h2, h3, h4, h5, h6), :is(.moon-event-side, .moon-event-side-body) .moon-event-countdown-title, #page-wrapper :is(.moon-member__name, .moon-content-heading, .moon-fx-card__title) { line-height: $tk-line-title; }
+    :is(.moon-event-detail-text, .moon-blog-entry__content) :is(h2, h3, h4, h5, h6), :is(.moon-event-side, .moon-event-side-body) .moon-event-countdown-title, #page-wrapper :is(.moon-member__name, .moon-content-heading, .moon-fx-card__title, .moon-fx-step__title, .as-list-title) { line-height: $tk-line-title; }
     // The same course looks the same on the dashboard, on My courses (cards, list, summary) and on the Courses page: shape of the picture, name, category.
     :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) {
         :is(.course-card .card-img-top, .list-image, .summary-image) { width: 100%; height: auto; aspect-ratio: $tk-photo-ratio; }

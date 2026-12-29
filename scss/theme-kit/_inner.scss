@@ -39,7 +39,7 @@ body[class] .moon-breadcrumb {
         font-size: clamp(32px, 3.6vw, 52px) !important;
         font-weight: 700;
         letter-spacing: -.02em;
-        line-height: tk-line($tk-line-title, 1.1);
+        line-height: tk-line($tk-line-block, 1.1);
         text-align: left;
         text-transform: none !important;
         text-wrap: balance;

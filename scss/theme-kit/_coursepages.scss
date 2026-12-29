@@ -42,7 +42,7 @@ body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-
     font-size: 17px;
     line-height: tk-line($tk-line-text, 1.6);
     // :where() adds no weight, so the rules of the parts below win.
-    :where(h1, h2, h3) { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; line-height: tk-line($tk-line-title, 1.12); text-wrap: balance; }
+    :where(h1, h2, h3) { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-weight: 700; letter-spacing: -.01em; line-height: tk-line($tk-line-block, 1.12); text-wrap: balance; }
     :where(ul) { margin: 0; padding: 0; list-style: none; }
     :where(p) { margin: 0; }
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--tk-cp-link); outline-offset: 3px; box-shadow: none; }

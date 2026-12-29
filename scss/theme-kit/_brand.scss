@@ -79,9 +79,10 @@ $tk-text-size: 17px !default;
 $tk-refined: false !default;
 // Height of a line, for themes with $tk-refined. The larger and shorter a text is, the closer its lines; the longer, the more room. A font with tall or deep letters may
 // need other numbers: set them in the _brand.scss of the theme. Buttons, labels, menus and large figures of one line keep their own.
-$tk-line-hero: 1.08 !default; // Very large title at the top of the home page.
-$tk-line-block: 1.15 !default; // Title of a block.
-$tk-line-title: 1.2 !default; // Title of the page banner, names on cards, small titles.
+// Large titles have no common number: choose .9 to 1.1 by eye for the font, no letters of two lines may touch; null keeps the value of each part.
+$tk-line-hero: null !default; // Very large title at the top of the home page.
+$tk-line-block: null !default; // Title of a block, of the page banner and of a course.
+$tk-line-title: 1.2 !default; // Names on cards, small titles.
 $tk-line-short: 1.5 !default; // A few lines below a title or on a card.
 $tk-line-text: 1.6 !default; // Long text: blog entry, description of a course.
 // Name and category of a course, on the Courses page and on the cards of the dashboard and My courses.
