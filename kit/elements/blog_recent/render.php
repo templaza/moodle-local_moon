@@ -38,6 +38,8 @@ if (
     || ($CFG->bloglevel < BLOG_GLOBAL_LEVEL && !$loggedin)
     || !has_capability('moodle/blog:view', \context_system::instance())
 ) {
+    // A block that holds only a heading and this list is not shown without entries (scss/theme-kit/_widgets.scss).
+    echo '<span class="tk-noposts" hidden></span>';
     return;
 }
 
@@ -74,4 +76,6 @@ foreach ($entries as $entry) {
 }
 if ($posts) {
     echo $OUTPUT->render_from_template('local_moon/kit/blog_recent', ['posts' => $posts]);
+} else {
+    echo '<span class="tk-noposts" hidden></span>';
 }

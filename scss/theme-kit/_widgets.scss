@@ -49,6 +49,8 @@ html[data-bs-theme="dark"] body.pagelayout-frontpage:not(.pagelayout-login) #pag
 body.pagelayout-frontpage #tk-team { background: none; }
 // The front page shows the course list of Moodle only when the site asks for it.
 body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-main .frontpage-course-list-all, #region-main #frontpage-course-list, #region-main .alert, #region-main .section)) { display: none; }
+// No blog entry that this person may read: the heading of the list goes too, unless the block holds something else.
+.moon-section:has(.tk-noposts):not(:has(.moon-column > :not(.moon-section-heading, .moon-heading, .moon-image, .moon-button, .moon-blog-recent))) { display: none; }
 
 // The effects of the Moon elements use the two main colours of the theme instead of Moon's violet and pink.
 .moon-section :is(.moon-fx-faq, .moon-fx-features, .moon-fx-steps, .moon-fx-heading),

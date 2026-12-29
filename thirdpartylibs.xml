@@ -70,6 +70,24 @@
         <licenseversion>4.0</licenseversion>
     </library>
     <library>
+        <location>assets/widgets/animation_background/three/</location>
+        <name>Three.js</name>
+        <version>0.175.0</version>
+        <license>MIT</license>
+    </library>
+    <library>
+        <location>assets/widgets/animation_background/perlin.js</location>
+        <name>Perlin and simplex noise for 2D (Stefan Gustavson, Peter Eastman, Joseph Gentle)</name>
+        <version>2012-03-09</version>
+        <license>Public domain</license>
+    </library>
+    <library>
+        <location>assets/widgets/lenis/lenis.min.js</location>
+        <name>Lenis</name>
+        <version>1.3.23</version>
+        <license>MIT</license>
+    </library>
+    <library>
         <location>vendor/phenx/php-font-lib/</location>
         <name>php-font-lib</name>
         <version>1.0.2</version>
