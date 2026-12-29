@@ -1029,3 +1029,35 @@ html[data-bs-theme="dark"] .course-content .icons-collapse-expand { background-c
 @media (max-width: 575.98px) { [id^="page-course-view-section"] .course-content .course-section > .section-item { padding: 20px; } }
 // An event date that needs two lines breaks between the day and the time.
 .moon-event-facts span, .tk-event__date time { text-wrap: balance; }
+
+// Dark mode, pages of teachers and administrators whose pale grounds come from the styles of the plugin itself.
+html[data-bs-theme="dark"] {
+    // Results of a quiz: the attempt that counts, and the grades that link to it.
+    body.path-mod-quiz :is(.gradedattempt, table tbody tr.gradedattempt > td, table tbody tr.gradedattempt > td.sticky-column) { border-color: $moon-dark-border; background-color: #{mix($tk-dm-accent, $tk-dm-card, 14%)}; color: $tk-dm-text; }
+    body.path-mod-quiz table :is(tbody tr > td, thead tr > th).sticky-column { background-color: $tk-dm-card; }
+    body.path-mod-quiz table tbody tr.gradedattempt > td :is(a, .correct, .incorrect, .partiallycorrect) { color: $tk-dm-text; text-decoration-color: currentcolor; }
+    body.path-mod-quiz#page-mod-quiz-report .highlight { border: 0; background: none; color: inherit; }
+    #page-mod-quiz-edit .statusdisplay { border: 1px solid var(--moon-border); border-radius: 8px; background-color: rgba(255, 255, 255, .08); &, a { color: $tk-dm-text; } a { text-decoration: underline !important; } }
+    // Lists that YUI builds: events, files.
+    .yui3-skin-sam .yui3-datatable :is(.yui3-datatable-cell, .yui3-datatable-odd .yui3-datatable-cell, .yui3-datatable-even .yui3-datatable-cell) { border-color: $moon-dark-border; background-color: $tk-dm-card !important; color: $tk-dm-text; }
+    .yui3-skin-sam .yui3-datatable .yui3-datatable-header { border-color: $moon-dark-border; background: $tk-dm-hover; color: $tk-dm-text; }
+    .yui3-skin-sam .yui3-datatable-table { border-color: $moon-dark-border; }
+    .yui3-datatable .report-eventlist-name, body #page-content .task-class { color: $tk-dm-muted; }
+    #categoryquestions { --bs-table-striped-bg: transparent; }
+    .tour-actions.tour-actions li { border-color: $moon-dark-border; background-color: $tk-dm-hover; }
+    .form-filetypes-descriptions .text-dark { color: $tk-dm-muted !important; }
+    // Pictures of the question types are black drawings.
+    #page-content img:is([src*="/qtype_"], [src*="/qtype/"]):not(.questiontext img) { filter: brightness(0) invert(1); }
+    #page-content .input-group-text { border-color: var(--moon-border); background-color: $tk-dm-hover; color: $tk-dm-text; }
+    #page-tag-index .tagarea h3 { color: $tk-dm-text; }
+    #page-content :is(.generalbox, .alert) code { background-color: rgba(255, 255, 255, .1); color: inherit; }
+}
+// Course management: a long name of a category does not push the button "Move" out of the card.
+#coursecat-management .bulk-actions .d-flex { > :is(select, :has(> select)) { flex: 0 1 auto; width: auto; min-width: 0; } > :not(select, :has(> select)) { flex: none; } }
+// Profile: picture, name and the buttons "Message" and "Add to contacts" above the cards.
+#page-user-profile #page-content .page-context-header { margin-bottom: 24px !important; }
+// The number of new messages stands clear of the words "Edit mode" beside it.
+.moon-header [data-region="popover-region-messages"] .count-container { right: 6px !important; }
+// Moodle 5.1, log in: choice of language and "Cookies notice" on one line, clear of the button above.
+.tk-login__form .loginform .login-divider + .d-flex { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 24px; > .divider { display: none; } > .btn { flex: none; width: auto; margin: 0; } }
+@media (min-width: 576px) { .tk-login__form .small-screens-only.input-group > .form-control.form-control { border-radius: $tk-field-radius; } }

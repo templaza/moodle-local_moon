@@ -26,6 +26,8 @@
     }
     html[data-bs-theme="dark"] :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) { .coursename.coursename:is(:hover, :focus-visible) { color: $tk-accent; } span.categoryname.categoryname.categoryname { background: rgba(255, 255, 255, .1); color: #fff; } }
     @media (max-width: 767.98px) { :is(.block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses) .course-listitem .list-image, .block_myoverview .summary-image { margin-bottom: 16px; } }
+    // Moodle 5.1 prints the title of the log in page itself; on a phone it needs two lines.
+    body.pagelayout-login h1.login-heading { line-height: 1.1; }
     // Small texts that were too faint: the number on the bell, and how much of a course is done.
     .count-container.count-container { background: #c9361e !important; }
     html:not([data-bs-theme="dark"]) #page-content .progress-text { color: var(--moon-muted) !important; }

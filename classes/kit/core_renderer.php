@@ -52,12 +52,24 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Page header. Moodle prints no title on the page "Forgotten password".
+     * Page header. Moodle prints no title on the page "Forgotten password". A profile keeps the picture and the buttons "Message" and
+     * "Add to contacts", which Moodle prints in the header that the banner replaces.
      *
      * @return string
      */
     public function header() {
+        global $USER;
         $header = parent::header();
+        if ($this->page->pagetype === 'user-profile' && !page::$actionsshown) {
+            $user = \core_user::get_user(optional_param('id', 0, PARAM_INT) ?: $USER->id);
+            if ($user && !isguestuser($user)) {
+                $header .= $this->context_header([
+                    'heading' => fullname($user),
+                    'user' => $user,
+                    'usercontext' => \context_user::instance($user->id),
+                ], 2);
+            }
+        }
         if ($this->page->pagetype === 'login-forgot_password') {
             $header .= \html_writer::tag('h1', get_string('passwordforgotten'), ['class' => 'tk-login__title']);
         }
