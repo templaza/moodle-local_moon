@@ -24,6 +24,12 @@
 use local_moon\library\framework;
 use local_moon\library\helper\constants;
 use local_moon\library\helper\text;
+
+// In a theme of the theme kit the whole design follows one of these colours, so it is named by what it does.
+$maincolour = [];
+if ((framework::get_theme()->get_theme_configs()['kit'] ?? '') === 'theme') {
+    $maincolour[framework::get_theme()->get_params()->get('theme_primary', '') ?: 'blue'] = true;
+}
 framework::get_theme()->add_fields(
     'theming',
     [
@@ -54,61 +60,71 @@ framework::get_theme()->add_fields(
             'theme_blue' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'blue',
+                'label' => isset($maincolour['blue']) ? 'main_colour' : 'blue',
+                'description' => isset($maincolour['blue']) ? 'main_colour_desc' : '',
                 'default' => '#007bff',
             ],
             'theme_indigo' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'indigo',
+                'label' => isset($maincolour['indigo']) ? 'main_colour' : 'indigo',
+                'description' => isset($maincolour['indigo']) ? 'main_colour_desc' : '',
                 'default' => '#6610f2',
             ],
             'theme_purple' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'purple',
+                'label' => isset($maincolour['purple']) ? 'main_colour' : 'purple',
+                'description' => isset($maincolour['purple']) ? 'main_colour_desc' : '',
                 'default' => '#6f42c1',
             ],
             'theme_pink' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'pink',
+                'label' => isset($maincolour['pink']) ? 'main_colour' : 'pink',
+                'description' => isset($maincolour['pink']) ? 'main_colour_desc' : '',
                 'default' => '#f36',
             ],
             'theme_red' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'red',
+                'label' => isset($maincolour['red']) ? 'main_colour' : 'red',
+                'description' => isset($maincolour['red']) ? 'main_colour_desc' : '',
                 'default' => '#dc3545',
             ],
             'theme_orange' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'orange',
+                'label' => isset($maincolour['orange']) ? 'main_colour' : 'orange',
+                'description' => isset($maincolour['orange']) ? 'main_colour_desc' : '',
                 'default' => '#fd7e14',
             ],
             'theme_yellow' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'yellow',
+                'label' => isset($maincolour['yellow']) ? 'main_colour' : 'yellow',
+                'description' => isset($maincolour['yellow']) ? 'main_colour_desc' : '',
                 'default' => '#ffc107',
             ],
             'theme_green' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'green',
+                'label' => isset($maincolour['green']) ? 'main_colour' : 'green',
+                'description' => isset($maincolour['green']) ? 'main_colour_desc' : '',
                 'default' => '#28a745',
             ],
             'theme_teal' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'teal',
+                'label' => isset($maincolour['teal']) ? 'main_colour' : 'teal',
+                'description' => isset($maincolour['teal']) ? 'main_colour_desc' : '',
                 'default' => '#20c997',
             ],
             'theme_cyan' => [
                 'group' => 'colors',
                 'type' => 'color',
-                'label' => 'cyan',
+                'label' => isset($maincolour['cyan']) ? 'main_colour' : 'cyan',
+                'description' => isset($maincolour['cyan']) ? 'main_colour_desc' : '',
                 'default' => '#17a2b8',
             ],
             'theme_white' => [
@@ -158,6 +174,7 @@ framework::get_theme()->add_fields(
                 'type' => 'color',
                 'default' => '',
                 'label' => 'Custom Primary',
+                'description' => isset($maincolour['custom']) ? 'main_colour_desc' : '',
                 'conditions' => "[theme_primary]=='custom'",
             ],
 

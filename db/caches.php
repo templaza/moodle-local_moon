@@ -24,11 +24,6 @@
 defined('MOODLE_INTERNAL') || die;
 
 $definitions = [
-    'upload_token' => [
-        'mode'       => cache_store::MODE_SESSION,
-        'simplekeys' => true,
-        'simpledata' => true,
-    ],
     // Figures of all courses for the filters of the Courses page (local_moon\kit\course_index).
     'course_index' => [
         'mode'       => cache_store::MODE_APPLICATION,

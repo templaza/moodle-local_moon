@@ -115,6 +115,12 @@ class action extends client {
         }
 
         $context = \context_system::instance();
+        $component = 'theme_' . $this->params['theme'];
+        if ($fs->file_exists($context->id, $component, $this->filearea, $this->itemid, $folder, $file->get_filename())) {
+            $filename = $file->get_filename();
+            $file->delete();
+            throw new \moodle_exception('fileisalreadyexists', 'local_moon', '', $filename);
+        }
         $storedfile = $fs->create_file_from_storedfile([
             'contextid' => $context->id,
             'component' => 'theme_' . $this->params['theme'],
