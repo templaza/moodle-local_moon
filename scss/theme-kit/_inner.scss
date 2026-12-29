@@ -1047,7 +1047,7 @@ html[data-bs-theme="dark"] {
     .tour-actions.tour-actions li { border-color: $moon-dark-border; background-color: $tk-dm-hover; }
     .form-filetypes-descriptions .text-dark { color: $tk-dm-muted !important; }
     // Pictures of the question types are black drawings.
-    #page-content img:is([src*="/qtype_"], [src*="/qtype/"]):not(.questiontext img) { filter: brightness(0) invert(1); }
+    #page-content img.icon[src*="/qtype_"] { filter: brightness(0) invert(1); }
     #page-content .input-group-text { border-color: var(--moon-border); background-color: $tk-dm-hover; color: $tk-dm-text; }
     #page-tag-index .tagarea h3 { color: $tk-dm-text; }
     #page-content :is(.generalbox, .alert) code { background-color: rgba(255, 255, 255, .1); color: inherit; }
