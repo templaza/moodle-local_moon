@@ -76,7 +76,7 @@ Drop them into any layout. Each widget has its own design options and inherits y
 | **Moon FX (marketing sections)** | Hero – Aurora, Section heading, Feature cards, Process steps, Testimonial wall, FAQ, Call to action – Glow, Statistics band, Logo strip, Pricing plans, Team members |
 | **Courses** | Featured courses (latest, by category or hand-picked), Course by category, Course by category tab, Course popular |
 | **Events and blog** | Events grid, Event detail, Event info sidebar, Other events, Blog recent, Blog – Other posts |
-| **Content** | Heading, Animated heading, Text, Button, Image, SVG, Icons, List, Listing Pro, Navigation, Divider, Accordion, Grid, UK grid, Gallery, Counter, Countdown, Progress, Pie progress, Testimonials, Pricing table, Video, Video button, Circle text, Run text, Marquee, Shape, Toast, Timeline, Horizontal timeline, Codepen, Raw HTML |
+| **Content** | Heading, Animated heading, Text, Button, Image, SVG, Icons, List, Listing Pro, Navigation, Divider, Accordion, Grid, UK grid, Gallery, Counter, Countdown, Progress, Pie progress, Testimonials, Pricing table, Video, Video button, Circle text, Run text, Marquee, Shape, Toast, Timeline, Horizontal timeline, Steps, Opening hours, Codepen, Raw HTML |
 | **Galleries** | Image group, Flex gallery, UK gallery, Hover motion gallery, Image motion cursor |
 | **Sliders (Swiper and UIkit)** | Slideshow, Image carousel, Art slider, UK slider, UK image carousel, UK image, UK testimonials, UK pricing table, UK event |
 | **Contact** | Contact form, Contact info, Contact map, Map |
