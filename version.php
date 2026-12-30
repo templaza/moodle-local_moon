@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122909; // 2026-12-30: button of the blocks on phones and tablets, pages of administrators and teachers.
+$plugin->version   = 2026122910; // 2026-12-30: button of the blocks on phones and tablets, pages of administrators and teachers.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

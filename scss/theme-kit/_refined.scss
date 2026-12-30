@@ -194,4 +194,8 @@
             &.calendar_event_group { background-color: mix(#9a6e02, $tk-dm-card, 38%); } &.calendar_event_user { background-color: mix(#4e7c91, $tk-dm-card, 38%); } &.calendar_event_other { background-color: mix(#687889, $tk-dm-card, 38%); }
         }
     }
+    // Blocks in the middle of the dashboard: as far from each other on a wide screen as on a tablet.
+    #block-region-content > .block.block:has(~ .block) { margin-bottom: var(--tk-gap) !important; }
+    // Button that sends a form: not on the line below the last closed part of the form.
+    .mform fieldset.collapsible + .fitem { margin-top: 16px; }
 }
