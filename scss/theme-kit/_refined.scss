@@ -62,4 +62,66 @@
             .urlselect form { gap: 12px; .btn { margin: 0 !important; } }
         }
     }
+
+    // Course management, lists of categories and courses. Every row is a grid: box, arrow and buttons stand level with the first line of the name, the number
+    // below the name starts on its edge. Moodle uses floats in one list, flex in the other, and puts the number in different places from version to version.
+    #coursecat-management #course-category-listings .listitem.listitem {
+        padding-inline: 16px;
+        &[data-selected="1"] { padding-inline-start: 11px; }
+        > div:first-child {
+            display: grid !important; grid-template-columns: repeat(3, auto) minmax(0, 1fr) repeat(3, auto); align-items: start; line-height: 24px;
+            &::before, &::after { content: none; }
+            > :is(.float-end, .ms-auto) { display: contents !important; }
+            > .drag-handle { grid-row: 1; grid-column: 1; margin: 0; margin-inline-end: 8px; .icon { margin: 0; } }
+            > div:has(> .form-check) { grid-row: 1; grid-column: 2; margin-inline-end: 10px; }
+            .form-check { display: flex; align-items: center; height: 24px; min-height: 0; margin: 0 !important; padding: 0; }
+            .form-check-input { float: none; margin: 0; }
+            // The arrow is narrow, the area to press is larger.
+            > :has(> .tree-icon) { position: relative; grid-row: 1; grid-column: 3; width: 14px; height: 24px; margin-inline: -4px 6px; .icon { display: block; width: 14px; margin: 0; line-height: 24px; text-align: center; } }
+            > a:has(> .tree-icon)::after { content: ""; position: absolute; inset: 0 -6px; }
+            > :is(.categoryname, .coursename) { grid-row: 1; grid-column: 4; justify-self: start; min-width: 0; margin: 0 !important; padding: 0; font-weight: 600; overflow-wrap: anywhere; }
+            // Below the name: the number, or the category in the results of a search.
+            .idnumber, > .text-muted { grid-row: 2; grid-column: 4; justify-self: start; margin: 0 !important; color: var(--moon-muted) !important; font-size: 14px; font-weight: 400; line-height: 20px; text-align: start; overflow-wrap: anywhere; &:empty { display: none; } }
+            > .text-muted:not(.idnumber) ~ .float-end .idnumber { grid-row: 3; }
+            .badge { grid-row: 1; grid-column: 5; align-self: center; margin: 0 !important; margin-inline-start: 12px !important; }
+            .item-actions { display: flex; align-items: center; grid-row: 1; grid-column: 6; height: 24px; margin: 0 !important; margin-inline-start: 12px !important; }
+            .course-item-actions .btn.btn { flex: 0 1 auto; width: 32px; min-width: 24px; margin: 0 !important; padding: 0 !important; border: 0; line-height: 24px; text-align: center; .icon { margin: 0; } }
+            .course-item-actions { margin-inline-end: -6px !important; }
+            .course-count { grid-row: 1; grid-column: 7; min-width: 44px; margin: 0; margin-inline-start: 12px; text-align: end; white-space: nowrap; .icon { margin: 0; } }
+        }
+    }
+    // Without subcategories on a level nobody needs the place for the arrow.
+    #coursecat-management #course-category-listings ul:not(:has(> [data-expandable="1"])) > .listitem.listitem > div:first-child > :has(> .tree-icon) { display: none; }
+    #coursecat-management #course-category-listings .card-body > ul { margin-inline: 0 !important; }
+    #coursecat-management #course-category-listings .listitem.listitem > ul.ml { margin-block: 12px 4px; padding-inline-start: 26px; }
+    @media (max-width: 575.98px) {
+        #coursecat-management #course-category-listings .listitem.listitem {
+            padding-inline: 12px;
+            &[data-selected="1"] { padding-inline-start: 7px; }
+            // The name has the whole width, the buttons a line of their own.
+            > div:first-child {
+                > :is(.categoryname, .coursename) { grid-column: #{4} / -1; }
+                .idnumber, > .text-muted { grid-column: #{4} / -1; }
+                .badge { grid-row: 4; grid-column: #{4} / -1; justify-self: start; margin-inline-start: 0 !important; }
+                .item-actions { grid-row: 5; grid-column: #{4} / 7; justify-self: start; max-width: calc(100% + 8px); height: 32px; margin-inline-start: -8px !important; }
+                .course-item-actions { grid-column-end: -1; margin-inline-start: -6px !important; }
+                .course-count { grid-row: 5; align-self: center; }
+            }
+            > ul.ml { padding-inline-start: 10px; }
+        }
+    }
+    #coursecat-management #course-category-listings .listing-pagination-totals { margin-top: 12px; }
+    // Fields and buttons below the lists: one left edge, one width, one height, one distance.
+    #coursecat-management #course-category-listings .bulk-actions.bulk-actions {
+        margin: 20px 0 0;
+        .detail-pair { margin-block: 0 !important; + .detail-pair { margin-top: 20px !important; } }
+        .pair-value > div:not(.d-flex) { display: grid; gap: 10px; > .btn { justify-self: start; } }
+        .d-flex { align-items: stretch; gap: 10px; > :is(select, :has(> select)) { flex: 1 1 0; } }
+        :is(select, .btn) { height: 46px !important; min-height: 46px; margin: 0 !important; }
+        select { width: 100%; }
+    }
+    // The chosen course below the two lists: a card like them, on the same edges.
+    #coursecat-management #course-category-listings > #course-detail { padding-inline: 16px; .card { border-color: var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); overflow: clip; } .card-header { padding: 18px 24px; border-color: var(--moon-border); background: none; :is(h3, h4) { padding: 0; } } .card-body { padding: 20px 24px; } }
+    // A field with a button beside it, on every page: as high as the button.
+    #region-main :is(select.form-select, input.form-control):is(:has(~ .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary)), .d-flex:has(> .fitem .btn:is(.btn-primary, .btn-secondary)) > .fitem *):not(.input-group *, .btn-sm ~ *) { height: 46px !important; }
 }
