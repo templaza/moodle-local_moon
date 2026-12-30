@@ -187,8 +187,8 @@
     // A wide picture of the buyer without a background stays in its column: the box is as high as the theme wants it, the picture gets smaller in it.
     :is(.tk-hero__media .tk-hero__image, .tk-cta-photo .as-image-wrapper img, .tk-footer-news__photo .as-image-wrapper img) { &:not(.tk-framed *) { max-width: 100%; object-fit: contain; object-position: 50% 100%; } }
     // Lists of the header: the entry under the pointer, with the focus or of the open page has a ground of its own, and the main colour is too light on it.
-    html:not([data-bs-theme="dark"]) :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu .dropdown-item:is(:hover, :focus-visible, .active, [aria-current="true"]) { color: $tk-brand-text !important; }
-    html[data-bs-theme="dark"] :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu .dropdown-item:is(:hover, :focus-visible, .active, [aria-current="true"]) { color: mix($tk-dm-accent, #fff, 72%) !important; }
+    html:not([data-bs-theme="dark"]) :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu { .dropdown-item:is(:hover, :focus-visible, .active), .dropdown-item[aria-current="true"] { color: $tk-brand-text !important; } }
+    html[data-bs-theme="dark"] :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu { .dropdown-item:is(:hover, :focus-visible, .active), .dropdown-item[aria-current="true"] { color: mix($tk-dm-accent, #fff, 72%) !important; } }
     // Icons of a row stay on one line.
     #page-admin-tool-usertours-configure td.c4, #participants td > div[data-status] { white-space: nowrap; }
     html[data-bs-theme="dark"] {
@@ -323,8 +323,8 @@
         // A ring, with a tick for a finished lesson and a cross for a failed one. Without completion the place stays empty, so all names keep one line.
         .completioninfo { position: relative; display: grid; place-items: center; flex: none; width: 40px; min-width: 0; height: 18px; margin: 0; padding: 0; border: 0;
             .icon { position: absolute; opacity: 0; }
-            &:is([data-value="0"], [data-value="1"], [data-value="2"], [data-value="3"])::before { display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--moon-muted); border-radius: 50%; font: 900 9px / 1 "Font Awesome 7 Free", "Font Awesome 6 Free"; content: ""; }
-            &:is([data-value="1"], [data-value="2"])::before { border-color: var(--moon-success); background: var(--moon-success); color: var(--mf-course-index-bg-color, #fff); content: "\f00c" / ""; }
+            &[data-value="0"]::before, &[data-value="1"]::before, &[data-value="2"]::before, &[data-value="3"]::before { display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--moon-muted); border-radius: 50%; font: 900 9px / 1 "Font Awesome 7 Free", "Font Awesome 6 Free"; content: ""; }
+            &[data-value="1"]::before, &[data-value="2"]::before { border-color: var(--moon-success); background: var(--moon-success); color: var(--mf-course-index-bg-color, #fff); content: "\f00c" / ""; }
             &[data-value="3"]::before { border-color: var(--bs-danger); color: var(--bs-danger); content: "\f00d" / ""; }
         }
         .delegated-section { margin-inline-start: 16px; }
