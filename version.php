@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122906; // 2026-12-29: sites in a subfolder, dark pages of teachers and administrators.
+$plugin->version   = 2026122907; // 2026-12-30: page that manages categories and courses, fields as high as the button beside them.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;
