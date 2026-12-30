@@ -134,7 +134,8 @@ class course_handler {
         $moon_course->categoryName = $category_name;
         $moon_course->categoryUrl = $category_url;
         $moon_course->shortName = $course_short_name;
-        $moon_course->fullName = format_text($course_full_name, FORMAT_HTML, array('filter' => true));
+        // The name as Moodle prints it itself: filtered, without markup and escaped for HTML.
+        $moon_course->fullName = format_string($course_full_name, true, ['context' => $course_context]);
         $moon_course->summary = $course_summary;
         $moon_course->format = $course_format;
         $moon_course->announcements = $course_announcements;
@@ -159,7 +160,9 @@ class course_handler {
         $moon_render->updatedDate           =     '';
         $moon_render->updatedDate         =     userdate($course_updated, get_string('strftimedatefullshort', 'langconfig'));
         $moon_render->title             =     '<h3><a href="'. $moon_course->url .'">'. $moon_course->fullName .'</a></h3>';
-        $moon_render->coverImage = '<img class="img-whp" src="'. $contentimages .'" alt="'.strip_tags($moon_course->fullName).'">';
+        // In an attribute the quotes of a name count as well, so the plain name is escaped here once more.
+        $course_alt = s(format_string($course_full_name, true, ['context' => $course_context, 'escape' => false]));
+        $moon_render->coverImage = '<img class="img-whp" src="'. $contentimages .'" alt="'. $course_alt .'">';
         $moon_render->ImageUrl = $contentimages;
         $moon_course->moonRender = $moon_render;
         return $moon_course;
@@ -369,17 +372,23 @@ class course_handler {
             c.fullname,
             c.shortname,
             c.summary,
+            c.category,
+            c.visible,
             COUNT(ue.id) AS enrolcount
         FROM {course} c
         JOIN {enrol} e ON e.courseid = c.id
         JOIN {user_enrolments} ue ON ue.enrolid = e.id
         WHERE c.visible = 1
           AND c.id <> 1
-        GROUP BY c.id, c.fullname, c.shortname, c.summary
+        GROUP BY c.id, c.fullname, c.shortname, c.summary, c.category, c.visible
         ORDER BY enrolcount DESC
     ";
 
-        return $DB->get_records_sql($sql, null, 0, $limit);
+        // Like the course lists of Moodle: only courses whose category lets this person see its courses.
+        return array_filter(
+            $DB->get_records_sql($sql, null, 0, $limit),
+            fn($course) => \core_course_category::can_view_course_info($course)
+        );
     }
     function moon_course_all_category(): array {
         $categories = \core_course_category::get_all();
