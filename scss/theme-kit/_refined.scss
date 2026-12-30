@@ -124,4 +124,14 @@
     #coursecat-management #course-category-listings > #course-detail { padding-inline: 16px; .card { border-color: var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); overflow: clip; } .card-header { padding: 18px 24px; border-color: var(--moon-border); background: none; :is(h3, h4) { padding: 0; } } .card-body { padding: 20px 24px; } }
     // A field with a button beside it, on every page: as high as the button.
     #region-main :is(select.form-select, input.form-control):is(:has(~ .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary)), .d-flex:has(> .fitem .btn:is(.btn-primary, .btn-secondary)) > .fitem *):not(.input-group *, .btn-sm ~ *) { height: 46px !important; }
+
+    // Tablets and phones: the header has no room for the button of the blocks, so it is a handle at the right edge, like the one of the course index at the left.
+    // It stands higher than the button "Back to top" and the bars at the end of the window.
+    @media (max-width: 991.98px) {
+        .block-drawer-trigger.d-none {
+            display: block !important; position: fixed; right: 0; bottom: 176px; z-index: 10;
+            button { position: relative; width: 26px; height: 56px; padding: 0; padding-inline-start: 8px; border: 0; background: none; color: $tk-on-brand; font-size: 11px; &::before { content: ""; position: absolute; inset: 0 0 0 8px; border-radius: 8px 0 0 8px; background: $tk-brand; } &:hover::before { background: $tk-brand-hover; } i { position: relative; } &:focus-visible { outline: 3px solid var(--tk-focus, #{$tk-accent}); outline-offset: -3px; } }
+        }
+        body:has(.moon-offcanvas:is(.show, .showing), .drawer-primary.show) :is(.block-drawer-trigger, .course-index-trigger) { visibility: hidden; }
+    }
 }
