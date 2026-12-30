@@ -52,20 +52,34 @@ class photo {
     public static function fields(): array {
         return [
             'tk_photo_style' => ['type' => 'list', 'label' => 'kit_photo_style', 'description' => 'kit_photo_style_desc',
-                'default' => '', 'options' => ['' => 'kit_photo_plain', 'framed' => 'kit_photo_framed']],
+                'default' => '', 'options' => ['' => 'kit_photo_auto', 'framed' => 'kit_photo_framed', 'plain' => 'kit_photo_plain']],
             'tk_photo_focus' => ['type' => 'list', 'label' => 'kit_photo_focus', 'default' => '', 'options' => self::FOCUS,
-                'conditions' => "[tk_photo_style]=='framed'"],
+                'conditions' => "[tk_photo_style]!='plain'"],
         ];
+    }
+
+    /**
+     * Whether an element "Image" stands in a place that a theme made for a cut-out: the panel above the footer.
+     *
+     * @param \local_moon\library\helper\registry $params
+     * @return bool
+     */
+    public static function is_for_cutout($params): bool {
+        return (bool) preg_match('/(^|\s)(tk-cta-photo|tk-footer-news__photo)(\s|$)/', (string) $params->get('customclass', ''));
     }
 
     /**
      * Classes for the box around the picture.
      *
+     * Without a choice a normal photo gets the frame, and a cut-out or a drawing stays as it is.
+     *
      * @param \local_moon\library\helper\registry $params
+     * @param string $image Address of the picture. Empty for a place that shows any picture as uploaded unless the frame is chosen.
      * @return string Empty for a picture as uploaded.
      */
-    public static function classes($params): string {
-        if ($params->get('tk_photo_style', '') !== 'framed') {
+    public static function classes($params, string $image = ''): string {
+        $style = $params->get('tk_photo_style', '');
+        if ($style === 'plain' || ($style !== 'framed' && !picture::is_photo($image))) {
             return '';
         }
         $focus = (string) $params->get('tk_photo_focus', '');

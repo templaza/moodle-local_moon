@@ -10,7 +10,8 @@
     window.__asContentFilter = true;
 
     // Items of the widgets Grid and Featured Courses. The Grid widget itself has the class moon-grid too.
-    var ITEMS = '.as-grid, .moon-grid[id^="grid-"], .moon-course-grid__item';
+    // Themes made with the theme kit have cards of their own for Featured Courses.
+    var ITEMS = '.as-grid, .moon-grid[id^="grid-"], .moon-course-grid__item, .tk-course-list > .tk-course';
 
     // The list with the given id, or else the first list of grid items or courses after the filter.
     function findItems(root, target) {
@@ -27,7 +28,7 @@
     function valuesOf(item, by) {
         if (by === 'category') {
             // A course card shows its category.
-            var category = item.querySelector('.moon-course-card__cat');
+            var category = item.querySelector('.moon-course-card__cat, .tk-course__cat');
             var name = item.dataset.asCategory || (category ? category.textContent.trim() : '');
             return name ? [name] : [];
         }

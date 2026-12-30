@@ -38,6 +38,25 @@ $tk-dm-brand-hover: mix($tk-dm-brand, #fff, 85%) !default;
 
 // Shapes.
 $tk-btn-radius: 999px !default;
+// Three heights for buttons and for the fields beside them, for themes with $tk-refined: large for the first buttons of the home page and to buy a course, small for tables,
+// tool bars and administration, medium for all others. The size of the letters and the corners go with the height.
+$tk-btn-large: 54px !default;
+$tk-btn-medium: 50px !default;
+$tk-btn-small: 44px !default;
+// The same three on a tablet and a phone, up to $tk-btn-touch-until wide.
+$tk-btn-touch-until: 1024.98px !default;
+$tk-btn-large-touch: 48px !default;
+$tk-btn-medium-touch: 44px !default;
+$tk-btn-small-touch: 40px !default;
+$tk-btn-large-font: 17px !default;
+$tk-btn-medium-font: 16px !default;
+$tk-btn-small-font: 15px !default;
+$tk-btn-large-font-touch: 16px !default;
+$tk-btn-medium-font-touch: 15px !default;
+$tk-btn-small-font-touch: 15px !default;
+$tk-btn-small-radius: $tk-btn-radius !default;
+// Controls in one row, such as search and sorting on the Courses page.
+$tk-control-gap: 12px !default;
 $tk-card-radius: 24px !default;
 $tk-panel-radius: 32px !default;
 $tk-panel-shape: $tk-panel-radius !default;
@@ -76,6 +95,8 @@ $tk-display-spacing: -.02em !default;
 // Text of an event and a blog entry. It is as wide as the picture above it, the size keeps the lines readable.
 $tk-text-size: 17px !default;
 // Corrections of the kit that change how a page looks, see _refined.scss: a new theme sets true.
+// Tiles of the course categories beside each other: computer, tablet, phone (6 2 2). Empty: 3, 2 and 1, or what the theme writes itself.
+$tk-cats-columns: null !default;
 $tk-refined: false !default;
 // Height of a line, for themes with $tk-refined. The larger and shorter a text is, the closer its lines; the longer, the more room. A font with tall or deep letters may
 // need other numbers: set them in the _brand.scss of the theme. Buttons, labels, menus and large figures of one line keep their own.

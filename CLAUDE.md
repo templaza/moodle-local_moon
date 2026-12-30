@@ -33,7 +33,8 @@ and theme options. It must work on **Moodle 4.x and 5.x** and **PHP 8.1 – 8.3*
 - JavaScript: edit `amd/src/*.js`. You cannot run Moodle's grunt here, so if you change AMD source, say in the PR that `amd/build` must be rebuilt with `npx grunt amd` in a Moodle checkout before merging.
 - `assets/manage/index.js` is the built settings app (Vue). These changes were made in the bundle itself and must be repeated when the app is
   built again: uploads go to `upload.php` with the session key (no web service token), server errors of an upload are shown, the media window opens
-  at the top folder, Enter in a field of the settings form does nothing.
+  at the top folder, Enter in a field of the settings form does nothing, a link with `data-moon-field="name"` opens that setting,
+  and so does the address `index.php#field-name`.
 - Don't bump `$plugin->release` or edit `.github/workflows/` unless asked. Never commit secrets.
 
 ## Checks before you push

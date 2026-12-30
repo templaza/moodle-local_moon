@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026123003; // 2026-12-30: release 2.1.0.
+$plugin->version   = 2026123005; // 2026-12-30: course index, heights of buttons, main colour and logo of the site, photo of the hero, home page without the demo.
 $plugin->requires  = 2024100700;
-$plugin->release   = '2.1.0';
+$plugin->release   = '2.1.1';
 $plugin->maturity  = MATURITY_STABLE;

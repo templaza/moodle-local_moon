@@ -25,6 +25,13 @@ defined('MOODLE_INTERNAL') || die;
 
 use local_moon\library\framework;
 
+// The pages of a theme of the theme kit follow its main colour, so the group "Body" has fewer fields there.
+$bodynote = 'body_color_desc';
+if (\local_moon\kit\palette::of(framework::get_theme()->name) !== null) {
+    $maincolour = framework::get_theme()->get_params()->get('theme_primary', '') ?: 'blue';
+    $bodynote = get_string('body_color_kit_desc', 'local_moon', $maincolour === 'custom' ? 'theme_primary_custom' : 'theme_' . $maincolour);
+}
+
 framework::get_theme()->add_fields(
     'colours',
     [
@@ -32,7 +39,7 @@ framework::get_theme()->add_fields(
         'icon' => 'as-icon as-icon-palette',
         'order' => 5,
         'fields' => [
-            'body' => ["type" => "group", "label" => "body", "description" => "body_color_desc"],
+            'body' => ["type" => "group", "label" => "body", "description" => $bodynote],
             'header_colors' => ["type" => "group", "label" => "header", "description" => "header_color_desc"],
             'sticky_header' => ["type" => "group", "label" => "sticky_header", "description" => "sticky_header_color_desc"],
             'main_menu' => ["type" => "group", "label" => "main_menu", "description" => "main_menu_color_desc"],

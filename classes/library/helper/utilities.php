@@ -473,8 +473,8 @@ class utilities
             'h4' => ['h4', '.h4', '.uk-h4'],
             'h5' => ['h5', '.h5', '.uk-h5'],
             'h6' => ['h6', '.h6', '.uk-h6'],
-            'logo' => ['a.moon-logo-text > .site-title'],
-            'logo_tag_line' => 'a.moon-logo-text > .site-tagline',
+            'logo' => ['a.moon-logo-text > .site-title', '.moon-site-logo-text > .site-title'],
+            'logo_tag_line' => ['a.moon-logo-text > .site-tagline', '.moon-site-logo-text > .site-tagline'],
             'menu' => [
                 '.primary-navigation > .navigation li.nav-item'
             ],
@@ -764,6 +764,14 @@ class utilities
 
         $root->render();
         $root_dark->render();
+
+        // Theme kit: a colour that the site has chosen counts more than the styles of the theme.
+        $palette = \local_moon\kit\palette::of(framework::get_theme()->name);
+        foreach ($palette ? $palette->changed_colours() : [] as [$selector, $property, $value]) {
+            $chosen = new style($selector, '', true);
+            $chosen->add_css($property, $value);
+            $chosen->render();
+        }
     }
 
     public static function back_to_top() : bool {

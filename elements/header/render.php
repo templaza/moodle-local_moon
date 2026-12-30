@@ -38,7 +38,7 @@ $primarymenu = $primary->export_for_template($renderer);
 $FULLME = $fullme;
 
 $theme = framework::get_theme();
-$params = $theme->get_params();
+$params = \local_moon\kit\site_logo::follow($theme->get_params(), $theme->name);
 
 $header = $params->get('header', TRUE);
 $mode = $params->get('header_mode', 'horizontal');

@@ -62,7 +62,7 @@ body[class] .moon-breadcrumb {
 // 2. Moodle content on every page: buttons, fields, cards, tabs.
 body:not(.pagelayout-frontpage) #page-content {
     .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.btn-icon, .input-group .btn, .btn-sm, .tk-promo-panel .btn) {
-        min-height: 46px;
+        min-height: #{tk-btn("page", 46px)};
         padding-inline: 24px;
         border-radius: $tk-btn-radius;
         font-weight: 600;
@@ -402,7 +402,7 @@ body.pagelayout-login {
     .tk-login__back { margin-top: 24px; font-weight: 600; }
     .loginform { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
     .loginform h1 { font-family: $tk-display; font-size: 42px; font-weight: 700; letter-spacing: -.02em; }
-    .login-form .form-control { min-height: 54px; }
+    .login-form .form-control { min-height: #{tk-btn("medium", 54px)}; }
     .mform :is(.col-md-3, .col-md-9) { flex: 0 0 100%; width: 100%; max-width: 100%; }
     .mform .form-control { width: 100%; }
     .mform h3 { font-family: $tk-display; font-size: 24px; }
@@ -486,13 +486,13 @@ a:focus:not(:focus-visible) { outline: 0; box-shadow: none !important; }
 .moon-breadcrumb a:focus-visible { outline: 3px solid $tk-accent !important; outline-offset: 2px; border-radius: 6px; }
 :is(.course_category_tree, .tk-course) a:focus-visible { outline: 3px solid var(--tk-focus, #{$tk-brand}) !important; outline-offset: 2px; }
 #course-overview-page .collapsable-section { padding: 20px 24px !important; border-color: var(--moon-border) !important; border-radius: $tk-card-radius !important; background: var(--moon-surface); .table-responsive, table { border-color: var(--moon-border) !important; } }
-html body #region-main div[role="main"] .addbloglink a { height: 46px !important; padding: 0 26px !important; border-radius: $tk-btn-radius !important; background: $tk-dark !important; color: #fff !important; font-size: 16px !important; font-weight: 600; letter-spacing: 0; line-height: 1.4; text-transform: none !important; &:hover { background: $tk-brand !important; } }
+html body #region-main div[role="main"] .addbloglink a { height: #{tk-btn("medium", 46px)} !important; padding: 0 26px !important; border-radius: $tk-btn-radius !important; background: $tk-dark !important; color: #fff !important; font-size: 16px !important; font-weight: 600; letter-spacing: 0; line-height: 1.4; text-transform: none !important; &:hover { background: $tk-brand !important; } }
 // Page button on the banner ("Blocks editing on").
 html body .moon-section:has(.moon-breadcrumb) .singlebutton .btn { border: 0; background: $tk-dark !important; color: #fff; &:hover { background: $tk-dark !important; } }
 #coursecat-management .bulk-actions { margin-top: 20px; .detail-pair { margin-bottom: 14px; } .detail-pair > * { flex: 0 0 100%; max-width: 100%; } .pair-key { margin-bottom: 6px; font-weight: 600; } .pair-value .d-flex, .pair-value form { gap: 10px; } }
 #coursecat-management .btn-secondary { border-color: $tk-dark; background-color: $tk-dark; color: #fff; &:hover { border-color: $tk-brand; background-color: $tk-brand; } }
 #page-content .btn-danger:not(.input-group .btn) { border-radius: $tk-btn-radius; }
-body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-height: 46px; padding-inline: 24px; font-weight: 600; }
+body:not(.pagelayout-frontpage) #page-content .singlebutton .btn-danger { min-height: #{tk-btn("page", 46px)}; padding-inline: 24px; font-weight: 600; }
 #region-main .alert { border-radius: 16px; }
 .maincalendar .calendarwrapper,
 .message-app.main { border: 1px solid var(--moon-border) !important; border-radius: $tk-card-radius; background: var(--moon-surface) !important; overflow: hidden; }
@@ -605,7 +605,7 @@ body.pagelayout-login :is(select, .custom-select, .form-select) { width: 100%; m
 // Course cards and search field of the dashboard and My courses.
 .block_myoverview, .block_recentlyaccessedcourses, .block_starredcourses, .block_timeline { :is(.course-card .card-img-top, .list-image, .summary-image) { background-position: 50% 18%; } .course-card.card { border-color: var(--moon-border); border-radius: calc(#{$tk-card-radius} * .7) !important; overflow: hidden; } .form-control.rounded { border-radius: $tk-field-radius !important; } }
 // The search field is as high as the buttons beside it.
-#region-main :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control { height: 46px !important; min-height: 46px; }
+#region-main :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control { height: #{tk-btn("small", 46px)} !important; min-height: #{tk-btn("small", 46px)}; }
 .block_timeline .d-flex.flex-wrap:has(> .nav-search) { gap: 8px !important; }
 .block_myoverview .card-grid:has(.course-card) { row-gap: 20px; margin: 12px -10px 0 !important; > .col { margin: 0 !important; padding-inline: 10px !important; } }
 .block_myoverview .course-card { .course-info-container { padding: 22px 22px 14px !important; } .card-footer { padding-inline: 22px !important; } }
@@ -713,7 +713,7 @@ html[data-bs-theme="dark"] #page-blog-index div[role="main"] > nav.pagination .p
     .page-item:last-child:not(.active) .page-link > span:first-child:not(:only-child) { transform: scaleX(-1); }
 }
 html[data-bs-theme="dark"] :is(#page-blog-index, .moon-events-list) nav.pagination.pagination-centered .page-item.active .page-link { border-color: $tk-dm-brand; background: $tk-dm-brand; color: $tk-dm-on-brand; }
-#page-blog-index #page-content .addbloglink a { height: 48px; }
+#page-blog-index #page-content .addbloglink a { height: #{tk-btn("medium", 48px)}; }
 
 // Grading status: Moodle gives these cells a light or no background and black text.
 html[data-bs-theme="dark"] body.path-mod-assign :is(td, div):is(.submissionnotgraded, .submissiongraded, .submissionstatus, .submissionstatussubmitted, .earlysubmission, .latesubmission, .overdue) { background-color: rgba(255, 255, 255, .08); color: #fff; }
@@ -815,7 +815,7 @@ html[data-bs-theme="dark"] { --tk-tint: #{$tk-dm-hover}; }
         > .d-flex > .ms-auto.d-flex { grid-column: 3; }
         .header-extras-container { grid-row: 3; grid-column-start: 1; grid-column-end: -1; }
         #course-header:empty { display: none; }
-        .simplesearchform :is(.form-control, .btn) { height: 46px; }
+        .simplesearchform :is(.form-control, .btn) { height: #{tk-btn("page", 46px)}; }
         .header-action, .singlebutton, form { margin: 0 !important; }
     }
 }

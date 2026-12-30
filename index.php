@@ -48,6 +48,10 @@ if (!utilities::has_donate_link($theme_name)) {
 }
 settings::load_options($CFG->dirroot . '/local/moon/options');
 $theme->load_settings();
+$palette = \local_moon\kit\palette::of($theme->name);
+if ($palette) {
+    $theme->remove_fields($palette->idle_fields());
+}
 $config = constants::manager_configs();
 $document->add_script_options('astroid_lib', $config);
 $document->add_script_options('astroid_content', settings::prepare_manager_form($theme->get_fields()));

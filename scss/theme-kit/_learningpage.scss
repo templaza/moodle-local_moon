@@ -89,7 +89,7 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
     i { display: block; min-width: 8px; height: 100%; border-radius: 99px; background: var(--tk-bar-fill); &[hidden] { display: none; } }
 }
 .tk-study__next { display: flex; align-items: center; gap: 20px; margin-top: 22px;
-    .btn { flex: none; min-width: 170px; min-height: 52px; font-size: 18px; }
+    .btn { flex: none; min-width: 170px; min-height: #{tk-btn("medium", 52px)}; font-size: 18px; }
     p { min-width: 0; font-size: 15px; line-height: 1.35; }
     strong { display: block; font-size: 17px; overflow-wrap: anywhere; }
     .tk-study__complete { display: flex; align-items: center; gap: 12px; font: 700 22px / #{tk-line($tk-line-title, 1.2)} $tk-display; }
@@ -119,7 +119,7 @@ html body[class] #page-content#page-content .tk-study__head .breadcrumb-heading.
         > span { margin-inline-start: auto; color: var(--moon-muted); font-size: 14.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; + i:last-child { margin-inline-start: 0; } }
     }
     > details[open] > summary > i:last-child { transform: rotate(180deg); }
-    .btn { width: 100%; min-height: 48px; margin-top: 16px; font-size: 17px; }
+    .btn { width: 100%; min-height: #{tk-btn("medium", 48px)}; margin-top: 16px; font-size: 17px; }
 }
 .tk-study__part { padding-bottom: 20px; font-size: 16px; &:has(.tk-study__index) { padding-bottom: 14px; } }
 .tk-study__link { color: var(--tk-cp-link); text-decoration: underline; &:hover { text-decoration: none; } }
@@ -339,7 +339,7 @@ body.tk-lessonspage.editing .course-content {
     .tk-studybar:not([hidden]) { position: fixed; z-index: 1020; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid var(--moon-border); background: var(--moon-surface); box-shadow: 0 -10px 30px rgba($tk-dark, .12);
         p { min-width: 0; margin: 0; color: var(--moon-muted); font-size: 14px; line-height: 1.3; }
         strong { display: block; overflow: hidden; color: var(--moon-heading); font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
-        .btn { flex: none; min-height: 48px; padding: 10px 24px; border-radius: $tk-btn-radius; font: 700 18px / 1.4 $tk-display; }
+        .btn { flex: none; min-height: #{tk-btn("medium", 48px)}; padding: 10px 24px; border-radius: $tk-btn-radius; font: 700 18px / 1.4 $tk-display; }
     }
     body.tk-has-studybar { #tk-footer.tk-footer, #page-content #tk-footer.moon-section { padding-bottom: 110px; } #moon-backtotop { bottom: 96px; } }
 }
@@ -367,7 +367,7 @@ body.tk-lessonspage.editing .course-content {
             &:not(:has(> .activity-dates)) > .activity-availability { grid-area: availability; }
         }
         // Only the tick; the words stay for screen readers.
-        [data-action="toggle-manual-completion"].btn.btn { width: 44px; padding: 0; overflow: hidden; font-size: 0; &::before, .fa { margin: 0 !important; } }
+        [data-action="toggle-manual-completion"].btn.btn { width: 44px; padding: 0; overflow: hidden; font-size: 0 !important; &::before, .fa { margin: 0 !important; } }
     }
 }
 @media (max-width: 374.98px) {

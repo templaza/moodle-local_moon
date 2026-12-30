@@ -32,4 +32,11 @@ $definitions = [
         'ttl'        => 300,
         'invalidationevents' => ['changesincourse', 'changesincoursecat'],
     ],
+    // Whether an uploaded picture is a normal photo or a cut-out (local_moon\kit\picture).
+    'picture' => [
+        'mode'       => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl'        => 3600,
+    ],
 ];

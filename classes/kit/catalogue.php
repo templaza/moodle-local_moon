@@ -100,6 +100,7 @@ class catalogue {
         $first = ($page - 1) * $perpage;
         $cards = $this->cards(array_slice($ids, $first, $perpage));
         $chips = $this->chips();
+        $groups = $this->groups();
         if (!$total) {
             $found = get_string('catalogue_none', 'local_moon');
         } else if ($pages > 1) {
@@ -110,7 +111,8 @@ class catalogue {
         }
         return [
             'action' => (new moodle_url('/course/index.php'))->out(false),
-            'groups' => $this->groups(),
+            'groups' => $groups,
+            'isplain' => !$groups,
             'search' => $this->search,
             'sorts' => [
                 ['value' => 'new', 'name' => get_string('catalogue_sort_new', 'local_moon'), 'selected' => $this->sort === 'new'],

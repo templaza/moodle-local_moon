@@ -43,7 +43,7 @@
     .moon-event-side.is-online .moon-event-map { display: none; }
     .moon-event-side.moon-event-side.moon-event-side:is(.is-online, :not(:has(.moon-event-map))) { background-position: 0 100%; background-size: 100% calc(100% + 60px); .moon-event-side-body { padding-top: 44px; } }
     // Calendar: the list of courses is as high as the buttons beside it, and the row starts and ends with the calendar below it.
-    @media (min-width: 576px) { .maincalendar .header.d-flex { padding-inline: 0 !important; > select.form-select { height: 46px !important; } #calendarviewdropdown { margin-inline-start: 0 !important; } } }
+    @media (min-width: 576px) { .maincalendar .header.d-flex { padding-inline: 0 !important; > select.form-select { height: var(--tk-btn-small) !important; } #calendarviewdropdown { margin-inline-start: 0 !important; } } }
     // A long word in the search or in a filter goes on in the next line of its label.
     .tk-chip { max-width: 100%; min-width: 0; overflow-wrap: anywhere; i { flex: none; } }
     @media (max-width: 767.98px) {
@@ -117,13 +117,13 @@
         .detail-pair { margin-block: 0 !important; + .detail-pair { margin-top: 20px !important; } }
         .pair-value > div:not(.d-flex) { display: grid; gap: 10px; > .btn { justify-self: start; } }
         .d-flex { align-items: stretch; gap: 10px; > :is(select, :has(> select)) { flex: 1 1 0; } }
-        :is(select, .btn) { height: 46px !important; min-height: 46px; margin: 0 !important; }
+        :is(select, .btn) { height: var(--tk-btn-small) !important; min-height: var(--tk-btn-small); margin: 0 !important; }
         select { width: 100%; }
     }
     // The chosen course below the two lists: a card like them, on the same edges.
     #coursecat-management #course-category-listings > #course-detail { padding-inline: 16px; .card { border-color: var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); overflow: clip; } .card-header { padding: 18px 24px; border-color: var(--moon-border); background: none; :is(h3, h4) { padding: 0; } } .card-body { padding: 20px 24px; } }
     // A field with a button beside it, on every page: as high as the button.
-    #region-main :is(select.form-select, input.form-control):is(:has(~ .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary)), .d-flex:has(> .fitem .btn:is(.btn-primary, .btn-secondary)) > .fitem *):not(.input-group *, .btn-sm ~ *) { height: 46px !important; }
+    #region-main :is(select.form-select, input.form-control):is(:has(~ .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary)), .d-flex:has(> .fitem .btn:is(.btn-primary, .btn-secondary)) > .fitem *):not(.input-group *, .btn-sm ~ *) { height: var(--tk-control) !important; }
 
     // Tablets and phones: the header has no room for the button of the blocks, so it is a handle at the right edge, like the one of the course index at the left.
     // It stands higher than the button "Back to top" and the bars at the end of the window.
@@ -138,6 +138,8 @@
     .tk-admin-header #page-header .simplesearchform.d-flex.align-items-center > .input-group.input-group.input-group.input-group { display: flex !important; }
     @media (max-width: 767.98px) { body.pagelayout-admin:is(.path-admin.course-1, .context-1):not(#page-admin-search) .tk-admin-header.tk-admin-header.tk-admin-header:has(.simplesearchform) { height: auto; margin-bottom: 20px; } }
     // Bar at the end of the window with one button of a form: Moodle gives it three quarters of its own width, so its end was cut off.
+    // Number of rows in the bar at the bottom of the gradebook: as high as the button beside it.
+    .stickyfooter select.form-select.form-select { height: var(--tk-btn-small) !important; }
     .stickyfooter .fitem.femptylabel:not([data-groupname]) { margin: 0; > .col-md-3 { display: none !important; } > .felement { flex: none; width: auto; max-width: none; padding: 0; } }
     // Filters of a report in dark mode: Moodle paints white shadows at both ends of the list, and a pale button while the list is open.
     html[data-bs-theme="dark"] {
@@ -148,10 +150,23 @@
     }
     // Filter with its label inside (submissions of an assignment).
     .tertiary-navigation .select-menu > .dropdown-toggle.p-0 { padding: 5px 14px !important; line-height: 1.25; > .text-truncate { overflow: visible; } }
-    // Choice of the theme: the whole picture, themes have their logo in its middle.
-    .theme-card.card .card-img-top { height: auto; aspect-ratio: 4 / 3; background-position: center; }
+    // Choice of the theme: the upper half of the picture. The name and the button stand close together, "Current theme" on the line of the buttons beside it.
+    .theme-card.card {
+        .card-img-top { height: auto; aspect-ratio: 2 / 1; background-position: center top; }
+        .card-body { flex: 0 0 auto; padding-bottom: 8px !important; :is(h3, .btn) { margin-bottom: 0; } }
+        > .align-items-end { justify-content: center; min-height: 60px; margin-top: auto; padding-top: 0 !important; }
+    }
+    #page-admin-themeselector #region-main [role="main"] > .mb-3:has(.singlebutton) { margin-bottom: 24px !important; }
+    // Administration: the search stands on the line of the title or the tabs of the page, not on a line of its own.
+    @media (min-width: 768px) {
+        body:has(#maincontent + :is(h2, .nav-tabs)) .tk-admin-header.tk-admin-header.tk-admin-header.tk-admin-header:has(.header-actions-container .simplesearchform):not(:has(.breadcrumb-item)), #region-main:has(#maincontent + :is(h2, .nav-tabs, .simplesearchform)) > .tk-page-actions {
+            position: relative; z-index: 2; height: var(--tk-btn-small); margin-bottom: calc(-1 * var(--tk-btn-small)) !important; pointer-events: none; :is(form, .singlebutton) { pointer-events: auto; }
+        }
+        body:has(.tk-admin-header .simplesearchform, .tk-page-actions .simplesearchform):not(:has(.tk-admin-header .breadcrumb-item)) #maincontent + :is(h2, .nav-tabs), #region-main:has(> .tk-page-actions) #maincontent + .simplesearchform { min-height: var(--tk-btn-small); padding-inline-end: 340px; }
+        body:has(.tk-admin-header .simplesearchform, .tk-page-actions .simplesearchform):not(:has(.tk-admin-header .breadcrumb-item)) #maincontent + h2 { display: flex; align-items: center; margin-bottom: 20px; }
+    }
     // List beside the buttons of an activity (lesson, exceptions of an assignment): as high as the buttons.
-    #region-main .tertiary-navigation .navitem select.form-select.form-select { height: 46px !important; }
+    #region-main .tertiary-navigation .navitem select.form-select.form-select { height: var(--tk-control) !important; }
     // Two lists of people with "Add" and "Remove" between them: room at the edges; on a phone below each other, the table was wider than the window.
     .roleassigntable .userselector > div { gap: 8px; > .btn { margin-inline: 0 !important; } }
     #region-main .roleassigntable.table td { padding: 16px; }
@@ -170,7 +185,12 @@
         .task-class { color: #636369; }
         .que .outcome :is(.rightanswer, .feedback) { color: #7a5c02; }
     }
-    html:not([data-bs-theme="dark"]) #page-content .btn-outline-primary:not(:hover, :active, .active, .show, .btn-check:checked + .btn), html:not([data-bs-theme="dark"]) #astroid-app :is(.as-version, .as-links-link.active, .as-page-link.active .as-page-link-label, .input-group-text) { color: $tk-brand-text; }
+    html:not([data-bs-theme="dark"]) #page-content .btn-outline-primary:not(:hover, :focus-visible, :active, .active, .show, .btn-check:checked + .btn), html:not([data-bs-theme="dark"]) #astroid-app :is(.as-version, .as-links-link.active, .as-page-link.active .as-page-link-label, .input-group-text) { color: $tk-brand-text; }
+    // A wide picture of the buyer without a background stays in its column: the box is as high as the theme wants it, the picture gets smaller in it.
+    :is(.tk-hero__media .tk-hero__image, .tk-cta-photo .as-image-wrapper img, .tk-footer-news__photo .as-image-wrapper img) { &:not(.tk-framed *) { max-width: 100%; object-fit: contain; object-position: 50% 100%; } }
+    // Lists of the header: the entry under the pointer, with the focus or of the open page has a ground of its own, and the main colour is too light on it.
+    html:not([data-bs-theme="dark"]) :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu { .dropdown-item:is(:hover, :focus-visible, .active), .dropdown-item[aria-current="true"] { color: $tk-brand-text !important; } }
+    html[data-bs-theme="dark"] :is(.primary-navigation, .usermenu) .dropdown-menu.dropdown-menu { .dropdown-item:is(:hover, :focus-visible, .active), .dropdown-item[aria-current="true"] { color: mix($tk-dm-accent, #fff, 72%) !important; } }
     // Icons of a row stay on one line.
     #page-admin-tool-usertours-configure td.c4, #participants td > div[data-status] { white-space: nowrap; }
     html[data-bs-theme="dark"] {
@@ -198,4 +218,190 @@
     #block-region-content > .block.block:has(~ .block) { margin-bottom: var(--tk-gap) !important; }
     // Button that sends a form: not on the line below the last closed part of the form.
     .mform fieldset.collapsible + .fitem { margin-top: 16px; }
+    // Buttons at the end of a page of a quiz: a phone has no room for both on one line.
+    :is(#page-mod-quiz-attempt, #page-mod-quiz-review) .submitbtns { flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 575.98px) { :is(#page-mod-quiz-attempt, #page-mod-quiz-review) .submitbtns > .btn { flex: 1 1 auto; max-width: 100%; margin-inline: 0; white-space: normal; } }
+    // Courses page of a site with one category and no levels or prices: nothing to filter, so no empty panel and no button for it.
+    .tk-catalogue.is-plain {
+        display: block;
+        .tk-filters.tk-filters.tk-filters, .tk-toolbar .btn.tk-toolbar__filters.tk-toolbar__filters { display: none; }
+        .tk-toolbar.tk-toolbar.tk-toolbar { grid-template-columns: minmax(0, 1fr) auto; @media (max-width: 767.98px) { grid-template-columns: minmax(0, 1fr); .tk-toolbar__search { grid-column: auto; } } }
+    }
+    // Buttons: three heights, see $tk-btn-large. Tablets and phones have lower ones. --tk-control: the height for this page or this part of it.
+    :root {
+        --tk-btn-large: #{$tk-btn-large}; --tk-btn-medium: #{$tk-btn-medium}; --tk-btn-small: #{$tk-btn-small};
+        --tk-btn-large-font: #{$tk-btn-large-font}; --tk-btn-medium-font: #{$tk-btn-medium-font}; --tk-btn-small-font: #{$tk-btn-small-font};
+        @media (max-width: $tk-btn-touch-until) {
+            --tk-btn-large: #{$tk-btn-large-touch}; --tk-btn-medium: #{$tk-btn-medium-touch}; --tk-btn-small: #{$tk-btn-small-touch};
+            --tk-btn-large-font: #{$tk-btn-large-font-touch}; --tk-btn-medium-font: #{$tk-btn-medium-font-touch}; --tk-btn-small-font: #{$tk-btn-small-font-touch};
+        }
+    }
+    @media (max-width: $tk-btn-touch-until) { :is(.tk-btn, .tk-buttons .btn) { font-size: var(--tk-btn-medium-font); } }
+    // The button and the arrow inside the fields of the Courses page go with the height of the row.
+    .tk-toolbar .tk-toolbar__search button { width: calc(var(--tk-btn-medium) - 6px); height: calc(var(--tk-btn-medium) - 6px); }
+    .tk-toolbar .tk-toolbar__sort i { top: calc(50% - 6px); }
+    body { --tk-control: var(--tk-btn-medium); --tk-control-font: var(--tk-btn-medium-font); --tk-control-radius: #{$tk-btn-radius}; }
+    body:is(.pagelayout-admin, .pagelayout-mydashboard, .pagelayout-mycourses, .pagelayout-report, .path-admin, .path-grade, .path-user, .path-calendar, .path-cohort, .path-message, #page-course-management), .block, .tertiary-navigation, .popover-region, .modal {
+        --tk-control: var(--tk-btn-small); --tk-control-font: var(--tk-btn-small-font); --tk-control-radius: #{$tk-btn-small-radius};
+    }
+    // The footer is the same on every page.
+    #page-content #tk-footer { --tk-control: var(--tk-btn-medium); --tk-control-font: var(--tk-btn-medium-font); --tk-control-radius: #{$tk-btn-radius}; }
+    #page-content#page-content .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-danger, .btn-outline-danger):not(.btn-icon, .btn-sm, .tk-btn, .tk-buttons .btn, .tk-buy .btn, .input-group .btn, #tk-footer .btn, #tk-cta .btn, .tk-promo-panel .btn) {
+        min-height: var(--tk-control); padding-block: 4px; font-size: var(--tk-control-font); line-height: 1.25; border-radius: var(--tk-control-radius);
+        &:is(a, button, input):not(.d-none, .tk-toolbar__filters) { display: inline-flex; align-items: center; justify-content: center; }
+    }
+    // "Mark as done" has the corners of the theme above an activity too, before and after it is pressed, as on the page of the course.
+    #page-content .btn.btn-sm:is(.btn-primary, .btn-secondary, .btn-subtle-body, .btn-subtle-success, .btn-outline-primary, .btn-outline-secondary):not(.btn-icon) { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tk-btn-small); min-height: var(--tk-btn-small); font-size: var(--tk-btn-small-font); border-radius: $tk-btn-small-radius; }
+    .tk-lessonspage .activity-completion .btn.btn.btn { min-height: var(--tk-btn-small); }
+    @media (max-width: 575.98px) { .tk-lessonspage .activity-completion [data-action="toggle-manual-completion"].btn.btn.btn { width: var(--tk-btn-small); } }
+    // A search field and its button, and the choice of a report: as high as the buttons of the page.
+    #page-content#page-content .simplesearchform:not(.block *) .input-group > :is(.form-control, .btn), #page-content .tertiary-navigation .btn.dropdown-toggle { height: var(--tk-control); min-height: var(--tk-control); }
+    .message-app .input-group > :is(.form-control, .btn) { height: var(--tk-btn-small); }
+    #page-content .moon-contact-form .form-control:not(textarea), .loginform.loginform.loginform :is(.form-control, .btn-secondary) { height: var(--tk-btn-medium); min-height: 0; }
+    // The link with the play sign is higher than the button on tablets: the button keeps its height.
+    .tk-hero__actions { align-items: center; }
+    #page-content#page-content#page-content :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control.form-control { height: var(--tk-btn-small) !important; min-height: var(--tk-btn-small); }
+    // Banner of a page: the room above the capitals of the title equals the room below the last line, in every font. A browser without text-box
+    // takes away half of what the line is taller than its capitals.
+    .moon-breadcrumb .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-start cap alphabetic; }
+    @supports not (text-box: trim-start cap alphabetic) { .moon-breadcrumb .breadcrumb-heading.breadcrumb-heading:first-child { margin-top: calc((1cap - 1lh) / 2) !important; } }
+    // A title without a path below it.
+    .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-both cap alphabetic; }
+    @supports not (text-box: trim-both cap alphabetic) { .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { margin-bottom: calc((1cap - 1lh) / 2) !important; } }
+    // Courses page: the filters and the cards stand as far apart as the cards of the home page. Search, sorting and menu are one row of controls, close together.
+    .tk-cards.tk-cards, .tk-related .tk-cards.tk-cards { gap: var(--tk-gap); }
+    .tk-catalogue .tk-toolbar.tk-toolbar { gap: $tk-control-gap; }
+    .tk-catalogue .tk-found { margin-block: calc(var(--tk-gap) - 8px); }
+    // The menu of an administrator stands at the end of the row with the search, so the page begins where it does for a visitor.
+    #region-main :has(> #action_bar):has(> .tk-catalogue) {
+        display: grid; grid-template-columns: minmax(0, 1fr);
+        > * { grid-column: 1; }
+        > .tk-catalogue { grid-row: 9; }
+        > #action_bar { grid-row: 9; align-self: start; justify-self: end; z-index: 3; width: auto; margin: 0; padding: 0;
+            .action-menu { margin: 0; }
+            [data-bs-toggle="dropdown"], [data-toggle="dropdown"] { display: grid; place-items: center; width: var(--tk-btn-medium); height: var(--tk-btn-medium); margin: 0; padding: 0; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--tk-cp-field); color: var(--moon-heading); .icon { margin: 0; } }
+        }
+        .tk-toolbar { padding-inline-end: calc(var(--tk-btn-medium) + #{$tk-control-gap}); }
+        @media (max-width: 767.98px) { .tk-toolbar { padding-inline-end: 0; } .tk-toolbar__search { margin-inline-end: calc(var(--tk-btn-medium) + #{$tk-control-gap}); } }
+    }
+    // Widgets of Moon 2.1 bring their own small styles: buttons and fields get the heights and corners of the theme, boxes its corners, thin lines stay visible on a tinted ground.
+    :is(.as-estimator, .as-finder, .as-events, .as-tabs, .as-table, .as-hours) { --bs-border-color: var(--moon-border); }
+    .as-stage-slider .as-sts-button.as-sts-button, .as-accordion-slider .as-acs-button.as-acs-button { min-height: var(--tk-btn-medium); padding: 4px 24px; border-radius: $tk-btn-radius; font-family: $tk-body; font-size: var(--tk-btn-medium-font); font-weight: 700; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+    .as-flip .as-flip__button.as-flip__button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tk-btn-small); padding: 4px 20px; border-radius: $tk-btn-small-radius; font-size: var(--tk-btn-small-font); font-weight: 700; }
+    .as-content-filter { .as-cf-buttons button { min-height: var(--tk-btn-small); padding-block: 6px; } &.as-cf-pills .as-cf-buttons button { border-radius: $tk-btn-small-radius; } #page-content#page-content & .as-cf-search.as-cf-search { width: auto; height: var(--tk-btn-small); min-height: 0; padding-block: 0; border-radius: $tk-btn-small-radius; } }
+    .as-search .input-group { --tk-search: var(--tk-btn-medium); &.input-group-lg { --tk-search: var(--tk-btn-large); } &.input-group-sm { --tk-search: var(--tk-btn-small); } > .form-control.form-control.form-control, .btn.btn { height: var(--tk-search); min-height: 0; padding-block: 0; font-size: 16px; } }
+    #page-content#page-content .as-es-form { select, input[type="number"] { height: var(--tk-btn-medium); min-height: 0; } }
+    .as-es-form .as-es-choice.as-es-choice { min-height: var(--tk-btn-medium); align-items: center; border-radius: $tk-field-radius; .form-check-input { margin: 0; } }
+    .as-es-form input[type=range] { &::-webkit-slider-runnable-track { background: var(--tk-track); } &::-moz-range-track { background: var(--tk-track); } --tk-track: color-mix(in srgb, var(--moon-heading) 22%, transparent); }
+    .as-estimator .as-es-result.as-es-result, .as-finder.as-finder { border-radius: $tk-card-radius; }
+    .as-finder .as-fd-answer.as-fd-answer { border-radius: $tk-field-radius; }
+    .as-tabs--pills > .as-tabs__nav.nav .nav-link.nav-link { min-height: var(--tk-btn-small); border-radius: $tk-btn-small-radius; }
+    // The search in the hero: the corners of its frame follow those of the button 8 px inside it.
+    .tk-hero__search { border-radius: tk-inner-radius($tk-btn-radius, -8px); }
+    // Breadcrumb of a page without a banner in dark mode: no strip behind it.
+    html[data-bs-theme="dark"] .moon-full-header #page-header .breadcrumb { background: none; }
+    // Administration on a phone: the title for screen readers is an empty line above the search and kept a gap of 12 px.
+    @media (max-width: 767.98px) { body.pagelayout-admin:is(.path-admin.course-1, .context-1):not(#page-admin-search) .tk-admin-header #page-header .d-flex.align-items-center:has(> .header-actions-container) { gap: 0; } }
+
+    // Drawers ----------------------------------------------------------------------------------------------------------------------
+    // Course index, blocks and menu: title, line, buttons and lists begin at one edge, and the closing cross ends at it.
+    :root { --tk-drawer: 24px; @media (max-width: 575.98px) { --tk-drawer: 20px; } }
+    .moon-offcanvas.moon-offcanvas {
+        .offcanvas-header { align-items: flex-start; padding: 24px var(--tk-drawer) 16px; }
+        .offcanvas-body { padding: 0 var(--tk-drawer) 24px; }
+        .close-offcanvas { margin-inline-end: -4px; }
+    }
+    .drawer-primary.drawer-primary {
+        .drawerheader { height: 68px; padding-top: 8px; }
+        .drawertoggle { margin-inline-end: calc(var(--tk-drawer) - 12px); }
+        .list-group-item { padding-inline: var(--tk-drawer) !important; > .collapsed-icon, > .expanded-icon { margin-inline-end: -4px !important; } }
+        .moon-drawer-colormode { padding-inline: var(--tk-drawer); }
+        .collapse .list-group-item, .collapsing .list-group-item { padding-inline-start: calc(var(--tk-drawer) + 16px) !important; }
+    }
+    // Course index. These are the values of the theme; a colour of the settings page takes their place. Every text has 4.5 on its ground, also with
+    // another main colour: only the open lesson stands on it, with the text colour that belongs to it.
+    :root {
+        --mf-course-index-link-color: #{$tk-text};
+        --mf-course-index-link-bg-color: transparent;
+        --mf-course-index-link-hover-color: #{$tk-heading};
+        --mf-course-index-link-bg-hover-color: #{rgba($tk-heading, .06)};
+        --mf-course-index-link-active-color: #{$tk-on-brand};
+        --mf-course-index-link-bg-active-color: #{$tk-brand};
+        --tk-index-title: #{$tk-heading};
+        --tk-index-focus: #{$tk-brand-text};
+    }
+    html[data-bs-theme="dark"] {
+        --mf-course-index-link-color: #{$tk-dm-text};
+        --mf-course-index-link-hover-color: #fff;
+        --mf-course-index-link-bg-hover-color: rgba(255, 255, 255, .08);
+        --mf-course-index-link-active-color: #{$tk-dm-on-brand};
+        --mf-course-index-link-bg-active-color: #{$tk-dm-brand};
+        --tk-index-title: #fff;
+        --tk-index-focus: #{$tk-dm-accent};
+    }
+    html #moon-offcanvas-courseindex#moon-offcanvas-courseindex {
+        .offcanvas-title .courseindex-link { color: var(--moon-heading); }
+        #courseindexdrawercontrols { margin: 0 !important; padding: 0 0 8px !important; hr { margin: 0 0 8px !important; } }
+        .courseindex-collapsemenu { min-height: 40px; padding: 0; border: 0; color: var(--mf-course-index-link-color); font-size: 15px; font-weight: 500; &:hover { color: var(--mf-course-index-link-hover-color); } .icon { width: 16px; margin: 0; margin-inline-end: 12px; font-size: 14px; text-align: center; } }
+        // The grounds of the rows reach 12 px beyond the edge, so their words stay on it.
+        .courseindex { margin: 0; padding: 0; }
+        .offcanvas-body > .courseindex { margin-inline: -12px; }
+        .courseindex-section { margin: 0; padding: 0; border: 0; }
+        .courseindex-section + .courseindex-section:not(.delegated-section) { margin-top: 8px; }
+        .courseindex-item { align-items: center; min-height: 40px; margin: 0 0 2px; padding: 0; border: 0; border-radius: min(#{$tk-icon-radius}, 10px); background: var(--mf-course-index-link-bg-color); color: var(--mf-course-index-link-color); line-height: 1.35; transition: none;
+            @media (max-width: 991.98px), (pointer: coarse) { min-height: 44px; }
+            &::before { display: none; }
+            .courseindex-link, > .text-truncate { flex: 1; min-width: 0; padding: 8px 0; padding-inline-end: 12px; border-radius: inherit; background: none; color: inherit; font-size: 15px; line-height: inherit; text-decoration: none; }
+            &:hover { background: var(--mf-course-index-link-bg-hover-color); color: var(--mf-course-index-link-hover-color); }
+            // An activity that holds a section: the rows inside have their own grounds.
+            &.py-0 { display: block !important; min-height: 0; margin: 0; &, &:hover { background: none; } }
+        }
+        .courseindex-section-title { color: var(--tk-index-title); &:hover { color: var(--tk-index-title); } :is(.courseindex-link, .text-truncate) { font-size: 16px; font-weight: 700; } }
+        .courseindex-chevron { display: grid; place-items: center; align-self: stretch; flex: none; width: 40px; margin: 0; padding: 0; background: none; color: inherit; span:not(.visually-hidden) { margin: 0 !important; padding: 0; } .icon { width: 16px; height: auto; margin: 0; font-size: 12px; text-align: center; } }
+        // A ring, with a tick for a finished lesson and a cross for a failed one. Without completion the place stays empty, so all names keep one line.
+        .completioninfo { position: relative; display: grid; place-items: center; flex: none; width: 40px; min-width: 0; height: 18px; margin: 0; padding: 0; border: 0;
+            .icon { position: absolute; opacity: 0; }
+            &[data-value="0"]::before, &[data-value="1"]::before, &[data-value="2"]::before, &[data-value="3"]::before { display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--moon-muted); border-radius: 50%; font: 900 9px / 1 "Font Awesome 7 Free", "Font Awesome 6 Free"; content: ""; }
+            &[data-value="1"]::before, &[data-value="2"]::before { border-color: var(--moon-success); background: var(--moon-success); color: var(--mf-course-index-bg-color, #fff); content: "\f00c" / ""; }
+            &[data-value="3"]::before { border-color: var(--bs-danger); color: var(--bs-danger); content: "\f00d" / ""; }
+        }
+        .delegated-section { margin-inline-start: 16px; }
+        .indented { margin-inline-start: 16px; }
+        .current-badge { flex: none; margin-inline: 0 12px !important; }
+        .courseindex-locked { flex: none; padding-inline-end: 12px; margin: 0 !important; color: inherit; .icon { margin: 0; color: inherit; } }
+        // Hidden from learners, or not open yet: paler, never below 4.5, with an eye that is struck out for a hidden one.
+        .courseindex-item.dimmed:not(.pageitem) { color: var(--moon-muted); .courseindex-link, .courseindex-chevron { color: inherit; } }
+        .courseindex-item.dimmed:not(.restrictions, .py-0)::after { flex: none; margin-inline-end: 12px; font: 900 13px / 1 "Font Awesome 7 Free", "Font Awesome 6 Free"; content: "\f070" / ""; }
+        // The open lesson: one ground, the strongest of the list, light and dark.
+        .courseindex-item.pageitem:not(.py-0) { &, &:hover { background: var(--mf-course-index-link-bg-active-color); color: var(--mf-course-index-link-active-color); } :is(.courseindex-link, .courseindex-chevron, .text-truncate) { background: none; color: inherit; font-weight: 700; } .completioninfo::before { border-color: currentcolor; background: none; color: inherit; } }
+        :is(.courseindex, #courseindexdrawercontrols) :is(.courseindex-item, .courseindex-link, .courseindex-chevron, .courseindex-collapsemenu, .courseindex-section):focus-visible { outline: none; box-shadow: none; }
+        :is(.courseindex, #courseindexdrawercontrols) :is(.courseindex-item:not(.py-0):focus-visible, .courseindex-item:has(> :focus-visible), .courseindex-section:focus-visible > .courseindex-section-title, .py-0:focus-visible > .courseindex-section > .courseindex-section-title, .courseindex-collapsemenu:focus-visible) { outline: 2px solid var(--tk-index-focus); outline-offset: 1px; position: relative; z-index: 1; }
+    }
+    // The words "Edit mode" come with a font of their own.
+    .mds-switch-label { font-family: inherit; }
+    // Dark mode. Second buttons look like the drop-down lists beside them; the page that manages courses and tables of its own colour keep theirs.
+    html[data-bs-theme="dark"] :is(#page-content, .modal, .stickyfooter) .btn-secondary:not(#coursecat-management .btn, .tk-btn) {
+        --bs-btn-color: #{$tk-dm-text}; --bs-btn-bg: #{$tk-dm-hover}; --bs-btn-border-color: rgba(255, 255, 255, .16);
+        --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #{mix($tk-dm-hover, #fff, 88%)}; --bs-btn-hover-border-color: rgba(255, 255, 255, .3);
+        --bs-btn-active-color: #fff; --bs-btn-active-bg: #{mix($tk-dm-hover, #fff, 82%)}; --bs-btn-active-border-color: rgba(255, 255, 255, .3);
+        --bs-btn-disabled-color: #{$tk-dm-muted}; --bs-btn-disabled-bg: #{$tk-dm-card}; --bs-btn-disabled-border-color: rgba(255, 255, 255, .1);
+    }
+    // Table of the gradebook setup.
+    html[data-bs-theme="dark"] .gradetreebox table.setup-grades { td.cell, tr:is(.item, .category) td.cell { background: $tk-dm-card; } tr:is(.category, .coursecategory) td.cell { background: $tk-dm-alt; } th.header { background: $tk-dm-hover; } }
+    // Frame and buttons of the text editor. The sheet stays white: pictures and colours of a text are judged on it.
+    html[data-bs-theme="dark"] .tox.tox {
+        &.tox-tinymce { border-color: rgba(255, 255, 255, .16); }
+        :is(.tox-editor-header, .tox-menubar, .tox-toolbar, .tox-toolbar__primary, .tox-toolbar__overflow, .tox-toolbar-overlord, .tox-statusbar) { background-color: $tk-dm-card; color: $tk-dm-text; }
+        .tox-statusbar { border-color: rgba(255, 255, 255, .16); :is(a, .tox-statusbar__path-item, .tox-statusbar__wordcount) { color: $tk-dm-muted; } }
+        :is(.tox-mbtn, .tox-tbtn, .tox-split-button) { background-color: transparent; color: $tk-dm-text; svg { fill: $tk-dm-text; } &:is(:hover, :focus, .tox-mbtn--active, .tox-tbtn--enabled):not(.tox-tbtn--disabled) { background: $tk-dm-hover; color: #fff; } }
+        .tox-tbtn--disabled { color: rgba(255, 255, 255, .4); svg { fill: rgba(255, 255, 255, .4); } }
+        :is(.tox-menu, .tox-dialog, .tox-dialog__header, .tox-dialog__footer, .tox-collection, .tox-pop__dialog) { border-color: rgba(255, 255, 255, .16); background-color: $tk-dm-card; color: $tk-dm-text; }
+        :is(.tox-collection__item, .tox-dialog__title, .tox-label) { color: $tk-dm-text; svg { fill: $tk-dm-text; } }
+        .tox-collection__item--active:not(.tox-collection__item--state-disabled) { background-color: $tk-dm-hover; color: #fff; }
+        :is(.tox-textfield, .tox-textarea, .tox-listboxfield .tox-listbox--select) { border-color: rgba(255, 255, 255, .24); background-color: $tk-dm-bg; color: $tk-dm-text; }
+    }
+    // Report "Events list" and other tables of the old library: font of the theme, names that can be read, and on a phone the table scrolls inside the page.
+    .yui3-skin-sam .yui3-datatable, .yui3-skin-sam .yui3-datatable-table { font-family: inherit; }
+    .yui3-datatable .report-eventlist-name { color: var(--moon-muted); }
+    #page-content .report-eventlist-data-table { max-width: 100%; overflow-x: auto; }
 }

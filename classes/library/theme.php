@@ -108,6 +108,25 @@ class theme {
         return $this->fields;
     }
 
+    /**
+     * Leave fields out of the settings page, with the groups that hold nothing else. Their values are kept.
+     *
+     * @param string[] $names
+     */
+    public function remove_fields(array $names): void {
+        foreach ($this->fields as $key => $fieldset) {
+            $fields = array_diff_key($fieldset['fields'], array_flip($names));
+            $removed = array_intersect_key($fieldset['fields'], array_flip($names));
+            $used = array_column($fields, 'group');
+            foreach (array_unique(array_column($removed, 'group')) as $group) {
+                if (!in_array($group, $used)) {
+                    unset($fields[$group]);
+                }
+            }
+            $this->fields[$key]['fields'] = $fields;
+        }
+    }
+
     public function load_settings(): void
     {
         foreach ($this->fields as $key => $fieldset) {

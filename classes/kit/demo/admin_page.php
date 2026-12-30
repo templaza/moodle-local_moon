@@ -16,6 +16,8 @@
 
 namespace local_moon\kit\demo;
 
+use local_moon\kit\course_lists;
+
 /**
  * Admin page of a theme: import its demo content in one step, or remove it (theme/<name>/demo.php).
  *
@@ -53,7 +55,20 @@ class admin_page {
             (new importer($theme, $logger))->remove();
             echo \html_writer::end_tag('ul');
             echo $OUTPUT->notification(get_string('kit_demo_removed', 'local_moon'), \core\output\notification::NOTIFY_SUCCESS);
+            // The words of the home page belong to the layout: they stay, and still speak of the demo.
+            $layout = new \moodle_url('/local/moon/index.php', ['theme' => $theme], 'field-layout');
+            $message = get_string('kit_demo_words', 'local_moon', $layout->out());
+            echo $OUTPUT->notification($message, \core\output\notification::NOTIFY_WARNING, false);
             echo $OUTPUT->continue_button($pageurl);
+            echo $OUTPUT->footer();
+            return;
+        }
+
+        if (optional_param('courselists', 0, PARAM_BOOL) && confirm_sesskey()) {
+            course_lists::turn_off();
+            $message = get_string('kit_course_lists_done', 'local_moon', course_lists::settings_url()->out());
+            echo $OUTPUT->notification($message, \core\output\notification::NOTIFY_SUCCESS, false);
+            echo $OUTPUT->continue_button(new \moodle_url('/', ['redirect' => 0]));
             echo $OUTPUT->footer();
             return;
         }
@@ -85,6 +100,8 @@ class admin_page {
         $summary = (object) ($importer->summary() + ['theme' => $name]);
         echo \html_writer::tag('p', get_string('kit_demo_intro', 'local_moon', $summary));
         echo \html_writer::tag('p', get_string('kit_demo_safe', 'local_moon', $name));
+
+        echo course_lists::note($theme);
 
         if ($error = get_config($component, 'setuperror')) {
             $message = get_string('kit_demo_setup_failed', 'local_moon', s($error));

@@ -254,7 +254,7 @@ body.pagelayout-contact #region-main:not(:has(.alert)) {
     a {
         display: inline-flex;
         align-items: center;
-        height: 50px;
+        height: #{tk-btn("medium", 50px)};
         padding: 0 26px;
         border-radius: $tk-btn-radius;
         background-color: $tk-dark;
@@ -302,9 +302,9 @@ html[data-bs-theme="dark"] .usermenu .login a {
 }
 @media (max-width: 991.98px) {
     .usermenu .login a {
-        height: 38px;
+        height: #{tk-btn("small", 38px)};
         padding: 0 18px;
-        font-size: 13px;
+        font-size: #{if($tk-refined, var(--tk-btn-small-font), 13px)};
     }
 }
 @media (max-width: 575.98px) {
