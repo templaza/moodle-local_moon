@@ -1,0 +1,6 @@
+// Map widget with OpenStreetMap: the layers of Leaflet stay below the menus and a sticky header of the theme.
+
+.as-osm {
+    position: relative;
+    z-index: 0;
+}

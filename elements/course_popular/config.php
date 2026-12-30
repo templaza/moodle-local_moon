@@ -128,6 +128,7 @@ class moon_element_course_popular extends moon_element {
                 'min'        => 1,
                 'max'        => 1000,
                 'step'       => 1,
+                'postfix'    => '',
             ],
             'default' => 20,
             'conditions' => "[show_description]==1",

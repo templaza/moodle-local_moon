@@ -1,0 +1,54 @@
+// Search widget (ported from Astroid). assets/widgets/search.js opens the full screen layout.
+
+.as-search {
+    &__open {
+        padding: .25rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        line-height: 1;
+    }
+
+    &__dialog {
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        padding: 1.5rem;
+        border: 0;
+        background: var(--bs-body-bg, #{$body-bg});
+        color: var(--bs-body-color, #{$body-color});
+
+        &[open] {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 20vh;
+        }
+    }
+
+    &__dialog &__form {
+        width: 100%;
+        max-width: 720px;
+    }
+
+    &__close {
+        position: absolute;
+        top: 1.5rem;
+        inset-inline-end: 1.5rem;
+        padding: .5rem .75rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 1.5rem;
+        line-height: 1;
+        opacity: .6;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+    }
+}

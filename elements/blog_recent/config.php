@@ -185,6 +185,7 @@ class moon_element_blog_recent extends moon_element {
                 'min'        => 1,
                 'max'        => 500,
                 'step'       => 1,
+                'postfix'    => '',
             ],
             'default'    => 15,
             "conditions" => "[show_content]==1",
