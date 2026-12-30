@@ -138,6 +138,8 @@
     .tk-admin-header #page-header .simplesearchform.d-flex.align-items-center > .input-group.input-group.input-group.input-group { display: flex !important; }
     @media (max-width: 767.98px) { body.pagelayout-admin:is(.path-admin.course-1, .context-1):not(#page-admin-search) .tk-admin-header.tk-admin-header.tk-admin-header:has(.simplesearchform) { height: auto; margin-bottom: 20px; } }
     // Bar at the end of the window with one button of a form: Moodle gives it three quarters of its own width, so its end was cut off.
+    // Number of rows in the bar at the bottom of the gradebook: as high as the button beside it.
+    .stickyfooter select.form-select.form-select { height: var(--tk-btn-small) !important; }
     .stickyfooter .fitem.femptylabel:not([data-groupname]) { margin: 0; > .col-md-3 { display: none !important; } > .felement { flex: none; width: auto; max-width: none; padding: 0; } }
     // Filters of a report in dark mode: Moodle paints white shadows at both ends of the list, and a pale button while the list is open.
     html[data-bs-theme="dark"] {
