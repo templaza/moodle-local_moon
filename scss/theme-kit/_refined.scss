@@ -180,6 +180,13 @@
         #plugins-control-panel .pluginicon, .fp-content :is(.fp-icon, .fp-thumbnail) img[src*="/f/folder"], .ygtvitem img[src*="/f/folder"], .foldertree img[src*="/f/folder"] { filter: invert(1) hue-rotate(180deg) brightness(1.2); }
         #page-content .fp-pathbar .fp-path-folder { background-image: none; &::before { content: "\f07b"; margin-inline: 4px 8px; font: 900 14px/1 "Font Awesome 6 Free", "FontAwesome"; color: $tk-dm-text; } .fp-path-folder-name { margin: 0; } }
         .fp-content .fp-iconview .fp-contextmenu.btn-light { border-color: $moon-dark-border !important; background-color: $tk-dm-hover; .icon { color: $tk-dm-text; } }
+        // A quiz: Moodle has dark colours for it from 5.3 on only.
+        #page-content {
+            .quizreviewsummary :is(th, td) { background: $tk-dm-hover; color: $tk-dm-text; } .quizreviewsummary td { background: $tk-dm-card; }
+            .que .info { border-color: $moon-dark-border; background: $tk-dm-hover; &, .no, .qno, .state, .grade { color: $tk-dm-text; } }
+            .que .formulation { border-color: mix(#0f8095, $tk-dm-card, 60%); background: mix(#0b5563, $tk-dm-bg, 45%); color: $tk-dm-text; }
+            .que :is(.outcome, .comment) { border-color: mix(#ffc107, $tk-dm-card, 40%); background: mix(#ffc107, $tk-dm-bg, 14%); color: #f5d987; a { color: #ffe9a8; } }
+        }
         // Heads of the events of a day keep their hue, on a dark ground.
         .calendarwrapper .card-header[class*="calendar_event_"] { &, .name, .name a, .icon { color: $tk-dm-text !important; } }
         .calendarwrapper .card-header {
