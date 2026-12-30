@@ -339,4 +339,31 @@
         :is(.courseindex, #courseindexdrawercontrols) :is(.courseindex-item, .courseindex-link, .courseindex-chevron, .courseindex-collapsemenu, .courseindex-section):focus-visible { outline: none; box-shadow: none; }
         :is(.courseindex, #courseindexdrawercontrols) :is(.courseindex-item:not(.py-0):focus-visible, .courseindex-item:has(> :focus-visible), .courseindex-section:focus-visible > .courseindex-section-title, .py-0:focus-visible > .courseindex-section > .courseindex-section-title, .courseindex-collapsemenu:focus-visible) { outline: 2px solid var(--tk-index-focus); outline-offset: 1px; position: relative; z-index: 1; }
     }
+    // The words "Edit mode" come with a font of their own.
+    .mds-switch-label { font-family: inherit; }
+    // Dark mode. Second buttons look like the drop-down lists beside them; the page that manages courses and tables of its own colour keep theirs.
+    html[data-bs-theme="dark"] :is(#page-content, .modal, .stickyfooter) .btn-secondary:not(#coursecat-management .btn, .tk-btn) {
+        --bs-btn-color: #{$tk-dm-text}; --bs-btn-bg: #{$tk-dm-hover}; --bs-btn-border-color: rgba(255, 255, 255, .16);
+        --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #{mix($tk-dm-hover, #fff, 88%)}; --bs-btn-hover-border-color: rgba(255, 255, 255, .3);
+        --bs-btn-active-color: #fff; --bs-btn-active-bg: #{mix($tk-dm-hover, #fff, 82%)}; --bs-btn-active-border-color: rgba(255, 255, 255, .3);
+        --bs-btn-disabled-color: #{$tk-dm-muted}; --bs-btn-disabled-bg: #{$tk-dm-card}; --bs-btn-disabled-border-color: rgba(255, 255, 255, .1);
+    }
+    // Table of the gradebook setup.
+    html[data-bs-theme="dark"] .gradetreebox table.setup-grades { td.cell, tr:is(.item, .category) td.cell { background: $tk-dm-card; } tr:is(.category, .coursecategory) td.cell { background: $tk-dm-alt; } th.header { background: $tk-dm-hover; } }
+    // Frame and buttons of the text editor. The sheet stays white: pictures and colours of a text are judged on it.
+    html[data-bs-theme="dark"] .tox.tox {
+        &.tox-tinymce { border-color: rgba(255, 255, 255, .16); }
+        :is(.tox-editor-header, .tox-menubar, .tox-toolbar, .tox-toolbar__primary, .tox-toolbar__overflow, .tox-toolbar-overlord, .tox-statusbar) { background-color: $tk-dm-card; color: $tk-dm-text; }
+        .tox-statusbar { border-color: rgba(255, 255, 255, .16); :is(a, .tox-statusbar__path-item, .tox-statusbar__wordcount) { color: $tk-dm-muted; } }
+        :is(.tox-mbtn, .tox-tbtn, .tox-split-button) { background-color: transparent; color: $tk-dm-text; svg { fill: $tk-dm-text; } &:is(:hover, :focus, .tox-mbtn--active, .tox-tbtn--enabled):not(.tox-tbtn--disabled) { background: $tk-dm-hover; color: #fff; } }
+        .tox-tbtn--disabled { color: rgba(255, 255, 255, .4); svg { fill: rgba(255, 255, 255, .4); } }
+        :is(.tox-menu, .tox-dialog, .tox-dialog__header, .tox-dialog__footer, .tox-collection, .tox-pop__dialog) { border-color: rgba(255, 255, 255, .16); background-color: $tk-dm-card; color: $tk-dm-text; }
+        :is(.tox-collection__item, .tox-dialog__title, .tox-label) { color: $tk-dm-text; svg { fill: $tk-dm-text; } }
+        .tox-collection__item--active:not(.tox-collection__item--state-disabled) { background-color: $tk-dm-hover; color: #fff; }
+        :is(.tox-textfield, .tox-textarea, .tox-listboxfield .tox-listbox--select) { border-color: rgba(255, 255, 255, .24); background-color: $tk-dm-bg; color: $tk-dm-text; }
+    }
+    // Report "Events list" and other tables of the old library: font of the theme, names that can be read, and on a phone the table scrolls inside the page.
+    .yui3-skin-sam .yui3-datatable, .yui3-skin-sam .yui3-datatable-table { font-family: inherit; }
+    .yui3-datatable .report-eventlist-name { color: var(--moon-muted); }
+    #page-content .report-eventlist-data-table { max-width: 100%; overflow-x: auto; }
 }
