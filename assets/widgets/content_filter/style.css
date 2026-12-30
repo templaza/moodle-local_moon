@@ -1,0 +1,76 @@
+/**
+ * Astroid Pro - Content Filter widget
+ */
+.as-content-filter {
+    --as-cf-active-bg: var(--bs-primary, #0d6efd);
+    --as-cf-active-color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.as-content-filter[hidden],
+.as-content-filter:not([hidden]) + .as-cf-hint {
+    display: none;
+}
+.as-cf-center {
+    justify-content: center;
+}
+.as-cf-end {
+    justify-content: flex-end;
+}
+.as-cf-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.as-cf-center .as-cf-buttons {
+    justify-content: center;
+}
+.as-cf-end .as-cf-buttons {
+    justify-content: flex-end;
+}
+.as-cf-button {
+    padding: .45rem 1.1rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 2rem;
+    background: transparent;
+    color: inherit;
+}
+.as-cf-button:hover {
+    border-color: var(--as-cf-active-bg);
+}
+.as-cf-button[aria-pressed="true"] {
+    border-color: var(--as-cf-active-bg);
+    background: var(--as-cf-active-bg);
+    color: var(--as-cf-active-color);
+}
+.as-cf-underline {
+    --as-cf-active-color: inherit;
+}
+.as-cf-underline .as-cf-button {
+    padding: .4rem .6rem;
+    border-width: 0 0 2px;
+    border-color: transparent;
+    border-radius: 0;
+}
+.as-cf-underline .as-cf-button[aria-pressed="true"] {
+    border-color: var(--as-cf-active-bg);
+    background: transparent;
+}
+.as-cf-button small {
+    margin-inline-start: .35rem;
+    opacity: .7;
+}
+.as-content-filter .as-cf-search {
+    width: 16rem;
+    max-width: 100%;
+}
+.as-cf-status:not(.visually-hidden) {
+    flex-basis: 100%;
+    margin: 0;
+}
+.as-cf-hidden {
+    display: none !important;
+}

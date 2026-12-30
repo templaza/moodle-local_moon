@@ -259,7 +259,9 @@ foreach ($grids->data as $key => $grid) {
 
     }
 
-    echo '<div id="grid-'. $grid -> id .'" class="as-grid"><div class="card' .$hover_tog_class. $card_style . $box_shadow . $box_shadow_hover .$bd_radius . $card_hover_transition . ($enable_grid_match ? ' h-100' : '') . '">';
+    // Labels for the widget Content Filter.
+    $filter_labels = array_values(array_filter(array_map('trim', explode(',', (string) $grid->params->get('filter_labels', ''))), 'strlen'));
+    echo '<div id="grid-'. $grid -> id .'" class="as-grid"' . ($filter_labels ? ' data-as-tags="' . s(json_encode($filter_labels)) . '"' : '') . '><div class="card' .$hover_tog_class. $card_style . $box_shadow . $box_shadow_hover .$bd_radius . $card_hover_transition . ($enable_grid_match ? ' h-100' : '') . '">';
     if ($media_position == 'left' || $media_position == 'right') {
         echo '<div class="row g-0'.($vertical_middle ? ' align-items-center' : '').'">';
         echo '<div class="'.$media_width_cls.'">';

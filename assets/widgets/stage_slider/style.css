@@ -1,0 +1,513 @@
+/**
+ * Astroid Pro - Stage Slider widget
+ */
+.as-stage-slider {
+    --as-sts-count: 4;
+    --as-sts-cols: 4;
+    --as-sts-height: 760px;
+    --as-sts-offset: 80px;
+    --as-sts-open: .76;
+    --as-sts-gap: 0px;
+    --as-sts-radius: 0px;
+    --as-sts-speed: 900ms;
+    --as-sts-interval: 7s;
+    --as-sts-dim: .4;
+    --as-sts-shade: .75;
+    --as-sts-bg: #12161a;
+    --as-sts-color: #fff;
+    --as-sts-accent: var(--bs-primary, currentColor);
+    --as-sts-overlay: var(--as-sts-bg);
+    --as-sts-ease: cubic-bezier(.3, .8, .2, 1);
+    --as-sts-pad: clamp(1.5rem, 3cqw, 3rem);
+    /* Width of the open panel. The photo and the text keep it while the panels move, so nothing is squeezed. */
+    --as-sts-opened: calc((100cqw - (var(--as-sts-count) - 1) * var(--as-sts-gap)) * var(--as-sts-open));
+    position: relative;
+    container: as-sts / inline-size;
+}
+.as-sts-stage {
+    display: flex;
+    gap: var(--as-sts-gap);
+    height: var(--as-sts-height);
+}
+.as-sts-fit .as-sts-stage {
+    height: clamp(min(480px, var(--as-sts-height)), calc(100vh - var(--as-sts-offset)), var(--as-sts-height));
+    height: clamp(min(480px, var(--as-sts-height)), calc(100svh - var(--as-sts-offset)), var(--as-sts-height));
+}
+
+/* Panel */
+.as-sts-panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--as-sts-radius);
+    background: var(--as-sts-bg);
+    color: var(--as-sts-color);
+    transition: flex-grow var(--as-sts-speed) var(--as-sts-ease);
+}
+.as-sts-panel.is-active {
+    flex-grow: calc(var(--as-sts-open) * (var(--as-sts-count) - 1) / (1 - var(--as-sts-open)));
+}
+.as-sts-single .as-sts-panel.is-active {
+    flex-grow: 1;
+}
+.as-sts-panel::before,
+.as-sts-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity .6s ease;
+}
+.as-sts-panel::before {
+    background: var(--as-sts-overlay);
+    opacity: var(--as-sts-dim);
+}
+.as-sts-panel::after {
+    background: linear-gradient(180deg, transparent 25%, var(--as-sts-overlay) 100%);
+    opacity: 0;
+}
+.as-sts-panel:not(.is-active):hover::before {
+    opacity: calc(var(--as-sts-dim) * .45);
+}
+.as-sts-panel.is-active::before {
+    opacity: 0;
+}
+.as-sts-panel.is-active::after {
+    opacity: var(--as-sts-shade);
+}
+
+/* Photo */
+.as-sts-media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: max(100%, var(--as-sts-opened));
+    transform: translateX(-50%);
+}
+.as-sts-media img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+}
+.as-sts-zoom .as-sts-media img {
+    transform: scale(1.08);
+    transition: transform calc(var(--as-sts-speed) * 2) var(--as-sts-ease);
+}
+.as-sts-zoom .is-active .as-sts-media img {
+    transform: none;
+}
+
+/* Tab: the whole closed panel is the button */
+.as-sts-tab {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(1.25rem, 2cqw, 2rem);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+.as-sts-tab:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -6px;
+}
+.as-sts-tab-inner {
+    position: absolute;
+    bottom: var(--as-sts-pad);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    max-height: calc(100% - 2 * var(--as-sts-pad));
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    transition: opacity .3s ease;
+}
+.as-sts-label-top .as-sts-tab-inner {
+    top: var(--as-sts-pad);
+    bottom: auto;
+}
+.as-sts-tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.as-sts-number {
+    font-size: .55em;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .08em;
+    opacity: .8;
+}
+.as-sts-panel.is-active .as-sts-tab {
+    pointer-events: none;
+    cursor: default;
+}
+.as-sts-panel.is-active .as-sts-tab-inner {
+    opacity: 0;
+}
+
+/* Text of the open panel */
+.as-sts-body {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem;
+    width: var(--as-sts-opened);
+    max-width: 100cqw;
+    padding: var(--as-sts-pad);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility 0s .25s;
+}
+.as-sts-panel.is-active .as-sts-body {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .3s ease calc(var(--as-sts-speed) * .4), visibility 0s calc(var(--as-sts-speed) * .4);
+}
+.as-sts-content {
+    max-width: 38rem;
+}
+.as-sts-content > *,
+.as-sts-fact {
+    --as-sts-step: 0;
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity .2s ease, transform 0s .25s;
+}
+.as-sts-panel.is-active .as-sts-content > *,
+.as-sts-panel.is-active .as-sts-fact {
+    --as-sts-delay: calc(var(--as-sts-speed) * .4 + var(--as-sts-step) * 80ms);
+    opacity: 1;
+    transform: none;
+    transition: opacity .6s ease var(--as-sts-delay), transform .8s var(--as-sts-ease) var(--as-sts-delay);
+}
+.as-sts-content > :nth-child(2),
+.as-sts-fact:nth-child(1) {
+    --as-sts-step: 1;
+}
+.as-sts-content > :nth-child(3),
+.as-sts-fact:nth-child(2) {
+    --as-sts-step: 2;
+}
+.as-sts-content > :nth-child(4),
+.as-sts-fact:nth-child(3) {
+    --as-sts-step: 3;
+}
+.as-sts-fact:nth-child(n + 4) {
+    --as-sts-step: 4;
+}
+.as-sts-meta {
+    margin-bottom: .75rem;
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+/* Two classes, so the heading sizes of the template do not win. */
+.as-stage-slider .as-sts-title {
+    margin: 0 0 1rem;
+    color: inherit;
+    font-size: clamp(2.5rem, 5.6cqw, 5.5rem);
+    line-height: .98;
+    text-wrap: balance;
+}
+.as-sts-description {
+    max-width: 42ch;
+    font-size: 1.125rem;
+    line-height: 1.5;
+}
+.as-sts-description > :last-child {
+    margin-bottom: 0;
+}
+.as-sts-description a {
+    color: inherit;
+    text-decoration: underline;
+}
+.as-sts-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5em;
+    margin-top: 1.5rem;
+}
+.as-stage-slider .as-sts-btn-default {
+    --bs-btn-color: var(--as-sts-bg);
+    --bs-btn-bg: var(--as-sts-color);
+    --bs-btn-border-color: var(--as-sts-color);
+    --bs-btn-hover-color: var(--as-sts-color);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: var(--as-sts-color);
+    --bs-btn-active-color: var(--as-sts-color);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-border-color: var(--as-sts-color);
+}
+
+/* Facts */
+.as-sts-facts {
+    display: grid;
+    gap: .9rem;
+    min-width: 10rem;
+    margin: 0;
+}
+.as-sts-fact {
+    display: flex;
+    flex-direction: column;
+}
+.as-sts-fact dt {
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.35;
+}
+.as-sts-fact dd {
+    order: -1;
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+/* Autoplay */
+.as-sts-progress {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 4;
+    height: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--as-sts-color) 25%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+.as-sts-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--as-sts-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+[dir="rtl"] .as-sts-progress::after {
+    transform-origin: right center;
+}
+.as-stage-slider.is-playing .is-active .as-sts-progress {
+    opacity: 1;
+}
+.as-stage-slider.is-playing .is-active .as-sts-progress::after {
+    animation: as-sts-progress var(--as-sts-interval) linear forwards;
+}
+.as-stage-slider.is-paused .is-active .as-sts-progress::after {
+    animation-play-state: paused;
+}
+@keyframes as-sts-progress {
+    to {
+        transform: scaleX(1);
+    }
+}
+.as-sts-pause {
+    position: absolute;
+    top: calc(var(--as-sts-pad) * .5);
+    inset-inline-end: calc(var(--as-sts-pad) * .5);
+    z-index: 5;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--as-sts-color) 45%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--as-sts-bg) 45%, transparent);
+    color: var(--as-sts-color);
+    font-size: .875rem;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: background-color .2s ease;
+}
+.as-stage-slider.is-playing .as-sts-pause {
+    display: inline-flex;
+}
+/* Labels at the top: they start below the pause button. */
+.as-sts-autoplay.as-sts-label-top .as-sts-tab-inner {
+    top: calc(var(--as-sts-pad) * .5 + 3.5rem);
+    max-height: calc(100% - var(--as-sts-pad) * 1.5 - 3.5rem);
+}
+.as-sts-pause:hover {
+    background: color-mix(in srgb, var(--as-sts-bg) 75%, transparent);
+}
+.as-sts-pause:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.as-sts-pause .as-sts-icon-play,
+.as-sts-pause[aria-pressed="true"] .as-sts-icon-pause {
+    display: none;
+}
+.as-sts-pause[aria-pressed="true"] .as-sts-icon-play {
+    display: block;
+}
+
+/* Medium width: the facts move below the text */
+@container as-sts (max-width: 1099.98px) {
+    .as-sts-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    .as-sts-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+        min-width: 0;
+    }
+    .as-sts-fact dd {
+        font-size: 1.375rem;
+    }
+}
+
+/* Narrow: photo on top, the tabs in a row, the text below */
+@container as-sts (max-width: 767.98px) {
+    .as-sts-stage,
+    .as-sts-fit .as-sts-stage {
+        display: grid;
+        grid-template-columns: repeat(var(--as-sts-cols), minmax(0, 1fr));
+        gap: 0;
+        height: auto;
+        overflow: hidden;
+        border-radius: var(--as-sts-radius);
+        background: var(--as-sts-bg);
+        color: var(--as-sts-color);
+    }
+    .as-sts-panel {
+        display: contents;
+    }
+    .as-sts-panel::before,
+    .as-sts-panel::after {
+        content: none;
+    }
+    /* All photos share one cell and fade, all texts share another, so the height never jumps. */
+    .as-sts-media {
+        position: relative;
+        left: auto;
+        grid-area: 1 / 1 / 2 / -1;
+        width: 100%;
+        height: clamp(260px, 72cqw, 520px);
+        overflow: hidden;
+        opacity: 0;
+        transform: none;
+        transition: opacity var(--as-sts-speed) ease;
+    }
+    .as-sts-panel.is-active .as-sts-media {
+        z-index: 1;
+        opacity: 1;
+    }
+    .as-sts-tab {
+        position: relative;
+        inset: auto;
+        min-width: 0;
+        height: 3.5rem;
+        padding: 0 .5rem;
+        border-top: 3px solid transparent;
+        border-radius: 0;
+        background: color-mix(in srgb, var(--as-sts-color) 8%, var(--as-sts-bg));
+        color: color-mix(in srgb, var(--as-sts-color) 75%, transparent);
+        font-size: 1rem;
+        transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+    }
+    .as-sts-tab:focus-visible {
+        outline-offset: -3px;
+    }
+    .as-sts-tab-inner,
+    .as-sts-label-top .as-sts-tab-inner,
+    .as-sts-autoplay.as-sts-label-top .as-sts-tab-inner {
+        position: static;
+        justify-content: center;
+        gap: .4em;
+        max-height: none;
+        writing-mode: horizontal-tb;
+        transform: none;
+    }
+    .as-sts-panel.is-active .as-sts-tab {
+        border-top-color: var(--as-sts-accent);
+        background: var(--as-sts-bg);
+        color: var(--as-sts-color);
+    }
+    .as-sts-panel.is-active .as-sts-tab-inner {
+        opacity: 1;
+    }
+    .as-sts-body {
+        position: relative;
+        bottom: auto;
+        inset-inline-start: auto;
+        grid-area: 4 / 1 / 5 / -1;
+        align-items: start;
+        align-content: start;
+        width: auto;
+        padding: 2rem 1.25rem;
+    }
+    .as-stage-slider .as-sts-title {
+        font-size: clamp(2rem, 9cqw, 3rem);
+    }
+    .as-sts-facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+        gap: 1rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid color-mix(in srgb, var(--as-sts-color) 22%, transparent);
+    }
+    .as-sts-fact dd {
+        font-size: 1.25rem;
+    }
+    .as-sts-progress {
+        position: relative;
+        inset-inline: auto;
+        grid-area: 1 / 1 / 2 / -1;
+        align-self: end;
+    }
+    .as-sts-single .as-sts-tab {
+        display: none;
+    }
+    .as-sts-pause {
+        top: .75rem;
+        inset-inline-end: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .as-sts-panel,
+    .as-sts-panel::before,
+    .as-sts-panel::after,
+    .as-sts-media,
+    .as-sts-media img,
+    .as-sts-tab,
+    .as-sts-tab-inner,
+    .as-sts-body,
+    .as-sts-content > *,
+    .as-sts-fact {
+        transition: none !important;
+    }
+    .as-sts-zoom .as-sts-media img,
+    .as-sts-content > *,
+    .as-sts-fact {
+        transform: none;
+    }
+}

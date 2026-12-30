@@ -23,7 +23,7 @@
 {{#enable_slider}}<div class="p-0 uk-position-relative uk-visible-toggle" tabindex="-1" {{attrs_slider}}>{{/enable_slider}}
 <div class="{{row_class}}">
     {{#grids_data}}
-        <div id="{{grid_id}}" class="moon-grid">
+        <div id="{{grid_id}}" class="moon-grid"{{#filter_labels}} data-as-tags="{{filter_labels}}"{{/filter_labels}}>
             <div class="{{grid_class}}">
                 {{#is_left_right}}<div class="{{left_right_wrap_class}}"><div class="{{media_width_class}}">{{/is_left_right}}
                 {{#media_on_cover}}{{> local_moon/elements/grid/media }}{{/media_on_cover}}

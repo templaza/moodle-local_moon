@@ -259,6 +259,9 @@ foreach ($grids->data as $key => $grid) {
     }
 
     $grid_data->grid_id = 'grid-'. $grid -> id;
+    // Labels for the widget Content Filter.
+    $filter_labels = array_values(array_filter(array_map('trim', explode(',', (string) $grid->params->get('filter_labels', ''))), 'strlen'));
+    $grid_data->filter_labels = $filter_labels ? json_encode($filter_labels) : '';
     $grid_data->grid_class = 'card overflow-hidden ' . $cover_toggle. $card_style . $box_shadow . $box_shadow_hover .$bd_radius . $card_hover_transition . ($enable_grid_match ? ' h-100' : '');
     $grid_data->is_left_right = $media_position == 'left' || $media_position == 'right';
     $grid_data->left_right_wrap_class = 'row g-0'.($vertical_middle ? ' align-items-center' : '');

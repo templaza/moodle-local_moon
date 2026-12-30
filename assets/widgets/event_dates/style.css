@@ -1,0 +1,126 @@
+/**
+ * Astroid Pro - Events widget
+ */
+.as-events {
+    --as-ev-accent: var(--bs-primary, #0d6efd);
+    container-type: inline-size;
+}
+.as-ev-month {
+    margin: 2rem 0 .5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+.as-ev-month:first-child {
+    margin-top: 0;
+}
+.as-ev-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+.as-ev-item[hidden],
+.as-ev-month[hidden],
+.as-ev-empty[hidden] {
+    display: none;
+}
+.as-ev-past {
+    opacity: .65;
+}
+.as-ev-image {
+    grid-column: 1 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: .5rem;
+    object-fit: cover;
+}
+.as-ev-date {
+    display: grid;
+    justify-items: center;
+    min-width: 4rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    font-size: .8125rem;
+    line-height: 1.3;
+}
+.as-ev-date strong {
+    color: var(--as-ev-accent);
+    font-size: 1.75rem;
+    line-height: 1.1;
+}
+.as-ev-title {
+    margin: 0 0 .35rem;
+    font-size: 1.25rem;
+}
+.as-ev-meta,
+.as-ev-text {
+    margin: 0 0 .5rem;
+}
+.as-ev-meta {
+    font-size: .9375rem;
+    opacity: .8;
+}
+.as-ev-place::before {
+    content: "\00B7";
+    margin: 0 .5rem;
+}
+.as-events .as-ev-add {
+    color: inherit;
+    font-size: .875rem;
+}
+.as-ev-side {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: .5rem 1rem;
+    align-items: center;
+}
+.as-ev-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+.as-ev-left {
+    font-size: .875rem;
+}
+.as-ev-few {
+    padding: .15rem .6rem;
+    border-radius: 1rem;
+    background: var(--bs-warning-bg-subtle, #fff3cd);
+    color: var(--bs-warning-text-emphasis, #664d03);
+    font-weight: 600;
+}
+@container (min-width: 640px) {
+    .as-ev-list .as-ev-item {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+    .as-ev-list .as-ev-item:has(.as-ev-image) {
+        grid-template-columns: 10rem auto minmax(0, 1fr) auto;
+    }
+    .as-ev-list .as-ev-image {
+        grid-column: auto;
+        aspect-ratio: 4 / 3;
+    }
+    .as-ev-list .as-ev-side {
+        flex-direction: column;
+        grid-column: auto;
+        align-items: flex-end;
+    }
+}
+.as-ev-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+}
+.as-ev-cards .as-ev-item {
+    grid-template-rows: auto;
+    align-content: start;
+    padding: 1.5rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .75rem;
+}
+.as-ev-cards .as-ev-side {
+    align-self: end;
+}
