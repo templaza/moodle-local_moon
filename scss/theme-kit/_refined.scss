@@ -230,6 +230,8 @@
     body:is(.pagelayout-admin, .pagelayout-mydashboard, .pagelayout-mycourses, .pagelayout-report, .path-admin, .path-grade, .path-user, .path-calendar, .path-cohort, .path-message, #page-course-management), .block, .tertiary-navigation, .popover-region, .modal {
         --tk-control: #{$tk-btn-small}; --tk-control-font: #{$tk-btn-small-font}; --tk-control-radius: #{$tk-btn-small-radius};
     }
+    // The footer is the same on every page.
+    #page-content #tk-footer { --tk-control: #{$tk-btn-medium}; --tk-control-font: #{$tk-btn-medium-font}; --tk-control-radius: #{$tk-btn-radius}; }
     #page-content#page-content .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-danger, .btn-outline-danger):not(.btn-icon, .btn-sm, .tk-btn, .tk-buttons .btn, .tk-buy .btn, .input-group .btn, #tk-footer .btn, #tk-cta .btn, .tk-promo-panel .btn) {
         min-height: var(--tk-control); padding-block: 4px; font-size: var(--tk-control-font); line-height: 1.25; border-radius: var(--tk-control-radius);
         &:is(a, button, input):not(.d-none, .tk-toolbar__filters) { display: inline-flex; align-items: center; justify-content: center; }
