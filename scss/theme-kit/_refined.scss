@@ -170,10 +170,11 @@
         .task-class { color: #636369; }
         .que .outcome :is(.rightanswer, .feedback) { color: #7a5c02; }
     }
-    html:not([data-bs-theme="dark"]) #page-content .btn-outline-primary:not(:hover, :active, .active, .show) { color: $tk-brand-text; }
+    html:not([data-bs-theme="dark"]) #page-content .btn-outline-primary:not(:hover, :active, .active, .show, .btn-check:checked + .btn), html:not([data-bs-theme="dark"]) #astroid-app :is(.as-version, .as-links-link.active, .as-page-link.active .as-page-link-label, .input-group-text) { color: $tk-brand-text; }
     // Icons of a row stay on one line.
     #page-admin-tool-usertours-configure td.c4, #participants td > div[data-status] { white-space: nowrap; }
     html[data-bs-theme="dark"] {
+        #astroid-app .as-version { color: $tk-dm-text; }
         #page-content { .highlight { color: #7fd3e0; } code { color: #ff9db3; } .task-class { color: $tk-dm-muted; } .que .outcome :is(.rightanswer, .feedback) { color: #f5d987; } [data-region="grade-panel"] .submissionnotgraded { color: #ffa99e; } }
         // Black drawings: activities in the list of the plugins, folders.
         #plugins-control-panel .pluginicon, .fp-content :is(.fp-icon, .fp-thumbnail) img[src*="/f/folder"], .ygtvitem img[src*="/f/folder"], .foldertree img[src*="/f/folder"] { filter: invert(1) hue-rotate(180deg) brightness(1.2); }

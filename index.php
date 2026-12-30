@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 use local_moon\library\framework;
 use local_moon\library\helper\settings;
 use local_moon\library\helper\constants;
+use local_moon\library\helper\utilities;
 
 require_login();
 $context = context_system::instance();
@@ -42,6 +43,9 @@ if (!$theme->is_moon()) {
     throw new \moodle_exception('themenotfound', 'error', $PAGE->url, $theme_name);
 }
 $document = framework::get_document();
+if (!utilities::has_donate_link($theme_name)) {
+    $PAGE->add_body_class('moon-no-donate');
+}
 settings::load_options($CFG->dirroot . '/local/moon/options');
 $theme->load_settings();
 $config = constants::manager_configs();

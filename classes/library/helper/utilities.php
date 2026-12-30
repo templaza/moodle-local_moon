@@ -227,6 +227,18 @@ class utilities
     }
 
     /**
+     * Whether the settings page of a theme shows the link "Buy me a coffee" of Moon Framework.
+     *
+     * A theme that is sold leaves it out with "donatelink": false in its config.json; without the key it is shown.
+     *
+     * @param string|null $theme Theme name, with or without "theme_".
+     * @return bool
+     */
+    public static function has_donate_link(?string $theme): bool {
+        return (bool) (self::get_theme_config($theme)['donatelink'] ?? true);
+    }
+
+    /**
      * Style of the banner on the detail page of a course: the setting of the site, or else "coursehead" in the config.json of
      * the theme.
      *
