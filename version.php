@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026123002; // 2026-12-30: widgets Tabs, Table, Flip Box, Search and OpenStreetMap ported from Astroid.
+$plugin->version   = 2026123003; // 2026-12-30: release 2.1.0.
 $plugin->requires  = 2024100700;
-$plugin->release   = '2.0.6';
+$plugin->release   = '2.1.0';
 $plugin->maturity  = MATURITY_STABLE;
