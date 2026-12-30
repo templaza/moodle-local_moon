@@ -35,10 +35,8 @@ if (\local_moon\kit\learning_page::is_page($PAGE)) {
 
 $bannertitle = \local_moon\kit\page::banner_title($PAGE);
 $bannertrail = fn(array $items): array => \local_moon\kit\page::banner_trail($PAGE, $items);
-if ($PAGE->cm) {
-    // The button of an activity ("Search wikis") stands above the content, see core_renderer::page_actions().
-    $this->params->set('show_page_button', 0);
-}
+// The button of a page ("Search wikis", "Reset Dashboard for all users") stands above the content, see core_renderer::page_actions().
+$this->params->set('show_page_button', 0);
 ob_start();
 require($CFG->dirroot . '/local/moon/elements/breadcrumb/render.php');
 $banner = ob_get_clean();
