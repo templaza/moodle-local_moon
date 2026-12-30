@@ -286,7 +286,7 @@
     .as-flip .as-flip__button.as-flip__button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tk-btn-small); padding: 4px 20px; border-radius: $tk-btn-small-radius; font-size: var(--tk-btn-small-font); font-weight: 700; }
     .as-content-filter { .as-cf-buttons button { min-height: var(--tk-btn-small); padding-block: 6px; } &.as-cf-pills .as-cf-buttons button { border-radius: $tk-btn-small-radius; } #page-content#page-content & .as-cf-search.as-cf-search { width: auto; height: var(--tk-btn-small); min-height: 0; padding-block: 0; border-radius: $tk-btn-small-radius; } }
     .as-search .input-group { --tk-search: var(--tk-btn-medium); &.input-group-lg { --tk-search: var(--tk-btn-large); } &.input-group-sm { --tk-search: var(--tk-btn-small); } > .form-control.form-control.form-control, .btn.btn { height: var(--tk-search); min-height: 0; padding-block: 0; font-size: 16px; } }
-    #page-content#page-content .as-es-form :is(select, input[type=number]) { height: var(--tk-btn-medium); min-height: 0; }
+    #page-content#page-content .as-es-form { select, input[type="number"] { height: var(--tk-btn-medium); min-height: 0; } }
     .as-es-form .as-es-choice.as-es-choice { min-height: var(--tk-btn-medium); align-items: center; border-radius: $tk-field-radius; .form-check-input { margin: 0; } }
     .as-es-form input[type=range] { &::-webkit-slider-runnable-track { background: var(--tk-track); } &::-moz-range-track { background: var(--tk-track); } --tk-track: color-mix(in srgb, var(--moon-heading) 22%, transparent); }
     .as-estimator .as-es-result.as-es-result, .as-finder.as-finder { border-radius: $tk-card-radius; }
