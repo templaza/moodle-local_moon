@@ -183,7 +183,7 @@
         // A quiz: Moodle has dark colours for it from 5.3 on only.
         #page-content {
             .quizreviewsummary :is(th, td) { background: $tk-dm-hover; color: $tk-dm-text; } .quizreviewsummary td { background: $tk-dm-card; }
-            .que .info { border-color: $moon-dark-border; background: $tk-dm-hover; &, .no, .qno, .state, .grade { color: $tk-dm-text; } }
+            .que .info { border-color: $moon-dark-border; background: $tk-dm-hover; &, a, .no, .qno, .state, .grade { color: $tk-dm-text; } }
             .que .formulation { border-color: mix(#0f8095, $tk-dm-card, 60%); background: mix(#0b5563, $tk-dm-bg, 45%); color: $tk-dm-text; }
             .que :is(.outcome, .comment) { border-color: mix(#ffc107, $tk-dm-card, 40%); background: mix(#ffc107, $tk-dm-bg, 14%); color: #f5d987; a { color: #ffe9a8; } }
         }
