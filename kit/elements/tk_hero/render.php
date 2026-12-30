@@ -57,7 +57,7 @@ echo $OUTPUT->render_from_template('local_moon/kit/hero', [
     'searchhint' => widgets::text($params, 'tk_search_hint') ?: get_string('searchcourses'),
     'image' => widgets::image($params, 'tk_image'),
     'alt' => widgets::text($params, 'tk_image_alt'),
-    'frame' => \local_moon\kit\photo::classes($params),
+    'frame' => \local_moon\kit\photo::classes($params, widgets::image($params, 'tk_image')),
     'faces' => $faces,
     'stars' => $stars ? array_fill(0, $stars, true) : [],
     'starslabel' => $stars ? get_string('kit_stars_label', 'local_moon', $stars) : '',

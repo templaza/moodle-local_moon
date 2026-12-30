@@ -1,0 +1,50 @@
+// Own About and Contact pages of a theme (sections with an id that begins with tk-co-): the parts that every theme uses. The styles of the theme
+// come later and give them a shape of their own.
+// --co-street: colour of the streets on the closed map. --co-play: size of the play button.
+$tk-company: '[id^="tk-co-"]';
+#{$tk-company} {
+    &#tk-co-intro .moon-fx-heading__text { font-size: 20px; line-height: 1.6; @media (max-width: 767.98px) { font-size: 18px; } }
+    .tk-co-lead p { margin: 0; color: var(--moon-muted); font-size: 20px; line-height: 1.6; + p { margin-top: 20px; } @media (max-width: 767.98px) { font-size: 18px; + p { margin-top: 14px; } } }
+    // A photo that fills its box.
+    .tk-co-photo { overflow: hidden; :is(div, figure, picture) { height: 100%; } img { display: block; width: 100%; height: 100%; object-fit: cover; } }
+    .tk-photos__img { height: 100%; }
+    .moon-heading, .moon-content-heading { color: var(--moon-heading); }
+    // Play button.
+    .tk-play { --co-play: 84px; }
+    .video-button { width: var(--co-play); height: var(--co-play); &::before, &::after { display: none; } &:focus-visible { outline: 3px solid currentcolor; outline-offset: 4px; } }
+    @media (max-width: 767.98px) { .tk-play { --co-play: 60px; } }
+    // Figures and teachers without the frames of Moon.
+    .moon-stat { padding: 0; border: 0; text-align: start; }
+    .moon-stat__icon { display: none; }
+    .moon-stat__value { color: var(--moon-heading); font-family: $tk-display; font-size: clamp(40px, 5vw, 72px); font-weight: $tk-display-weight; line-height: 1; letter-spacing: $tk-display-spacing; }
+    .moon-stat__label { margin: 8px 0 0; color: var(--moon-muted); font-size: 18px; font-weight: 400; line-height: 1.5; }
+    .moon-member { padding: 0; border: 0; background: none; box-shadow: none; text-align: start; }
+    .moon-member__media { width: 100%; height: 300px; margin: 0 0 16px; padding: 0; border-radius: $tk-photo-large; background: none; overflow: hidden; img { display: block; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 50% 25%; } }
+    .moon-member__name { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-size: 21px; font-weight: $tk-display-weight; line-height: 1.25; }
+    .moon-member__role { margin: 4px 0 0; color: var(--moon-muted); }
+    @media (max-width: 767.98px) { .moon-member__media { height: 200px; } .moon-stat__label { font-size: 16px; } }
+    // Label, title and text of the contact block are one group.
+    .moon-contact-info, .moon-contact-block { max-width: none; }
+    .moon-section-label { margin-bottom: 14px; letter-spacing: 0; text-transform: none; }
+    .moon-contact-title { margin: 0; color: var(--moon-heading); font-family: $tk-display; font-size: clamp(32px, 4.2vw, 58px); font-weight: $tk-display-weight; line-height: 1.05; letter-spacing: $tk-display-spacing; text-wrap: balance; }
+    .moon-contact-desc { max-width: 480px; margin: 14px 0 0; color: var(--moon-muted); }
+    .moon-contact-label { color: var(--moon-muted); }
+    .moon-contact-value { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+    // Moon gives the frame around the form the class of the form.
+    .moon-contact-form { max-width: none; margin: 0; }
+    .moon-contact-form--card { padding: 44px; border: 0; border-radius: $tk-panel-radius; background: var(--moon-surface); box-shadow: none; @media (max-width: 767.98px) { padding: 28px 20px; } }
+    @media (min-width: 1200px) { .moon-contact-form .row > .col-12:is(:nth-child(3), :nth-child(4)) { width: 50%; } }
+    // Opening hours and other lines of two parts.
+    .tk-pairs { p { margin: 12px 0 0; color: var(--moon-muted); } h2 { margin: 0; }
+        ul { margin: 26px 0 0; padding: 0; list-style: none; }
+        li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--moon-border); }
+        strong { color: var(--moon-heading); font-weight: 600; } }
+    // The map before the visitor asks for it: drawn streets.
+    .moon-map-embed:has(.tk-map-ask)::before { content: ""; display: block !important; position: absolute; z-index: 1; inset: 0; background: var(--co-street, #{$tk-banner-bg}); mix-blend-mode: normal;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1260 480'%3E%3Cg fill='none' stroke='black'%3E%3Cpath d='M-20 300 420 390 1300 250M300-20 260 500M-20 110 520 190 1300 60M520-20 480 500M800-20 740 500' stroke-width='14'/%3E%3Cpath d='M100-20 80 500M400-20 370 500M-20 210 500 290 1300 160M640-20 600 500M960-20 900 500M1120-20 1080 500' stroke-width='6'/%3E%3Cpath d='M560 0h190l-40 150-190-30zM60 330l200 40-30 110H30z' fill='black' stroke='none' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
+    .moon-map-embed-pin { z-index: 2; color: $tk-brand-text; }
+    .tk-map-ask { p { display: none; } small { padding: 3px 12px; border-radius: 999px; background: var(--moon-surface); font-size: 15px; } }
+}
+html[data-bs-theme="dark"] body #page-content #tk-co-team .moon-team { background: none; }
+html[data-bs-theme="dark"] body #page-content #tk-co-team .moon-member { border-color: transparent; background: none; box-shadow: none; }
+html[data-bs-theme="dark"] #{$tk-company} { --co-street: #{$tk-dm-alt}; .moon-map-embed-pin { color: $tk-dm-accent; } }

@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026122911; // 2026-12-30: button of the blocks on phones and tablets, pages of administrators and teachers.
+$plugin->version   = 2026123001; // 2026-12-30: course index, heights of buttons, main colour and logo of the site, photo of the hero, home page without the demo.
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

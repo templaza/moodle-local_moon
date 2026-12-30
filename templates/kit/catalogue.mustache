@@ -21,14 +21,14 @@
     sent with GET, so the page works without JavaScript.
 
     Example context (json):
-    {"action": "https://example.com/course/index.php", "search": "", "found": "1 course", "show": "Show 1 course",
+    {"action": "https://example.com/course/index.php", "search": "", "found": "1 course", "show": "Show 1 course", "isplain": false,
         "groups": [{"key": "level", "title": "Level", "all": "", "values": [
             {"value": 1, "name": "Beginner", "count": 1, "checked": true}, {"value": 2, "name": "Advanced", "count": 0, "checked": false}]}],
         "sorts": [{"value": "new", "name": "Recently updated", "selected": true}],
         "haschips": true, "chipcount": 1, "chips": [{"name": "Beginner", "url": "https://example.com/course/index.php"}],
         "clearurl": "https://example.com/course/index.php", "hascards": false, "emptytitle": "No Course Matches", "cards": [], "haspages": false, "pages": [], "nexturl": ""}
 }}
-<div class="tk-catalogue">
+<div class="tk-catalogue{{#isplain}} is-plain{{/isplain}}">
     <form class="tk-filters" id="tk-filters" method="get" action="{{action}}" aria-label="{{#str}}catalogue_filters, local_moon{{/str}}">
         <div class="tk-filters__head">
             <h2>{{#str}}catalogue_filters, local_moon{{/str}}</h2>

@@ -44,6 +44,30 @@ class palette {
         'tk-tone-4' => 'tk-tone-4-ink', 'tk-tone-5' => 'tk-tone-5-ink', 'tk-tone-6' => 'tk-tone-6-ink',
     ];
 
+    /** @var string[] Fields of the page "Colors" that a theme of the theme kit does not use, or in a few places only: it has colours of its own there. */
+    private const IDLE = [
+        'body_background_color', 'body_heading_color', 'body_text_color', 'header_text_color', 'header_heading_color', 'header_link_hover_color',
+        'stick_header_menu_link_active_color', 'stick_header_menu_link_hover_color', 'stick_header_mobile_menu_icon_color',
+        'dropdown_bg_color', 'dropdown_link_color', 'dropdown_menu_active_link_color', 'dropdown_menu_active_bg_color',
+        'dropdown_menu_link_hover_color', 'dropdown_menu_hover_bg_color', 'course_index_button_color', 'course_index_button_bg_color',
+        'course_index_button_hover_color', 'course_index_button_hover_bg_color', 'offcanvas_backgroundcolor', 'offcanvas_heading_color',
+        'offcanvas_text_color', 'offcanvas_link_color', 'offcanvas_link_hover_color', 'offcanvas_active_link_color', 'offcanvas_icon_color',
+        'mobilemenu_backgroundcolor', 'mobilemenu_menu_text_color', 'mobilemenu_menu_link_color', 'mobilemenu_menu_active_link_color',
+        'mobilemenu_menu_active_bg_color', 'mobilemenu_menu_icon_color', 'mobilemenu_menu_active_icon_color',
+    ];
+
+    /** @var array<string, string[]> Fields that the styles of a theme would cover: where the colour belongs (inside html) and the property. */
+    private const COVERED = [
+        'body_link_color' => ['', '--bs-link-color'],
+        'body_link_hover_color' => ['', '--bs-link-hover-color'],
+        'header_bg' => [' body .moon-header-section.moon-header-section', 'background'],
+        'stick_header_bg_color' => [' body .moon-header.moon-header', '--mf-stick-header-bg-color'],
+        'stick_header_menu_link_color' => [' body .moon-header.moon-header', '--mf-stick-header-menu-link-color'],
+        'main_menu_link_active_color' => [' body .moon-header .nav-item > .nav-link.active', 'color'],
+        'course_index_link_color' => [' body', '--tk-index-title'],
+        'main_menu_link_hover_color' => [' body .moon-header .nav-item > .nav-link:is(:hover, :focus)', 'color'],
+    ];
+
     /** @var array<string, self|null> Palettes by theme name. */
     private static array $instances = [];
 
@@ -55,6 +79,8 @@ class palette {
     private array $tokens;
     /** @var array{light: float[]|null, dark: float[]|null} New main colour (red, green, blue from 0 to 1), null: not changed. */
     private array $main = ['light' => null, 'dark' => null];
+    /** @var bool Whether the theme takes the corrections that change how a page looks ($tk-refined). */
+    private bool $isrefined;
     /** @var bool Whether the site chose a colour of its own for the dark mode. */
     private bool $owndark = false;
 
@@ -93,6 +119,8 @@ class palette {
         $this->shipped = $shipped;
         preg_match_all('/^\$([\w-]+):\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)\s*;/mi', $brand, $found, PREG_SET_ORDER);
         $this->tokens = array_column($found, 2, 1);
+
+        $this->isrefined = (bool) preg_match('/^\$tk-refined:\s*true\b/m', $brand);
 
         $before = $this->main_setting(fn(string $key) => $shipped[$key] ?? '');
         $now = $this->main_setting(fn(string $key) => $params->get($key, ''));
@@ -190,6 +218,75 @@ class palette {
     }
 
     /**
+     * Whether the theme takes the corrections that change how a page looks ($tk-refined).
+     *
+     * @return bool
+     */
+    public function is_refined(): bool {
+        return $this->isrefined;
+    }
+
+    /**
+     * Fields of the page "Colors" that would change nothing in this theme. A field that the site has changed stays.
+     *
+     * @return string[]
+     */
+    public function idle_fields(): array {
+        return array_values(array_filter(
+            self::IDLE,
+            fn(string $key): bool => $this->changed($key, 'light') === null && $this->changed($key, 'dark') === null
+        ));
+    }
+
+    /**
+     * Styles for the colours that the site has changed and the styles of the theme would cover.
+     *
+     * @return array[] selector, property and value
+     */
+    public function changed_colours(): array {
+        $out = [];
+        if ($this->isrefined && ($this->main['light'] !== null || $this->main['dark'] !== null)) {
+            // The icons between moving words are see-through. That suits the colour of the theme; another one gets dull.
+            $out[] = ['html .tk-marquee .as-mq-sep i', 'opacity', '1 !important'];
+        }
+        foreach ($this->isrefined ? self::COVERED : [] as $key => [$place, $property]) {
+            foreach (['light' => 'html:not([data-bs-theme="dark"])', 'dark' => 'html[data-bs-theme="dark"]'] as $mode => $page) {
+                $value = $this->changed($key, $mode);
+                if ($value === null) {
+                    continue;
+                }
+                $selector = $place === '' ? $page . ':root' : $page . $place;
+                $isvariable = str_starts_with($property, '--');
+                $out[] = [$selector, $property, $value . ($isvariable ? '' : ' !important')];
+                if ($place === '') {
+                    // Bootstrap paints links with the three numbers.
+                    $rgb = array_map(fn(float $c): int => (int) round($c * 255), self::parse($value));
+                    $out[] = [$selector, $property . '-rgb', implode(', ', $rgb)];
+                }
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Colour of a field that is not the one the theme came with.
+     *
+     * @param string $key Name of the field.
+     * @param string $mode light or dark
+     * @return string|null null: not changed, or empty
+     */
+    private function changed(string $key, string $mode): ?string {
+        $read = function ($value) use ($mode): string {
+            $modes = is_string($value) ? json_decode($value, true) : (array) $value;
+            return trim((string) ($modes[$mode] ?? ''));
+        };
+        $now = $read($this->params->get($key, ''));
+        $before = $read($this->shipped[$key] ?? '');
+        $plain = fn(string $value): string => strtolower(preg_replace('/\s+/', '', $value));
+        return self::parse($now) === null || $plain($now) === $plain($before) ? null : $now;
+    }
+
+    /**
      * All colours of scss/_brand.scss for the new main colour.
      *
      * @return array<string, string>
@@ -242,7 +339,9 @@ class palette {
             return self::hex(self::rgb([max(0, min(1, $main[0] + $step)), $main[1], $main[2]]));
         }
         $istext = (bool) preg_match('/-(text|ink|active|heading|muted|accent)$/', $name) && $name !== 'tk-accent';
-        $new = $this->move($old, $mode, $istext);
+        // A text on a ground of its own: the current page in the banner, the icon of a category.
+        $ground = preg_match('/^tk-(?:(banner)-active|(tone-\d)-ink)$/', $name, $m) ? 'tk-' . ($m[2] ?? 'banner-bg') : '';
+        $new = $this->move($old, $mode, $istext, self::parse($this->tokens[$ground] ?? ''));
         return self::hex($new) === self::hex($old) ? $value : self::hex($new);
     }
 
@@ -252,9 +351,10 @@ class palette {
      * @param float[] $old
      * @param string $mode light or dark
      * @param bool $istext Whether it is the colour of a text or an icon on the usual grounds.
+     * @param float[]|null $ground Ground that the text has besides the usual ones.
      * @return float[]
      */
-    private function move(array $old, string $mode, bool $istext): array {
+    private function move(array $old, string $mode, bool $istext, ?array $ground = null): array {
         $main = $this->main[$mode];
         $light = self::parse($this->tokens['tk-brand']);
         $brand = $mode === 'dark' ? self::parse($this->tokens['tk-dm-brand'] ?? $this->tokens['tk-brand']) : $light;
@@ -275,6 +375,14 @@ class palette {
         $from = self::oklch($light);
         $to = self::oklch($main);
         $lch = self::oklch($old);
+        if ($istext && $mode === 'light' && $lch[1] >= .6 * $from[1] && self::luminance($ground ?? [1.0, 1.0, 1.0]) > .4) {
+            // The main colour as text. It is that colour itself wherever it is readable, darker only where it is not.
+            $new = $main;
+            foreach (array_filter(array_merge($this->grounds($mode), [$ground])) as $behind) {
+                $new = self::readable($new, $behind, min(self::READABLE, self::contrast($old, $behind)) + .03, $mode);
+            }
+            return $new;
+        }
         $chroma = $lch[1] * min(1, $to[1] / max($from[1], .001));
         // A grey main colour has no hue.
         $hue = $to[1] < .01 ? $lch[2] : fmod($lch[2] + $to[2] - $from[2] + 720, 360);

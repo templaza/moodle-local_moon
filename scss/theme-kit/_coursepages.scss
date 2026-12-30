@@ -97,14 +97,14 @@ body:has(.tk-details, .tk-study) { --tk-cp-top: var(--tk-cp-near, var(--tk-head-
 body.jsenabled .tk-filter ul:not(.is-all) > li:nth-child(n+9):not(:has(:checked)), body:not(.jsenabled) .tk-filter .tk-textbutton { display: none; }
 .tk-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
 .tk-toolbar :is(input, select) {
-    width: 100%; height: 54px; padding: 0 60px 0 24px; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--tk-cp-field); color: var(--moon-heading); font-size: 17px;
+    width: 100%; height: #{tk-btn("medium", 54px)}; padding: 0 60px 0 24px; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--tk-cp-field); color: var(--moon-heading); font-size: 17px;
     &::placeholder { color: var(--moon-muted); opacity: 1; }
 }
 .tk-toolbar__search, .tk-toolbar__sort { position: relative; }
 .tk-toolbar__search input::-webkit-search-cancel-button { margin-right: 6px; }
-.tk-toolbar__search button { position: absolute; top: 5px; right: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: $tk-brand; color: $tk-on-brand; &:hover { background: $tk-brand-hover; } }
+.tk-toolbar__search button { position: absolute; top: #{if($tk-refined, 3px, 5px)}; right: #{if($tk-refined, 3px, 5px)}; width: 44px; height: 44px; border: 0; border-radius: 50%; background: $tk-brand; color: $tk-on-brand; &:hover { background: $tk-brand-hover; } }
 .tk-toolbar__sort select { appearance: none; padding: 0 48px 0 22px; cursor: pointer; }
-.tk-toolbar__sort i { position: absolute; top: 21px; right: 20px; color: var(--tk-cp-link); font-size: 12px; pointer-events: none; }
+.tk-toolbar__sort i { position: absolute; top: #{if($tk-refined, 19px, 21px)}; right: 20px; color: var(--tk-cp-link); font-size: 12px; pointer-events: none; }
 .tk-toolbar .btn.tk-toolbar__filters { display: none; }
 .tk-results { transition: opacity .15s; &[aria-busy] { opacity: .55; } }
 .tk-found { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 40px; margin-block: 18px; > p { margin-right: 8px; color: var(--moon-heading); font-weight: 600; outline: 0; } }
@@ -147,7 +147,7 @@ body.tk-coursepage .tk-buy .btn.tk-buy__watch { display: none !important; }
 }
 .tk-buy__body { padding: 20px 14px 12px; .btn { width: 100%; } h2 { margin: 14px 0 8px; font-size: 21px; } }
 .tk-buy__price { color: var(--moon-heading); font: 700 38px / 1.2 $tk-display; }
-#page-content#page-content .tk-buy .btn { min-height: 52px; font-size: 18px; }
+#page-content#page-content .tk-buy .btn { min-height: #{tk-btn("large", 52px)}; font-size: 18px; }
 .tk-buy .tk-buy__price { margin-bottom: 14px; }
 .tk-buy__specs { margin-top: 18px; li { display: flex; align-items: center; gap: 12px; min-height: 46px; border-bottom: 1px solid var(--tk-cp-rule); font-size: 16px; &:last-child { border: 0; } } b { margin-left: auto; color: var(--moon-heading); font-weight: 700; text-align: right; } }
 .tk-buy__specs i { position: relative; top: -1px; } // Level with the middle of the letters, not of the line.
@@ -296,7 +296,7 @@ html body.tk-coursepage:has(.tk-coursehead__media) {
         .tk-filters { position: fixed; z-index: 1060; inset: 0 auto 0 0; display: none; flex-direction: column; width: min(400px, 100%); padding: 0; border: 0; border-radius: 0; overflow: auto; &.is-open { display: flex; } }
         .tk-filter { margin-inline: 20px; label { min-height: 44px; } .tk-textbutton { min-height: 44px; } }
         .tk-filters__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 6px; h2 { font-size: 28px; } }
-        .tk-filters__foot { position: sticky; bottom: 0; display: flex; gap: 12px; margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--moon-border); background: var(--moon-surface); .btn.btn { display: grid; place-items: center; flex: 1; min-height: 52px; padding-inline: 14px; } }
+        .tk-filters__foot { position: sticky; bottom: 0; display: flex; gap: 12px; margin-top: auto; padding: 14px 20px; border-top: 1px solid var(--moon-border); background: var(--moon-surface); .btn.btn { display: grid; place-items: center; flex: 1; min-height: #{tk-btn("medium", 52px)}; padding-inline: 14px; } }
         &.tk-filters-open { overflow: hidden; &::before { content: ""; position: fixed; z-index: 1055; inset: 0; background: rgba($tk-dm-bg, .6); } }
     }
     // Section that holds the panel: above the header, which has a layer of its own.
@@ -312,8 +312,8 @@ html body.tk-coursepage:has(.tk-coursehead__media) {
 @media (max-width: 767.98px) {
     .tk-toolbar, body.jsenabled .tk-toolbar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
     .tk-toolbar__search { grid-column: 1 / 3; }
-    .tk-toolbar .btn.tk-toolbar__filters { min-height: 50px; padding-inline: 20px !important; }
-    .tk-toolbar__sort select { height: 50px; padding-left: 18px; text-overflow: ellipsis; }
+    .tk-toolbar .btn.tk-toolbar__filters { min-height: #{tk-btn("medium", 50px)}; padding-inline: 20px !important; }
+    .tk-toolbar__sort select { height: #{tk-btn("medium", 50px)}; padding-left: 18px; text-overflow: ellipsis; }
     .tk-toolbar__sort i { top: 19px; }
     .tk-cards, .tk-related .tk-cards { grid-template-columns: minmax(0, 1fr); }
     .tk-course--full { .tk-course__title { font-size: 24px; } .tk-course__image { aspect-ratio: 16 / 9; } .tk-go.tk-go { width: 44px; height: 44px; } }

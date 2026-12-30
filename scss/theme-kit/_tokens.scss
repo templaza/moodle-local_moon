@@ -76,3 +76,8 @@ $moon-deco-lilac: $tk-accent !default;
 
 // Height of a line: the token of the brand values for a theme with $tk-refined, the number of the part itself for all others and for a token that is null.
 @function tk-line($token, $before) { @return if($tk-refined and $token != null, $token, $before); }
+// Height of a button: "large", "medium", "small", or "page" for the one of the page around it (small in administration). The number is the one for themes without $tk-refined.
+@function tk-btn($size, $before) {
+    @if not $tk-refined { @return $before; }
+    @return map-get(("large": $tk-btn-large, "medium": $tk-btn-medium, "small": $tk-btn-small, "page": var(--tk-control)), $size);
+}

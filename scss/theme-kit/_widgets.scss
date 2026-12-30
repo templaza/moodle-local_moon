@@ -20,7 +20,7 @@ body { font-family: $tk-body; }
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 56px;
+    min-height: #{tk-btn("medium", 56px)};
     padding: 0 28px;
     border: 2px solid transparent;
     border-radius: $tk-btn-radius;
@@ -79,13 +79,13 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 .tk-heading .moon-fx-heading--center .moon-fx-heading__text { margin-inline: auto; }
 
 // Hero.
-.tk-hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; }
+.tk-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 40px; }
 .tk-hero__copy { position: relative; z-index: 2; }
 .tk-hero__title { margin: 0; color: var(--moon-heading); font-size: clamp(44px, 6vw, 84px); line-height: tk-line($tk-line-hero, 1); }
 .tk-hero__line { display: block; }
 .tk-mark { position: relative; }
 .tk-hero__text { max-width: 540px; margin: 26px 0 0; font-size: 19px; line-height: tk-line($tk-line-short, 1.6); }
-.tk-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; .tk-btn { min-height: 62px; } }
+.tk-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; .tk-btn { min-height: #{tk-btn("large", 62px)}; } }
 .tk-hero__proof { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; font-size: 16px; > span:last-child { display: grid; gap: 2px; } }
 .tk-hero__proof-text { color: var(--moon-heading); font-weight: 600; }
 .tk-faces { display: flex; img { width: 48px; height: 48px; border: 3px solid var(--moon-surface); border-radius: 50%; object-fit: cover; + img { margin-left: -14px; } } }
@@ -112,12 +112,23 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 .tk-float__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: $tk-soft; color: $tk-brand; font-size: 20px; }
 .tk-hero__search { display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 32px 0 0; padding: 8px 8px 8px 24px; border-radius: 999px; background: #fff; color: $tk-dark;
     label { margin: 0; }
-    input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
-    &:focus-within { outline: 3px solid $tk-dark; outline-offset: 3px; }
+    input { flex: 1; min-width: 0; height: #{tk-btn("medium", 52px)}; border: 0; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
+    &#{if($tk-refined, ':has(:focus-visible)', ':focus-within')} { outline: 3px solid $tk-dark; outline-offset: 3px; }
 }
 
 // Course categories.
 .tk-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+// A theme gives the number of columns on a computer, a tablet and a phone. Below a title in the middle, a row that is not full stands in the middle too.
+@if $tk-cats-columns {
+    .tk-cats.tk-cats { --tk-cats-gap: 20px; --tk-cats-n: #{nth($tk-cats-columns, 1)}; gap: var(--tk-cats-gap); grid-template-columns: repeat(var(--tk-cats-n), minmax(0, 1fr));
+        @media (max-width: 1100px) { --tk-cats-n: #{nth($tk-cats-columns, 2)}; }
+        @media (max-width: 991.98px) { --tk-cats-gap: var(--tk-gap); }
+        @media (max-width: 480px) { --tk-cats-n: #{nth($tk-cats-columns, 3)}; }
+    }
+    .moon-section:has(.moon-fx-heading--center) .tk-cats { display: flex; flex-wrap: wrap; justify-content: center;
+        > .tk-cat { flex: 0 0 calc((100% - (var(--tk-cats-n) - 1) * var(--tk-cats-gap)) / var(--tk-cats-n) - .02px); }
+    }
+}
 .tk-cat { min-width: 0; border-radius: $tk-card-radius; background: var(--tk-tone); color: var(--tk-tone-ink); }
 .tk-cat__link { position: relative; display: flex; align-items: center; gap: 20px; height: 100%; padding: 24px; border-radius: inherit; color: inherit; text-decoration: none; &:hover { color: inherit; .tk-cat__name { text-decoration: underline; } } &:focus-visible { outline: 3px solid $tk-dark; outline-offset: 3px; } }
 .tk-cat__icon { display: grid; place-items: center; flex: none; width: 76px; height: 76px; border-radius: 24px; background: #fff; font-size: 28px; }
@@ -128,7 +139,7 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 
 // Tabs (courses, prices).
 .tk-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 6px; border-radius: $tk-btn-radius; background: var(--moon-surface-alt, #{$tk-page}); }
-.tk-tab { min-height: 46px; padding: 0 22px; border: 0; border-radius: $tk-btn-radius; background: none; color: var(--moon-heading); font-size: 16px; font-weight: 600;
+.tk-tab { min-height: #{tk-btn("small", 46px)}; padding: 0 22px; border: 0; border-radius: $tk-btn-radius; background: none; color: var(--moon-heading); font-size: 16px; font-weight: 600;
     &:hover { background: rgba($tk-brand, .12); }
     &[aria-pressed="true"] { background: $tk-dark; color: #fff; }
     &:focus-visible { outline: 3px solid $tk-brand; outline-offset: 2px; }
@@ -199,8 +210,8 @@ body.pagelayout-frontpage #tk-main:not(:has(#region-main .generalbox, #region-ma
 
 // Newsletter form.
 .tk-newsletter__row { display: flex; gap: 8px; padding: 8px; border-radius: $tk-btn-radius; background: #fff;
-    input { flex: 1; min-width: 0; height: 56px; padding: 0 18px; border: 0; border-radius: $tk-btn-radius; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
-    &:focus-within { outline: 3px solid $tk-dark; outline-offset: 3px; }
+    input { flex: 1; min-width: 0; height: #{tk-btn("medium", 56px)}; padding: 0 18px; border: 0; border-radius: $tk-btn-radius; background: none; color: $tk-dark; font-size: 17px; &::placeholder { color: $tk-muted; opacity: 1; } &:focus { outline: 0; } }
+    &#{if($tk-refined, ':has(:focus-visible)', ':focus-within')} { outline: 3px solid $tk-dark; outline-offset: 3px; }
 }
 .tk-newsletter__trap { position: absolute; left: -9999px; }
 .tk-newsletter__status { min-height: 1.5em; margin: 10px 0 0; font-weight: 600; }
@@ -288,7 +299,7 @@ html body .moon-section.moon-section:has(> .container #tk-footer) { padding-bloc
     .tk-cats,
     .tk-bento { grid-template-columns: 1fr; }
     .tk-newsletter__row { input { min-width: 0; } }
-    .tk-hero__actions .tk-btn { min-height: 54px; }
+    .tk-hero__actions .tk-btn { min-height: #{tk-btn("large", 54px)}; }
 }
 @media (prefers-reduced-motion: reduce) { .tk-card__image img { transition: none; } }
 

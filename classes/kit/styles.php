@@ -42,6 +42,10 @@ class styles {
         $dir = $CFG->dirroot . '/theme/' . $name . '/scss/';
         $read = fn(string $file): string => is_readable($dir . $file) ? file_get_contents($dir . $file) . "\n" : '';
         $palette = palette::of($name);
+        if ($theme instanceof \theme_config && $palette?->is_refined()) {
+            require_once($CFG->dirroot . '/local/moon/lib.php');
+            $theme->csspostprocess = 'local_moon_css_postprocess';
+        }
         $brand = fn(string $file): string => $palette ? $palette->apply($read($file)) : $read($file);
         $tokens = $brand('_brand.scss') . scss::get_file('theme-kit/brand');
         $tokens .= $brand('_tokens.scss') . scss::get_file('theme-kit/tokens');
@@ -52,7 +56,32 @@ class styles {
         if (utilities::has_learning_page($name)) {
             $out .= scss::get_file('theme-kit/learningpage');
         }
+        // About and Contact pages with sections of their own; the theme gives them their shape.
+        $out .= scss::get_file('theme-kit/company');
         return $out . $read('style.scss') . scss::get_file('theme-kit/spacing')
             . ($palette ? $palette->heading_styles() : '');
+    }
+
+    /**
+     * Compiled styles in which only the keyboard leaves a frame: ":focus" becomes ":focus-visible" for links and buttons.
+     *
+     * Moodle, Bootstrap and Moon paint many controls on ":focus", so a click with the mouse left a frame or a coloured ground round an
+     * arrow or a title. Fields keep ":focus": a list or a tick box shows it after a click too.
+     *
+     * @param string $css
+     * @return string
+     */
+    public static function keyboard_focus(string $css): string {
+        $fields = '/\b(input|select|textarea)\b|form-(control|select|check|range|switch)|custom-(select|control|range|file|switch)|focusable|contenteditable|tox|editor_/';
+        return preg_replace_callback('/[^{}]*:focus(?![\w-])[^{}]*(?=\{)/', function (array $found) use ($fields): string {
+            // The commas between the selectors, not those inside brackets.
+            $selectors = preg_split('/,(?![^(]*\))/', $found[0]);
+            foreach ($selectors as &$selector) {
+                if (!preg_match($fields, $selector)) {
+                    $selector = preg_replace('/:focus(?![\w-])/', ':focus-visible', $selector);
+                }
+            }
+            return implode(',', $selectors);
+        }, $css) ?? $css;
     }
 }

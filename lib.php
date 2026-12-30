@@ -109,3 +109,13 @@ function local_moon_output_fragment_learning_progress(array $args): string {
     }
     return \local_moon\kit\learning_page::render_progress(get_course($context->instanceid));
 }
+
+/**
+ * Last step for the styles of a theme of the theme kit, set in {@see \local_moon\kit\styles::get()}. Moodle wants the name of a function here.
+ *
+ * @param string $css
+ * @return string
+ */
+function local_moon_css_postprocess($css) {
+    return \local_moon\kit\styles::keyboard_focus($css);
+}

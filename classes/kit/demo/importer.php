@@ -16,6 +16,7 @@
 
 namespace local_moon\kit\demo;
 
+use local_moon\kit\course_lists;
 use context_course;
 use context_system;
 use context_user;
@@ -845,7 +846,8 @@ class importer {
     /**
      * Restore the site settings that the import replaced (saved as theme_<name> | demo_previous_*).
      *
-     * A setting that an administrator changed after the import keeps its value. The site theme stays: the
+     * A setting that an administrator changed after the import keeps its value. The course lists of the home page stay off while the
+     * theme is the theme of the site, see {@see course_lists}. The site theme stays: the
      * administrator chooses another one in "Select theme".
      *
      * @return void
@@ -853,6 +855,7 @@ class importer {
     protected function restore_settings(): void {
         global $DB;
         $restored = false;
+        $off = [];
         $live = $DB->record_exists_select('course', 'id <> :siteid', ['siteid' => SITEID]);
         $settings = $this->content['settings'];
         // Set on a new site by setup::open_site_home().
@@ -869,6 +872,19 @@ class importer {
                 unset_config('demo_applied_' . $name, $this->component);
                 if ($previous === false) {
                     continue;
+                }
+                // The home page of the theme shows the courses of the site. The lists of Moodle would repeat them, so they stay off while the
+                // theme is in use. The values are kept: with another theme on the site they come back.
+                if (in_array($name, course_lists::SETTINGS) && course_lists::in_theme($this->theme)) {
+                    $new = course_lists::without((string) $previous);
+                    $current = (string) get_config($plugin, $name);
+                    if ($new !== (string) $previous && $current === (string) ($applied === false ? $value : $applied)) {
+                        set_config($name, $new);
+                        set_config('demo_previous_' . $name, $previous, $this->component);
+                        set_config('demo_applied_' . $name, $new, $this->component);
+                        $off[] = $name;
+                        continue;
+                    }
                 }
                 // The setup of a new site opened it to visitors. Once it has courses of its own, it stays open.
                 if (in_array($name, ['forcelogin', 'enablemyhome']) && $live) {
@@ -888,6 +904,9 @@ class importer {
         unset_config('demo_applied_theme', $this->component);
         if ($restored) {
             $this->log(get_string('kit_demo_log_settings_restored', 'local_moon'));
+        }
+        if ($off) {
+            $this->log(get_string('kit_demo_log_course_lists', 'local_moon', implode(', ', $off)));
         }
     }
 

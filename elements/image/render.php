@@ -88,8 +88,13 @@ $transition     = $params->get('hover_transition', '');
 $transition     = $transition !== '' ? ' as-transition-' . $transition : '';
 $display        = $params->get('display', '');
 $display        = $display !== '' ? ' ' . $display : '';
-$frame          = photo::classes($params);
+$frame          = photo::classes($params, photo::is_for_cutout($params) ? (string) $image : '');
 $frame          = $frame !== '' ? ' ' . $frame : '';
+$sitelogo       = empty($image) ? null : \local_moon\kit\site_logo::instead_of(
+    $image,
+    framework::get_theme()->get_params(),
+    framework::get_theme()->name
+);
 if (!empty($image)) {
     if ($use_link) {
         echo '<a class="uk-inline" href="'.$link.'" title="'.$title.'"'.$target.'>';
@@ -99,8 +104,8 @@ if (!empty($image)) {
         echo '<figure class="m-0">';
     }
     echo '<div class="as-image-wrapper uk-overflow-hidden moon-image-element position-relative overflow-hidden'. $display .$cus_cl. $border_radius . $box_shadow . $hover_effect . $transition . $frame . '">';
-    echo '<img class="as-image" src="'. $image .'" alt="'.$title.'">';
-    if (!empty($image_dark)) {
+    echo $sitelogo ?? '<img class="as-image" src="'. $image .'" alt="'.$title.'">';
+    if (!empty($image_dark) && $sitelogo === null) {
         echo '<img class="as-image-dark d-none" src="'. $image_dark.'" alt="'.$title.'">';
         $this->style_dark->child('.as-image')->add_css('display', 'none !important');
         $this->style_dark->child('.as-image-dark')->add_css('display', 'inline-block !important');

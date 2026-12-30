@@ -53,7 +53,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     /**
      * Page header. Moodle prints no title on the page "Forgotten password". A profile keeps the picture and the buttons "Message" and
-     * "Add to contacts", which Moodle prints in the header that the banner replaces.
+     * "Add to contacts", which Moodle prints in the header that the banner replaces. The home page in edit mode tells an administrator
+     * when a course list of Moodle repeats the courses of the theme.
      *
      * @return string
      */
@@ -69,6 +70,10 @@ class core_renderer extends \theme_boost\output\core_renderer {
                     'usercontext' => \context_user::instance($user->id),
                 ], 2);
             }
+        }
+        // The home page in edit mode: the list of courses that Moodle adds repeats the blocks of the theme.
+        if ($this->page->pagetype === 'site-index' && $this->page->user_is_editing()) {
+            $header .= course_lists::note($this->page->theme->name);
         }
         if ($this->page->pagetype === 'login-forgot_password') {
             $header .= \html_writer::tag('h1', get_string('passwordforgotten'), ['class' => 'tk-login__title']);
