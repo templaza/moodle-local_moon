@@ -92,18 +92,10 @@ class api extends external_api {
         \require_login();
         $context = \context_system::instance();
         self::validate_context($context);
-        $task = $params['task'] ?? '';
-        $readonlytasks = [
-            'list',
-            'get_layouts',
-            'get_layout',
-            'get_fonts',
-            'get_icons',
-            'get_presets',
-            'load_preset',
-        ];
-        $requiredcapability = in_array($task, $readonlytasks, true) ? 'local/moon:view' : 'local/moon:manage';
-        \require_capability($requiredcapability, $context);
+        // Every task of these services belongs to the theme settings and the layout builder: saved layouts, presets
+        // and the media library are only for people who manage Moon, also when a task only reads.
+        \require_capability('local/moon:manage', $context);
+
         framework::init($params['theme'] ?? null);
         if (!framework::get_theme()->is_moon()) {
             throw new \moodle_exception('themenotmoon', 'local_moon', '', $params['theme'] ?? '');
@@ -118,6 +110,12 @@ class api extends external_api {
     public static function action($params): action
     {
         self::validate_action($params);
+        // A task is a public method that the action class declares itself: no constructor, no inherited helper.
+        $task = (string) ($params['task'] ?? '');
+        $own = method_exists(action::class, $task) ? new \ReflectionMethod(action::class, $task) : null;
+        if (!$own || !$own->isPublic() || $own->isStatic() || $own->isConstructor() || $own->class !== action::class) {
+            throw new \moodle_exception('invalidaction');
+        }
         return new action($params);
     }
 

@@ -58,6 +58,7 @@ class moon_element_map extends moon_element {
             'options' => [
                 'basic'    => 'basic',
                 'advanced' => 'advanced',
+                'osm'      => 'map_osm',
             ],
         ]);
 
@@ -74,7 +75,7 @@ class moon_element_map extends moon_element {
 
         $this->add_field('map', [
             'group'       => 'general',
-            'conditions'  => "[map_option]=='advanced'",
+            'conditions'  => "[map_option]!='basic'",
             'type'        => 'text',
             'label'       => 'address_location',
             'description' => 'address_location_desc',
@@ -114,7 +115,7 @@ class moon_element_map extends moon_element {
 
         $this->add_field('infowindow', [
             'group'      => 'map_options',
-            'conditions' => "[map_option]=='advanced'",
+            'conditions' => "[map_option]!='basic'",
             'type'       => 'textarea',
             'label'      => 'infowindow',
             'description'=> 'infowindow_desc',
@@ -127,6 +128,7 @@ class moon_element_map extends moon_element {
                 'min'  => 0,
                 'max'  => 25,
                 'step' => 1,
+                'postfix' => '',
             ],
             'default' => 15,
             'label'   => 'zoom',
@@ -134,7 +136,7 @@ class moon_element_map extends moon_element {
 
         $this->add_field('mousescroll', [
             'group'      => 'map_options',
-            'conditions' => "[map_option]=='advanced'",
+            'conditions' => "[map_option]!='basic'",
             'type'       => 'radio',
             'attributes' => ['role' => 'switch'],
             'default'    => '0',
@@ -144,7 +146,7 @@ class moon_element_map extends moon_element {
 
         $this->add_field('show_controllers', [
             'group'      => 'map_options',
-            'conditions' => "[map_option]=='advanced'",
+            'conditions' => "[map_option]!='basic'",
             'type'       => 'radio',
             'attributes' => ['role' => 'switch'],
             'default'    => '1',
@@ -154,7 +156,7 @@ class moon_element_map extends moon_element {
 
         $this->add_field('multi_location', [
             'group'      => 'multiple_maps',
-            'conditions' => "[map_option]=='advanced'",
+            'conditions' => "[map_option]!='basic'",
             'type'       => 'radio',
             'attributes' => ['role' => 'switch'],
             'default'    => '0',
@@ -172,7 +174,7 @@ class moon_element_map extends moon_element {
                         'attributes' => ['hint' => '23.755349,90.375961',],
                     ],
                     'location_popup_text' => [
-                        'type'        => 'astroidtextarea',
+                        'type'        => 'textarea',
                         'label'       => 'infowindow',
                         'description' => 'infowindow_desc',
                     ],
@@ -187,7 +189,7 @@ class moon_element_map extends moon_element {
             "attributes" => [
                 'form'    =>  $repeater->render_json('subform')
             ],
-            'conditions' => "[multi_location]=='1' AND [map_option]=='advanced'",
+            'conditions' => "[multi_location]=='1' AND [map_option]!='basic'",
         ]);
     }
 }

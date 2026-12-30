@@ -40,7 +40,8 @@ switch ($map_option) {
         $slug = preg_replace('/[^a-z0-9]+/i', '-', $slug);
         $slug = trim($slug, '-');
         echo '<div class="d-flex">';
-        echo '<iframe loading="lazy" class="moon-gmap w-100" src="https://maps.google.com/maps?q='.$slug.'&amp;t=m&amp;z='.$gmap_data->zoom.'&amp;output=embed&amp;iwloc=near" title="'.$gmap_data->title.'" aria-label="'.$gmap_data->title.'"></iframe>';
+        $map_title = s(format_string((string) $gmap_data->title, true, ['escape' => false]));
+        echo '<iframe loading="lazy" class="moon-gmap w-100" src="https://maps.google.com/maps?q='.$slug.'&amp;t=m&amp;z='.(int) $gmap_data->zoom.'&amp;output=embed&amp;iwloc=near" title="'.$map_title.'" aria-label="'.$map_title.'"></iframe>';
         echo '</div>';
         break;
     case 'advanced':
@@ -73,6 +74,43 @@ switch ($map_option) {
         echo '<div id="moon-widget-map-' . $element->id . '" class="moon-gmap d-none">'.json_encode($gmap_data).'</div>';
         $document->add_script("https://maps.googleapis.com/maps/api/js", ['key' => $gmap_api, 'libraries' => 'places'], true);
         $document->add_script('/local/moon/assets/gmap/gmap.min.js');
+        break;
+    case 'osm':
+        // OpenStreetMap with Leaflet: no API key. The tiles are only asked for when the map comes into view.
+        $point = static function ($value) {
+            $value = array_map('trim', explode(',', (string) $value));
+            return count($value) === 2 && is_numeric($value[0]) && is_numeric($value[1])
+                ? [(float) $value[0], (float) $value[1]] : null;
+        };
+        $center = $point($params->get('map', ''));
+        if ($center === null) {
+            return false;
+        }
+        // The script puts the text of a marker into the page as HTML: Moodle cleans it here.
+        $text = static fn($value) => trim((string) $value) !== '' ? format_text((string) $value, FORMAT_HTML) : '';
+        $map_title = format_string((string) $gmap_data->title, true, ['escape' => false]);
+        $markers = [['point' => $center, 'title' => $map_title, 'text' => $text($params->get('infowindow', ''))]];
+        if ($params->get('multi_location', 0)) {
+            foreach ((array) json_decode((string) $params->get('multi_location_items', '')) as $location_item) {
+                $item = style::get_sub_form_params($location_item->params ?? []);
+                $location = $point($item['location_item'] ?? '');
+                if ($location !== null) {
+                    $markers[] = ['point' => $location, 'title' => '', 'text' => $text($item['location_popup_text'] ?? '')];
+                }
+            }
+        }
+        $osm_data = [
+            'zoom' => (int) $gmap_data->zoom,
+            'scroll' => (int) $params->get('mousescroll', 0) === 1,
+            'controls' => (int) $params->get('show_controllers', 1) === 1,
+            'markers' => $markers,
+        ];
+        $gmap_data->height = (int) $gmap_data->height ?: 300;
+        $leaflet = new \moodle_url('/local/moon/assets/widgets/leaflet/leaflet.js', ['v' => '1.9.4']);
+        $document->load_widget_asset('osm', ['leaflet/leaflet.css'], ['osm.js']);
+        echo '<div class="moon-gmap as-osm" role="region" aria-label="'
+            . s($map_title !== '' ? $map_title : get_string('map_widget_label', 'local_moon')) . '"'
+            . ' data-leaflet="' . s($leaflet->out(false)) . '" data-map="' . s(json_encode($osm_data)) . '"></div>';
         break;
 }
 style::add_css_by_selector('#'. $element->id . ' .moon-gmap', 'height', $gmap_data->height.'px');

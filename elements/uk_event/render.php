@@ -123,6 +123,7 @@ foreach ($list_events->data as $key => $grid) {
     $media          =   '';
     global $DB;
     $eventid = $grid->params->get('event', '');
+    $url = $event_name = $event_alt = '';
     if($eventid){
         $event = $DB->get_record('event', ['id' => $eventid]);
         if (!$event) {
@@ -130,11 +131,14 @@ foreach ($list_events->data as $key => $grid) {
             continue;
         }
         $moonEventHandler = new event_handler();
-        $url = $moonEventHandler->moon_get_event_link($eventid);
+        $url = s($moonEventHandler->moon_get_event_link($eventid));
+        // The name of an event is typed by its owner: print it as text, and escape the quotes too inside an attribute.
+        $event_name = format_string($event->name, true, ['context' => \context_system::instance()]);
+        $event_alt = s(format_string($event->name, true, ['context' => \context_system::instance(), 'escape' => false]));
     }
     if ($grid->params->get('image', '')) {
         $media      = '<div class="event-media  uk-position-relative uk-overflow-hidden">';
-        $media     .= '<a href="'.$url.'"><img '.$img_attr.' class="tz-img-grid '.$img_transition.'" src="'. $grid->params->get('image', '') .'" alt="'.$event->name.'"></a>';
+        $media     .= '<a href="'.$url.'"><img '.$img_attr.' class="tz-img-grid '.$img_transition.'" src="'. s($grid->params->get('image', '')) .'" alt="'.$event_alt.'"></a>';
         $media     .= '</div>';
     }
     if($event_layout=='list'){
@@ -150,7 +154,7 @@ foreach ($list_events->data as $key => $grid) {
             echo '<div class="start-month">' .date('F, Y', $timestamp). '</div>';
             echo '</div>';
             echo '<div class="col-md-8 event-summary">';
-            echo '<h3 class="event-title"><a href="'.$url.'">' .$event->name.'</a></h3>';
+            echo '<h3 class="event-title"><a href="'.$url.'">' .$event_name.'</a></h3>';
             echo '<div class="event-end event-duration uk-flex uk-flex-middle">'.$end_icon.' ' . userdate($event->timestart + $event->timeduration).'</div>';
             echo '</div>';
             if($button_text || $button_icon){
@@ -166,7 +170,7 @@ foreach ($list_events->data as $key => $grid) {
         echo $media;
         if($eventid){
             echo $overlay_html;
-            echo '<div class="event-summary '.$content_position.'"> <h3 class="event-title"><a href="'.$url.'">' .$event->name.'</a></h3>';
+            echo '<div class="event-summary '.$content_position.'"> <h3 class="event-title"><a href="'.$url.'">' .$event_name.'</a></h3>';
             echo '<div class="event-duration"><div class="event-start uk-flex uk-flex-middle">'.$start_icon.' ' . userdate($event->timestart).'</div>';
             echo '<div class="event-end uk-flex uk-flex-middle">'.$end_icon.' ' . userdate($event->timestart + $event->timeduration).'</div>';
             echo '</div>';
