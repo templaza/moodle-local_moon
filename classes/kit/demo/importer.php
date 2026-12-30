@@ -27,7 +27,7 @@ use stdClass;
 /**
  * Loads the demo content of a theme (theme/<name>/demo) into a site.
  *
- * The import only adds content: categories, courses, an instructor, blog entries and site events. Every item is
+ * The import only adds content: categories, courses, instructors, blog entries and site events. Every item is
  * marked (idnumber, username, uuid or a theme setting), so running the import again skips what already exists.
  * Site settings (menus, blogs) and the site theme are changed only when asked for.
  *
@@ -106,7 +106,9 @@ class importer {
                 $activities += count($section['activities']);
             }
         }
+        $people = count($this->content['instructors']);
         return [
+            'instructors' => $people === 1 ? get_string('kit_demo_instructor', 'local_moon') : get_string('kit_demo_instructors', 'local_moon', $people),
             'categories' => count($this->content['categories']),
             'courses' => count($this->content['courses']),
             'activities' => $activities,
@@ -187,7 +189,7 @@ class importer {
     /**
      * Remove everything the import added and restore what it changed.
      *
-     * Deletes the demo courses, categories, events, blog entries and instructor, puts the layouts back on the
+     * Deletes the demo courses, categories, events, blog entries and instructors, puts the layouts back on the
      * categories they had before the import and restores the site settings the import replaced. Everything the
      * site uses or changed since is kept: courses with learners or edited content, edited events and blog
      * entries, courses added to a demo category, and settings with another value than the demo one.
@@ -215,10 +217,8 @@ class importer {
         // Compared with each other and with the demo courses, so the events are checked before anything is deleted.
         $events = $DB->get_records_select('event', $DB->sql_like('uuid', ':prefix'), $prefix);
         $changed = array_filter($events, fn($record) => $this->event_changed($record));
-        $kept = 0;
         foreach ($courses as $course) {
             if ($this->course_in_use($course, array_column($instructors, 'id'))) {
-                $kept++;
                 $this->log(get_string('kit_demo_log_kept', 'local_moon', $this->plain($course->fullname)));
                 continue;
             }
@@ -264,8 +264,9 @@ class importer {
                     $this->log(get_string('kit_demo_log_removed', 'local_moon', $this->plain($post->subject)));
                 }
             }
+            // A course that stays keeps only its own instructors.
             if (
-                !$kept && !$this->instructor_changed($instructor)
+                !$this->instructor_changed($instructor)
                 && !$DB->record_exists('post', ['userid' => $instructor->id])
                 && !$DB->record_exists('user_enrolments', ['userid' => $instructor->id])
                 && !$DB->record_exists('role_assignments', ['userid' => $instructor->id])
@@ -278,6 +279,8 @@ class importer {
                 }
                 unset_config('demo_instructorid_' . $key, $this->component);
                 $this->log(get_string('kit_demo_log_removed', 'local_moon', fullname($instructor)));
+            } else {
+                $this->log(get_string('kit_demo_log_kept', 'local_moon', fullname($instructor)));
             }
         }
 
