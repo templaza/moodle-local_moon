@@ -1,0 +1,109 @@
+/**
+ * Astroid Pro - Estimator widget
+ */
+.as-estimator {
+    display: grid;
+    gap: 2rem;
+}
+@media (min-width: 992px) {
+    .as-estimator:not(.as-es-below) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+    }
+    .as-estimator:not(.as-es-below) .as-es-result {
+        position: sticky;
+        top: 2rem;
+    }
+}
+.as-es-form {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+.as-es-form > .as-es-heading,
+.as-es-form > .as-es-text {
+    margin: 0;
+}
+.as-es-field {
+    min-width: 0;
+}
+.as-es-field > label:not(.as-es-choice),
+.as-es-field > legend {
+    float: none;
+    width: auto;
+    margin-bottom: .5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.as-es-field > output {
+    float: right;
+    font-weight: 600;
+}
+[dir="rtl"] .as-es-field > output {
+    float: left;
+}
+/* Moodle gives a select the width of its text. */
+.as-es-field > select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+.as-es-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.as-es-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .65rem 1rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: var(--bs-border-radius, .375rem);
+    cursor: pointer;
+}
+.as-es-choice .form-check-input {
+    position: static;
+    flex-shrink: 0;
+    margin: .2em 0 0;
+}
+.as-es-choice:has(:checked) {
+    border-color: var(--bs-primary, #0d6efd);
+}
+.as-es-result {
+    padding: 2rem;
+    border-radius: var(--bs-border-radius-lg, .5rem);
+    background: var(--bs-tertiary-bg, #f8f9fa);
+}
+.as-es-total {
+    font-size: calc(1.4rem + 1.8vw);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.as-es-breakdown {
+    margin: 1rem 0 0;
+}
+.as-es-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .5rem 0;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+}
+.as-es-breakdown dt {
+    font-weight: 400;
+}
+.as-es-breakdown dd {
+    margin: 0;
+    white-space: nowrap;
+}
+.as-es-result .btn {
+    margin-top: 1.25rem;
+}
+.as-es-note {
+    margin: 1rem 0 0;
+    font-size: .875rem;
+    opacity: .8;
+}

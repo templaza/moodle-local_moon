@@ -1,0 +1,92 @@
+// Opening Hours widget (ported from Astroid).
+// --as-hours-open, --as-hours-closed and --as-hours-today-bg are set by the widget when a color is chosen.
+// The values after a Bootstrap variable are for Moodle 4.x, where Bootstrap 4 does not publish it.
+.as-hours {
+  &__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .125rem .5rem;
+    margin-bottom: 1rem;
+  }
+  &__state {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: $font-weight-bold;
+    // The words keep enough contrast in both color modes, the dot carries the signal color.
+    color: var(--as-hours-closed, var(--bs-danger-text-emphasis, #{$danger}));
+    &::before {
+      content: "";
+      flex: none;
+      width: .625rem;
+      height: .625rem;
+      border-radius: 50%;
+      background-color: var(--as-hours-closed, var(--bs-danger, #{$danger}));
+    }
+  }
+  &.is-open &__state {
+    color: var(--as-hours-open, var(--bs-success-text-emphasis, #{$success}));
+    &::before {
+      background-color: var(--as-hours-open, var(--bs-success, #{$success}));
+    }
+  }
+  &__next {
+    color: var(--bs-secondary-color);
+  }
+  &__list {
+    margin: 0;
+  }
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .125rem 1.5rem;
+    padding: .5rem .75rem;
+    border-radius: var(--bs-border-radius, #{$border-radius});
+  }
+  &--divider &__row + &__row {
+    border-top: 1px solid var(--bs-border-color);
+    border-radius: 0;
+  }
+  &__row.is-today {
+    background-color: var(--as-hours-today-bg, var(--bs-tertiary-bg));
+    border-radius: var(--bs-border-radius, #{$border-radius});
+    .as-hours__day {
+      font-weight: $font-weight-bold;
+    }
+  }
+  &--divider &__row.is-today,
+  &--divider &__row.is-today + &__row {
+    border-top-color: transparent;
+  }
+  &__row--closed &__times {
+    color: var(--bs-secondary-color);
+  }
+  &__day {
+    font-weight: $font-weight-normal;
+  }
+  &__note {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-normal;
+    color: var(--bs-secondary-color);
+  }
+  &__times {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+    margin-inline-start: auto;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  &__who {
+    color: var(--bs-secondary-color);
+  }
+  &__special {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+}

@@ -1,0 +1,99 @@
+/**
+ * Astroid Pro - Before / After widget
+ */
+.as-before-after {
+    --as-ba-pos: 50%;
+    --as-ba-color: #fff;
+    position: relative;
+    overflow: hidden;
+    direction: ltr;
+    user-select: none;
+}
+.as-before-after img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.as-ba-before {
+    clip-path: inset(0 calc(100% - var(--as-ba-pos)) 0 0);
+}
+.as-ba-vertical .as-ba-before {
+    clip-path: inset(0 0 calc(100% - var(--as-ba-pos)) 0);
+}
+.as-ba-label {
+    position: absolute;
+    bottom: 1rem;
+    padding: .25rem .75rem;
+    border-radius: 2rem;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    font-size: .875rem;
+}
+.as-ba-label-before {
+    left: 1rem;
+}
+.as-ba-label-after {
+    right: 1rem;
+}
+.as-ba-vertical .as-ba-label-before {
+    top: 1rem;
+    bottom: auto;
+}
+.as-ba-vertical .as-ba-label-after {
+    right: auto;
+    left: 1rem;
+}
+.as-ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--as-ba-pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--as-ba-color);
+    pointer-events: none;
+}
+.as-ba-handle i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--as-ba-color);
+    color: #212529;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+    transform: translate(-50%, -50%);
+}
+.as-ba-vertical .as-ba-handle {
+    top: var(--as-ba-pos);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+}
+.as-ba-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+}
+.as-ba-vertical .as-ba-range {
+    writing-mode: vertical-lr;
+    cursor: ns-resize;
+    touch-action: pan-x;
+}
+.as-ba-handle:has(+ .as-ba-range:focus-visible) i {
+    outline: 3px solid var(--bs-primary, #0d6efd);
+    outline-offset: 3px;
+}
