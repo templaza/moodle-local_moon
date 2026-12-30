@@ -257,7 +257,9 @@
     // A search field and its button, and the choice of a report: as high as the buttons of the page.
     #page-content#page-content .simplesearchform:not(.block *) .input-group > :is(.form-control, .btn), #page-content .tertiary-navigation .btn.dropdown-toggle { height: var(--tk-control); min-height: var(--tk-control); }
     .message-app .input-group > :is(.form-control, .btn) { height: var(--tk-btn-small); }
-    #page-content .moon-contact-form .form-control:not(textarea), .loginform .btn-secondary { height: var(--tk-btn-medium); min-height: 0; }
+    #page-content .moon-contact-form .form-control:not(textarea), .loginform.loginform.loginform :is(.form-control, .btn-secondary) { height: var(--tk-btn-medium); min-height: 0; }
+    // The link with the play sign is higher than the button on tablets: the button keeps its height.
+    .tk-hero__actions { align-items: center; }
     #page-content#page-content#page-content :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control.form-control { height: var(--tk-btn-small) !important; min-height: var(--tk-btn-small); }
     // Banner of a page: the room above the capitals of the title equals the room below the last line, in every font. A browser without text-box
     // takes away half of what the line is taller than its capitals.
