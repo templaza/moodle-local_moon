@@ -167,7 +167,7 @@ if($course_style=='style2'){
                 if ($i == 0) {
                     $current_role = $teacher->role;
                     $text .= '<span class="role_type">'.$current_role.': </span>';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
@@ -179,7 +179,7 @@ if($course_style=='style2'){
                 }
                 if (($i > 0) AND ($teacher->role == $current_role)) {
                     $text .= ', ';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
@@ -194,7 +194,7 @@ if($course_style=='style2'){
                     $text .= '<div class="teachers">';
                     $current_role = $teacher->role;
                     $text .= '<span class="role_type">'.$current_role.': </span>';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
@@ -288,7 +288,7 @@ if($course_style=='style2'){
                 if ($i == 0) {
                     $current_role = $teacher->role;
                     $text .= '<span class="role_type">'.$current_role.': </span>';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
@@ -300,7 +300,7 @@ if($course_style=='style2'){
                 }
                 if (($i > 0) AND ($teacher->role == $current_role)) {
                     $text .= ', ';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
@@ -315,7 +315,7 @@ if($course_style=='style2'){
                     $text .= '<div class="teachers">';
                     $current_role = $teacher->role;
                     $text .= '<span class="role_type">'.$current_role.': </span>';
-                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), $teacher->name);
+                    $name = html_writer::link(new moodle_url('/user/view.php', array('id' => $userid, 'course' => SITEID)), s($teacher->name));
                     if($avatar_url){
                         $avatar = html_writer::tag('img', '', array(
                             'src' => $avatar_url,
