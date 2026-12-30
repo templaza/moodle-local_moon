@@ -102,7 +102,7 @@ body.jsenabled .tk-filter ul:not(.is-all) > li:nth-child(n+9):not(:has(:checked)
 }
 .tk-toolbar__search, .tk-toolbar__sort { position: relative; }
 .tk-toolbar__search input::-webkit-search-cancel-button { margin-right: 6px; }
-.tk-toolbar__search button { position: absolute; top: #{if($tk-refined, 3px, 5px)}; right: #{if($tk-refined, 3px, 5px)}; width: 44px; height: 44px; border: 0; border-radius: 50%; background: $tk-brand; color: $tk-on-brand; &:hover { background: $tk-brand-hover; } }
+.tk-toolbar__search button { position: absolute; top: #{if($tk-refined, 3px, 5px)}; right: #{if($tk-refined, 3px, 5px)}; width: 44px; height: 44px; border: 0; border-radius: #{if($tk-refined, tk-inner-radius($tk-btn-radius, 3px), 50%)}; background: $tk-brand; color: $tk-on-brand; &:hover { background: $tk-brand-hover; } }
 .tk-toolbar__sort select { appearance: none; padding: 0 48px 0 22px; cursor: pointer; }
 .tk-toolbar__sort i { position: absolute; top: #{if($tk-refined, 19px, 21px)}; right: 20px; color: var(--tk-cp-link); font-size: 12px; pointer-events: none; }
 .tk-toolbar .btn.tk-toolbar__filters { display: none; }

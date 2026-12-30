@@ -304,7 +304,7 @@ html[data-bs-theme="dark"] .usermenu .login a {
     .usermenu .login a {
         height: #{tk-btn("small", 38px)};
         padding: 0 18px;
-        font-size: #{if($tk-refined, $tk-btn-small-font, 13px)};
+        font-size: #{if($tk-refined, var(--tk-btn-small-font), 13px)};
     }
 }
 @media (max-width: 575.98px) {

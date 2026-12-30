@@ -43,7 +43,7 @@
     .moon-event-side.is-online .moon-event-map { display: none; }
     .moon-event-side.moon-event-side.moon-event-side:is(.is-online, :not(:has(.moon-event-map))) { background-position: 0 100%; background-size: 100% calc(100% + 60px); .moon-event-side-body { padding-top: 44px; } }
     // Calendar: the list of courses is as high as the buttons beside it, and the row starts and ends with the calendar below it.
-    @media (min-width: 576px) { .maincalendar .header.d-flex { padding-inline: 0 !important; > select.form-select { height: #{$tk-btn-small} !important; } #calendarviewdropdown { margin-inline-start: 0 !important; } } }
+    @media (min-width: 576px) { .maincalendar .header.d-flex { padding-inline: 0 !important; > select.form-select { height: var(--tk-btn-small) !important; } #calendarviewdropdown { margin-inline-start: 0 !important; } } }
     // A long word in the search or in a filter goes on in the next line of its label.
     .tk-chip { max-width: 100%; min-width: 0; overflow-wrap: anywhere; i { flex: none; } }
     @media (max-width: 767.98px) {
@@ -117,7 +117,7 @@
         .detail-pair { margin-block: 0 !important; + .detail-pair { margin-top: 20px !important; } }
         .pair-value > div:not(.d-flex) { display: grid; gap: 10px; > .btn { justify-self: start; } }
         .d-flex { align-items: stretch; gap: 10px; > :is(select, :has(> select)) { flex: 1 1 0; } }
-        :is(select, .btn) { height: $tk-btn-small !important; min-height: $tk-btn-small; margin: 0 !important; }
+        :is(select, .btn) { height: var(--tk-btn-small) !important; min-height: var(--tk-btn-small); margin: 0 !important; }
         select { width: 100%; }
     }
     // The chosen course below the two lists: a card like them, on the same edges.
@@ -158,9 +158,9 @@
     // Administration: the search stands on the line of the title or the tabs of the page, not on a line of its own.
     @media (min-width: 768px) {
         body:has(#maincontent + :is(h2, .nav-tabs)) .tk-admin-header.tk-admin-header.tk-admin-header.tk-admin-header:has(.header-actions-container .simplesearchform):not(:has(.breadcrumb-item)), #region-main:has(#maincontent + :is(h2, .nav-tabs, .simplesearchform)) > .tk-page-actions {
-            position: relative; z-index: 2; height: $tk-btn-small; margin-bottom: -$tk-btn-small !important; pointer-events: none; :is(form, .singlebutton) { pointer-events: auto; }
+            position: relative; z-index: 2; height: var(--tk-btn-small); margin-bottom: calc(-1 * var(--tk-btn-small)) !important; pointer-events: none; :is(form, .singlebutton) { pointer-events: auto; }
         }
-        body:has(.tk-admin-header .simplesearchform, .tk-page-actions .simplesearchform):not(:has(.tk-admin-header .breadcrumb-item)) #maincontent + :is(h2, .nav-tabs), #region-main:has(> .tk-page-actions) #maincontent + .simplesearchform { min-height: $tk-btn-small; padding-inline-end: 340px; }
+        body:has(.tk-admin-header .simplesearchform, .tk-page-actions .simplesearchform):not(:has(.tk-admin-header .breadcrumb-item)) #maincontent + :is(h2, .nav-tabs), #region-main:has(> .tk-page-actions) #maincontent + .simplesearchform { min-height: var(--tk-btn-small); padding-inline-end: 340px; }
         body:has(.tk-admin-header .simplesearchform, .tk-page-actions .simplesearchform):not(:has(.tk-admin-header .breadcrumb-item)) #maincontent + h2 { display: flex; align-items: center; margin-bottom: 20px; }
     }
     // List beside the buttons of an activity (lesson, exceptions of an assignment): as high as the buttons.
@@ -225,23 +225,38 @@
         .tk-filters.tk-filters.tk-filters, .tk-toolbar .btn.tk-toolbar__filters.tk-toolbar__filters { display: none; }
         .tk-toolbar.tk-toolbar.tk-toolbar { grid-template-columns: minmax(0, 1fr) auto; @media (max-width: 767.98px) { grid-template-columns: minmax(0, 1fr); .tk-toolbar__search { grid-column: auto; } } }
     }
-    // Buttons: three heights, see $tk-btn-large. --tk-control: the height for this page or this part of it.
-    body { --tk-control: #{$tk-btn-medium}; --tk-control-font: #{$tk-btn-medium-font}; --tk-control-radius: #{$tk-btn-radius}; }
+    // Buttons: three heights, see $tk-btn-large. Tablets and phones have lower ones. --tk-control: the height for this page or this part of it.
+    :root {
+        --tk-btn-large: #{$tk-btn-large}; --tk-btn-medium: #{$tk-btn-medium}; --tk-btn-small: #{$tk-btn-small};
+        --tk-btn-large-font: #{$tk-btn-large-font}; --tk-btn-medium-font: #{$tk-btn-medium-font}; --tk-btn-small-font: #{$tk-btn-small-font};
+        @media (max-width: $tk-btn-touch-until) {
+            --tk-btn-large: #{$tk-btn-large-touch}; --tk-btn-medium: #{$tk-btn-medium-touch}; --tk-btn-small: #{$tk-btn-small-touch};
+            --tk-btn-large-font: #{$tk-btn-large-font-touch}; --tk-btn-medium-font: #{$tk-btn-medium-font-touch}; --tk-btn-small-font: #{$tk-btn-small-font-touch};
+        }
+    }
+    @media (max-width: $tk-btn-touch-until) { :is(.tk-btn, .tk-buttons .btn) { font-size: var(--tk-btn-medium-font); } }
+    // The button and the arrow inside the fields of the Courses page go with the height of the row.
+    .tk-toolbar .tk-toolbar__search button { width: calc(var(--tk-btn-medium) - 6px); height: calc(var(--tk-btn-medium) - 6px); }
+    .tk-toolbar .tk-toolbar__sort i { top: calc(50% - 6px); }
+    body { --tk-control: var(--tk-btn-medium); --tk-control-font: var(--tk-btn-medium-font); --tk-control-radius: #{$tk-btn-radius}; }
     body:is(.pagelayout-admin, .pagelayout-mydashboard, .pagelayout-mycourses, .pagelayout-report, .path-admin, .path-grade, .path-user, .path-calendar, .path-cohort, .path-message, #page-course-management), .block, .tertiary-navigation, .popover-region, .modal {
-        --tk-control: #{$tk-btn-small}; --tk-control-font: #{$tk-btn-small-font}; --tk-control-radius: #{$tk-btn-small-radius};
+        --tk-control: var(--tk-btn-small); --tk-control-font: var(--tk-btn-small-font); --tk-control-radius: #{$tk-btn-small-radius};
     }
     // The footer is the same on every page.
-    #page-content #tk-footer { --tk-control: #{$tk-btn-medium}; --tk-control-font: #{$tk-btn-medium-font}; --tk-control-radius: #{$tk-btn-radius}; }
+    #page-content #tk-footer { --tk-control: var(--tk-btn-medium); --tk-control-font: var(--tk-btn-medium-font); --tk-control-radius: #{$tk-btn-radius}; }
     #page-content#page-content .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary, .btn-danger, .btn-outline-danger):not(.btn-icon, .btn-sm, .tk-btn, .tk-buttons .btn, .tk-buy .btn, .input-group .btn, #tk-footer .btn, #tk-cta .btn, .tk-promo-panel .btn) {
         min-height: var(--tk-control); padding-block: 4px; font-size: var(--tk-control-font); line-height: 1.25; border-radius: var(--tk-control-radius);
         &:is(a, button, input):not(.d-none, .tk-toolbar__filters) { display: inline-flex; align-items: center; justify-content: center; }
     }
-    #page-content .btn.btn-sm:is(.btn-primary, .btn-secondary, .btn-subtle-body, .btn-outline-primary, .btn-outline-secondary):not(.btn-icon) { display: inline-flex; align-items: center; justify-content: center; min-width: $tk-btn-small; min-height: $tk-btn-small; font-size: $tk-btn-small-font; }
+    // "Mark as done" has the corners of the theme above an activity too, before and after it is pressed, as on the page of the course.
+    #page-content .btn.btn-sm:is(.btn-primary, .btn-secondary, .btn-subtle-body, .btn-subtle-success, .btn-outline-primary, .btn-outline-secondary):not(.btn-icon) { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tk-btn-small); min-height: var(--tk-btn-small); font-size: var(--tk-btn-small-font); border-radius: $tk-btn-small-radius; }
+    .tk-lessonspage .activity-completion .btn.btn.btn { min-height: var(--tk-btn-small); }
+    @media (max-width: 575.98px) { .tk-lessonspage .activity-completion [data-action="toggle-manual-completion"].btn.btn.btn { width: var(--tk-btn-small); } }
     // A search field and its button, and the choice of a report: as high as the buttons of the page.
     #page-content#page-content .simplesearchform:not(.block *) .input-group > :is(.form-control, .btn), #page-content .tertiary-navigation .btn.dropdown-toggle { height: var(--tk-control); min-height: var(--tk-control); }
-    .message-app .input-group > :is(.form-control, .btn) { height: $tk-btn-small; }
-    #page-content .moon-contact-form .form-control:not(textarea), .loginform .btn-secondary { height: $tk-btn-medium; min-height: 0; }
-    #page-content#page-content#page-content :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control.form-control { height: $tk-btn-small !important; min-height: $tk-btn-small; }
+    .message-app .input-group > :is(.form-control, .btn) { height: var(--tk-btn-small); }
+    #page-content .moon-contact-form .form-control:not(textarea), .loginform .btn-secondary { height: var(--tk-btn-medium); min-height: 0; }
+    #page-content#page-content#page-content :is(.block_timeline, .block_myoverview) .simplesearchform .input-group .form-control.form-control { height: var(--tk-btn-small) !important; min-height: var(--tk-btn-small); }
     // Banner of a page: the room above the capitals of the title equals the room below the last line, in every font. A browser without text-box
     // takes away half of what the line is taller than its capitals.
     .moon-breadcrumb .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-start cap alphabetic; }
@@ -249,9 +264,9 @@
     // A title without a path below it.
     .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-both cap alphabetic; }
     @supports not (text-box: trim-both cap alphabetic) { .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { margin-bottom: calc((1cap - 1lh) / 2) !important; } }
-    // Courses page: filters, cards, search and sorting stand as far apart as the cards of the home page, side by side and one below the other.
+    // Courses page: the filters and the cards stand as far apart as the cards of the home page. Search, sorting and menu are one row of controls, close together.
     .tk-cards.tk-cards, .tk-related .tk-cards.tk-cards { gap: var(--tk-gap); }
-    .tk-catalogue .tk-toolbar.tk-toolbar { gap: var(--tk-gap); }
+    .tk-catalogue .tk-toolbar.tk-toolbar { gap: $tk-control-gap; }
     .tk-catalogue .tk-found { margin-block: calc(var(--tk-gap) - 8px); }
     // The menu of an administrator stands at the end of the row with the search, so the page begins where it does for a visitor.
     #region-main :has(> #action_bar):has(> .tk-catalogue) {
@@ -260,11 +275,25 @@
         > .tk-catalogue { grid-row: 9; }
         > #action_bar { grid-row: 9; align-self: start; justify-self: end; z-index: 3; width: auto; margin: 0; padding: 0;
             .action-menu { margin: 0; }
-            [data-bs-toggle="dropdown"], [data-toggle="dropdown"] { display: grid; place-items: center; width: $tk-btn-medium; height: $tk-btn-medium; margin: 0; padding: 0; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--tk-cp-field); color: var(--moon-heading); .icon { margin: 0; } }
+            [data-bs-toggle="dropdown"], [data-toggle="dropdown"] { display: grid; place-items: center; width: var(--tk-btn-medium); height: var(--tk-btn-medium); margin: 0; padding: 0; border: 1px solid var(--tk-cp-line); border-radius: $tk-btn-radius; background: var(--tk-cp-field); color: var(--moon-heading); .icon { margin: 0; } }
         }
-        .tk-toolbar { padding-inline-end: calc(#{$tk-btn-medium} + var(--tk-gap)); }
-        @media (max-width: 767.98px) { .tk-toolbar { padding-inline-end: 0; } .tk-toolbar__search { margin-inline-end: calc(#{$tk-btn-medium} + var(--tk-gap)); } }
+        .tk-toolbar { padding-inline-end: calc(var(--tk-btn-medium) + #{$tk-control-gap}); }
+        @media (max-width: 767.98px) { .tk-toolbar { padding-inline-end: 0; } .tk-toolbar__search { margin-inline-end: calc(var(--tk-btn-medium) + #{$tk-control-gap}); } }
     }
+    // Widgets of Moon 2.1 bring their own small styles: buttons and fields get the heights and corners of the theme, boxes its corners, thin lines stay visible on a tinted ground.
+    :is(.as-estimator, .as-finder, .as-events, .as-tabs, .as-table, .as-hours) { --bs-border-color: var(--moon-border); }
+    .as-stage-slider .as-sts-button.as-sts-button, .as-accordion-slider .as-acs-button.as-acs-button { min-height: var(--tk-btn-medium); padding: 4px 24px; border-radius: $tk-btn-radius; font-family: $tk-body; font-size: var(--tk-btn-medium-font); font-weight: 700; line-height: 1.25; letter-spacing: 0; text-transform: none; }
+    .as-flip .as-flip__button.as-flip__button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tk-btn-small); padding: 4px 20px; border-radius: $tk-btn-small-radius; font-size: var(--tk-btn-small-font); font-weight: 700; }
+    .as-content-filter { .as-cf-buttons button { min-height: var(--tk-btn-small); } &.as-cf-pills .as-cf-buttons button { border-radius: $tk-btn-small-radius; } #page-content#page-content & .as-cf-search.as-cf-search { width: auto; height: var(--tk-btn-small); min-height: 0; padding-block: 0; border-radius: $tk-btn-small-radius; } }
+    .as-search .input-group { --tk-search: var(--tk-btn-medium); &.input-group-lg { --tk-search: var(--tk-btn-large); } &.input-group-sm { --tk-search: var(--tk-btn-small); } > .form-control.form-control.form-control, .btn.btn { height: var(--tk-search); min-height: 0; padding-block: 0; font-size: 16px; } }
+    #page-content#page-content .as-es-form :is(select, input[type=number]) { height: var(--tk-btn-medium); min-height: 0; }
+    .as-es-form .as-es-choice.as-es-choice { min-height: var(--tk-btn-medium); align-items: center; border-radius: $tk-field-radius; .form-check-input { margin: 0; } }
+    .as-es-form input[type=range] { &::-webkit-slider-runnable-track { background: var(--tk-track); } &::-moz-range-track { background: var(--tk-track); } --tk-track: color-mix(in srgb, var(--moon-heading) 22%, transparent); }
+    .as-estimator .as-es-result.as-es-result, .as-finder.as-finder { border-radius: $tk-card-radius; }
+    .as-finder .as-fd-answer.as-fd-answer { border-radius: $tk-field-radius; }
+    .as-tabs--pills > .as-tabs__nav.nav .nav-link.nav-link { min-height: var(--tk-btn-small); border-radius: $tk-btn-small-radius; }
+    // The search in the hero: the corners of its frame follow those of the button 8 px inside it.
+    .tk-hero__search { border-radius: tk-inner-radius($tk-btn-radius, -8px); }
     // Breadcrumb of a page without a banner in dark mode: no strip behind it.
     html[data-bs-theme="dark"] .moon-full-header #page-header .breadcrumb { background: none; }
     // Administration on a phone: the title for screen readers is an empty line above the search and kept a gap of 12 px.

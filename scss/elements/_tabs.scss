@@ -17,6 +17,11 @@
         }
     }
 
+    // Moodle takes the margin of tabs away on a phone.
+    > .as-tabs__nav.nav.nav {
+        margin-bottom: var(--ast-gap);
+    }
+
     // The tabs are buttons: Bootstrap 4 (Moodle 4.x) styles only links as tabs.
     :where(&) button.nav-link {
         border: 0;
@@ -107,11 +112,15 @@
             flex-direction: row-reverse;
         }
 
+        &--start > .as-tabs__nav.nav.nav,
+        &--end > .as-tabs__nav.nav.nav {
+            margin-bottom: 0;
+        }
+
         &--start > &__nav,
         &--end > &__nav {
             flex: 0 0 var(--ast-nav-width);
             flex-direction: column;
-            margin-bottom: 0;
             overflow: visible;
 
             .nav-link {

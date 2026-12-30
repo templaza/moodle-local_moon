@@ -43,10 +43,20 @@ $tk-btn-radius: 999px !default;
 $tk-btn-large: 54px !default;
 $tk-btn-medium: 50px !default;
 $tk-btn-small: 44px !default;
+// The same three on a tablet and a phone, up to $tk-btn-touch-until wide.
+$tk-btn-touch-until: 1024.98px !default;
+$tk-btn-large-touch: 48px !default;
+$tk-btn-medium-touch: 44px !default;
+$tk-btn-small-touch: 40px !default;
 $tk-btn-large-font: 17px !default;
 $tk-btn-medium-font: 16px !default;
 $tk-btn-small-font: 15px !default;
+$tk-btn-large-font-touch: 16px !default;
+$tk-btn-medium-font-touch: 15px !default;
+$tk-btn-small-font-touch: 15px !default;
 $tk-btn-small-radius: $tk-btn-radius !default;
+// Controls in one row, such as search and sorting on the Courses page.
+$tk-control-gap: 12px !default;
 $tk-card-radius: 24px !default;
 $tk-panel-radius: 32px !default;
 $tk-panel-shape: $tk-panel-radius !default;
