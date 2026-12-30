@@ -1,6 +1,7 @@
 {
   "framework": "moon",
   "kit": "theme",
+  "donatelink": false,
   "regions": [
     "side-pre",
     "side-post",

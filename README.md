@@ -208,6 +208,11 @@ For `photo`, set `--tk-cp-header` to the height of the header when it is not 110
 the same as on every other inner page: `$tk-top`, `$tk-top-tablet` and `$tk-top-phone` (80, 64 and 48 px). A theme whose banner has a wavy
 edge sets these three SCSS variables, minus the height of the wave.
 
+#### Link "Buy me a coffee"
+
+The settings page of a theme shows it at the top and at the end. `"donatelink": false` in `config.json` leaves it out; new themes of
+`create_theme.php` have this line.
+
 #### Learning page of a course
 
 Add `"learningpage": true` next to `"coursepages": true`. Without it the course page stays as it is. With it `/course/view.php` has:

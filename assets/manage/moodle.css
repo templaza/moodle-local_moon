@@ -16,3 +16,9 @@ body #region-main #astroid-app .as-search input.as-search-input.form-control {
     padding-left: 2.125rem;
     padding-right: 3.5rem;
 }
+
+/* A theme with "donatelink": false in its config.json: no link "Buy me a coffee" at the top and at the end of the page. */
+.moon-no-donate #astroid-app li:has(> .as-go-pro),
+.moon-no-donate #astroid-app a[href*="ko-fi.com"] {
+    display: none !important;
+}

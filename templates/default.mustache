@@ -63,6 +63,16 @@
                 {{#courseindex}}
                     {{> local_moon/header/includes/courseindex }}
                 {{/courseindex}}
+                {{^issecure}}
+                    {{#hasblocks}}
+                        <div class="block-drawer-trigger d-none d-print-none">
+                            <button type="button" data-bs-toggle="offcanvas" data-bs-target="#moon-offcanvas-sidepre" aria-controls="moon-offcanvas-sidepre" title="{{#str}}opendrawerblocks, core{{/str}}">
+                                <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>
+                                <i class="fas fa-table-columns" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    {{/hasblocks}}
+                {{/issecure}}
             </div>
             <div id="page-content" class="d-print-block">
                 <div id="region-main-box">

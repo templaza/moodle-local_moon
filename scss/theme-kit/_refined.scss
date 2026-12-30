@@ -124,4 +124,78 @@
     #coursecat-management #course-category-listings > #course-detail { padding-inline: 16px; .card { border-color: var(--moon-border); border-radius: $tk-card-radius; background: var(--moon-surface); overflow: clip; } .card-header { padding: 18px 24px; border-color: var(--moon-border); background: none; :is(h3, h4) { padding: 0; } } .card-body { padding: 20px 24px; } }
     // A field with a button beside it, on every page: as high as the button.
     #region-main :is(select.form-select, input.form-control):is(:has(~ .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary)), .d-flex:has(> .fitem .btn:is(.btn-primary, .btn-secondary)) > .fitem *):not(.input-group *, .btn-sm ~ *) { height: 46px !important; }
+
+    // Tablets and phones: the header has no room for the button of the blocks, so it is a handle at the right edge, like the one of the course index at the left.
+    // It stands higher than the button "Back to top" and the bars at the end of the window.
+    @media (max-width: 991.98px) {
+        .block-drawer-trigger.d-none {
+            display: block !important; position: fixed; right: 0; bottom: 176px; z-index: 10;
+            button { position: relative; width: 26px; height: 56px; padding: 0; padding-inline-start: 8px; border: 0; background: none; color: $tk-on-brand; font-size: 11px; &::before { content: ""; position: absolute; inset: 0 0 0 8px; border-radius: 8px 0 0 8px; background: $tk-brand; } &:hover::before { background: $tk-brand-hover; } i { position: relative; } &:focus-visible { outline: 3px solid var(--tk-focus, #{$tk-accent}); outline-offset: -3px; } }
+        }
+        body:has(.moon-offcanvas:is(.show, .showing), .drawer-primary.show) :is(.block-drawer-trigger, .course-index-trigger) { visibility: hidden; }
+    }
+    // Administration on a phone: the field that searches the settings. A rule for empty boxes of the header hides it.
+    .tk-admin-header #page-header .simplesearchform.d-flex.align-items-center > .input-group.input-group.input-group.input-group { display: flex !important; }
+    @media (max-width: 767.98px) { body.pagelayout-admin:is(.path-admin.course-1, .context-1):not(#page-admin-search) .tk-admin-header.tk-admin-header.tk-admin-header:has(.simplesearchform) { height: auto; margin-bottom: 20px; } }
+    // Bar at the end of the window with one button of a form: Moodle gives it three quarters of its own width, so its end was cut off.
+    .stickyfooter .fitem.femptylabel:not([data-groupname]) { margin: 0; > .col-md-3 { display: none !important; } > .felement { flex: none; width: auto; max-width: none; padding: 0; } }
+    // Filters of a report in dark mode: Moodle paints white shadows at both ends of the list, and a pale button while the list is open.
+    html[data-bs-theme="dark"] {
+        // Flag of a question: a black drawing.
+        .que .questionflag img { filter: invert(1); }
+        .reportbuilder-filters-sidebar { background: none; }
+        #page-content .btn-outline-secondary { --bs-btn-active-bg: #{$tk-dm-hover}; --bs-btn-active-color: #{$tk-dm-text}; --bs-btn-active-border-color: #{$tk-dm-text}; }
+    }
+    // Filter with its label inside (submissions of an assignment).
+    .tertiary-navigation .select-menu > .dropdown-toggle.p-0 { padding: 5px 14px !important; line-height: 1.25; > .text-truncate { overflow: visible; } }
+    // Choice of the theme: the whole picture, themes have their logo in its middle.
+    .theme-card.card .card-img-top { height: auto; aspect-ratio: 4 / 3; background-position: center; }
+    // List beside the buttons of an activity (lesson, exceptions of an assignment): as high as the buttons.
+    #region-main .tertiary-navigation .navitem select.form-select.form-select { height: 46px !important; }
+    // Two lists of people with "Add" and "Remove" between them: room at the edges; on a phone below each other, the table was wider than the window.
+    .roleassigntable .userselector > div { gap: 8px; > .btn { margin-inline: 0 !important; } }
+    #region-main .roleassigntable.table td { padding: 16px; }
+    @media (max-width: 767.98px) {
+        #region-main .roleassigntable.table { display: block; tbody, tr, td { display: block; width: auto; max-width: none; } #buttonscell { text-align: start; :is(label, select, .enroloptions p) { margin-inline: 0; text-align: start; } :is(#addcontrols, #removecontrols) { margin: 0; } #removecontrols { margin-top: 12px; } br { display: none; } #assignoptions { margin-block: 12px 0; } } td p:last-child { margin-bottom: 0; } .userselector { select { height: 240px; } > div > label { flex: 0 0 100%; margin: 8px 0 -4px; } > div > input[type=text] { flex: 1; } } }
+    }
+    // The search of the settings ends with the content: an empty column kept 12 px free.
+    @media (min-width: 768px) { .tk-admin-header.tk-admin-header #page-header .d-flex:not(:has(> .ms-auto.d-flex > *)) > .header-actions-container.header-actions-container { margin-inline-end: -12px !important; } }
+    // Words that were too light for their ground: state of a report, found words, code, names of classes, right answer of a test, buttons with a line.
+    #page-content {
+        .badge.bg-success.text-white { background-color: #1e7e34 !important; }
+        .badge.bg-info.text-white { background-color: #117a8b !important; }
+        .badge.bg-primary.text-light { color: $tk-on-brand !important; }
+        .highlight { color: #0c6675; }
+        code { color: #b8123f; }
+        .task-class { color: #636369; }
+        .que .outcome :is(.rightanswer, .feedback) { color: #7a5c02; }
+    }
+    html:not([data-bs-theme="dark"]) #page-content .btn-outline-primary:not(:hover, :active, .active, .show, .btn-check:checked + .btn), html:not([data-bs-theme="dark"]) #astroid-app :is(.as-version, .as-links-link.active, .as-page-link.active .as-page-link-label, .input-group-text) { color: $tk-brand-text; }
+    // Icons of a row stay on one line.
+    #page-admin-tool-usertours-configure td.c4, #participants td > div[data-status] { white-space: nowrap; }
+    html[data-bs-theme="dark"] {
+        #astroid-app :is(.as-version, .btn-as-light) { color: $tk-dm-text; }
+        #page-content { .highlight { color: #7fd3e0; } code { color: #ff9db3; } .task-class { color: $tk-dm-muted; } .que .outcome :is(.rightanswer, .feedback) { color: #f5d987; } [data-region="grade-panel"] .submissionnotgraded { color: #ffa99e; } }
+        // Black drawings: activities in the list of the plugins, folders.
+        #plugins-control-panel .pluginicon, .fp-content :is(.fp-icon, .fp-thumbnail) img[src*="/f/folder"], .ygtvitem img[src*="/f/folder"], .foldertree img[src*="/f/folder"] { filter: invert(1) hue-rotate(180deg) brightness(1.2); }
+        #page-content .fp-pathbar .fp-path-folder { background-image: none; &::before { content: "\f07b"; margin-inline: 4px 8px; font: 900 14px/1 "Font Awesome 6 Free", "FontAwesome"; color: $tk-dm-text; } .fp-path-folder-name { margin: 0; } }
+        .fp-content .fp-iconview .fp-contextmenu.btn-light { border-color: $moon-dark-border !important; background-color: $tk-dm-hover; .icon { color: $tk-dm-text; } }
+        // A quiz: Moodle has dark colours for it from 5.3 on only.
+        #page-content {
+            .quizreviewsummary :is(th, td) { background: $tk-dm-hover; color: $tk-dm-text; } .quizreviewsummary td { background: $tk-dm-card; }
+            .que .info { border-color: $moon-dark-border; background: $tk-dm-hover; &, .no, .qno, .state, .grade { color: $tk-dm-text; } }
+            .que .formulation { border-color: mix(#0f8095, $tk-dm-card, 60%); background: mix(#0b5563, $tk-dm-bg, 45%); color: $tk-dm-text; }
+            .que :is(.outcome, .comment) { border-color: mix(#ffc107, $tk-dm-card, 40%); background: mix(#ffc107, $tk-dm-bg, 14%); color: #f5d987; a { color: #ffe9a8; } }
+        }
+        // Heads of the events of a day keep their hue, on a dark ground.
+        .calendarwrapper .card-header[class*="calendar_event_"] { &, .name, .name a, .icon { color: $tk-dm-text !important; } }
+        .calendarwrapper .card-header {
+            &.calendar_event_category { background-color: mix(#9e619f, $tk-dm-card, 38%); } &.calendar_event_course { background-color: mix(#d34600, $tk-dm-card, 32%); } &.calendar_event_site { background-color: mix(#2b8713, $tk-dm-card, 34%); }
+            &.calendar_event_group { background-color: mix(#9a6e02, $tk-dm-card, 38%); } &.calendar_event_user { background-color: mix(#4e7c91, $tk-dm-card, 38%); } &.calendar_event_other { background-color: mix(#687889, $tk-dm-card, 38%); }
+        }
+    }
+    // Blocks in the middle of the dashboard: as far from each other on a wide screen as on a tablet.
+    #block-region-content > .block.block:has(~ .block) { margin-bottom: var(--tk-gap) !important; }
+    // Button that sends a form: not on the line below the last closed part of the form.
+    .mform fieldset.collapsible + .fitem { margin-top: 16px; }
 }
