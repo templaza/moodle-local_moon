@@ -367,7 +367,7 @@ body.tk-lessonspage.editing .course-content {
             &:not(:has(> .activity-dates)) > .activity-availability { grid-area: availability; }
         }
         // Only the tick; the words stay for screen readers.
-        [data-action="toggle-manual-completion"].btn.btn { width: 44px; padding: 0; overflow: hidden; font-size: 0; &::before, .fa { margin: 0 !important; } }
+        [data-action="toggle-manual-completion"].btn.btn { width: 44px; padding: 0; overflow: hidden; font-size: 0 !important; &::before, .fa { margin: 0 !important; } }
     }
 }
 @media (max-width: 374.98px) {
