@@ -244,6 +244,9 @@
     // takes away half of what the line is taller than its capitals.
     .moon-breadcrumb .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-start cap alphabetic; }
     @supports not (text-box: trim-start cap alphabetic) { .moon-breadcrumb .breadcrumb-heading.breadcrumb-heading:first-child { margin-top: calc((1cap - 1lh) / 2) !important; } }
+    // A title without a path below it.
+    .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { text-box: trim-both cap alphabetic; }
+    @supports not (text-box: trim-both cap alphabetic) { .moon-breadcrumb:not(:has(.breadcrumb-item)) .breadcrumb-heading.breadcrumb-heading:first-child { margin-bottom: calc((1cap - 1lh) / 2) !important; } }
     // Courses page: filters, cards, search and sorting stand as far apart as the cards of the home page, side by side and one below the other.
     .tk-cards.tk-cards, .tk-related .tk-cards.tk-cards { gap: var(--tk-gap); }
     .tk-catalogue .tk-toolbar.tk-toolbar { gap: var(--tk-gap); }
