@@ -160,4 +160,10 @@
         <version>4.1.0</version>
         <license>MIT</license>
     </library>
+    <library>
+        <location>assets/widgets/lottie/lottie_light.min.js</location>
+        <name>lottie-web</name>
+        <version>5.13.0</version>
+        <license>MIT</license>
+    </library>
 </libraries>

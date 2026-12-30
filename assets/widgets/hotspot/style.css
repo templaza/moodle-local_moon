@@ -1,0 +1,156 @@
+/**
+ * Astroid Pro - Hotspot widget
+ */
+.as-hotspot {
+    --as-hs-size: 36px;
+    --as-hs-width: 280px;
+    --as-hs-marker-bg: var(--bs-primary, #0d6efd);
+    --as-hs-marker-color: #fff;
+    --as-hs-card-bg: var(--bs-body-bg, #fff);
+    --as-hs-card-color: var(--bs-body-color, #212529);
+    position: relative;
+}
+.as-hs-stage {
+    position: relative;
+}
+.as-hs-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.as-hs-marker {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--as-hs-size);
+    height: var(--as-hs-size);
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--as-hs-marker-bg);
+    color: var(--as-hs-marker-color);
+    font-size: calc(var(--as-hs-size) * .42);
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+}
+.as-hs-marker:focus-visible {
+    outline: 3px solid var(--as-hs-marker-bg);
+    outline-offset: 3px;
+}
+.as-hs-marker i {
+    transition: transform .2s;
+}
+.as-hs-marker[aria-expanded="true"] i {
+    transform: rotate(45deg);
+}
+.as-hs-pulse .as-hs-marker::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--as-hs-marker-bg);
+    animation: as-hs-pulse 2.4s ease-out infinite;
+}
+.as-hs-pulse .as-hs-marker[aria-expanded="true"]::before {
+    animation: none;
+}
+@keyframes as-hs-pulse {
+    from { opacity: .6; transform: scale(1); }
+    70%, to { opacity: 0; transform: scale(1.9); }
+}
+.as-hs-card {
+    --as-hs-gap: calc(var(--as-hs-size) / 2 + 8px);
+    position: absolute;
+    z-index: 3;
+    top: calc(var(--as-hs-y) - var(--as-hs-size) / 2);
+    left: calc(var(--as-hs-x) + var(--as-hs-gap));
+    width: var(--as-hs-width);
+    padding: 1.25rem;
+    border-radius: .5rem;
+    background: var(--as-hs-card-bg);
+    color: var(--as-hs-card-color);
+    box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .25);
+}
+.as-hs-card.as-hs-left {
+    right: calc(100% - var(--as-hs-x) + var(--as-hs-gap));
+    left: auto;
+}
+.as-hs-card.as-hs-up {
+    top: auto;
+    bottom: calc(100% - var(--as-hs-y) - var(--as-hs-size) / 2);
+}
+.as-hs-card[hidden] {
+    display: none;
+}
+.as-hs-card > img {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-radius: .25rem;
+}
+.as-hs-close {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    z-index: 1;
+    padding: .5rem;
+    border-radius: 50%;
+    font-size: .75rem;
+}
+/* The cross has the colours of the card. In dark mode Bootstrap turns the colours of its close button around,
+   which made the round background light with a light cross on it. */
+.as-hotspot .as-hs-card .as-hs-close {
+    background: var(--as-hs-card-bg);
+    color: var(--as-hs-card-color);
+    filter: none;
+}
+.as-hs-close::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+}
+[dir="rtl"] .as-hs-close {
+    right: auto;
+    left: .75rem;
+}
+.as-hs-title {
+    margin: 0 1.5rem .5rem 0;
+    color: inherit;
+}
+.as-hs-text > :last-child {
+    margin-bottom: 0;
+}
+.as-hs-link {
+    display: inline-block;
+    margin-top: .75rem;
+}
+/* A phone has no room beside the marker: the card stands below the picture. */
+@media (max-width: 767.98px) {
+    .as-hs-card,
+    .as-hs-card.as-hs-left,
+    .as-hs-card.as-hs-up {
+        position: relative;
+        inset: auto;
+        width: auto;
+        margin-top: .75rem;
+    }
+    .as-hs-card .as-hs-close {
+        top: .75rem;
+        right: .75rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .as-hs-pulse .as-hs-marker::before {
+        animation: none;
+        opacity: 0;
+    }
+    .as-hs-marker i {
+        transition: none;
+    }
+}

@@ -173,6 +173,11 @@ class moon_element_uk_grid extends moon_element {
                             'type' => 'text',
                             'label' => 'meta',
                         ],
+                        'filter_labels' => [
+                            'type' => 'text',
+                            'label' => 'content_filter_labels',
+                            'description' => 'content_filter_labels_desc',
+                        ],
                         'description' => [
                             'type' => 'editor',
                             'label' => 'description',

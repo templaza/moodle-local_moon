@@ -155,6 +155,12 @@ class moon_element_grid extends moon_element {
                         'dynamic' => true,
                     ],
 
+                    'filter_labels' => [
+                        'type' => 'text',
+                        'label' => 'content_filter_labels',
+                        'description' => 'content_filter_labels_desc',
+                    ],
+
                     'description' => [
                         'type' => 'editor',
                         'label' => 'description',

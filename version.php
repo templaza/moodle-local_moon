@@ -24,7 +24,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_moon';
-$plugin->version   = 2026123000; // 2026-12-30: widgets Opening Hours and Steps.
+$plugin->version   = 2026123001; // 2026-12-30: twelve widgets ported from Astroid (Steps, Opening Hours, Popup, Finder...).
 $plugin->requires  = 2024100700;
 $plugin->release   = '2.0.6';
 $plugin->maturity  = MATURITY_STABLE;

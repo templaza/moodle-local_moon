@@ -1,0 +1,126 @@
+/**
+ * Astroid Pro - Popup widget
+ */
+.as-popup {
+    --as-popup-width: 600px;
+    --as-popup-padding: 32px;
+    --as-popup-radius: 8px;
+    --as-popup-bg: var(--bs-body-bg, #fff);
+    --as-popup-color: var(--bs-body-color, #212529);
+    --as-popup-backdrop: rgba(0, 0, 0, .6);
+    width: min(var(--as-popup-width), calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--as-popup-radius);
+    background: var(--as-popup-bg);
+    color: var(--as-popup-color);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .3);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.as-popup::backdrop {
+    background: var(--as-popup-backdrop);
+}
+.as-popup-center,
+.as-popup-full {
+    margin: auto;
+}
+.as-popup-full {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+}
+.as-popup-full .as-popup-inner {
+    min-height: 100%;
+    align-items: center;
+}
+.as-popup-full .as-popup-body {
+    width: 100%;
+    max-width: 960px;
+    margin: auto;
+}
+.as-popup-start,
+.as-popup-end,
+.as-popup-bottom {
+    position: fixed;
+    z-index: 1050;
+    inset: auto 1rem 1rem auto;
+    margin: 0;
+}
+.as-popup-start {
+    inset: auto auto 1rem 1rem;
+}
+[dir="rtl"] .as-popup-start {
+    inset: auto 1rem 1rem auto;
+}
+[dir="rtl"] .as-popup-end {
+    inset: auto auto 1rem 1rem;
+}
+.as-popup-bottom {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 60dvh;
+    border-radius: 0;
+}
+.as-popup-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.as-popup-body {
+    padding: var(--as-popup-padding);
+}
+.as-popup-body > :last-child {
+    margin-bottom: 0;
+}
+.as-popup-title {
+    margin: 0 1.5rem 1rem 0;
+    color: inherit;
+}
+[dir="rtl"] .as-popup-title {
+    margin: 0 0 1rem 1.5rem;
+}
+.as-popup-close {
+    position: absolute;
+    top: .75rem;
+    inset-inline-end: .75rem;
+    padding: .6rem;
+    border-radius: 50%;
+}
+/* The cross has the colours of the popup. In dark mode Bootstrap turns the colours of its close button around,
+   which made the round background light with a light cross on it. */
+dialog.as-popup .as-popup-close {
+    background: var(--as-popup-bg);
+    color: var(--as-popup-color);
+    filter: none;
+}
+.as-popup-close::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / 1em auto no-repeat;
+}
+@media (min-width: 768px) {
+    .as-popup-side .as-popup-inner {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+    }
+    .as-popup-side .as-popup-image {
+        height: 100%;
+        object-fit: cover;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .as-popup[open] {
+        animation: as-popup-in .25s ease-out;
+    }
+    @keyframes as-popup-in {
+        from { opacity: 0; transform: translateY(1rem); }
+    }
+}
